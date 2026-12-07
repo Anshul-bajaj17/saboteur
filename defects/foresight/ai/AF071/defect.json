@@ -1,0 +1,34 @@
+{
+ "title": "Imagined futures stop one step early",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/ai/foresee.c",
+   "old": "    int J1 = (int)fs_round_even(FS_HORIZON / FS_STEP) + 1;",
+   "new": "    int J1 = (int)fs_round_even(FS_HORIZON / FS_STEP);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "runs itself on each imagined future (to 0.27 s after its observation), and fits a small reflex of fixed"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "2dee56f2f5a58ac667b9c3eeb089e1c0f345bd7948bc666d886bd9be7be1cd2f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3e01a3d962ea15336e9ecf108e843285643050156b92d2cdd6b92964f2e69990"
+ },
+ "id": "AF071",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 0
+ }
+}

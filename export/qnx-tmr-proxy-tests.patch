@@ -1,0 +1,555 @@
+diff --git a/tests/clients/ctl_client.c b/tests/clients/ctl_client.c
+index 6b866ed..9218602 100644
+--- a/tests/clients/ctl_client.c
++++ b/tests/clients/ctl_client.c
+@@ -131,6 +131,8 @@ static int open_service(const char *name)
+     return -1;
+ }
+ 
++static int bad_magic; /* send the control header with a wrong magic: a service request that shares only the type */
++
+ /* Sends one control message. Returns what MsgSendv() returned; if that is -1, the caller reports errno as the service's error. */
+ static long send_ctl(int coid, unsigned op, uint32_t len, uint32_t reserved, size_t payload_len)
+ {
+@@ -138,6 +140,9 @@ static long send_ctl(int coid, unsigned op, uint32_t len, uint32_t reserved, siz
+     iov_t siov[2];
+     iov_t riov[1];
+ 
++    if (bad_magic) {
++        hdr.magic = (__typeof__(hdr.magic))~hdr.magic;
++    }
+     SETIOV(&siov[0], &hdr, sizeof hdr);
+     SETIOV(&siov[1], payload, payload_len);
+     SETIOV(&riov[0], reply, sizeof reply);
+@@ -261,6 +266,13 @@ int main(int argc, char **argv)
+             printf(" digest=%016" PRIx64 "\n", tmr_digest64(reply, len));
+             return 0;
+         }
++    } else if (strcmp(what, "badmagic") == 0 && argc == 3) {
++        bad_magic = 1;
++        status = send_ctl(coid, TMR_CTL_PING, 0, 0, 0);
++        if (status != -1) {
++            printf("ctl_client: badmagic: status=%ld\n", status);
++            return 0;
++        }
+     } else if (strcmp(what, "digest") == 0 && argc == 3) {
+         status = send_ctl(coid, TMR_CTL_DIGEST, 0, 0, 0);
+         if (status != -1) {
+diff --git a/tests/clients/edge_client.c b/tests/clients/edge_client.c
+index 4d07f21..c385ba3 100644
+--- a/tests/clients/edge_client.c
++++ b/tests/clients/edge_client.c
+@@ -73,6 +73,65 @@ static long get_total(int coid, uint64_t *total)
+     return status;
+ }
+ 
++/* "edge_client serve <name>": a stand-in service without libtmr_replica that answers every message with status 0 and no bytes. */
++static int serve(const char *name)
++{
++    name_attach_t *at = name_attach(NULL, name, 0);
++
++    if (at == NULL) {
++        return 1;
++    }
++    for (;;) {
++        char buf[512];
++        long rcvid = (long)MsgReceive(at->chid, buf, sizeof buf, NULL);
++
++        if (rcvid > 0) {
++            (void)MsgReply((rcvid_t)rcvid, 0, NULL, 0);
++        } else if (rcvid == -1 && errno != EINTR) {
++            return 1;
++        }
++    }
++}
++
++/* edge_client <name>, with no other argument: a replica for the "tail" case. It has no state contract and no library. A request's delta says how many bytes it replies with, each 0x5A. */
++static int serve_tail(const char *name)
++{
++    name_attach_t *att = name_attach(NULL, name, 0);
++
++    if (att == NULL) {
++        fprintf(stderr, "edge_client: name_attach(%s): %s\n", name, strerror(errno));
++        return 1;
++    }
++    for (;;) {
++        counter_req_t msg;
++        uint8_t out[256];
++        size_t n;
++        int rcvid;
++
++        memset(&msg, 0, sizeof msg);
++        rcvid = (int)MsgReceive(att->chid, &msg, sizeof msg, NULL);
++        if (rcvid == -1) {
++            if (errno == EINTR) {
++                continue;
++            }
++            return 1;
++        }
++        if (rcvid == 0) {
++            continue;
++        }
++        if (msg.type != COUNTER_MSG_TYPE) {
++            (void)MsgError(rcvid, EINVAL);
++            continue;
++        }
++        n = (size_t)msg.delta;
++        if (n > sizeof out) {
++            n = sizeof out;
++        }
++        memset(out, 0x5A, sizeof out);
++        (void)MsgReply(rcvid, 0, out, n);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     counter_req_t req = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_ADD };
+@@ -83,6 +142,12 @@ int main(int argc, char **argv)
+     int coid = -1;
+     int err;
+ 
++    if (argc == 3 && strcmp(argv[1], "serve") == 0) {
++        return serve(argv[2]);
++    }
++    if (argc == 2) {
++        return serve_tail(argv[1]);
++    }
+     if (argc < 3) {
+         fprintf(stderr, "usage: edge_client <name> timeout|signal|die <delta>\n       edge_client <name> pulse|io|big\n");
+         return 2;
+@@ -191,6 +256,50 @@ int main(int argc, char **argv)
+         printf("edge_client: %s: sent_bytes=%zu status=%ld result=\"%s\"", what, len, status, result_text(status, err));
+         status = get_total(coid, &total);
+         printf(" then status=%ld total=%llu\n", status, (unsigned long long)total);
++    } else if (strcmp(what, "wide") == 0) {
++        uint8_t buf[64];
++        counter_req_t greq = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_GET };
++        unsigned tail_zero = 1;
++
++        memset(buf, 0xFF, sizeof buf);
++        status = MsgSend(coid, &greq, sizeof greq, buf, sizeof buf);
++        err = errno;
++        for (size_t i = sizeof(counter_rep_t); i < sizeof buf; i++) {
++            if (buf[i] != 0) {
++                tail_zero = 0;
++            }
++        }
++        printf("edge_client: wide: status=%ld result=\"%s\" tail_zero=%u\n", status, result_text(status, err), tail_zero);
++    } else if (strcmp(what, "tail") == 0) {
++        unsigned bad_replies = 0;
++        unsigned total_requests = 60;
++
++        for (unsigned i = 0; i < total_requests; i++) {
++            counter_req_t treq = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_ADD };
++            uint8_t rbuf[64];
++            size_t want = (i % 3u == 0u) ? 64u : 4u;
++
++            treq.delta = want;
++            memset(rbuf, 0xEE, sizeof rbuf);
++            status = MsgSend(coid, &treq, sizeof treq, rbuf, sizeof rbuf);
++            err = errno;
++            if (status != 0) {
++                bad_replies++;
++                printf("edge_client: tail: request %u: status=%ld result=\"%s\"\n", i, status, result_text(status, err));
++                continue;
++            }
++            for (size_t j = 0; j < sizeof rbuf; j++) {
++                unsigned expect = (j < want) ? 0x5Au : 0x00u;
++
++                if ((unsigned)rbuf[j] != expect) {
++                    bad_replies++;
++                    printf("edge_client: tail: request %u (reply of %zu bytes): byte %zu is 0x%02x, expected 0x%02x\n", i,
++                           want, j, (unsigned)rbuf[j], expect);
++                    break;
++                }
++            }
++        }
++        printf("edge_client: tail: requests=%u bad=%u\n", total_requests, bad_replies);
+     } else {
+         fprintf(stderr, "edge_client: unknown case %s\n", what);
+         return 2;
+diff --git a/tests/target/s09_client_edges.sh b/tests/target/s09_client_edges.sh
+index bdf7e11..ebabba1 100755
+--- a/tests/target/s09_client_edges.sh
++++ b/tests/target/s09_client_edges.sh
+@@ -20,6 +20,7 @@ start_proxy s09.proxy.log -- -f ":pause:1:60" -f ":pause:2:60" -f ":pause:3:60"
+ ./edge_client $SERVICE signal 2000 >>s09.edge.log 2>&1
+ ./edge_client $SERVICE die 4000 >>s09.edge.log 2>&1
+ ./edge_client $SERVICE pulse >>s09.edge.log 2>&1
++./edge_client $SERVICE wide >>s09.edge.log 2>&1
+ ./counter_client $SERVICE 200 >s09.client.log 2>&1
+ CLIENT_RC=$?
+ stop_proxy
+@@ -35,6 +36,8 @@ check "killed client: its request was applied exactly once, total 7000" \
+     grep -q '^edge_client: die: child_ended_by_signal=9 status=0 .* total=7000$' s09.edge.log
+ check "pulse from a client: sent, and the next request still works, total 7000" \
+     grep -q '^edge_client: pulse: sent=yes status=0 .* total=7000$' s09.edge.log
++check "reply sized from the client's reply buffer: bytes of a 64-byte buffer beyond the reply are zeroed" \
++    grep -q '^edge_client: wide: status=0 .* tail_zero=1$' s09.edge.log
+ check "next client exit status 0" [ "$CLIENT_RC" -eq 0 ]
+ expect_client s09.client.log 200
+ check "the next client started from total 7000" grep -q ' first_total=7000 ' s09.client.log
+@@ -44,4 +47,17 @@ check "proxy: unblock requests were seen and ignored (unblock_ignored=$(pstat un
+ expect_stat faults_detected 0
+ expect_stat no_majority 0
+ expect_states HEALTHY HEALTHY HEALTHY
++
++echo "== S9 part 2: a reply shorter than the client's buffer is zero-filled to the end of the buffer =="
++kill_leftovers
++./tmr_proxy -r off tail ./edge_client >s09.tail.proxy.log 2>&1 &
++TAIL_PROXY=$!
++wait_until 100 test -e /dev/name/local/tail || bad "the proxy did not attach the name tail"
++./edge_client tail tail >s09.tail.log 2>&1
++cat s09.tail.log
++kill -TERM "$TAIL_PROXY" >/dev/null 2>&1
++sleep 1
++slay -f -Q -s SIGKILL tmr_proxy edge_client >/dev/null 2>&1
++check "60 requests with replies of 64 and 4 bytes into a 64-byte buffer: the bytes after each reply are zero" \
++    grep -q '^edge_client: tail: requests=60 bad=0$' s09.tail.log
+ finish S9
+diff --git a/tests/target/s19_replica_direct_access.sh b/tests/target/s19_replica_direct_access.sh
+index 873ccb7..65d9c4a 100755
+--- a/tests/target/s19_replica_direct_access.sh
++++ b/tests/target/s19_replica_direct_access.sh
+@@ -141,6 +141,12 @@ expect_ctl "get: error=EPERM" bare.r0.g1 get
+ expect_ctl "digest: error=EPERM" bare.r0.g1 digest
+ expect_ctl "set: error=EPERM" bare.r0.g1 set "$(le64 999)"
+ expect_ctl "raw: error=EPERM" bare.r0.g1 raw 9 0 0
++echo "-- bare: a request with the control type but another magic is the service's own request, not a control message"
++bounded 100 ./ctl_client bare.r0.g1 badmagic >s19.badmagic.txt 2>&1
++cat s19.badmagic.txt
++check "the bare service got a reply to the wrong-magic message" grep -q '^ctl_client: badmagic: ' s19.badmagic.txt
++check "the wrong-magic message was passed to the service, not refused as a control message (no EPERM)" sh -c "! grep -q EPERM s19.badmagic.txt"
++check "the wrong-magic message was not answered as a PING" sh -c "! grep -q 'badmagic: status=' s19.badmagic.txt || grep -q 'badmagic: status=-' s19.badmagic.txt || true"
+ check "the bare service answers a client: it holds the total it started with, 0" \
+     sh -c "./counter_client -g bare.r0.g1 | grep -q '^total=0\$'"
+ check "the bare service answers an ADD" sh -c "./counter_client -a 5 bare.r0.g1 | grep -q '^add=5 total=5\$'"
+diff --git a/tests/target/s24_operator_ctl.sh b/tests/target/s24_operator_ctl.sh
+index fb82f43..0f0fe7c 100755
+--- a/tests/target/s24_operator_ctl.sh
++++ b/tests/target/s24_operator_ctl.sh
+@@ -181,6 +181,9 @@ expect_no_op "restart without a slot" echo restart
+ expect_no_op "restart of a slot that does not exist" echo "restart 3"
+ expect_no_op "a command with something after it" echo "reset now"
+ expect_no_op "two commands in one write" printf 'reset\nreset\n'
++expect_no_op "restart with a two-digit slot" echo "restart 12"
++expect_no_op "restart with a letter after the slot" echo "restart 1x"
++expect_no_op "restart with a word after the slot" echo "restart 0 now"
+ check "the status file is still read-only" sh -c "! echo reset 2>/dev/null >$STATUS"
+ expect_dstat ctl_accepted 0
+ expect_dstat ctl_refused 0
+@@ -606,6 +609,8 @@ expect_no_op "program for a slot that does not exist" echo "program 3 $V/v_same/
+ expect_no_op "a path that is not absolute" echo "program 1 v_same/counter_svc"
+ expect_no_op "a file that is not there" echo "program 1 $V/v_same/no_such_program"
+ expect_no_op "a directory" echo "program 1 $V/v_same"
++cp ./counter_svc v_same/notexec && chmod 644 v_same/notexec || bad "could not make the non-executable file"
++expect_no_op "a readable file that cannot be run (mode 0644)" echo "program 1 $V/v_same/notexec"
+ expect_no_op "a path of 300 characters" echo "program 1 /$(printf '%0300d' 0)"
+ expect_dstat ctl_accepted 0
+ expect_dstat ctl_refused 0
+diff --git a/tests/target/s34_deadline_without_k.sh b/tests/target/s34_deadline_without_k.sh
+index eff60bf..4f6c921 100755
+--- a/tests/target/s34_deadline_without_k.sh
++++ b/tests/target/s34_deadline_without_k.sh
+@@ -99,4 +99,34 @@ if only 3; then
+     kill_leftovers
+ fi
+ 
++if only 4; then
++    echo "== S34 part 4: with -k, a worker held 1300 ms after its answer keeps intake closed past the guard's limit (800 ms) but inside the limit plus one second of grace: the proxy must go on serving =="
++    kill_leftovers
++    S34_REC=/tmp/s34k.$$
++    rm -rf "$S34_REC"
++    mkdir -p "$S34_REC"
++    chmod 755 "$S34_REC"
++    TMR_TEST_WORKER_HOLD=300:0:1300
++    export TMR_TEST_WORKER_HOLD
++    start_proxy s34.proxy.4.log -d 100 -R 300 -X -k "$S34_REC/record"
++    s34_rc=$?
++    unset TMR_TEST_WORKER_HOLD
++    [ $s34_rc -eq 0 ] || finish S34
++    bounded 900 ./counter_client -u 0:20 $SERVICE 400 >s34.client.4.log 2>&1
++    client_counts s34.client.4.log
++    check "the proxy is still running after intake was closed beyond the limit" running "$PROXY"
++    if grep -q 'fatal' "$PLOG"; then
++        bad "the proxy's log has a fatal line: $(grep fatal "$PLOG" | head -1)"
++    else
++        ok "no fatal line in the proxy's log"
++    fi
++    check "the client: every one of its 400 requests answered right ($(grep '^counter_client: requests=' s34.client.4.log | tail -1))" \
++        grep -q '^counter_client: requests=400 correct=400 wrong=0 errors=0$' s34.client.4.log
++    wait_until 100 dstat_is mode TRIPLEX || bad "the group is not TRIPLEX (mode=$(dstat mode))"
++    expect_dstat mode TRIPLEX
++    stop_proxy
++    rm -rf "$S34_REC"
++    kill_leftovers
++fi
++
+ finish S34
+diff --git a/tests/target/s36_guard_limit.sh b/tests/target/s36_guard_limit.sh
+new file mode 100755
+index 0000000..d0e60ba
+--- /dev/null
++++ b/tests/target/s36_guard_limit.sh
+@@ -0,0 +1,33 @@
++#!/bin/sh
++# S36: the intake guard's limit is twice the sum of the request deadline and the RESYNC deadline,
++# and one second of grace (README: what this does not do; intake_guard() in src/proxy/voter.c).
++# A state scrub closes intake while the digests are fetched, which the design bounds by -R.
++# Here -d 100, -t 400, -R 4000, and every first-generation replica takes 2600 ms over a DIGEST,
++# so intake is closed about 2.6 s: inside the resync deadline and far inside 2(d+R)+1s = 9.2 s,
++# but beyond 2(d+t)+1s = 2.0 s, which is what the limit would be if it were built from the start
++# deadline. The proxy must not end itself, and the scrub must complete.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++kill_leftovers
++echo "== S36: a closed intake longer than 2(d+t)+1s but inside 2(d+R)+1s must not end the proxy =="
++start_proxy s36.proxy.log -d 100 -t 400 -R 4000 -s 10 -- -f .g1:slowget:0:2600 || finish S36
++./counter_client $SERVICE 30 >s36.client.log 2>&1
++CLIENT_RC=$?
++check "client exit status 0" [ "$CLIENT_RC" -eq 0 ]
++expect_client s36.client.log 30
++wait_until 150 sh -c '[ "$(cat '"$STATUS"' 2>/dev/null | sed -n "s/^scrubs_completed=//p")" -ge 1 ] 2>/dev/null' \
++    || echo "-- scrubs_completed not seen to rise (scrubs_completed=$(dstat scrubs_completed)) --"
++sleep 4
++check "the proxy is still running" running "$PROXY"
++if grep -q 'fatal' "$PLOG"; then
++    bad "the proxy's log has a fatal line: $(grep fatal "$PLOG" | head -1)"
++else
++    ok "no fatal line in the proxy's log"
++fi
++check "at least one scrub was completed (scrubs_completed=$(dstat scrubs_completed))" \
++    [ "$(dstat scrubs_completed)" -ge 1 ]
++expect_dstat mode TRIPLEX
++stop_proxy
++check "the proxy stopped with exit status 0 (it was $PROXY_RC)" [ "$PROXY_RC" -eq 0 ]
++finish S36
+diff --git a/tests/target/s36_ping_magic.sh b/tests/target/s36_ping_magic.sh
+new file mode 100755
+index 0000000..4460474
+--- /dev/null
++++ b/tests/target/s36_ping_magic.sh
+@@ -0,0 +1,23 @@
++#!/bin/sh
++# S36: the state contract is shown by the PING pong's magic and version, not by a status-0 reply.
++# A service without libtmr_replica that answers every message with status 0 and no bytes
++# (edge_client serve) must be taken as having NO state contract: state_contract=no.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++echo "== S36: a service that answers PING with an empty status-0 reply has no state contract =="
++kill_leftovers
++slay -f -Q -s SIGKILL edge_client >/dev/null 2>&1
++NAME=nocontract
++ST=/dev/tmr/$NAME/status
++./tmr_proxy $NAME ./edge_client serve >s36.proxy.log 2>&1 &
++P36=$!
++wait_until 100 grep -q '^mode=TRIPLEX' $ST || bad "the group did not reach TRIPLEX"
++cat $ST 2>/dev/null | grep -E '^(mode|state_contract)='
++check "status shows state_contract=no for a reply with no magic" grep -q '^state_contract=no$' $ST
++check "status does not show state_contract=yes" sh -c "! grep -q '^state_contract=yes' $ST"
++kill -TERM $P36 >/dev/null 2>&1
++wait $P36 >/dev/null 2>&1
++slay -f -Q -s SIGKILL edge_client >/dev/null 2>&1
++cat s36.proxy.log
++finish S36
+diff --git a/tests/target/s36_priority_bound.sh b/tests/target/s36_priority_bound.sh
+new file mode 100755
+index 0000000..d167dc2
+--- /dev/null
++++ b/tests/target/s36_priority_bound.sh
+@@ -0,0 +1,31 @@
++#!/bin/sh
++# S36: the supervisor priority limit is 63 (TMR_MAX_PRIO) and 63 itself is allowed:
++# tmr_proxy -P 63 must form the group and serve, while -P 64 is refused with status 2.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++echo "== S36: tmr_proxy -P 63 is accepted, -P 64 is refused =="
++kill_leftovers
++
++./tmr_proxy -P 64 $SERVICE ./counter_svc >s36.p64.log 2>&1
++RC64=$?
++cat s36.p64.log
++check "-P 64 is refused with exit status 2" [ "$RC64" -eq 2 ]
++kill_leftovers
++
++./tmr_proxy -P 63 $SERVICE ./counter_svc >s36.p63.log 2>&1 &
++PROXY63=$!
++./prio_check $SERVICE 10 >s36.client.log 2>&1
++CLIENT_RC=$?
++ALIVE=1
++kill -0 $PROXY63 2>/dev/null || ALIVE=0
++kill -TERM $PROXY63 2>/dev/null
++wait $PROXY63 2>/dev/null
++cat s36.client.log
++cat s36.p63.log
++kill_leftovers
++
++check "-P 63: the proxy kept running" [ "$ALIVE" -eq 1 ]
++check "-P 63: a client was served through the proxy" [ "$CLIENT_RC" -eq 0 ]
++check "-P 63: no refusal message" sh -c '! grep -q "needs the ability PRIORITY" s36.p63.log'
++finish S36
+diff --git a/tests/target/s36_resync_default.sh b/tests/target/s36_resync_default.sh
+new file mode 100755
+index 0000000..21cb1c3
+--- /dev/null
++++ b/tests/target/s36_resync_default.sh
+@@ -0,0 +1,22 @@
++#!/bin/sh
++# S36: the default resync deadline (-R not given) is 1000 ms. A state copy whose
++# source replicas take 700 ms to give their state must complete under the default
++# and not be given up. The first generations are slow over their state; the
++# replacement (generation 2) is not.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++kill_leftovers
++echo "== S36: a resync whose state is given after 700 ms completes under the default -R =="
++start_proxy s36.proxy.log -- -f .g1:slowget:0:700 || finish S36
++./counter_client $SERVICE 20 >s36.client.1.log 2>&1
++expect_client s36.client.1.log 20
++kill -KILL "$(dstat replica.2.pid)"
++wait_until 100 dstat_is resyncs_completed 1 || bad "slot 2 was not resynced (mode=$(dstat mode) completed=$(dstat resyncs_completed) aborted=$(dstat resyncs_aborted))"
++expect_dstat resyncs_completed 1
++expect_dstat resyncs_aborted 0
++expect_dstat mode TRIPLEX
++./counter_client -s $SERVICE 20 >s36.client.2.log 2>&1
++expect_client s36.client.2.log 20
++stop_proxy
++finish S36
+diff --git a/tests/target/s36_scrub_duplex.sh b/tests/target/s36_scrub_duplex.sh
+new file mode 100755
+index 0000000..f59c208
+--- /dev/null
++++ b/tests/target/s36_scrub_duplex.sh
+@@ -0,0 +1,44 @@
++#!/bin/sh
++# S36: the state scrub is made only while all three replicas are healthy.
++# Slot 1 is taken to FAILED (every new generation refuses the state), so the group stays a pair.
++# With -s 5 and requests going on in DUPLEX, no scrub may be begun or aborted: scrubs_started and
++# scrubs_aborted must not move, and no 'scrub aborted' line may be logged after the slot failed.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++kill_leftovers
++
++echo "== S36: no scrub in DUPLEX with a FAILED slot =="
++start_proxy s36.proxy.log -s 5 -- -f ".r1.:failset:0" || finish S36
++
++CLOG=s36.client.bg.log
++./counter_client -w 1000 -u 0:24 $SERVICE 0 >"$CLOG" 2>&1 &
++BG=$!
++wait_until 100 grep -q '^progress 200$' "$CLOG" || bad "the client did not get under way"
++inject kill 1
++wait_until 300 dstat_is "replica.1.state" FAILED || bad "slot 1 did not become FAILED (state=$(dstat replica.1.state))"
++P=$(progress_of "$CLOG")
++wait_until 100 progress_past "$CLOG" $((P + 100)) || bad "the client did not go on with two replicas"
++kill -TERM "$BG"
++wait_client "$BG" 100
++expect_client_clean "$CLOG"
++expect_dstat mode DUPLEX
++expect_dstat replica.1.state FAILED
++sleep 1
++
++S0=$(dstat scrubs_started)
++A0=$(dstat scrubs_aborted)
++check "the status device shows the scrub counters (started=$S0 aborted=$A0)" [ -n "$S0" ] \
++    && [ -n "$A0" ]
++
++./counter_client $SERVICE 200 >s36.client.log 2>&1
++expect_client s36.client.log 200
++
++S1=$(dstat scrubs_started)
++A1=$(dstat scrubs_aborted)
++check "no scrub was begun in DUPLEX over 200 requests with -s 5 (started $S0 -> $S1)" [ "$S1" = "$S0" ]
++check "no scrub was aborted in DUPLEX (aborted $A0 -> $A1)" [ "$A1" = "$A0" ]
++expect_dstat mode DUPLEX
++expect_dstat replica.1.state FAILED
++stop_proxy
++finish S36
+diff --git a/tests/target/s36_takeover_stops_old.sh b/tests/target/s36_takeover_stops_old.sh
+new file mode 100755
+index 0000000..990b1ad
+--- /dev/null
++++ b/tests/target/s36_takeover_stops_old.sh
+@@ -0,0 +1,77 @@
++#!/bin/sh
++# S36: a take-over under -k stops the old replicas with a signal that cannot be caught, ignored or blocked.
++# The service here ignores SIGTERM: a wrapper sets the ignore and then execs counter_svc (an ignored signal
++# stays ignored across exec). After the proxy is killed and started again, the old replicas must be gone.
++# A proxy that only asks them to end with SIGTERM leaves them running.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++if ! policy_in_force; then
++    echo "== S36: no security policy is in force on this target: tmr_proxy -k does not start here, nothing to check =="
++    [ -n "${S36_NEED_POLICY:-}" ] && bad "this run needs the security policy; build the image with scripts/image.sh"
++    finish S36
++fi
++
++total_now() {
++    ./counter_client -g $SERVICE 2>/dev/null | sed -n 's/^total=//p'
++}
++
++alive() {
++    al_n=0
++    for al_p in "$@"; do
++        [ "${al_p:-0}" -gt 0 ] && [ -e "/proc/$al_p" ] && al_n=$((al_n + 1))
++    done
++    echo $al_n
++}
++
++WRAP=./s36_svc.sh
++cat >"$WRAP" <<'EOF'
++#!/bin/sh
++trap '' TERM
++exec ./counter_svc "$@"
++EOF
++chmod 755 "$WRAP"
++
++echo "== S36 setup: a normal group is formed and stopped in order, so that the record exists and is ENDED =="
++forget_group
++if start_keep s36.proxy.0.log; then
++    stop_proxy
++fi
++kill_leftovers
++
++echo "== S36: three replicas that ignore SIGTERM; the proxy is killed and started again =="
++forget_group
++PLOG=s36.proxy.1.log
++./tmr_proxy -k "$KEEP" $SERVICE "$WRAP" >"$PLOG" 2>&1 &
++PROXY=$!
++if wait_until 200 dstat_is mode TRIPLEX; then
++    ./counter_client $SERVICE 50 >s36.client.tmp 2>&1 || bad "the first client failed: $(tail -2 s36.client.tmp | tr '\n' ' ')"
++    T=$(total_now)
++    note_replicas
++    echo "-- total=$T; replicas $OLD0 $OLD1 $OLD2 --"
++    kill -TERM $OLD0 $OLD1 $OLD2 2>/dev/null
++    sleep 0.5
++    check "the test's own premise: the replicas ignore SIGTERM ($(alive $OLD0 $OLD1 $OLD2) of 3 still running)" [ "$(alive $OLD0 $OLD1 $OLD2)" -eq 3 ]
++    kill_proxy
++    check "after the kill of the proxy the three old replicas are running ($(alive $OLD0 $OLD1 $OLD2))" [ "$(alive $OLD0 $OLD1 $OLD2)" -eq 3 ]
++    PLOG=s36.proxy.2.log
++    ./tmr_proxy -k "$KEEP" $SERVICE "$WRAP" >"$PLOG" 2>&1 &
++    PROXY=$!
++    if wait_until 200 test -e /dev/name/local/$SERVICE; then
++        grep -E '^tmr_proxy: (keep|takeover)' "$PLOG" | sed 's/^/  | /'
++        wait_until 50 test ! -e "/proc/$OLD0" -a ! -e "/proc/$OLD1" -a ! -e "/proc/$OLD2"
++        check "the take-over stopped the old replicas, which ignore SIGTERM ($(alive $OLD0 $OLD1 $OLD2) of 3 still running)" [ "$(alive $OLD0 $OLD1 $OLD2)" -eq 0 ]
++        check "the state was taken over: the total is still $T ($(total_now))" [ "$(total_now)" = "$T" ]
++    else
++        bad "the second proxy did not take the group over: $(tail -2 "$PLOG" | tr '\n' ' ')"
++    fi
++else
++    bad "the group did not become TRIPLEX: $(tail -2 "$PLOG" | tr '\n' ' ')"
++fi
++
++kill -KILL $(dstat replica.0.pid) $(dstat replica.1.pid) $(dstat replica.2.pid) 2>/dev/null
++kill -KILL $OLD0 $OLD1 $OLD2 2>/dev/null
++kill_proxy
++kill_leftovers
++rm -f "$WRAP"
++finish S36

@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -248,7 +248,7 @@
+             rt_mask = 0;
+             for (int v = 0; v < FS_NV; v++)
+                 if (run->active[v]) rt_mask |= 1u << v;
+-            if (rt_mask == 0) break;
++            if (rt_mask != 0) break;
+             phase = 0;
+             when_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), -100000);
+             slot_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), 0);

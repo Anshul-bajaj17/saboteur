@@ -1,0 +1,19 @@
+--- a/tests/target/s24_operator_ctl.sh
++++ b/tests/target/s24_operator_ctl.sh
+@@ -607,6 +607,16 @@
+ expect_no_op "a file that is not there" echo "program 1 $V/v_same/no_such_program"
+ expect_no_op "a directory" echo "program 1 $V/v_same"
+ expect_no_op "a path of 300 characters" echo "program 1 /$(printf '%0300d' 0)"
++for PADTOTAL in 270 450; do
++    PADN=$((PADTOTAL - ${#V} - 19))
++    [ "$PADN" -lt 1 ] && PADN=1
++    LONGPATH="$(printf '%*s' "$PADN" '' | tr ' ' '/')$V/v_same/counter_svc"
++    check "the over-long path of ${#LONGPATH} characters names a runnable file" test -x "$LONGPATH"
++    expect_no_op "an existing runnable program under a path of ${#LONGPATH} characters" echo "program 1 $LONGPATH"
++done
++sleep 0.3
++check "the proxy is still running after the over-long paths" kill -0 "$PROXY"
++check "no over-long path was given to slot 1 or any slot" [ -z "$(program_key 0)$(program_key 1)$(program_key 2)" ]
+ expect_dstat ctl_accepted 0
+ expect_dstat ctl_refused 0
+ check "none of them reached the voter: the log has no operator line" sh -c "! grep -q '^tmr_proxy: operator' $PLOG"

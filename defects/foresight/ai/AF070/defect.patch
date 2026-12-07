@@ -1,0 +1,9 @@
+--- a/src/common/reflex.c
++++ b/src/common/reflex.c
+@@ -109,5 +109,5 @@
+     /* xe = self.known[j, 0] + (self.s_plan[j] - s); ye = self.known[j, 1] */
+     double xe = R->known[j][0] + (R->s_plan[j] - s), ye = R->known[j][1];
+     /* abs(x - xe) < KNOWN_GX + 0.1 * abs(xe) and ylo - KNOWN_GY <= ye <= yhi + KNOWN_GY */
+-    return fs_abs(x - xe) < FS_KNOWN_GX + 0.1 * fs_abs(xe) && ylo - FS_KNOWN_GY <= ye && ye <= yhi + FS_KNOWN_GY;
++    return fs_abs(x - xe) < FS_KNOWN_GX + 0.1 * fs_abs(xe) && ylo <= ye && ye <= yhi + FS_KNOWN_GY;
+ }

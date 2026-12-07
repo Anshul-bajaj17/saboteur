@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "e545d5d13ff686a5888cf7090c7b7e51248678bc87066493321d54959ca19554"
+ },
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "SIGEV_PULSE_INIT(&ev, g.self_coid, (short)g.supervisor_prio, TMR_PULSE_PROC_DEATH, 0);",
+   "new": "SIGEV_PULSE_INIT(&ev, g.self_coid, (short)g.replica_prio, TMR_PULSE_PROC_DEATH, 0);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Priority at which the proxy handles deadlines and deaths; clients are expected to run below it."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "a8daf9c9a7d5db328382dafcfa2460e2ddd7e344283b827e1e051d4282661f68"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "e82df4f1c60c317a668acda21bc755495aee77e322dc711cdaa180675b4199bd"
+ },
+ "id": "AT002",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chh9jbrYzABc5gJgjatpU",
+  "index_in_response": 0
+ }
+}

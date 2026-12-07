@@ -1,0 +1,12 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -177,9 +177,6 @@
+ 
+     if (root) {
+         /* For good: the real, the effective and the saved ids, and no group but this one. */
+-        if (setgroups(1, &gid) == -1) {
+-            return fail(why, why_size, errno, "setgroups()");
+-        }
+         if (setgid(gid) == -1) {
+             return fail(why, why_size, errno, "setgid()");
+         }

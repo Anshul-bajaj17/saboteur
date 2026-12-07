@@ -1,0 +1,1049 @@
+{
+ "budget": {
+  "by_role": {
+   "final": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 1,
+    "spent_usd": 0.236521
+   },
+   "generate": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 6,
+    "spent_usd": 1.047296
+   },
+   "refute": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 3,
+    "spent_usd": 0.720773
+   },
+   "repair": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 2,
+    "spent_usd": 0.386428
+   },
+   "review": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 5,
+    "spent_usd": 1.200342
+   },
+   "writetest": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 3,
+    "spent_usd": 0.461151
+   }
+  },
+  "cap_usd": 8,
+  "held_usd": 0.0,
+  "in_no_tree": {
+   "held_usd": 0.0,
+   "spent_usd": 4e-06
+  },
+  "ledger": {
+   "held_usd": 2.6492,
+   "spent_usd": 36.367585
+  },
+  "other_trees": [
+   {
+    "held_usd": 2.6492,
+    "kind": "evidence",
+    "path": "..",
+    "spent_usd": 31.106347,
+    "title": "Saboteur feasibility study"
+   },
+   {
+    "held_usd": 0.0,
+    "kind": "demonstration",
+    "path": "../codelab3",
+    "spent_usd": 1.208723,
+    "title": "Saboteur's one run on codelab 3's example (catalog)"
+   }
+  ],
+  "outside_this_tree": {
+   "held_usd": 2.6492,
+   "spent_usd": 32.315074
+  },
+  "refused_outside_this_tree": 0,
+  "spent_usd": 4.052511
+ },
+ "cant_fail": {
+  "if_not_confirmed": null,
+  "precheck_rejected": [],
+  "scan": null
+ },
+ "criteria": {
+  "confirmed gaps": {
+   "ai": 1,
+   "baseline": 0
+  },
+  "judged": false,
+  "why": "this tree has no judging records (runs/judging/), so no go/no-go verdict is given"
+ },
+ "gaps": [
+  {
+   "area": "timers and deadlines",
+   "both_busy": null,
+   "contract": {
+    "kind": "design",
+    "quote": "If\n`2(d + R)` and one second more pass, something is waited for that no\ndeadline ends",
+    "source": "DESIGN.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "deadlines",
+   "drifted": false,
+   "export": {
+    "decision": "the owner, 5 December",
+    "exported": false,
+    "why": "the owner keeps AT003's test out of Trimaran [its reason withheld from the public cut: a timing judgement about QEMU]; reported as found and confirmed in the live run"
+   },
+   "file": "src/proxy/voter.c",
+   "group": "ai",
+   "id": "AT003",
+   "matched_to": null,
+   "plausible_mistake": {
+    "sha256": "f57c93b86b22e5dc40e584c315dd6a8fdb7a5cf766fce787fea9a26de8effd07",
+    "withheld": "model-written text"
+   },
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "no host target depends on the changed files",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 42
+    },
+    {
+     "behaviour_change": {
+      "sha256": "9731cd736abcdd7f5ba0cc2c118354d64fe9bf10fc00d334f186aa6d1bb0affd",
+      "withheld": "model-written text"
+     },
+     "how_observable": {
+      "sha256": "a2643ac7af02ddef849d4c843628713bc51b34b5a9fe37fa8eaa2ec37687511b",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": {
+      "sha256": "46e057e44123465022f14bfab936dae14ab7f9d3c411ab721f3bcaf87559334e",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s42_guard_limit_k"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": {
+      "sha256": "a945b59bbff5258777c08d0317442a5cd1a83c789804bc42fafb80cb7de8e256",
+      "withheld": "model-written text"
+     },
+     "where": "target"
+    },
+    {
+     "concerns": {
+      "sha256": "048a31f07034fdb5ff0674f312b853588b8778f44fcbd32832c8f0eb9dd7acc7",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "qnx-tmr-proxy",
+   "title": "Intake guard limit loses its factor of two"
+  }
+ ],
+ "investigations": [],
+ "overlap": {
+  "recorded": false
+ },
+ "pins": [
+  {
+   "cut": "~/qnx-tmr-proxy-public",
+   "revision": "40065d17cfd521f270898072c9fd9d040cd6d2d2",
+   "subject": "qnx-tmr-proxy"
+  }
+ ],
+ "run": {
+  "budget_cap_usd": 8,
+  "kind": "demonstration",
+  "label": "A demonstration, not evidence (the evidence is the feasibility study, at its pins)",
+  "title": "Saboteur live run on Trimaran's newest public cut"
+ },
+ "subjects": {
+  "qnx-tmr-proxy": {
+   "counts": {
+    "all": {
+     "ai": {
+      "built": 6,
+      "counted": 6,
+      "final pass": 1,
+      "generated": 6,
+      "killed": 2,
+      "killed-target": 2,
+      "refute stands": 3,
+      "review equivalent": 1,
+      "review real-gap": 3,
+      "survived": 4,
+      "test confirmed": 1,
+      "test fails-on-original": 2,
+      "test repaired": 2
+     },
+     "base": {
+      "built": 6,
+      "counted": 6,
+      "generated": 6,
+      "killed": 5,
+      "killed-target": 5,
+      "review equivalent": 1,
+      "survived": 1
+     }
+    }
+   },
+   "defects": [
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/libreplica/tmr_replica.c",
+     "final": null,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AT001",
+     "matched_to": null,
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "A reader of the proxy's security type is also let through for PING",
+     "untested": false
+    },
+    {
+     "area": "pulses",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/proxy/lifecycle.c",
+     "final": null,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AT002",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": true,
+     "review": "real-gap",
+     "subject": "qnx-tmr-proxy",
+     "target": "survived",
+     "test": "fails-on-original",
+     "test_where": "target",
+     "title": {
+      "sha256": "e545d5d13ff686a5888cf7090c7b7e51248678bc87066493321d54959ca19554",
+      "withheld": "model-written text"
+     },
+     "untested": false
+    },
+    {
+     "area": "timers and deadlines",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/proxy/voter.c",
+     "final": true,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AT003",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "qnx-tmr-proxy",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "Intake guard limit loses its factor of two",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/proxy/worker.c",
+     "final": null,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AT004",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": true,
+     "review": "real-gap",
+     "subject": "qnx-tmr-proxy",
+     "target": "survived",
+     "test": "fails-on-original",
+     "test_where": "target",
+     "title": "Replica spawn no longer applies the base priority (-b)",
+     "untested": false
+    },
+    {
+     "area": "abilities and security policy",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/common/privilege.c",
+     "final": null,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AT005",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": null,
+     "repaired": false,
+     "review": "equivalent",
+     "subject": "qnx-tmr-proxy",
+     "target": "survived",
+     "test": null,
+     "test_where": null,
+     "title": "SETUID is denied but no longer locked in the final ability call",
+     "untested": false
+    },
+    {
+     "area": "resource manager and sender rules",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/libreplica/tmr_replica.c",
+     "final": null,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AT006",
+     "matched_to": null,
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "Replica gives its state to processes of the proxy's security type even without -k",
+     "untested": false
+    },
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/libreplica/tmr_replica.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BT001",
+     "matched_to": "AT001",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "== -> != in function tmr_replica_filter (line 73)",
+     "untested": false
+    },
+    {
+     "area": "pulses",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/proxy/lifecycle.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BT002",
+     "matched_to": "AT002",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "== -> != in function lifecycle_watch_deaths (line 70)",
+     "untested": false
+    },
+    {
+     "area": "timers and deadlines",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/proxy/voter.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BT003",
+     "matched_to": "AT003",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "< -> > in function intake_guard (line 780)",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/proxy/worker.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BT004",
+     "matched_to": "AT004",
+     "outcome": "survived",
+     "qnx_specific_review": false,
+     "refute": null,
+     "repaired": false,
+     "review": "equivalent",
+     "subject": "qnx-tmr-proxy",
+     "target": "survived",
+     "test": null,
+     "test_where": null,
+     "title": "< -> <= in function start_replica (line 189)",
+     "untested": false
+    },
+    {
+     "area": "abilities and security policy",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/common/privilege.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BT005",
+     "matched_to": "AT005",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "== -> != in function tmr_drop_root (line 211)",
+     "untested": false
+    },
+    {
+     "area": "resource manager and sender rules",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/libreplica/tmr_replica.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BT006",
+     "matched_to": "AT006",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "qnx-tmr-proxy",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "== -> != in function from_whom (line 52)",
+     "untested": false
+    }
+   ],
+   "drift": null,
+   "drifted": [],
+   "per_file": [
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/common/privilege.c",
+     "group": "ai",
+     "killed": 0,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 1,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/common/privilege.c",
+     "group": "base",
+     "killed": 1,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 0,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 2,
+     "drifted": false,
+     "file": "src/libreplica/tmr_replica.c",
+     "group": "ai",
+     "killed": 2,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 0,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 2,
+     "drifted": false,
+     "file": "src/libreplica/tmr_replica.c",
+     "group": "base",
+     "killed": 2,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 0,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/proxy/lifecycle.c",
+     "group": "ai",
+     "killed": 0,
+     "real gap": 1,
+     "stands": 1,
+     "survived": 1,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/proxy/lifecycle.c",
+     "group": "base",
+     "killed": 1,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 0,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 1,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/proxy/voter.c",
+     "group": "ai",
+     "killed": 0,
+     "real gap": 1,
+     "stands": 1,
+     "survived": 1,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/proxy/voter.c",
+     "group": "base",
+     "killed": 1,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 0,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/proxy/worker.c",
+     "group": "ai",
+     "killed": 0,
+     "real gap": 1,
+     "stands": 1,
+     "survived": 1,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 0,
+     "counted": 1,
+     "drifted": false,
+     "file": "src/proxy/worker.c",
+     "group": "base",
+     "killed": 0,
+     "real gap": 0,
+     "stands": 0,
+     "survived": 1,
+     "unresolved": 0
+    }
+   ]
+  }
+ },
+ "survivors_not_confirmed": [
+  {
+   "area": "pulses",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "Priority at which the proxy handles deadlines and deaths; clients are expected to run below it.",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "pulses",
+   "drifted": false,
+   "file": "src/proxy/lifecycle.c",
+   "group": "ai",
+   "id": "AT002",
+   "matched_to": null,
+   "plausible_mistake": {
+    "sha256": "a8daf9c9a7d5db328382dafcfa2460e2ddd7e344283b827e1e051d4282661f68",
+    "withheld": "model-written text"
+   },
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "no host target depends on the changed files",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 42
+    },
+    {
+     "behaviour_change": {
+      "sha256": "262ac98ca600e7206b03a6906e2cbd12dba0157a5f37c543bab9c4a2daa0374b",
+      "withheld": "model-written text"
+     },
+     "how_observable": {
+      "sha256": "ad67d34a702b23a97e0d2a2358e9cbe62eea576deb913ca5354383bff50273e6",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": {
+      "sha256": "7bae07d43dc9d44496ce642188a9f34f7ef5223bfe3da85f99341351ba0c8a13",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s42_death_priority"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "fails-on-original",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       1,
+       1
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": {
+      "sha256": "64846f90f98f4053ee4e638e61882d6fe3eebb1e2bcbd2fbd6175bfd9a543e69",
+      "withheld": "model-written text"
+     },
+     "where": "target"
+    },
+    {
+     "attempt": 2,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s42_death_priority"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "fails-on-original",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       1,
+       1
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": {
+      "sha256": "f006032abec1fdac26922e42b62512cb47688abe2931e778ca3883174a551c03",
+      "withheld": "model-written text"
+     },
+     "where": "target"
+    }
+   ],
+   "stopped": "test: fails-on-original after its one repair",
+   "subject": "qnx-tmr-proxy",
+   "title": {
+    "sha256": "e545d5d13ff686a5888cf7090c7b7e51248678bc87066493321d54959ca19554",
+    "withheld": "model-written text"
+   }
+  },
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "Base priority of the replicas; the worker sends a request at its client's priority. Default 5",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "priorities",
+   "drifted": false,
+   "file": "src/proxy/worker.c",
+   "group": "ai",
+   "id": "AT004",
+   "matched_to": null,
+   "plausible_mistake": {
+    "sha256": "556d1abc6b08e248c242947f366dcd329fdbaf7f6264a823e27d7239056780bc",
+    "withheld": "model-written text"
+   },
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "no host target depends on the changed files",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 42
+    },
+    {
+     "behaviour_change": {
+      "sha256": "a268e443a15749e428e79b2deef90a4d5ed708948564af1a5fd1fa735174ca47",
+      "withheld": "model-written text"
+     },
+     "how_observable": {
+      "sha256": "88e7bf5a3e61a414f2a78ff8ac040f851d72dd600980d968637c57efb2791cd4",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": {
+      "sha256": "f08dbececb593cbfe5ad3660722387cc6e80617bbf40240670b7d834fd19e496",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s42_replica_base_prio"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "fails-on-original",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       1,
+       1
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": {
+      "sha256": "8f6fd9dd7c6bff53489224c16293ea7c75bd91e96f87f17d2c62c39adf31ac1d",
+      "withheld": "model-written text"
+     },
+     "where": "target"
+    },
+    {
+     "attempt": 2,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s42_replica_base_prio"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "fails-on-original",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       1,
+       1
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": {
+      "sha256": "10f0b4a5c00848e317590e25632acc7daff5e6a1b443d9f65be79dadfa0f4c92",
+      "withheld": "model-written text"
+     },
+     "where": "target"
+    }
+   ],
+   "stopped": "test: fails-on-original after its one repair",
+   "subject": "qnx-tmr-proxy",
+   "title": "Replica spawn no longer applies the base priority (-b)"
+  },
+  {
+   "area": "abilities and security policy",
+   "both_busy": null,
+   "contract": {
+    "kind": "design",
+    "quote": "started as root, the proxy\nkeeps five process-manager abilities, locks them, and takes a user that is\nnot root for good (`tmr_drop_root()`)",
+    "source": "DESIGN.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "abilities-and-policy",
+   "drifted": false,
+   "file": "src/common/privilege.c",
+   "group": "ai",
+   "id": "AT005",
+   "matched_to": null,
+   "plausible_mistake": {
+    "sha256": "64ce33d0d95aec9f6025896c6eec9254a749ed9c2ff96e6e1b3784df412221ca",
+    "withheld": "model-written text"
+   },
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "no host target depends on the changed files",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 42
+    },
+    {
+     "behaviour_change": {
+      "sha256": "4ae8abbbf7ba347a9a5115bca6299872402872cdb6e4de63ddf24fa46fd70546",
+      "withheld": "model-written text"
+     },
+     "how_observable": {
+      "sha256": "e4b8647ca4688fe20fd4638c573d9dd3e8a1c75310d2e21933d07a1475b4e518",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "equivalent",
+     "stage": "review"
+    }
+   ],
+   "stopped": "review: equivalent",
+   "subject": "qnx-tmr-proxy",
+   "title": "SETUID is denied but no longer locked in the final ability call"
+  },
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": null,
+   "deciding_test_both_busy": null,
+   "defect_class": null,
+   "drifted": false,
+   "file": "src/proxy/worker.c",
+   "group": "base",
+   "id": "BT004",
+   "matched_to": "AT004",
+   "plausible_mistake": null,
+   "steps": [
+    {
+     "detail": "< -> <=",
+     "result": "baseline mutant",
+     "rule": "plain operator swap (tools/cscan.py SWAPS)",
+     "stage": "generate"
+    },
+    {
+     "detail": "no host target depends on the changed files",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 42
+    },
+    {
+     "behaviour_change": {
+      "sha256": "5f8deedcb06bc3163ef68c1535397f0298cf060f05fe2d2d47449c6c54a16e2e",
+      "withheld": "model-written text"
+     },
+     "how_observable": {
+      "sha256": "f3f3998a6ab9387cbbe397b298dbb15984b4c307d7d7d0ce2c7ed97c29df314f",
+      "withheld": "model-written text"
+     },
+     "model": "claude-opus-5-5",
+     "qnx_specific": false,
+     "result": "equivalent",
+     "stage": "review"
+    }
+   ],
+   "stopped": "review: equivalent",
+   "subject": "qnx-tmr-proxy",
+   "title": "< -> <= in function start_replica (line 189)"
+  }
+ ],
+ "written_by": "python -m saboteur report, from this tree's records only"
+}

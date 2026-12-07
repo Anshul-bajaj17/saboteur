@@ -1,0 +1,13 @@
+(Published with its measured times and timestamps removed, and unprintable bytes shown as "?". Our example's test output, run on QNX 8.0 under QEMU.)
+$ scripts/run_target_tests.sh s01_basic
+$ sh /tmp/catalog/run_all.sh s01_basic
+== s01_basic ==
+  ok:   record 1: record 1: bolt M6, stock 12 (24 bytes)
+  ok:   record 3: record 3: washer 6 mm, stock 250 (24 bytes)
+  ok:   an id that is not there: error: No such file or directory
+S01 PASS
+  PASS  s01_basic
+ALL PASS
+exit status on target: 0
+== result: PASS ==
+== status 0

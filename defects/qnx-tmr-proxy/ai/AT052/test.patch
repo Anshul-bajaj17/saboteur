@@ -1,0 +1,12 @@
+--- a/tests/target/s24_operator_ctl.sh
++++ b/tests/target/s24_operator_ctl.sh
+@@ -181,6 +181,9 @@
+ expect_no_op "restart of a slot that does not exist" echo "restart 3"
+ expect_no_op "a command with something after it" echo "reset now"
+ expect_no_op "two commands in one write" printf 'reset\nreset\n'
++expect_no_op "restart with a two-digit slot" echo "restart 12"
++expect_no_op "restart with a letter after the slot" echo "restart 1x"
++expect_no_op "restart with a word after the slot" echo "restart 0 now"
+ check "the status file is still read-only" sh -c "! echo reset 2>/dev/null >$STATUS"
+ expect_dstat ctl_accepted 0
+ expect_dstat ctl_refused 0

@@ -1,0 +1,82 @@
+{
+ "stage": "target-rerun",
+ "subject": "qnx-tmr-proxy",
+ "defect": "BT001",
+ "test": "s02m_kill_mid_request",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "833b90bbf2ce8aeaefb71e795442937e4afde8c3462d0f619bfb944620cb79ca"
+ },
+ "runs": [
+  {
+   "kind": "control",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a19a1584344c1f3783bff51524a5a4b86f2cc09356c9dbfb6af9cd236e314362"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "4ab814fecbf9f64c0b73d2643a5a9f3fd2e54add593562c86006d4770de731a7"
+   },
+   "other_vm_running": false
+  },
+  {
+   "kind": "defect",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a2709415539b21d02d13f85e555c64545b06fc7ec67d7c550342c17532c7114b"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "ce797428a63158b99079b0c50300068937976d0650d1504bb16c2f9d79431e35"
+   },
+   "other_vm_running": false
+  },
+  {
+   "kind": "control",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "6c6a464eca230198d20ca69ad8873f92fa7444e226784b4f554301e16d57feb2"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "54557ec8f6b7b63c654f2a93a79099f854052fb6582685da8faf6a5bbca71b82"
+   },
+   "other_vm_running": false
+  },
+  {
+   "kind": "defect",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "785a28038d5e5f404a6b7dae5bb25f44ed72e9650e630c286badf25a24d26ba6"
+   },
+   "other_vm_running": false
+  }
+ ],
+ "earlier": {
+  "status": "killed",
+  "killed_by": "s02m_kill_mid_request",
+  "kind": "failed",
+  "started": {
+   "withheld": "measured time",
+   "sha256": "7a40fb8288b4dd2094ede7aa976c6d41cbdce94f7cbe7c228fb240d3fe193774"
+  },
+  "ended": {
+   "withheld": "measured time",
+   "sha256": "4bf901e69144b92bbe1185e07cb0c99fb91008569eb3873832283f8db51cddae"
+  }
+ },
+ "status": "killed again",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "785a28038d5e5f404a6b7dae5bb25f44ed72e9650e630c286badf25a24d26ba6"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "BT070",
+ "kind": "baseline",
+ "matched_to": "AT070",
+ "scope": "function stop_listed",
+ "file": "src/proxy/keep.c",
+ "line": 467,
+ "swap": "< -> <=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)",
+ "duplicate_of": "BT068"
+}

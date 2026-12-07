@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "Minor: the expected strings depend on cat_client's output format, which is the project's own test client, so this is acceptable. […] The checks at priority 10 and the repeat at 30 are not needed to catch this defect, but the contract supports them.",
+ "reasoning": "The README says catalogd never sets its own priority, serves each request at the sending client's priority, and answers a CAT_PRIO request with the priority it was served at. The test sends CAT_PRIO from clients at priorities 30, 40, 10 and 30 again, and expects each reply to name that same priority. This follows directly from the contract and does not depend on anything the defect happens to produce, such as a log line, timing or wording. Any correct implementation would pass[…]. The defect calls pthread_setschedprio to cap the server at 20, which breaks the documented promise, and the test catches it. The CAT_GET line at priority 30 is a reasonable check that records are still served from a high-priority client.",
+ "_response": "msg_011ChiAMKqQQngitKRJafoqJ",
+ "_model": "claude-opus-5-5"
+}

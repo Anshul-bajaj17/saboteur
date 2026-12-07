@@ -1,0 +1,37 @@
+--- a/tests/clients/ctl_client.c
++++ b/tests/clients/ctl_client.c
+@@ -311,6 +311,20 @@
+                 return 0;
+             }
+         }
++    } else if (strcmp(what, "half") == 0 && argc == 4 && (strcmp(argv[3], "type") == 0 || strcmp(argv[3], "magic") == 0)) {
++        struct tmr_ctl_hdr hdr = { (uint16_t)TMR_CTL_TYPE, (uint16_t)TMR_CTL_PING, TMR_CTL_MAGIC, 0, 0 };
++
++        if (strcmp(argv[3], "type") == 0) {
++            hdr.type = (uint16_t)(hdr.type ^ 0x100u);
++        } else {
++            hdr.magic ^= 0x5a5a5a5au;
++        }
++        memset(reply, 0, sizeof reply);
++        status = MsgSend(coid, &hdr, sizeof hdr, reply, sizeof reply);
++        if (status != -1) {
++            printf("ctl_client: half: status=%ld\n", status);
++            return 0;
++        }
+     } else {
+         fprintf(stderr, "ctl_client: bad arguments\n");
+         return 2;
+--- a/tests/target/s19_replica_direct_access.sh
++++ b/tests/target/s19_replica_direct_access.sh
+@@ -155,4 +155,11 @@
+     sh -c "./counter_client -g relayed.r0.g1 | grep -q '^total=999\$'"
+ check "the relayed service answers an ADD from a client" \
+     sh -c "./counter_client -a 5 relayed.r0.g1 | grep -q '^add=5 total=1004\$'"
++echo "-- bare: a message that matches only one of the control type and magic is the service's own, not a control message"
++for HALF in magic type; do
++    HOUT=$(bounded 100 ./ctl_client bare.r0.g1 half $HALF 2>&1)
++    echo "$HOUT" | head -2
++    check "half-matching header (only the $HALF is the control one) is passed to the service, not refused by the library" \
++        sh -c "echo '$HOUT' | grep -q '^ctl_client: half: ' && ! echo '$HOUT' | grep -q 'EPERM'"
++done
+ finish S19

@@ -1,0 +1,34 @@
+{
+ "title": "Request deadline taken from the resync setting",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "rq->deadline_ns = deadline_now() + (uint64_t)g.deadline_ms * 1000000u;",
+   "new": "rq->deadline_ns = deadline_now() + (uint64_t)g.resync_ms * 1000000u;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Request deadline (below). Default setting 100"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "97935f83f8be250f23efd4fb6f1820919a2047f8c6588e52d2d6593a2bf38650"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "c2395fa8ab3151bdef2f1e64f4469e0cdbe82e8c4f5d0b1a63abec1819059788"
+ },
+ "id": "AT022",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 1
+ }
+}

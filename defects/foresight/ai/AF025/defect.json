@@ -1,0 +1,34 @@
+{
+ "title": "Reflex-valid marker uses the AI period instead of the 1.0 s validity",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/loop/fs_loop.c",
+   "old": "if (fore.R && !(t > fore.R->t_obs + FS_T_VALID)) c |= TI_RX_VALID;",
+   "new": "if (fore.R && !(t > fore.R->t_obs + FS_P)) c |= TI_RX_VALID;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A reflex is valid until 1.0 s after the AI's observation."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1ad3bde30ee1fbb6f2c6c9b5104d3fb8239439cf06f5f1a131be62140c75a356"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "da6fc92c08d3a3e7ca7613429db0f233897160d5e8931e8a8658b25f1aa11df5"
+ },
+ "id": "AF025",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPuVibuziZtxhLphEA2",
+  "index_in_response": 4
+ }
+}

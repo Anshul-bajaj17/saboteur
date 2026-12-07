@@ -1,0 +1,29 @@
+--- a/tests/target/s10_nameopen.sh
++++ b/tests/target/s10_nameopen.sh
+@@ -0,0 +1,26 @@
++#!/bin/sh
++# S10: fs_name_open's wait. fs_sim, started with the loop and AI of vehicle 0 missing, must wait for their
++# names for the whole of its wait (about wait_ms of real time) before it gives up, not for about half of it.
++# Nothing else is timed here: only that the wait lasted at least 4 s.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-300}
++. ./lib.sh
++echo "== S10: fs_name_open waits for the whole of its timeout =="
++kill_leftovers
++t0=$(date +%s)
++./fs_sim -s "$STEP_SCENARIOS" -V 0 child:3000161 > s10-out.txt 2> s10-out.txt.err &
++sim=$!
++wait_pid "$sim" 400
++rc=$?
++t1=$(date +%s)
++kill_leftovers
++cat s10-out.txt.err
++el=$((t1 - t0))
++echo "  fs_sim alone ended with status $rc after about $el s"
++if [ "$rc" -eq 124 ]; then
++    bad "fs_sim did not give up waiting for its peers within 40 s"
++elif [ "$el" -ge 4 ]; then
++    ok "fs_sim waited at least 4 s for names that never came"
++else
++    bad "fs_sim gave up after $el s, before the whole of its wait for names that never came"
++fi
++finish

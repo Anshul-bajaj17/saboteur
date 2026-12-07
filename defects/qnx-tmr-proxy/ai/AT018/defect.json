@@ -1,0 +1,34 @@
+{
+ "title": "Replica condemned before its pid was known is never killed",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "    if (rp->lc.state == LC_FAULTY && rp->pid > 0 && !rp->reaped) {\n        /* Condemned before its pid was known: the kill could not be sent then. */\n        (void)kill(rp->pid, SIGKILL);\n    }\n",
+   "new": ""
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "It is killed and its slot is started again with the next generation in"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "7f49f73e785a3dd38f31b3bc08be72ee9bc5f1817f4228eb9cb53c32894cf4a7"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "49d754169bf7e43be9fba2e7ff73b3d952be159a62c7b1c7e1032cbddd5fbbd8"
+ },
+ "id": "AT018",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 7
+ }
+}

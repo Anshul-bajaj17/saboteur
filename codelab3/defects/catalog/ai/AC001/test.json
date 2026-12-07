@@ -1,0 +1,33 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "#include <string.h>\n#include <sys/dispatch.h>",
+   "new": "#include <string.h>\n#include <unistd.h>\n#include <sys/wait.h>\n#include <sys/dispatch.h>"
+  },
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "int main(int argc, char **argv)",
+   "new": "static int reap_one(void)\n{\n    int st;\n\n    if (wait(&st) <= 0) return -1;\n    return (WIFEXITED(st) && WEXITSTATUS(st) == 0) ? 0 : 1;\n}\n\n/* churn <n>: n short-lived client processes, each connects, asks for record 1 and exits (16 at a time) */\nstatic int churn(long n)\n{\n    int running = 0;\n    long started = 0, bad = 0;\n\n    while (started < n && bad == 0) {\n        pid_t p = fork();\n        if (p == -1) {\n            if (running == 0) { bad++; break; }\n            if (reap_one() != 0) bad++;\n            running--;\n            continue;\n        }\n        if (p == 0) {\n            struct cat_req r;\n            struct cat_rec rec;\n            memset(&r, 0, sizeof r);\n            r.type = CAT_GET;\n            r.id = 1;\n            int c = name_open(CAT_NAME, 0);\n            if (c == -1) _exit(1);\n            long k = MsgSend(c, &r, sizeof r, &rec, sizeof rec);\n            name_close(c);\n            _exit(k == -1 ? 1 : 0);\n        }\n        started++;\n        running++;\n        if (running >= 16) {\n            if (reap_one() != 0) bad++;\n            running--;\n        }\n    }\n    while (running > 0) {\n        if (reap_one() != 0) bad++;\n        running--;\n    }\n    if (bad == 0) printf(\"churn: %ld clients served\\n\", n);\n    else printf(\"churn: clients failed after %ld started\\n\", started);\n    return bad == 0 ? 0 : 1;\n}\n\nint main(int argc, char **argv)"
+  },
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    memset(&m, 0, sizeof m);\n    if (argc == 3 && strcmp(argv[1], \"get\") == 0) {",
+   "new": "    if (argc == 3 && strcmp(argv[1], \"churn\") == 0) return churn(strtol(argv[2], NULL, 10));\n    memset(&m, 0, sizeof m);\n    if (argc == 3 && strcmp(argv[1], \"get\") == 0) {"
+  },
+  {
+   "file": "tests/target/s02_churn.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_churn: catalogd detaches the connection of every client that goes away, so a long run of short-lived\n# clients (each a process of its own) never exhausts its server connections.\nTEST_LIMIT=600\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"record 1 before\" \"$(./cat_client get 1)\" \"record 1: bolt M6, stock 12 (24 bytes)\"\nexpect \"many short-lived clients\" \"$(./cat_client churn 70000)\" \"churn: 70000 clients served\"\nexpect \"record 3 after\" \"$(./cat_client get 3)\" \"record 3: washer 6 mm, stock 250 (24 bytes)\"\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_churn"
+ ],
+ "what_it_checks": "Runs 70000 short-lived client processes against catalogd. With the disconnect cleanup (ConnectDetach on _PULSE_CODE_DISCONNECT) the server connections are released and every client is served; without it […], so the churn check and later lookups fail.",
+ "_response": "msg_011Chi5FY47WtUuXtgLAFb7U",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,34 @@
+{
+ "title": "Failure to take the policy's type is ignored",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "return errno != 0 ? errno : EPERM;",
+   "new": "return 0;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "It fails closed here too: if the policy names the proxy and the proxy cannot"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "4e2c8d0c75f283a7d86a46ec1c2b7dd56263e65adde84f4faf1499eec4dd717f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "0ed91cabbbecf4549954d76da3a732348c64c703fb294eca0382792af26d1b7b"
+ },
+ "id": "AT047",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 6
+ }
+}

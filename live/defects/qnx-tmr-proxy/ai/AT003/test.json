@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s42_guard_limit_k.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S42: the intake guard's limit is 2(d+R) plus one second of grace, not d+R plus one second.\n# With -k a worker held after its answer keeps intake closed. With -d 100 -R 1000 the limit is\n# 2200 ms and the guard ends the proxy after 3200 ms of closed intake. A limit of d+R would end it\n# after 2100 ms. The worker is held 2600 ms: the proxy must go on serving and say nothing fatal.\nTMR_TEST_LIMIT=300\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\necho \"== S42: intake closed 2600 ms, beyond d+R+1s (2.1 s) and inside 2(d+R)+1s (3.2 s): the proxy must go on serving ==\"\nS42_REC=/tmp/s42k.$$\nrm -rf \"$S42_REC\"\nmkdir -p \"$S42_REC\"\nchmod 755 \"$S42_REC\"\nTMR_TEST_WORKER_HOLD=100:0:2600\nexport TMR_TEST_WORKER_HOLD\nstart_proxy s42.proxy.log -d 100 -R 1000 -X -k \"$S42_REC/record\"\ns42_rc=$?\nunset TMR_TEST_WORKER_HOLD\n[ $s42_rc -eq 0 ] || finish S42\nbounded 900 ./counter_client -u 0:20 $SERVICE 200 >s42.client.log 2>&1\nclient_counts s42.client.log\ncheck \"the proxy is still running after intake was closed beyond d+R+1s\" running \"$PROXY\"\nif grep -q 'fatal' \"$PLOG\"; then\n    bad \"the proxy's log has a fatal line: $(grep fatal \"$PLOG\" | head -1)\"\nelse\n    ok \"no fatal line in the proxy's log\"\nfi\ncheck \"the client: every one of its 200 requests answered right ($(grep '^counter_client: requests=' s42.client.log | tail -1))\" \\\n    grep -q '^counter_client: requests=200 correct=200 wrong=0 errors=0$' s42.client.log\nwait_until 100 dstat_is mode TRIPLEX || bad \"the group is not TRIPLEX (mode=$(dstat mode))\"\nexpect_dstat mode TRIPLEX\nstop_proxy\nrm -rf \"$S42_REC\"\nkill_leftovers\nfinish S42\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s42_guard_limit_k"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "a945b59bbff5258777c08d0317442a5cd1a83c789804bc42fafb80cb7de8e256"
+ },
+ "_response": "msg_011ChhJcGhjbSP5qG3RvQtwk",
+ "_model": "claude-sonnet-5-5"
+}

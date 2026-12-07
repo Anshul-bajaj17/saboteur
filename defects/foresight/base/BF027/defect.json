@@ -1,0 +1,10 @@
+{
+ "id": "BF027",
+ "kind": "baseline",
+ "matched_to": "AF027",
+ "scope": "function at_log",
+ "file": "src/loop/reflex_tick.c",
+ "line": 115,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

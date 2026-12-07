@@ -1,0 +1,11 @@
+--- a/demo/counter/counter_svc.c
++++ b/demo/counter/counter_svc.c
+@@ -480,7 +480,7 @@
+     int policy;
+ 
+     (void)pthread_getschedparam(pthread_self(), &policy, &sp);
+-    return (uint64_t)sp.sched_curpriority;
++    return (uint64_t)sp.sched_priority;
+ }
+ 
+ int main(int argc, char **argv)

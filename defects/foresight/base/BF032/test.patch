@@ -1,0 +1,75 @@
+--- a/tests/target/s12_rt_frame.sh
++++ b/tests/target/s12_rt_frame.sh
+@@ -0,0 +1,72 @@
++#!/bin/sh
++# S12: real-time mode (fs_sim -R): the loop must accept a consistent frame (seqlock: sequence word even and unchanged).
++# fs_sim is started in real-time mode and each loop with -M DIR, through wrappers put in the place of ./fs_sim and
++# ./fs_loop for this test (restored at the end), so that lib.sh starts the batch as it always does. In real-time mode
++# each loop writes its raw samples to DIR/m4-v<K>.txt when it ends: one M1 line (a number, or a number and a digit)
++# for each tick it ran. A loop that turns away consistent frames runs almost no tick and writes almost no M1 line.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S12: real-time mode, the loop reads a consistent frame =="
++[ -f scenarios-equiv.txt ] || { bad "scenarios-equiv.txt is not on the target"; finish; }
++[ -x ./fs_sim ] && [ -x ./fs_loop ] || { bad "./fs_sim or ./fs_loop is not on the target"; finish; }
++RT=/tmp/fsrt
++M=$RT/m4
++restore() {
++    for p in fs_sim fs_loop; do
++        if [ -f ./$p.s12orig ]; then
++            cp -p ./$p.s12orig ./$p
++            rm -f ./$p.s12orig
++        fi
++    done
++}
++trap restore EXIT
++rm -rf $RT
++mkdir -p $M
++chmod 777 $RT $M
++cp -p ./fs_sim $RT/fs_sim
++cp -p ./fs_loop $RT/fs_loop
++chmod 755 $RT/fs_sim $RT/fs_loop
++cp -p ./fs_sim ./fs_sim.s12orig
++cp -p ./fs_loop ./fs_loop.s12orig
++printf '#!/bin/sh\nexec %s/fs_sim -R "$@"\n' $RT >./fs_sim
++printf '#!/bin/sh\nexec %s/fs_loop -M %s "$@"\n' $RT $M >./fs_loop
++chmod 755 ./fs_sim ./fs_loop
++SEEDS="benign:3060000 benign:3060001 benign:3060002"
++if ! batch_start s12-out.txt 0123 $SEEDS; then
++    restore
++    bad "the real-time batch did not start"
++    finish
++fi
++n=0
++while running "$BATCH_SIM" && [ "$n" -lt 600 ]; do
++    sleep 1
++    n=$((n + 1))
++done
++n=0
++while [ "$n" -lt 15 ]; do
++    c=0
++    for v in 0 1 2 3; do
++        [ -f $M/m4-v$v.txt ] && c=$((c + 1))
++    done
++    [ "$c" -eq 4 ] && break
++    sleep 1
++    n=$((n + 1))
++done
++batch_stop >s12-batch.txt 2>&1
++restore
++sed 's/^/  | /' s12-batch.txt
++sed 's/^/  | /' s12-out.txt
++ls -l $M
++for v in 0 1 2 3; do
++    f=$M/m4-v$v.txt
++    if [ -f "$f" ]; then
++        t=$(grep -c -E '^[0-9]+( [0-9])?$' "$f")
++        [ -n "$t" ] || t=0
++    else
++        t=0
++    fi
++    echo "-- loop $v: $t M1 lines (ticks run in real-time mode) --"
++    check "loop $v wrote its samples file" [ -f "$f" ]
++    check "loop $v ran ticks in real-time mode (at least 100 M1 lines)" [ "$t" -ge 100 ]
++done
++finish

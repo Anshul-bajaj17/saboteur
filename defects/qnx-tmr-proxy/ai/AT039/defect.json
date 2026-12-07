@@ -1,0 +1,34 @@
+{
+ "title": "Replica base priority below 1 no longer rejected",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/main.c",
+   "old": "|| g.supervisor_prio < 1 || g.replica_prio < 1) {",
+   "new": "|| g.supervisor_prio < 1) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Base priority of the replicas; the worker sends a request at its client's priority. Default 5"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "b7d90187bdb3ed66d9a162e0d043c2ebdbdbb892368584162626cc3ee25d2d2c"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "912eba1fd7555ff1e5f9a5ab105fe669a10d07e757b8a5ce3041db807f39669b"
+ },
+ "id": "AT039",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 8
+ }
+}

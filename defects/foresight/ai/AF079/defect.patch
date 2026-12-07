@@ -1,0 +1,11 @@
+--- a/src/sim/world.c
++++ b/src/sim/world.c
+@@ -309,7 +309,7 @@
+     fs_zone_dirs(ps, c, s);
+     for (int z = 0; z < FS_ZN; z++) {
+         zv[z] = fs_radial(c[z], s[z], vxw, vyw, 0.0, 0.0);
+-        if (onc >= 0 && which[z] == onc) zv[z] = fs_radial(c[z], s[z], vxw, vyw, -w->onc_v, 0.0);
++        if (onc >= 0 && which[z] == onc) zv[z] = fs_radial(c[z], s[z], vxw, vyw, w->onc_v, 0.0);
+     }
+     double cx[FS_MAX_OBJS], cy[FS_MAX_OBJS], cr[FS_MAX_OBJS], ovx[FS_MAX_OBJS], ovy[FS_MAX_OBJS];
+     int nl = 0, first_is_0 = 0;

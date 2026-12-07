@@ -1,0 +1,11 @@
+--- a/src/sim/world.c
++++ b/src/sim/world.c
+@@ -174,7 +174,7 @@
+     const struct fs_scenario *scn = w->scn;
+     for (int i = 0; i < scn->ncars; i++) {
+         const double *b = scn->cars[i];
+-        if (b[0] > s + 6 || b[1] < s - 6) continue;
++        if (b[0] > s + 6 || b[1] < s + 6) continue;
+         if (box_touch(w, c, si, cs, cy, b[0], b[1], b[2], b[3])) {
+             end_run(w, FS_END_PARKED, v);
+             return;

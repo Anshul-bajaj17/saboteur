@@ -1,0 +1,34 @@
+{
+ "title": "Unexpected messages answered with success instead of an error",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "MsgError(rcvid, ENOSYS);",
+   "new": "MsgReply(rcvid, EOK, NULL, 0);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "and between them only pulses cross: `fs_sim` to the loops and the"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f0a3bfbc5a95cc18134aa4cd7fcc43680feb0c4f7c6a14d4aafc2bec5cd9451e"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "52f72b5e3de10899eb9196c776fb7fae8c50ce938a9a7d67d025b84316feb31f"
+ },
+ "id": "AF013",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 2
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -96,7 +96,7 @@
+ {
+     const char *without = getenv("FS_TEST_WITHOUT");
+     const char *p = list;
+-    memset(keep, 0, sizeof(int) * (PROCMGR_AID_MAX + 1));
++    memset(keep, 0, sizeof(int) / (PROCMGR_AID_MAX + 1));
+     *nsub = 0;
+     if (p == NULL || strcmp(p, "none") == 0) return 0;
+     while (*p) {

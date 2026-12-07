@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "served_priority() now returns -1 whenever pthread_getschedparam succeeds[…]. A CAT_PRIO request therefore replies with the 4-byte int -1 instead of the priority the request was served at[…].",
+ "how_observable": "On the target, run catalogd and `cat_client prio` (e.g. […] `on -p 15 cat_client prio`) and check that the reply equals the client's priority, such as […] 15. With the defect the reply is -1. s01_basic only exercises CAT_GET, so the defect survives.",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "The README promises that a CAT_PRIO request replies with the priority the request was served at, which is the client's priority […]. […] Inverting the check makes the success path return -1 and never read sp.sched_curpriority. […] The CAT_PRIO reply value is therefore always wrong. No test sends CAT_PRIO: s01_basic covers two records and a missing id. […]",
+ "_response": "msg_011Chi5AJwC5Bs5FiiUgjH8H",
+ "_model": "claude-opus-5-5"
+}

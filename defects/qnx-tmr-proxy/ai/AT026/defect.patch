@@ -1,0 +1,10 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -770,7 +770,6 @@
+ 
+     if (!g.serving || rq != NULL) {
+         closed_since = 0;
+-        overdue_since = 0;
+         return 0;
+     }
+     now = deadline_now();

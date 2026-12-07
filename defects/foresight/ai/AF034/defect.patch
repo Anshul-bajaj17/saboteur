@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -193,7 +193,7 @@
+         struct sched_param sp;
+         int policy;
+         if (pthread_getschedparam(pthread_self(), &policy, &sp) != 0) return die("priority");
+-        if (policy != SCHED_FIFO || sp.sched_priority != FS_PRIO_FAULT) {
++        if (sp.sched_priority != FS_PRIO_FAULT) {
+             fprintf(stderr, "fs_fault: started at priority %d (policy %d), not %d FIFO: fs_slm.sh's <SLM:priority> asks for it\n",
+                     sp.sched_priority, policy, FS_PRIO_FAULT);
+             return 1;

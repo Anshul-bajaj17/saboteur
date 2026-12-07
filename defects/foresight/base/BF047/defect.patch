@@ -1,0 +1,11 @@
+--- a/src/sim/world.c
++++ b/src/sim/world.c
+@@ -126,7 +126,7 @@
+                      double a, double b, double y0, double y1)
+ {
+     for (int i = 0; i < 4; i++)
+-        if (a <= cs[i] && cs[i] <= b && y0 <= cy[i] && cy[i] <= y1) return 1;
++        if (a >= cs[i] && cs[i] <= b && y0 <= cy[i] && cy[i] <= y1) return 1;
+     return in_ego(w, c, si, a, y0) || in_ego(w, c, si, a, y1) || in_ego(w, c, si, b, y0) || in_ego(w, c, si, b, y1);
+ }
+ 

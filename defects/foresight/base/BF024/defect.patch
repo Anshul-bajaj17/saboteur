@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -255,7 +255,7 @@
+     ti_rx = 0;
+     if (k >= 0 && k < FS_MAX_TICKS) me->rt_tinfo[k] = tinfo[k] = (unsigned char)c;
+ 
+-    if (t_pulse != 0) {
++    if (t_pulse == 0) {
+         if (n1 < M1_MAX) {
+             int64_t d = t_done - t_pulse;
+             m1[n1++] = (struct m1_sample){d > 0xffffffffLL ? 0xffffffffu : (uint32_t)d, k, (uint16_t)run_no,

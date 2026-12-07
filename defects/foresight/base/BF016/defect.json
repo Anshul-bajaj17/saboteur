@@ -1,0 +1,10 @@
+{
+ "id": "BF016",
+ "kind": "baseline",
+ "matched_to": "AF016",
+ "scope": "function fs_rt_timer_arm",
+ "file": "src/common/ipc.c",
+ "line": 98,
+ "swap": "/ -> *",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

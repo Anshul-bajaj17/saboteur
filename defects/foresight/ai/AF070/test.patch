@@ -1,0 +1,32 @@
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -591,6 +591,29 @@
+                "from tick %d; 1500 ticks, %ld differ\n", scn[brun].cls, scn[brun].seed, scn[brun].phase, first, nbad);
+         T_CHECK(first > 0 && nbad == 0);
+     }
++    {
++        /* fs_rx_is_known: the lateral margin KNOWN_GY applies on both sides of [ylo, yhi] (reference Reflex.is_known) */
++        static struct fs_reflex KR;
++        const double ylo = 0.0, yhi = 1.0, x0 = 10.0;
++        memset(&KR, 0, sizeof KR);
++        KR.has_known = 1;
++        KR.n = 1;
++        KR.s_plan[0] = 0.0;
++        KR.known[0][0] = x0;
++        KR.known[0][1] = ylo - FS_KNOWN_GY / 2.0;
++        snprintf(t_context, sizeof t_context, "is_known, ye below ylo within the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 1);
++        KR.known[0][1] = yhi + FS_KNOWN_GY / 2.0;
++        snprintf(t_context, sizeof t_context, "is_known, ye above yhi within the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 1);
++        KR.known[0][1] = ylo - 2.0 * FS_KNOWN_GY;
++        snprintf(t_context, sizeof t_context, "is_known, ye below ylo beyond the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 0);
++        KR.known[0][1] = yhi + 2.0 * FS_KNOWN_GY;
++        snprintf(t_context, sizeof t_context, "is_known, ye above yhi beyond the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 0);
++        t_context[0] = '\0';
++    }
+     free(buf);
+     return t_report("test_tick (H9)");
+ }

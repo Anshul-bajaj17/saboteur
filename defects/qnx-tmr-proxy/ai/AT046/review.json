@@ -1,0 +1,19 @@
+{
+ "verdict": "equivalent",
+ "behaviour_change": {
+  "withheld": "model-written text",
+  "sha256": "87203885d8a1e3ec244f67fe7f2673c2ac3b6d930e61fea82a81a609a72a2617"
+ },
+ "how_observable": {
+  "withheld": "model-written text",
+  "sha256": "a22b092abf4d208ee609d6b2da9f94df8f9fccea0551e4ae75a20900edf38c72"
+ },
+ "where_observable": "none",
+ "qnx_specific": true,
+ "reasoning": {
+  "withheld": "model-written text",
+  "sha256": "4ba621aec342bf9838a6567d4a83bba1d8196bdc25abcaf4c5ca23adca906eaa"
+ },
+ "_response": "msg_011Chg6Wb6Ccd1VzXnVNErSh",
+ "_model": "claude-opus-5-5"
+}

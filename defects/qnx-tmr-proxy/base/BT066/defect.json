@@ -1,0 +1,10 @@
+{
+ "id": "BT066",
+ "kind": "baseline",
+ "matched_to": "AT066",
+ "scope": "function keep_abandon",
+ "file": "src/proxy/keep.c",
+ "line": 522,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

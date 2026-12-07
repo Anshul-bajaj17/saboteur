@@ -1,0 +1,10 @@
+{
+ "id": "BT080",
+ "kind": "baseline",
+ "matched_to": "AT080",
+ "scope": "function snapshots_agree",
+ "file": "src/proxy/resync.c",
+ "line": 453,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

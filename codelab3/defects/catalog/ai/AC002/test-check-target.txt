@@ -1,0 +1,52 @@
+(Published with its measured times and timestamps removed, and unprintable bytes shown as "?". Our example's test output, run on QNX 8.0 under QEMU.)
+$ bash -c . scripts/env.sh >/dev/null && make -j2 all
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -Wconversion -O2 -o build/x86_64/cat_client tests/clients/cat_client.c
+== status 0
+$ bash -c . scripts/env.sh >/dev/null && make -j2 all
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -Wconversion -O2 -o build/x86_64/catalogd src/catalogd.c
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -Wconversion -O2 -o build/x86_64/cat_client tests/clients/cat_client.c
+== status 0
+$ scripts/run_target_tests.sh s02_reply_size
+$ sh /tmp/catalog/run_all.sh s02_reply_size
+== s02_reply_size ==
+  ok:   record 1, separate 64-byte reply buffer: record 1: bolt M6, stock 12 (24 bytes), tail zero: yes
+  ok:   record 3, separate 64-byte reply buffer: record 3: washer 6 mm, stock 250 (24 bytes), tail zero: yes
+S02 PASS
+  PASS  s02_reply_size
+ALL PASS
+exit status on target: 0
+== result: PASS ==
+== status 0
+$ scripts/run_target_tests.sh s02_reply_size
+$ sh /tmp/catalog/run_all.sh s02_reply_size
+== s02_reply_size ==
+  ok:   record 1, separate 64-byte reply buffer: record 1: bolt M6, stock 12 (24 bytes), tail zero: yes
+  ok:   record 3, separate 64-byte reply buffer: record 3: washer 6 mm, stock 250 (24 bytes), tail zero: yes
+S02 PASS
+  PASS  s02_reply_size
+ALL PASS
+exit status on target: 0
+== result: PASS ==
+== status 0
+$ scripts/run_target_tests.sh s02_reply_size
+$ sh /tmp/catalog/run_all.sh s02_reply_size
+== s02_reply_size ==
+  FAIL: record 1, separate 64-byte reply buffer: got 'record 1: ???????????????, stock 12 (24 bytes), tail zero: no', wanted 'record 1: bolt M6, stock 12 (24 bytes), tail zero: yes'
+  FAIL: record 3, separate 64-byte reply buffer: got 'record 3: ???????????????, stock 250 (24 bytes), tail zero: no', wanted 'record 3: washer 6 mm, stock 250 (24 bytes), tail zero: yes'
+S02 FAIL
+  FAIL  s02_reply_size
+SOME FAILED
+exit status on target: 1
+== result: FAIL ==
+== status 1
+$ scripts/run_target_tests.sh s02_reply_size
+$ sh /tmp/catalog/run_all.sh s02_reply_size
+== s02_reply_size ==
+  FAIL: record 1, separate 64-byte reply buffer: got 'record 1: ???????????????, stock 12 (24 bytes), tail zero: no', wanted 'record 1: bolt M6, stock 12 (24 bytes), tail zero: yes'
+  FAIL: record 3, separate 64-byte reply buffer: got 'record 3: ???????????????, stock 250 (24 bytes), tail zero: no', wanted 'record 3: washer 6 mm, stock 250 (24 bytes), tail zero: yes'
+S02 FAIL
+  FAIL  s02_reply_size
+SOME FAILED
+exit status on target: 1
+== result: FAIL ==
+== status 1

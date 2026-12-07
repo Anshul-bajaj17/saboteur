@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -817,7 +817,7 @@
+          * always open: a request is refused at once and reaches no replica.
+          */
+         if (g.serving && g.undecided == 0 && (g.safe_stop || !resync_busy())
+-            && (!keep_on() || g.safe_stop || voter_idle())) {
++            && (!keep_on() || g.safe_stop)) {
+             /* -k: one request at a time, so that the replicas never differ by more than one (PLAN 13.13.3). */
+             rq = free_request();
+         }

@@ -1,0 +1,14 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -231,7 +231,7 @@
+ 
+     if (tmr_drop_root(TMR_ROLE_CLIENT, TMR_CLIENT_UID, TMR_CLIENT_GID, why, sizeof why) != 0) {
+         fprintf(stderr, "%s: cannot give up root and the abilities a client does not need: %s\n", program, why);
+-        return -1;
+-    }
+-    return 0;
+-}
++        return +1;
++    }
++    return 0;
++}

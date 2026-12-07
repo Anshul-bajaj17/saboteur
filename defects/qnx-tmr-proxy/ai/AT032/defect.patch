@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -200,7 +200,7 @@
+      * worker sends each request at the priority of its client (PLAN 2.7).
+      */
+     memset(&sp, 0, sizeof sp);
+-    sp.sched_priority = g.replica_prio;
++    sp.sched_priority = g.supervisor_prio;
+     (void)sigemptyset(&none);
+     (void)posix_spawnattr_init(&attr);
+     (void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSCHEDPARAM);

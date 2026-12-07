@@ -1,0 +1,15 @@
+{
+ "defect": "AF056",
+ "where": "target",
+ "runs": {
+  "original": [
+   1,
+   1
+  ],
+  "defect": [
+   1,
+   1
+  ]
+ },
+ "verdict": "fails-on-original"
+}

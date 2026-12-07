@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The verdict holds. I could not refute it.\n\n1. […]\n\n2. **The mutant never handles _PULSE_CODE_DISCONNECT [reworded].** It tests for `_PULSE_CODE_COIDDEATH` instead. […] Every disconnect pulse is ignored and `continue`d past, and each client that exits leaves a dead scoid behind.\n\n3. **The change is not equivalent.** […]\n\n4. **The contract forbids it.** The README promises: \"When a client's connection goes away, catalogd detaches its side of that connection on the `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections.\"\n\n5. **No existing test sees it.** The only target test is s01_basic. It checks two lookups and an `ENOENT`, all of which stay correct under the mutant, and it never measures connection state over many client lifetimes.\n\nThe scenario is reachable: clients open, send and exit. The difference is real and observable, the contract explicitly covers it, and the tests miss it.",
+ "_response": "msg_011Chi5BuCz2vpg5yQXSFbNr",
+ "_model": "claude-opus-5-5"
+}

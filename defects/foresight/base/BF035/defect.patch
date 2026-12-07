@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -214,7 +214,7 @@
+     if (fs_server_attach(&srv, "fs-fault") == -1) return die("fs-fault");
+     /* real-time mode: a timer that pulses this process's own channel */
+     int self = ConnectAttach(0, 0, srv.chid, _NTO_SIDE_CHANNEL, 0);
+-    if (self == -1) return die("ConnectAttach to its own channel");
++    if (self != -1) return die("ConnectAttach to its own channel");
+     struct sigevent ev;
+     timer_t tid;
+     /* at FS_PRIO_PULSE, as fs_sim's pulses to it; its thread runs at its own 58, at which fs_slm is configured to start it (above) */

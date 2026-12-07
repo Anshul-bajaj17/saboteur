@@ -1,0 +1,34 @@
+{
+ "title": "lo table checked one entry short",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/handover.c",
+   "old": "finite_run(R->lo, FS_NF)",
+   "new": "finite_run(R->lo, FS_NF - 1)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "checksum, magic number, sizes and publication number match, every number it reads is finite, its"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "213e7e50dd09399e7cb1d662c4dbd50e3269a370dd8a163de92b844a7d91a2e2"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "5758e76e893243711fe3c4b72bc5512c27a6f3c8c5b9013315cd869709c35f38"
+ },
+ "id": "AF010",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 9
+ }
+}

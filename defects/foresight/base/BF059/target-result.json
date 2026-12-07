@@ -1,0 +1,62 @@
+{
+ "stage": "target",
+ "defect": "BF059",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "c4c72857a7bcab401c9daccc33c3c891e15751da05d8c8fbd4ada032e4063903"
+ },
+ "tests": [
+  {
+   "name": "s06_death",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "125b466004e4d13daa3675f42b300eb4620e9a6c3a6c8c5f101c90ffe749fa68"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "equiv_host": "the unchanged copy's (runs/foresight/original/host-2/_original/equiv-host.txt; the host build is the same)",
+ "order": [
+  "s06_death",
+  "s08_security",
+  "s09_ids",
+  "s05_handover"
+ ],
+ "order_why": {
+  "s05_handover": {},
+  "s06_death": {
+   "kills": 2,
+   "programs": [
+    "fs_fault"
+   ],
+   "words": [
+    "fault"
+   ]
+  },
+  "s08_security": {
+   "kills": 1,
+   "programs": [
+    "fs_fault"
+   ],
+   "words": [
+    "fault"
+   ]
+  },
+  "s09_ids": {
+   "programs": [
+    "fs_fault"
+   ],
+   "words": [
+    "fault"
+   ]
+  }
+ },
+ "status": "killed",
+ "killed_by": "s06_death",
+ "kind": "failed",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "0c1e2e498d9c3f384d8b4e03e8787fa3384306bb72cd6137303806162980196b"
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/common/shm.h
++++ b/src/common/shm.h
+@@ -189,7 +189,7 @@
+ /* what the loop did from tick r to tick a - 1, from its per-tick record */
+ static inline void fs_late_fill(const unsigned char *ti, int r, int a, struct fs_late *L)
+ {
+-    for (int j = r < 0 ? 0 : r; j < a && j < FS_MAX_TICKS; j++) {
++    for (int j = r < 0 ? 0 : r; j < a && j <= FS_MAX_TICKS; j++) {
+         unsigned c = ti[j];
+         if (!(c & FS_TI_RAN)) {
+             L->not_run++;

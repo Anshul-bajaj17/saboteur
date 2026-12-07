@@ -1,0 +1,34 @@
+{
+ "title": "A reader of the proxy's security type is also let through for PING",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "(hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST))) {",
+   "new": "(hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST || hdr.op == TMR_CTL_PING))) {"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "only for reading (a digest and the state itself, never a new state), and only to a sender of the proxy's security type"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "6be6ae01bb438779af2f1494f0f1e88ea272b4f651dc6aa09e358da54f03eef9"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "2218ed9436957ccb8bbfaf801eb0e204109cefc5c3d4be08a31933eaee1422a3"
+ },
+ "id": "AT001",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chh9hnzyFdZc2jUnTQiNg",
+  "index_in_response": 0
+ }
+}

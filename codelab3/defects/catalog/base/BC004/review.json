@@ -1,0 +1,10 @@
+{
+ "verdict": "equivalent",
+ "behaviour_change": "Only if pthread_getschedparam() fails for the calling thread would a CAT_PRIO reply carry +1 instead of -1. […] On a successful call nothing changes.",
+ "how_observable": "No test or client input can reach this. […]",
+ "where_observable": "none",
+ "qnx_specific": true,
+ "reasoning": "The mutation is confined to the error branch of served_priority(). That branch runs only when pthread_getschedparam(pthread_self(), &policy, &sp) returns something other than EOK. […] The normal path still returns sp.sched_curpriority, so the CAT_PRIO reply […] and the MsgSend() return of 4 bytes are unchanged. CAT_GET, the error replies and disconnect handling never call this function. The README promises nothing about a failure sentinel; it only says CAT_PRIO replies with the served priority, which the mutant still does. The swap would matter only as a matter of defensive design […]. It survived s01_basic because that test does not even send CAT_PRIO. […]",
+ "_response": "msg_011Chi5A5mBNcyMTrURFE17E",
+ "_model": "claude-opus-5-5"
+}

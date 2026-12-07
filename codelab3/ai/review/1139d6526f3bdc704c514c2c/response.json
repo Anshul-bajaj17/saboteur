@@ -1,0 +1,46 @@
+{
+ "id": "msg_011Chi59q4dssCG8hgJWZTwt",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"served_priority() caches the priority it reads on the first CAT_PRIO request and returns that value on every later CAT_PRIO request. […] later clients at different priorities get the first client's priority back instead of the priority their own request was served at.\", \"how_observable\": \"On the target, run `cat_client prio` at priority 10, for example with `on -p 10 cat_client prio`, and it replies 10. Then run it again at priority 20 with `on -p 20 cat_client prio`. The original replies 20; the mutant replies 10. The s01_basic test only does CAT_GET lookups, so it never sends CAT_PRIO and cannot see this.\", \"where_observable\": \"target\", \"qnx_specific\": true, \"reasoning\": \"The README requires the CAT_PRIO reply to be the priority that particular request was served at, and […] that is the sending client's priority. The original queries sched_curpriority on each request[…]. The mutant freezes the first value it read, so every CAT_PRIO request after the first is answered with a stale priority whenever clients run at different priorities. Every CAT_PRIO request after the first is answered from the cache, so this is not limited to an edge case. The only test, s01_basic, exercises CAT_GET alone, which is why the defect survived. […]\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1719,
+  "inference_geo": "global",
+  "input_tokens": 1988,
+  "output_tokens": 514,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "69dfc187e2e6d907a0546f7e76f8ee3f44d60e2a192c58fd76117d6de13a3065"
+  },
+  "counted_input_tokens": 3209,
+  "checked": {
+   "text_sha256_as_answered": "a105c753f3f31c6ca2c0a7d4fadb491b2564d6d2b071adcaab3df0e146d1724e",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

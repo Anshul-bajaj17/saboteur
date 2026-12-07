@@ -1,0 +1,10 @@
+{
+ "id": "BF015",
+ "kind": "baseline",
+ "matched_to": "AF015",
+ "scope": "function main",
+ "file": "src/sim/fs_sim.c",
+ "line": 722,
+ "swap": "|| -> &&",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

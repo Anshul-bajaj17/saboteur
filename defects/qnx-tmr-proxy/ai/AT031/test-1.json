@@ -1,0 +1,26 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s08_priority.sh",
+   "old": "pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d\n",
+   "new": "pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d\nBASE_LINES=$(pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d)\nBASE_N=$(printf '%s\\n' \"$BASE_LINES\" | grep -c .)\nBASE_BAD=$(printf '%s\\n' \"$BASE_LINES\" | awk 'NF{p=$3; gsub(/[^0-9]/,\"\",p); if (p!=\"5\") n++} END{print n+0}')\n"
+  },
+  {
+   "file": "tests/target/s08_priority.sh",
+   "old": "check \"prio_check exit status 0\" [ \"$CLIENT_RC\" -eq 0 ]\n",
+   "new": "check \"prio_check exit status 0\" [ \"$CLIENT_RC\" -eq 0 ]\ncheck \"three replica processes were seen ($BASE_N)\" [ \"$BASE_N\" -eq 3 ]\ncheck \"every replica started at the default base priority 5 ($BASE_BAD at another priority)\" [ \"$BASE_BAD\" -eq 0 ]\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s08_priority"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "9f90df95809e7ff384fbb8903edc6a2cf3b98d15ecbaaccf167230468723d50a"
+ },
+ "_response": "msg_011Chg97nE951qftMwAcLbcW",
+ "_model": "claude-sonnet-5-5"
+}

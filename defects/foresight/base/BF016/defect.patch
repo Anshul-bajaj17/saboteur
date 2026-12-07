@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -95,7 +95,7 @@
+ {
+     struct itimerspec its;
+     memset(&its, 0, sizeof its);
+-    its.it_value.tv_sec = (time_t)(when_ns / 1000000000);
++    its.it_value.tv_sec = (time_t)(when_ns * 1000000000);
+     its.it_value.tv_nsec = (long)(when_ns % 1000000000);
+     its.it_interval.tv_sec = (time_t)(period_ns / 1000000000);
+     its.it_interval.tv_nsec = (long)(period_ns % 1000000000);

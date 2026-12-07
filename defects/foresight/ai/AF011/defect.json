@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "bafc3727d8de39981e5e6689744d357ccfd056842cb99610b7964a132efdf16e"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "if (prio > FS_PRIO_UNPRIV_MAX) {",
+   "new": "if (prio > FS_PRIO_UNPRIV_MAX + 1) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Our image asks procnto, with `-P 21`, to end the priority range of a process without the"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "316e5cd9704e90167b9f80a6af738480654ef10b0597b86c3df3c750f53d0331"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "780337623b74faa839d7df0365e652c9a3f255edeef49327b8a901ad6988ed3d"
+ },
+ "id": "AF011",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 0
+ }
+}

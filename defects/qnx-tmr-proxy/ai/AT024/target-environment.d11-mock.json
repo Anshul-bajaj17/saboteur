@@ -1,0 +1,9 @@
+[
+ {
+  "time": {
+   "withheld": "measured time",
+   "sha256": "58a01d8c51335ba588088fa517b6ef5375cf1ac6d7efcb9823c70a404e74d684"
+  },
+  "what": "exit status on target: 255"
+ }
+]

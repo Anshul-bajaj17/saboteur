@@ -1,0 +1,71 @@
+{
+ "stage": "target-rerun",
+ "subject": "foresight",
+ "defect": "AF040",
+ "test": "boot check",
+ "earlier": {
+  "status": "killed",
+  "killed_by": "boot check",
+  "kind": "failed",
+  "detail": "FAIL on two boots (boot-console.txt, boot-console-2.txt)",
+  "ended": {
+   "withheld": "measured time",
+   "sha256": "4ba118bdccabfe322756c138db34cc3e42d2c4b632b82fe8cb6634eff60aa06b"
+  }
+ },
+ "boots": [
+  {
+   "kind": "control",
+   "round": 1,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "PASS",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "6c21816e80fdda010e4d3da8bea6a83edb6876676da954157f56b0f4d496e980"
+   },
+   "console": "AF040-control-1-console.txt"
+  },
+  {
+   "kind": "defect",
+   "round": 1,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "FAIL",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "446f915fd0a1c2ef797a80a477796f0448646b5ec0b3f5c8a3f29a924965ad3b"
+   },
+   "console": "AF040-defect-1-console.txt"
+  },
+  {
+   "kind": "control",
+   "round": 2,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "PASS",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "cd8f358056869db8f3d90c21f9d7ef9056787f86ed9b38504f0e37f1ecef72ea"
+   },
+   "console": "AF040-control-2-console.txt"
+  },
+  {
+   "kind": "defect",
+   "round": 2,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "FAIL",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "77d8f2d049fd6921bbf5add78825460f46e936b86c8405beb52e534be673f527"
+   },
+   "console": "AF040-defect-2-console.txt"
+  }
+ ],
+ "status": "killed again"
+}

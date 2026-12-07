@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s02_kill_one.sh",
+   "old": "AFTER=300\n",
+   "new": "echo \"== S2: SIGKILL of an idle replica while CPU-bound processes run above the replicas' priority and below the supervisor's ==\"\nstart_proxy s02.proxy.load.log -r off || finish S2\nBUSYSTOP=/tmp/s02.busystop\nrm -f \"$BUSYSTOP\"\nBUSY=\"\"\nBI=0\nwhile [ $BI -lt 16 ]; do\n    on -p8 sh -c \"while [ ! -e $BUSYSTOP ]; do :; done\" &\n    BUSY=\"$BUSY $!\"\n    BI=$((BI + 1))\ndone\nsleep 1\nVICTIM=$(replica_pid 1)\nkill -KILL \"$VICTIM\"\nif wait_until 50 dstat_is faults_detected 1; then DETECTED=yes; else DETECTED=no; fi\ntouch \"$BUSYSTOP\"\nsleep 1\nkill $BUSY 2>/dev/null\nwait $BUSY 2>/dev/null\nrm -f \"$BUSYSTOP\"\nwait_until 50 dstat_is replica.1.state DOWN\nstop_proxy\nproxy_events\ncheck \"the proxy noticed the idle death at its supervisor priority, while processes at priority 8 kept every CPU busy\" [ \"$DETECTED\" = yes ]\nexpect_states HEALTHY DOWN HEALTHY\n\nAFTER=300\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_kill_one"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "b4fd90d2c55db59479c0f9a878c640990adb0784251f3e925f9c9b9396c8d51a"
+ },
+ "_response": "msg_011ChgEN8FspM7bZh4CgVTKr",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

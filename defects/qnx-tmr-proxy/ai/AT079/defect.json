@@ -1,0 +1,34 @@
+{
+ "title": "No-majority test misses a first failed replica",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/core/vote.c",
+   "old": "bool possible = pending >= 2 ||",
+   "new": "bool possible = pending > 2 ||"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "That replica is faulty: one fault masked. It is killed, restarted and resynced"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ca3220b2b087b1a1af405ad83c797d751d83b522484e9b06eeedfcea509cdecd"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a85775bfd12a2d9c1792bf42a6b4827df1adccdda832c8f45c402a973d0b87b3"
+ },
+ "id": "AT079",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 8
+ }
+}

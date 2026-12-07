@@ -1,0 +1,116 @@
+{
+ "stage": "host",
+ "defect": "AF073",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "13b54f891fdc58ded03242bc0e5c55cc8f7756da4198ec725cdb5fdde9d2649d"
+ },
+ "tests": [
+  {
+   "name": "H1",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "18ed019486eb7ba1b2425746065deabe63e79e59d907ff99c5e82f1ee6ef3d58"
+   }
+  },
+  {
+   "name": "H2",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8771a6c04174b7f719ebdeca5db87304a72a118a5629a5e2ce9ef7d62158b728"
+   }
+  },
+  {
+   "name": "H3",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+   }
+  },
+  {
+   "name": "H5",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "973b372a514f91db8219fef585cdf81b09196afd7948f5fb1e29c2016dd995a0"
+   }
+  },
+  {
+   "name": "H4",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6"
+   }
+  },
+  {
+   "name": "H9",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "f491e65f8d4b8dbec7621fcedaf1b7a4b21bf6cfe8070f407548a6334dc55ccd"
+   }
+  },
+  {
+   "name": "H11-fast",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "56824d16dcb61c982fc31a731cf6f20594c0a3f1da2aff349ee804bf1c4544d1"
+   }
+  },
+  {
+   "name": "test_feed",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "9e6dccf291cf48fa7e7688b7529a724d6010362ea92dd8e852530f7c23830a20"
+   }
+  },
+  {
+   "name": "test_scene_c9",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "77ac319bfe1979e2d799d9e6987e65feb54f61511c03552ebae990826c208590"
+   }
+  },
+  {
+   "name": "test_stream_formats",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+   }
+  },
+  {
+   "name": "E2-normal",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "9043cfea1047165f703e0929c7b0d8d649225662ec8e0757a8e476a64edf08c7"
+   }
+  },
+  {
+   "name": "H8",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "2ec3f8a0964c2a44838bf978c98384730e167e6a84a1e17d2998771a3b442b08"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "build_seconds": 39.2,
+ "status": "killed",
+ "killed_by": "H8",
+ "kind": "failed",
+ "lists": "fast+full",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "d77cf371316a7d9e709bee0ccba10aa1bf21bd1bbd7351d85fcdaec98b9cca4c"
+ }
+}

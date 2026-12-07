@@ -1,0 +1,35 @@
+{
+ "title": "any_sender also opens control messages to everybody",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "if (ctl || !ops->any_sender) {",
+   "new": "if (!ops->any_sender) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`MsgInfo()` and refuses every other sender with `EPERM`."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d6627539d78017be25f327d492ac0cd2fc7a309db448aa0267ab42b51df43ea5"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "de1dea16cd3228bfdcd98bad7c1b73a9d722b34cb59098f5af148fcfc4ff2cf2"
+ },
+ "id": "AT060",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 9
+ },
+ "duplicate_of": "AT008"
+}

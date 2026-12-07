@@ -1,0 +1,100 @@
+{
+ "stage": "target",
+ "defect": "BF043",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "d8c7578696c41e07a17ab36e5e6aa53997b1c98c44f06a29283faa5873b40ec3"
+ },
+ "tests": [
+  {
+   "name": "s08_security",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "e979952da01e58fd4bfe9684a16ab22397e28f92ceed1c6bb16f93520a3e2134"
+   }
+  },
+  {
+   "name": "s09_ids",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "88d26d9391bcae3523d1513abdf6ba4df63d72eda9d5834a7cdde845830b432e"
+   }
+  },
+  {
+   "name": "s05_handover",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "00c10b58d5c431fee46080cd1ce96bf2fd15a683255e9fc30ee0f672dad91424"
+   }
+  },
+  {
+   "name": "s06_death",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "ff4c49bfaace8b62056545f57ee265d04a84a137d6674bcf1dd78bdc7bbc1ac0"
+   }
+  }
+ ],
+ "equiv_host": "the unchanged copy's (runs/foresight/original/host-2/_original/equiv-host.txt; the host build is the same)",
+ "order": [
+  "s08_security",
+  "s09_ids",
+  "s05_handover",
+  "s06_death"
+ ],
+ "order_why": {
+  "s05_handover": {
+   "programs": [
+    "fs_ai",
+    "fs_loop",
+    "fs_sim"
+   ]
+  },
+  "s06_death": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_sim"
+   ]
+  },
+  "s08_security": {
+   "kills": 2,
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_loop",
+    "fs_rec",
+    "fs_sim",
+    "sec_try"
+   ],
+   "words": [
+    "privilege",
+    "root"
+   ]
+  },
+  "s09_ids": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_loop",
+    "fs_rec",
+    "fs_sim",
+    "sec_try"
+   ],
+   "words": [
+    "drop",
+    "privilege",
+    "root"
+   ]
+  }
+ },
+ "status": "survived",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "22f31ba909f3ef1c936ed35ae2450794f3e41b8feba790eacfe380b72d97a6da"
+ }
+}

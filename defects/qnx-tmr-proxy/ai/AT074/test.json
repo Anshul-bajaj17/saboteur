@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_scrub_duplex.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the state scrub is made only while all three replicas are healthy.\n# Slot 1 is taken to FAILED (every new generation refuses the state), so the group stays a pair.\n# With -s 5 and requests going on in DUPLEX, no scrub may be begun or aborted: scrubs_started and\n# scrubs_aborted must not move, and no 'scrub aborted' line may be logged after the slot failed.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\n\necho \"== S36: no scrub in DUPLEX with a FAILED slot ==\"\nstart_proxy s36.proxy.log -s 5 -- -f \".r1.:failset:0\" || finish S36\n\nCLOG=s36.client.bg.log\n./counter_client -w 1000 -u 0:24 $SERVICE 0 >\"$CLOG\" 2>&1 &\nBG=$!\nwait_until 100 grep -q '^progress 200$' \"$CLOG\" || bad \"the client did not get under way\"\ninject kill 1\nwait_until 300 dstat_is \"replica.1.state\" FAILED || bad \"slot 1 did not become FAILED (state=$(dstat replica.1.state))\"\nP=$(progress_of \"$CLOG\")\nwait_until 100 progress_past \"$CLOG\" $((P + 100)) || bad \"the client did not go on with two replicas\"\nkill -TERM \"$BG\"\nwait_client \"$BG\" 100\nexpect_client_clean \"$CLOG\"\nexpect_dstat mode DUPLEX\nexpect_dstat replica.1.state FAILED\nsleep 1\n\nS0=$(dstat scrubs_started)\nA0=$(dstat scrubs_aborted)\ncheck \"the status device shows the scrub counters (started=$S0 aborted=$A0)\" [ -n \"$S0\" ] \\\n    && [ -n \"$A0\" ]\n\n./counter_client $SERVICE 200 >s36.client.log 2>&1\nexpect_client s36.client.log 200\n\nS1=$(dstat scrubs_started)\nA1=$(dstat scrubs_aborted)\ncheck \"no scrub was begun in DUPLEX over 200 requests with -s 5 (started $S0 -> $S1)\" [ \"$S1\" = \"$S0\" ]\ncheck \"no scrub was aborted in DUPLEX (aborted $A0 -> $A1)\" [ \"$A1\" = \"$A0\" ]\nexpect_dstat mode DUPLEX\nexpect_dstat replica.1.state FAILED\nstop_proxy\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_scrub_duplex"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "c22f9e1fb52c901623b814984657bbf940668265cca2f56327719a93468d42ac"
+ },
+ "_response": "msg_011Chg9EuuwTDDpCcekS7CBX",
+ "_model": "claude-sonnet-5-5"
+}

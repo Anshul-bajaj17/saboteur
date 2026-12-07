@@ -1,0 +1,16 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -58,11 +58,11 @@
+ {
+     struct timespec ten_ms = {0, 10000000L};
+     for (int waited = 0;; waited += 10) {
+-        int fd = shm_open(name, O_RDONLY, 0);
++        int fd = shm_open(name, O_RDWR, 0);
+         if (fd != -1) {
+             struct stat st;
+             if (fstat(fd, &st) == 0 && (size_t)st.st_size == size) {
+-                void *p = mmap(NULL, size, PROT_READ, MAP_SHARED, fd, 0);
++                void *p = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+                 close(fd);
+                 return p == MAP_FAILED ? NULL : p;
+             }

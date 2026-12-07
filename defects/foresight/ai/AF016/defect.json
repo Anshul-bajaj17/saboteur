@@ -1,0 +1,34 @@
+{
+ "title": "Timer armed relative instead of absolute",
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "timer_settime(t->tid, (int)TIMER_ABSTIME, &its, NULL)",
+   "new": "timer_settime(t->tid, 0, &its, NULL)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Real-time mode (`fs_sim -R`) is in the code; it is experimental, and its results are not published."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "e996468d23e7259b6cf155a017629adac78c2bad020fd3512f13fbb023c70852"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "29903118a9ad26232d598f7c9304093036014792e9ff56f81b3f95777ff1e984"
+ },
+ "id": "AF016",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 5
+ }
+}

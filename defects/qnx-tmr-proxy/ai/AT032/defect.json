@@ -1,0 +1,34 @@
+{
+ "title": "Replicas spawned at the supervisor priority",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "sp.sched_priority = g.replica_prio;",
+   "new": "sp.sched_priority = g.supervisor_prio;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Base priority of the replicas; the worker sends a request at its client's priority. Default 5"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "da7d299ad1768553f0592d8b88259ed5076bd4bd5e002e851c2dc66eb23fcd03"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a549738ba3d061bf92c5f03436463260d9dd7f4588bdbba253bc14395c449f77"
+ },
+ "id": "AT032",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 1
+ }
+}

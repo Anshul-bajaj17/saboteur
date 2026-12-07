@@ -1,0 +1,11 @@
+--- a/src/core/fsm.c
++++ b/src/core/fsm.c
+@@ -75,7 +75,7 @@
+         }
+         break;
+     case LC_FAULTY:
+-        if (ev == LC_EV_GONE) {
++        if (ev != LC_EV_GONE) {
+             return go(lc, LC_DOWN, 0);
+         }
+         break;

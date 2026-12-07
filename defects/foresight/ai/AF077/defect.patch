@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -574,7 +574,7 @@
+             /* beside the road: may start to walk toward it */
+             const double vcs[3] = {1.0, 2.0, 3.0}, angs[3] = {-20.0, 0.0, 20.0}, tss[3] = {0.0, 0.1, 0.2};
+             const double decs[2] = {INFINITY, 0.35};
+-            double toward = y0 < 0 ? 1.0 : -1.0;
++            double toward = y0 > 0 ? 1.0 : -1.0;
+             for (int a = 0; a < 3; a++)
+                 for (int g = 0; g < 3; g++)
+                     for (int t = 0; t < 3; t++)

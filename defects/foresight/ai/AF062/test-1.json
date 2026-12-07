@@ -1,0 +1,28 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_tick.c",
+   "old": "int main(int argc, char **argv)",
+   "new": "/*\n * While the AI is late (no command ever, counted late 150 ms after its first cycle) and the reflex is still valid,\n * the reflex is not used: a hazard in the path must get full braking (or, before it deviates, the controlled stop),\n * never the AI's held command (mode 3), whatever the reflex's model says is known. A still object in the path\n * zones 28 to 31 at a sweep of ranges.\n */\nstatic void stall_in_path(const struct fs_scenario *scn, const struct rx_rec *rr, long *nbrake, long *nhold)\n{\n    static double slog[1100], plog[1100];\n    static struct fs_reflex R;\n    static struct fs_fore F;\n    for (int i = 0; i < 80; i++) {\n        const double range = 0.5 + 0.25 * i;\n        struct fs_fast f;\n        struct fs_hold hold;\n        long bad = 0;\n        memset(&f, 0, sizeof f);\n        f.vw = 8.0;\n        f.r = 0.02;\n        for (int z = 0; z < FS_ZN; z++) {\n            int obj = z >= 28 && z <= 31;\n            f.zr[z] = obj ? range : FS_RMAX;\n            f.zv[z] = obj ? -f.vw * FS_COS_C[z] : 0.0;\n        }\n        rx_to_reflex(rr, &R);\n        R.t_obs = fs_tick_time(100);\n        fs_hold_init(&hold, scn);\n        fs_fore_init(&F, 1100, slog, plog);\n        fs_fore_adopt(&F, &R);\n        for (int k = 0; k < 1100; k++) {\n            const double t = fs_tick_time(k);\n            double u[2];\n            int m = fs_fore_fast(&F, &hold, t, &f, u);\n            if (k < 100 || t > R.t_obs + FS_T_VALID) continue;\n            if (!(t - scn->phase > FS_P + 0.05)) continue;\n            if (m == FS_MODE_BRAKE) (*nbrake)++;\n            if (m == FS_MODE_HOLD) {\n                (*nhold)++;\n                bad++;\n            }\n        }\n        snprintf(t_context, sizeof t_context, \"stalled AI, object in the path at %.2f m\", range);\n        T_CHECK(bad == 0);\n    }\n    t_context[0] = '\\0';\n}\n\nint main(int argc, char **argv)"
+  },
+  {
+   "file": "tests/host/test_tick.c",
+   "old": "        T_CHECK(bc.late0_cases > 0);",
+   "new": "        T_CHECK(bc.late0_cases > 0);\n        {\n            long nbrake = 0, nhold = 0;\n            stall_in_path(&scn[brun], rec_of[brun][5], &nbrake, &nhold);\n            T_CHECK(nbrake > 0);\n            printf(\"H9 stalled AI with a hazard in the path: full braking in %ld ticks, the held command in %ld\\n\", nbrake,\n                   nhold);\n        }"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_tick"
+ ],
+ "command": [
+  "build/host/test_tick",
+  "build/data"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "2514cac583dad5d2689bbd47b1d1182847b6370ea5d7afc99ab48fc2a28afe0a"
+ },
+ "_response": "msg_011Chg9VxAnv2mNqYWgngaHx",
+ "_model": "claude-sonnet-5-5"
+}

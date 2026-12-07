@@ -1,0 +1,93 @@
+{
+ "model": "claude-sonnet-5-5",
+ "max_tokens": 32000,
+ "thinking": {
+  "type": "adaptive"
+ },
+ "output_config": {
+  "effort": "high",
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "where",
+     "edits",
+     "build_targets",
+     "command",
+     "what_it_checks"
+    ],
+    "properties": {
+     "where": {
+      "type": "string",
+      "enum": [
+       "host",
+       "target"
+      ]
+     },
+     "edits": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "file",
+        "old",
+        "new"
+       ],
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "old": {
+         "type": "string"
+        },
+        "new": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "edits to existing files under tests/ (old must occur exactly once; for a new file under tests/, old is \"\" and new is its whole content)"
+     },
+     "build_targets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "make targets to build first (host), e.g. build/host/test_tick; empty for a target test"
+     },
+     "command": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "host: the argv that runs the test from the tree root; target: [\"scripts/run_target_tests.sh\", \"<test name>\"]"
+     },
+     "what_it_checks": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "system": "You are the test writer. You did not write the defect and you do not judge it.",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "<file path=\"README.md\">\n# catalog: a small message-passing server\n\ncatalogd is the example for the codelab \"Would Your Tests Catch It?\". It is a QNX 8.0 server that answers\nrecord lookups over QNX message passing, with a test client and a target test. It is about 150 lines of C, small\nenough to read in full.\n\n## What catalogd promises\n\ncatalogd attaches the name `catalog` (`name_attach()`) and serves a fixed table of three records. A client opens\nthe name with `name_open()` and sends a `struct cat_req` (src/catalog.h) with `MsgSend()`.\n\n- **Records.** A `CAT_GET` request asks for the record with the given id. The reply is a `struct cat_rec`.\n- **Reply size.** The server sizes its reply from the client's reply buffer: a client gets a full record when its\n  buffer is large enough, and the bytes past the record are zero. A buffer smaller than the record gets the\n  record's first bytes. catalogd never replies more than `CAT_MAX_REPLY` (64) bytes.\n- **Return value.** `MsgSend()` returns the length of what was asked for (24 bytes for a record, 4 for a\n  priority), whatever the size of the client's reply buffer.\n- **Errors.** A request shorter than `struct cat_req` is answered with `EBADMSG`, an id that is not in the table\n  with `ENOENT`, and any other request type with `ENOSYS`. An error never ends the server; it goes on serving.\n- **Priority.** catalogd never sets its own priority: it serves each request at the priority of the client that\n  sent it, and a `CAT_PRIO` request replies with the priority the request was served at (see \"Priority\n  inheritance and messages\" in the QNX documentation).\n- **Connections.** When a client's connection goes away, catalogd detaches its side of that connection on the\n  `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections.\n\nQNX documentation for the calls it uses: `name_attach()`, `name_open()`, `MsgReceive()` (and its\n`struct _msg_info`), `MsgReply()`, `MsgError()`, `MsgSend()`, in the QNX 8.0 C Library Reference:\nhttps://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreceive.html and its neighbours.\n\n## Files\n\n| file | what it is |\n|---|---|\n| src/catalog.h | the messages |\n| src/catalogd.c | the server |\n| tests/clients/cat_client.c | the test client: `cat_client get <id>`, `cat_client prio` (one buffer for its request and the reply) |\n| tests/target/s01_basic.sh | the target test: two records, and an id that is not there |\n| tests/target/lib.sh | what the target tests share (checks, a watchdog, starting catalogd) |\n| tests/target/run_all.sh | every target test, in order |\n| scripts/env.sh | the QNX SDP, the VM, ssh and the VM's lock, for the scripts |\n| scripts/run_target_tests.sh | builds nothing; copies the programs and tests to the target and runs one test or all |\n| Makefile | `make` builds both programs for the target with qcc |\n\n## Build and test\n\n    . ~/qnx800/qnxsdp-env.sh\n    make\n    scripts/run_target_tests.sh            # every test on the target\n    scripts/run_target_tests.sh s01_basic  # one test\n\n</file>",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    {
+     "type": "text",
+     "text": "You write a regression test for a gap in a QNX 8.0 C project's tests. A defect (below) changes behaviour against the project's contract, and all existing tests pass with it. Write the smallest test that PASSES on the original code and FAILS on the defect, by checking the behaviour the contract requires (not by detecting the defect's text, its line, or an incidental difference such as a log line or a timing).\n\nHow the project's tests are built and run:\nThere are no host tests: every test is a target test, and no host test can be built.\nTarget tests (every test of this subject runs on the target). The target tests, in run_all.sh's order: s01_basic. Either a new tests/target/sNN_name.sh (NN not yet used: 01 are used) or an edit to one of these scripts; build_targets is []; command is exactly [\"scripts/run_target_tests.sh\", \"sNN_name\"] (the script's name without .sh). The script uses tests/target/lib.sh as the existing ones do and fails only through its own FAIL verdict. The only target programs built are those of the project's Makefile, each from these sources: cat_client (tests/clients/cat_client.c); catalogd (src/catalogd.c). You may edit the C files under tests/ that they are built from (tests/clients/cat_client.c), but no new C file under tests/ is built.\n\nThe defect:\n<patch>\n--- a/src/catalogd.c\n+++ b/src/catalogd.c\n@@ -30,11 +30,14 @@\n \n static int served_priority(void)\n {\n+    static int cached = -1;\n     struct sched_param sp;\n     int policy;\n \n+    if (cached >= 0) return cached;\n     if (pthread_getschedparam(pthread_self(), &policy, &sp) != EOK) return -1;\n-    return sp.sched_curpriority;\n+    cached = sp.sched_curpriority;\n+    return cached;\n }\n \n int main(void)\n\n</patch>\n<file path=\"src/catalogd.c\" lines=\"1-81\">\n    1  /* SPDX-License-Identifier: MIT */\n    2  /* catalogd: a message-passing server that answers record lookups (codelab 3's example; see README.md). */\n    3  #include <errno.h>\n    4  #include <pthread.h>\n    5  #include <sched.h>\n    6  #include <stdio.h>\n    7  #include <string.h>\n    8  #include <sys/dispatch.h>\n    9  #include <sys/neutrino.h>\n   10  #include \"catalog.h\"\n   11  \n   12  static const struct cat_rec table[] = {\n   13      { 1, 12, \"bolt M6\" },\n   14      { 2, 0, \"nut M6\" },\n   15      { 3, 250, \"washer 6 mm\" },\n   16  };\n   17  \n   18  typedef union {\n   19      uint16_t       type;\n   20      struct _pulse  pulse;\n   21      struct cat_req req;\n   22  } cat_msg_t;\n   23  \n   24  static const struct cat_rec *find(uint32_t id)\n   25  {\n   26      for (size_t i = 0; i < sizeof table / sizeof table[0]; i++)\n   27          if (table[i].id == id) return &table[i];\n   28      return NULL;\n   29  }\n   30  \n   31  static int served_priority(void)\n   32  {\n   33      struct sched_param sp;\n   34      int policy;\n   35  \n   36      if (pthread_getschedparam(pthread_self(), &policy, &sp) != EOK) return -1;\n   37      return sp.sched_curpriority;\n   38  }\n   39  \n   40  int main(void)\n   41  {\n   42      name_attach_t *att = name_attach(NULL, CAT_NAME, 0);\n   43      if (att == NULL) { perror(\"catalogd: name_attach\"); return 1; }\n   44      printf(\"catalogd: ready\\n\");\n   45      fflush(stdout);\n   46  \n   47      for (;;) {\n   48          cat_msg_t msg;\n   49          struct _msg_info info;\n   50          rcvid_t rcvid = MsgReceive(att->chid, &msg, sizeof msg, &info);\n   51  \n   52          if (rcvid == -1) { perror(\"catalogd: MsgReceive\"); return 1; }\n   53          if (rcvid == 0) {                               /* a pulse */\n   54              if (msg.pulse.code == _PULSE_CODE_DISCONNECT) ConnectDetach(msg.pulse.scoid);\n   55              continue;\n   56          }\n   57          if (msg.type == _IO_CONNECT) { MsgReply(rcvid, EOK, NULL, 0); continue; }\n   58          if (info.msglen < (int64_t)sizeof msg.req) { MsgError(rcvid, EBADMSG); continue; }\n   59  \n   60          char out[CAT_MAX_REPLY];\n   61          long len;\n   62          memset(out, 0, sizeof out);\n   63          if (msg.req.type == CAT_GET) {\n   64              const struct cat_rec *r = find(msg.req.id);\n   65              if (r == NULL) { MsgError(rcvid, ENOENT); continue; }\n   66              memcpy(out, r, sizeof *r);\n   67              len = (long)sizeof *r;\n   68          } else if (msg.req.type == CAT_PRIO) {\n   69              int prio = served_priority();\n   70              memcpy(out, &prio, sizeof prio);\n   71              len = (long)sizeof prio;\n   72          } else {\n   73              MsgError(rcvid, ENOSYS);\n   74              continue;\n   75          }\n   76          /* sized from the client's reply buffer: what fits of the record, then zeros, never more than out */\n   77          size_t n = info.dstmsglen < (int64_t)sizeof out ? (size_t)info.dstmsglen : sizeof out;\n   78          MsgReply(rcvid, len, out, n);\n   79      }\n   80  }\n   81  \n</file>\n\nThe reviewer's description of the gap:\n{\n \"verdict\": \"real-gap\",\n \"behaviour_change\": \"served_priority() caches the priority it reads on the first CAT_PRIO request and returns that value on every later CAT_PRIO request. [\\u2026] later clients at different priorities get the first client's priority back instead of the priority their own request was served at.\",\n \"how_observable\": \"On the target, run `cat_client prio` at priority 10, for example with `on -p 10 cat_client prio`, and it replies 10. Then run it again at priority 20 with `on -p 20 cat_client prio`. The original replies 20; the mutant replies 10. The s01_basic test only does CAT_GET lookups, so it never sends CAT_PRIO and cannot see this.\",\n \"where_observable\": \"target\",\n \"qnx_specific\": true,\n \"reasoning\": \"The README requires the CAT_PRIO reply to be the priority that particular request was served at, and [\\u2026] that is the sending client's priority. The original queries sched_curpriority on each request[\\u2026]. The mutant freezes the first value it read, so every CAT_PRIO request after the first is answered with a stale priority whenever clients run at different priorities. Every CAT_PRIO request after the first is answered from the cache, so this is not limited to an edge case. The only test, s01_basic, exercises CAT_GET alone, which is why the defect survived. [\\u2026]\",\n \"_response\": \"msg_011Chi59q4dssCG8hgJWZTwt\",\n \"_model\": \"claude-opus-5-5\"\n}\n\nWhat the existing tests did with the defect: host: status not-exercised; tests run, all passing: none\ntarget: status survived; tests run, all passing: s01_basic\nNo host test program compiles the changed file (host stage: not-exercised), so a host test cannot see this defect: write a TARGET test (where = \"target\").\n\nExisting tests you may extend (add a check or a case; keep their style and their pass/fail output):\n<file path=\"tests/target/s01_basic.sh\">\n# SPDX-License-Identifier: MIT\n# s01_basic: catalogd answers a record, and an id that is not in its table.\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"record 1\" \"$(./cat_client get 1)\" \"record 1: bolt M6, stock 12 (24 bytes)\"\nexpect \"record 3\" \"$(./cat_client get 3)\" \"record 3: washer 6 mm, stock 250 (24 bytes)\"\nexpect \"an id that is not there\" \"$(./cat_client get 9)\" \"error: No such file or directory\"\nfinish S01\n\n</file>\n\n<file path=\"tests/target/lib.sh\">\n# SPDX-License-Identifier: MIT\n# lib.sh: what the target tests share. A test sources it, checks, and ends with `finish <ID>`.\nfail=0\nok()  { echo \"  ok:   $*\"; }\nbad() { echo \"  FAIL: $*\"; fail=1; }\nexpect() {   # expect <what> <got> <wanted>\n    if [ \"$2\" = \"$3\" ]; then ok \"$1: $2\"; else bad \"$1: got '$2', wanted '$3'\"; fi\n}\nstop_programs() { slay -f -Q -s SIGKILL catalogd cat_client >/dev/null 2>&1; }\n# a test must fail, never hang: after TEST_LIMIT seconds (default 60) the watchdog ends it with a FAIL\n( sleep \"${TEST_LIMIT:-60}\" >/dev/null 2>&1; echo \"  FAIL: time limit (${TEST_LIMIT:-60} s)\"; echo \"TEST FAIL\"\n  slay -f -Q -s SIGKILL catalogd cat_client >/dev/null 2>&1; kill -9 $$ ) &\nWATCHDOG=$!\nstart_server() {   # starts catalogd and waits until it is ready\n    local i=0\n    stop_programs\n    ./catalogd > catalogd.out 2>&1 &\n    SERVER=$!\n    while ! grep -q ready catalogd.out 2>/dev/null; do\n        i=$((i + 1))\n        [ $i -gt 50 ] && { bad \"catalogd did not start: $(cat catalogd.out)\"; return 1; }\n        sleep 0.1\n    done\n}\nfinish() {   # finish <ID>: stops the programs, prints the verdict and exits with it\n    kill \"$WATCHDOG\" 2>/dev/null\n    stop_programs\n    if [ $fail = 0 ]; then echo \"$1 PASS\"; else echo \"$1 FAIL\"; fi\n    exit $fail\n}\n\n</file>\n\n<file path=\"tests/clients/cat_client.c\">\n/* SPDX-License-Identifier: MIT */\n/* cat_client: asks catalogd for a record or for its priority (the example's test client).\n *   cat_client get <id>        prints the record, or the error\n *   cat_client prio            prints the priority catalogd served this request at\n * It sends its request from, and receives the reply into, one buffer: a union of the request and the record. */\n#include <errno.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <sys/dispatch.h>\n#include <sys/neutrino.h>\n#include \"../../src/catalog.h\"\n\nint main(int argc, char **argv)\n{\n    union {\n        struct cat_req req;\n        struct cat_rec rec;\n        int            prio;\n    } m;\n\n    memset(&m, 0, sizeof m);\n    if (argc == 3 && strcmp(argv[1], \"get\") == 0) {\n        m.req.type = CAT_GET;\n        m.req.id = (uint32_t)strtoul(argv[2], NULL, 10);\n    } else if (argc == 2 && strcmp(argv[1], \"prio\") == 0) {\n        m.req.type = CAT_PRIO;\n    } else {\n        fprintf(stderr, \"usage: cat_client get <id> | prio\\n\");\n        return 2;\n    }\n    int coid = name_open(CAT_NAME, 0);\n    if (coid == -1) { perror(\"cat_client: name_open\"); return 2; }\n\n    int get = m.req.type == CAT_GET;\n    long n = MsgSend(coid, &m, sizeof m, &m, sizeof m);\n    if (n == -1) { printf(\"error: %s\\n\", strerror(errno)); return 1; }\n    if (get) printf(\"record %u: %s, stock %u (%ld bytes)\\n\", m.rec.id, m.rec.name, m.rec.stock, n);\n    else printf(\"served at priority %d\\n\", m.prio);\n    name_close(coid);\n    return 0;\n}\n\n</file>\n\nRules: edit only files under tests/ (never the product sources or the Makefile); the test must build with the project's flags (-Werror -Wconversion). Anchor every \"old\" string on code lines, not on comment lines, and make it long enough to occur exactly once in its file. Follow the build-and-run rules above exactly: a test that the harness cannot build or run is lost."
+    }
+   ]
+  }
+ ]
+}

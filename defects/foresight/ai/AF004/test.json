@@ -1,0 +1,24 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_handover.c",
+   "old": "    CASE(\"epsi_plan[25] NaN\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->epsi_plan[25] = NAN);\n",
+   "new": "    CASE(\"epsi_plan[25] NaN\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->epsi_plan[25] = NAN);\n    CASE(\"epsi_plan[n - 1] NaN\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->epsi_plan[49] = NAN);\n    CASE(\"epsi_plan[0] +inf with n = 1\", FS_HO_R_NONFINITE, FIX, R->n = 1; R->epsi_plan[0] = INFINITY);\n    CASE(\"epsi_plan[119] -inf with n = FS_RX_MAXN\", FS_HO_R_NONFINITE, FIX, R->n = FS_RX_MAXN;\n         R->epsi_plan[FS_RX_MAXN - 1] = -INFINITY);\n"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_handover"
+ ],
+ "command": [
+  "build/host/test_handover",
+  "-n",
+  "1000"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "8126dbb665d9b5f0ca65fea57741abea345e55ff0139a64e59c09c8450109c7a"
+ },
+ "_response": "msg_011Chg9SxP7Spo248KfJafid",
+ "_model": "claude-sonnet-5-5"
+}

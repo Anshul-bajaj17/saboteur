@@ -1,0 +1,10 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -163,7 +163,6 @@
+         if (below) dc = dc + 1 < FS_DEV_N ? dc + 1 : FS_DEV_N;
+         F->abovecnt[z] = below ? 0 : F->abovecnt[z] + 1;
+         if (F->abovecnt[z] >= FS_DEV_OFF) dc = 0;
+-        if (!below && dc < FS_DEV_N) dc = 0;
+         F->devcnt[z] = dc;
+         int d = dc >= FS_DEV_N;
+         /* ... or a return that moves on its own, not where the oncoming car is expected */

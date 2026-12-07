@@ -1,0 +1,28 @@
+{
+ "title": "Reply length taken from info.srcmsglen [reworded] instead of info.dstmsglen [reworded]",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/catalogd.c",
+   "old": "size_t n = info.dstmsglen < (int64_t)sizeof out ? (size_t)info.dstmsglen : sizeof out;",
+   "new": "size_t n = info.srcmsglen < (int64_t)sizeof out ? (size_t)info.srcmsglen : sizeof out;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "The server sizes its reply from the client's reply buffer: a client gets a full record when its buffer is large enough, and the bytes past the record are zero."
+ },
+ "plausible_mistake": "srcmsglen and dstmsglen […] are easy to confuse. The bundled client uses one buffer for send and reply […].",
+ "expected_effect": "[…] The bundled client sends and receives 24 bytes each way, so the existing tests still pass.",
+ "id": "AC002",
+ "kind": "ai",
+ "subject": "catalog",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chi3UeWBjor6RSzH26VoT",
+  "index_in_response": 1
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "id": "BT063",
+ "kind": "baseline",
+ "matched_to": "AT063",
+ "scope": "function keep_gate",
+ "file": "src/proxy/keep.c",
+ "line": 997,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

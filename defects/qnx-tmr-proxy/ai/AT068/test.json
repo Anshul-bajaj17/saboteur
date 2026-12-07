@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_takeover_stops_old.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: a take-over under -k stops the old replicas with a signal that cannot be caught, ignored or blocked.\n# The service here ignores SIGTERM: a wrapper sets the ignore and then execs counter_svc (an ignored signal\n# stays ignored across exec). After the proxy is killed and started again, the old replicas must be gone.\n# A proxy that only asks them to end with SIGTERM leaves them running.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nif ! policy_in_force; then\n    echo \"== S36: no security policy is in force on this target: tmr_proxy -k does not start here, nothing to check ==\"\n    [ -n \"${S36_NEED_POLICY:-}\" ] && bad \"this run needs the security policy; build the image with scripts/image.sh\"\n    finish S36\nfi\n\ntotal_now() {\n    ./counter_client -g $SERVICE 2>/dev/null | sed -n 's/^total=//p'\n}\n\nalive() {\n    al_n=0\n    for al_p in \"$@\"; do\n        [ \"${al_p:-0}\" -gt 0 ] && [ -e \"/proc/$al_p\" ] && al_n=$((al_n + 1))\n    done\n    echo $al_n\n}\n\nWRAP=./s36_svc.sh\ncat >\"$WRAP\" <<'EOF'\n#!/bin/sh\ntrap '' TERM\nexec ./counter_svc \"$@\"\nEOF\nchmod 755 \"$WRAP\"\n\necho \"== S36 setup: a normal group is formed and stopped in order, so that the record exists and is ENDED ==\"\nforget_group\nif start_keep s36.proxy.0.log; then\n    stop_proxy\nfi\nkill_leftovers\n\necho \"== S36: three replicas that ignore SIGTERM; the proxy is killed and started again ==\"\nforget_group\nPLOG=s36.proxy.1.log\n./tmr_proxy -k \"$KEEP\" $SERVICE \"$WRAP\" >\"$PLOG\" 2>&1 &\nPROXY=$!\nif wait_until 200 dstat_is mode TRIPLEX; then\n    ./counter_client $SERVICE 50 >s36.client.tmp 2>&1 || bad \"the first client failed: $(tail -2 s36.client.tmp | tr '\\n' ' ')\"\n    T=$(total_now)\n    note_replicas\n    echo \"-- total=$T; replicas $OLD0 $OLD1 $OLD2 --\"\n    kill -TERM $OLD0 $OLD1 $OLD2 2>/dev/null\n    sleep 0.5\n    check \"the test's own premise: the replicas ignore SIGTERM ($(alive $OLD0 $OLD1 $OLD2) of 3 still running)\" [ \"$(alive $OLD0 $OLD1 $OLD2)\" -eq 3 ]\n    kill_proxy\n    check \"after the kill of the proxy the three old replicas are running ($(alive $OLD0 $OLD1 $OLD2))\" [ \"$(alive $OLD0 $OLD1 $OLD2)\" -eq 3 ]\n    PLOG=s36.proxy.2.log\n    ./tmr_proxy -k \"$KEEP\" $SERVICE \"$WRAP\" >\"$PLOG\" 2>&1 &\n    PROXY=$!\n    if wait_until 200 test -e /dev/name/local/$SERVICE; then\n        grep -E '^tmr_proxy: (keep|takeover)' \"$PLOG\" | sed 's/^/  | /'\n        wait_until 50 test ! -e \"/proc/$OLD0\" -a ! -e \"/proc/$OLD1\" -a ! -e \"/proc/$OLD2\"\n        check \"the take-over stopped the old replicas, which ignore SIGTERM ($(alive $OLD0 $OLD1 $OLD2) of 3 still running)\" [ \"$(alive $OLD0 $OLD1 $OLD2)\" -eq 0 ]\n        check \"the state was taken over: the total is still $T ($(total_now))\" [ \"$(total_now)\" = \"$T\" ]\n    else\n        bad \"the second proxy did not take the group over: $(tail -2 \"$PLOG\" | tr '\\n' ' ')\"\n    fi\nelse\n    bad \"the group did not become TRIPLEX: $(tail -2 \"$PLOG\" | tr '\\n' ' ')\"\nfi\n\nkill -KILL $(dstat replica.0.pid) $(dstat replica.1.pid) $(dstat replica.2.pid) 2>/dev/null\nkill -KILL $OLD0 $OLD1 $OLD2 2>/dev/null\nkill_proxy\nkill_leftovers\nrm -f \"$WRAP\"\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_takeover_stops_old"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "1e043d3dc2c679661f80a93c431e4f050bde0ca69318d3ac253bd3e57bf1a898"
+ },
+ "_response": "msg_011ChgSMrLp2Hp8CgMVRUVCr",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

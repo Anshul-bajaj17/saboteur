@@ -1,0 +1,11 @@
+--- a/src/proxy/proxy.h
++++ b/src/proxy/proxy.h
+@@ -138,7 +138,7 @@
+ }
+ static inline uint64_t tmr_pack_seq(long v)
+ {
+-    return (uint64_t)v & 0xFFFFFFFFFFull;
++    return (uint64_t)v & 0xFFFFFFFFull;
+ }
+ 
+ typedef enum { MODE_STARTING, MODE_TRIPLEX, MODE_DUPLEX, MODE_SAFE_STOP } group_mode_t;

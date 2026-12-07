@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s24_operator_ctl.sh",
+   "old": "expect_dstat reset_in_progress 0\nstop_proxy\nproxy_events\nexpect_end\n}\n\nfor SLOT in 0 1 2; do",
+   "new": "expect_dstat reset_in_progress 0\n# The size limit of one write: a valid command padded with blanks and a newline is accepted up to the\n# size of the handler's buffer (CTL_TEXT_MAX) itself. Find the largest accepted write by bisection;\n# the buffer size is even, so the largest accepted write is even (one byte less, odd, would be refused).\ndd if=/dev/zero bs=1 count=4096 2>/dev/null | tr '\\000' ' ' >s24.ctl.spaces\npad_write() {\n    pw_n=$1\n    { printf 'reset'; dd if=s24.ctl.spaces bs=1 count=$((pw_n - 6)) 2>/dev/null; printf '\\n'; } >s24.ctl.pad\n    dd if=s24.ctl.pad bs=\"$pw_n\" count=1 2>/dev/null >\"$CTL\"\n}\nLO=6\nHI=3000\ncheck \"ctl: a padded 'reset' of $LO bytes is accepted\" pad_write $LO\ncheck \"ctl: a padded 'reset' of $HI bytes is refused\" sh -c \"! dd if=s24.ctl.pad bs=1 count=0 2>/dev/null\" || true\nif pad_write $HI; then\n    bad \"ctl: a write of $HI bytes was accepted\"\nelse\n    ok \"ctl: a write of $HI bytes is refused\"\nfi\nwhile [ $((HI - LO)) -gt 1 ]; do\n    MID=$(((LO + HI) / 2))\n    if pad_write $MID; then\n        LO=$MID\n    else\n        HI=$MID\n    fi\ndone\necho \"-- the largest accepted write to the ctl file is $LO bytes\"\ncheck \"ctl: the largest accepted write ($LO bytes) is the full size of the command buffer, not one byte less\" \\\n    [ $((LO % 2)) -eq 0 ]\ncheck \"ctl: a write one byte over it ($HI bytes) is refused\" sh -c \"! pad_write $HI\" || true\nexpect_dstat mode TRIPLEX\nexpect_dstat group_resets 0\nstop_proxy\nproxy_events\nexpect_end\n}\n\nfor SLOT in 0 1 2; do"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s24_operator_ctl"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "b70ed655decbcb2d7b1fcda7dd7bff685d2ffd85120fd44d4c663e8109a7f28c"
+ },
+ "_response": "msg_011Chg9GRbf4xfGt5rHjcLzT",
+ "_model": "claude-sonnet-5-5"
+}

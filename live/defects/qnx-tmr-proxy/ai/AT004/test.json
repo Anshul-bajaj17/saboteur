@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s42_replica_base_prio.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S42: tmr_proxy -b <prio> is the replicas' base priority. A replica must be started at\n# that priority, not at the priority of the worker thread that spawned it. A replica that\n# has already received a message keeps its sender's priority, so the priority is read\n# before any message: the replica is a script that waits (sleep) before it execs the\n# service, and the priority of its waiting child is read with pidin. A child inherits the\n# priority its parent was started at.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nBASE=3\necho \"== S42: a replica is started at the base priority given with -b ($BASE) ==\"\nkill_leftovers\n\ncat >s42_wrap.sh <<'EOF'\n#!/bin/sh\nsleep 12\nexec ./counter_svc \"$1\"\nEOF\nchmod 755 s42_wrap.sh\n\n./tmr_proxy -b $BASE -t 60000 $SERVICE ./s42_wrap.sh >s42.proxy.log 2>&1 &\nPROXY=$!\n\n# poll, without a sleep of our own, until the three waiting children exist\ni=0\nFOUND=0\nwhile [ $i -lt 100 ]; do\n    pidin -F \"%a %N %p %J\" 2>/dev/null | sed 1d >s42.pidin.log\n    FOUND=$(awk '$2 ~ /(^|\\/)sleep$/ { n++ } END { print n + 0 }' s42.pidin.log)\n    [ \"$FOUND\" -ge 3 ] && break\n    i=$((i + 1))\ndone\n\necho \"-- waiting replica children (pid name prio state) --\"\nawk '$2 ~ /(^|\\/)sleep$/' s42.pidin.log\nWRONG=$(awk -v b=$BASE '$2 ~ /(^|\\/)sleep$/ { p = $3; gsub(/[^0-9]/, \"\", p); if (p + 0 != b) n++ } END { print n + 0 }' s42.pidin.log)\nSLEEPERS=$(awk '$2 ~ /(^|\\/)sleep$/ { print $1 }' s42.pidin.log)\n\nkill -TERM $PROXY 2>/dev/null\nwait $PROXY 2>/dev/null\n[ -n \"$SLEEPERS\" ] && kill $SLEEPERS 2>/dev/null\nkill_leftovers\nrm -f s42_wrap.sh\n\ncheck \"three replicas were found waiting before any message ($FOUND)\" [ \"$FOUND\" -ge 3 ]\ncheck \"every one of them runs at priority $BASE ($WRONG do not)\" [ \"$WRONG\" -eq 0 ]\nfinish S42\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s42_replica_base_prio"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "10f0b4a5c00848e317590e25632acc7daff5e6a1b443d9f65be79dadfa0f4c92"
+ },
+ "_response": "msg_011ChhL7sySsyckYbRiKNXZn",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

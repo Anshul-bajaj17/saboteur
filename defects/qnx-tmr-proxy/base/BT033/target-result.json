@@ -1,0 +1,14 @@
+{
+ "stage": "target",
+ "defect": "BT033",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "c82f347ec1aacdea12b9e90af9eece2159bd46c1a13a1f3658894f4a4cf36655"
+ },
+ "tests": [],
+ "status": "build-failure",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "c82f347ec1aacdea12b9e90af9eece2159bd46c1a13a1f3658894f4a4cf36655"
+ }
+}

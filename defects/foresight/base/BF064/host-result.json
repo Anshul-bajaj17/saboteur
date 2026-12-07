@@ -1,0 +1,68 @@
+{
+ "stage": "host",
+ "defect": "BF064",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "65990ce343a6bbf197daea65f3d204727f3cea0d701c153c2c5a0843b99e505d"
+ },
+ "tests": [
+  {
+   "name": "H1",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "01a6025a620037fbbf1db59ef84258dc8028e5d50a40444a1801a53bbd6b33bc"
+   }
+  },
+  {
+   "name": "H2",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "914204c25f3f144ddec3469c61a6faea695c87590ab78a5eb25b0f3904cf84e0"
+   }
+  },
+  {
+   "name": "H3",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+   }
+  },
+  {
+   "name": "H5",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79"
+   }
+  },
+  {
+   "name": "H4",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "1e9d7c27c8bbc8ddf0055c93e064a62fa995d177fee28cc8fa949bc8a4db06f4"
+   }
+  },
+  {
+   "name": "H9",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "c020bad937ece011339d7447ee0ac9fa11686eea100845466c64863f161899f1"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "build_seconds": 33.4,
+ "status": "killed",
+ "killed_by": "H9",
+ "kind": "failed",
+ "lists": "fast+full",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "0fea7502f268b7513aeee17dcedc8ad7a0f264f279ed0a4ec68e12b950ee1908"
+ }
+}

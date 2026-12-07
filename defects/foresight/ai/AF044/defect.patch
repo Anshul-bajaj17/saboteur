@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -119,8 +119,6 @@
+         unsigned id = names[i].id;
+         if (without != NULL && strcmp(without, entry) == 0) continue;
+         if (range == NULL) {
+-            if (keep[id] == 2)
+-                return fail(why, why_size, EINVAL, "%s is listed both whole and with a subrange", entry);
+             keep[id] = 1;
+             continue;
+         }

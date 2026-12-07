@@ -1,0 +1,34 @@
+{
+ "title": "security-type readers may also PING a replica",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "(hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST))) {",
+   "new": "(hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST || hdr.op == TMR_CTL_PING))) {"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "a digest and the state itself, never a new state"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "744f4bbb9a1d62e6b12836ca0183ff7090675ab28620d7cd2ac73210411fe2ef"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "9c7f036050074be460d1640f75da5be8d7845b9c555590bfd0cb43daaa256f88"
+ },
+ "id": "AT058",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 7
+ }
+}

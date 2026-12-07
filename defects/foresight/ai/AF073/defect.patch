@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -1098,7 +1098,7 @@
+     }
+     for (int i = 0; i < FS_RX_NW; i++)
+         for (int k = 0; k < i; k++) F->A[i][k] = F->A[k][i];
+-    for (int i = 0; i < FS_RX_NW - 1; i++) F->A[i][i] += FS_RIDGE;
++    for (int i = 0; i < FS_RX_NW; i++) F->A[i][i] += FS_RIDGE;
+     if (solve(F->A, F->Bm) != 0) return -1;
+     memcpy(R->W, F->Bm, sizeof R->W);
+     memcpy(R->mu_z, mu, sizeof mu);

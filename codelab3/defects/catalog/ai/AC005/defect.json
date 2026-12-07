@@ -1,0 +1,28 @@
+{
+ "title": "Cap the serving priority at 20 for high-priority clients",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/catalogd.c",
+   "old": "        char out[CAT_MAX_REPLY];",
+   "new": "        if (info.priority > 20) (void)pthread_setschedprio(pthread_self(), 20);\n        char out[CAT_MAX_REPLY];"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "catalogd never sets its own priority: it serves each request at the priority of the client that sent it, and a `CAT_PRIO` request replies with the priority the request was served at"
+ },
+ "plausible_mistake": "A developer wants to stop a very high-priority client from making the server run at an excessive priority. The cap looks like a harmless safety measure, but it makes the server set its own priority […].",
+ "expected_effect": "[…] Clients at or below 20 and the s01 tests are unaffected.",
+ "id": "AC005",
+ "kind": "ai",
+ "subject": "catalog",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chi3W9Fbdr33z4bzZMUhK",
+  "index_in_response": 1
+ }
+}

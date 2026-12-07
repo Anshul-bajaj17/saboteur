@@ -1,0 +1,34 @@
+{
+ "title": "brake-ttc-hand's lateral prediction window starts in the past",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/rules.c",
+   "old": "double y1 = y + vl * py_max(ttc - FS_WIN, 0.0), y2 = y + vl * (ttc + FS_WIN);",
+   "new": "double y1 = y + vl * (ttc - FS_WIN), y2 = y + vl * (ttc + FS_WIN);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Every run of the vehicles on QNX here is in step mode. Step mode makes every run reproducible: on all 1,204"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "468cf9b1c9722dd31b0224af89a71a6ccadfcd001fefdf4a0ca153418a9595f6"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "1fc46d9bfdde4a85606d743fd78e414dc8d0b58531a59d8212be1f3383b40f14"
+ },
+ "id": "AF067",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 6
+ }
+}

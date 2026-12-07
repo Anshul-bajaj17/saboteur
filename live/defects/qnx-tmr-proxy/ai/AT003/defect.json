@@ -1,0 +1,34 @@
+{
+ "title": "Intake guard limit loses its factor of two",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "uint64_t limit = 2u * ((uint64_t)g.deadline_ms + g.resync_ms) * 1000000u;",
+   "new": "uint64_t limit = ((uint64_t)g.deadline_ms + g.resync_ms) * 1000000u;"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "If\n`2(d + R)` and one second more pass, something is waited for that no\ndeadline ends"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f57c93b86b22e5dc40e584c315dd6a8fdb7a5cf766fce787fea9a26de8effd07"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "93c4a97522a81632689e3e720907f0ba7c23017119ce08c592dc7643ec51e13b"
+ },
+ "id": "AT003",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chh9kuEcSBapUVnFcGrdP",
+  "index_in_response": 0
+ }
+}

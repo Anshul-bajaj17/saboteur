@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_takeover_readback.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the read-back of a take-over (tmr_proxy -k) is byte for byte, length included. A new replica that\n# gives back more bytes than were installed must not be promoted: the take-over must not commit, and the\n# old replicas, which hold the only checked state, must stay.\n# Uses the counter build with the longer state that S24 part 7 uses. If none is found, nothing is checked.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nif ! policy_in_force; then\n    echo \"== S36: no security policy is in force: tmr_proxy -k does not start here; nothing to check ==\"\n    finish S36\nfi\n\nLONGBIN=$(grep -ho 'counter_svc[A-Za-z0-9_.-]*' s24*.sh 2>/dev/null | sort -u | grep -i long | head -1)\n\nalive_count() {\n    ac_n=0\n    for ac_p in \"$@\"; do\n        [ \"${ac_p:-0}\" -gt 0 ] && [ -e \"/proc/$ac_p\" ] && ac_n=$((ac_n + 1))\n    done\n    echo $ac_n\n}\n\nif [ -z \"$LONGBIN\" ] || [ ! -x \"./$LONGBIN\" ]; then\n    echo \"== S36: no longer-state counter build found ('$LONGBIN'); nothing to check ==\"\n    finish S36\nfi\n\necho \"== S36: take-over with a program whose read-back is longer than the installed state ($LONGBIN) ==\"\nforget_group\nif start_keep s36.proxy.a.log; then\n    ./counter_client $SERVICE 50 >s36.client.tmp 2>&1 || bad \"the first client failed\"\n    note_replicas\n    kill_proxy\n    PLOG=s36.proxy.b.log\n    ./tmr_proxy -k \"$KEEP\" $SERVICE \"./$LONGBIN\" >\"$PLOG\" 2>&1 &\n    PROXY=$!\n    sleep 6\n    grep -E '^tmr_proxy: (keep|takeover)' \"$PLOG\" | sed 's/^/  | /'\n    expect_log_count \"no new replica was taken for installed\" '^tmr_proxy: takeover: installed ' 0\n    expect_log_count \"the take-over was not completed\" '^tmr_proxy: takeover completed' 0\n    check \"the service name is not attached\" [ ! -e /dev/name/local/$SERVICE ]\n    check \"the old replicas still hold the state ($(alive_count $OLD0 $OLD1 $OLD2) running)\" [ \"$(alive_count $OLD0 $OLD1 $OLD2)\" -eq 3 ]\n    kill -KILL \"$PROXY\" 2>/dev/null\n    wait \"$PROXY\" 2>/dev/null\nfi\nkill_leftovers\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_takeover_readback"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "71c001e09e91d6cbfb3586abe291318bc4a8166d7c8650510bdd29323ba12266"
+ },
+ "_response": "msg_011Chg9CihTHrznwP2TJym8u",
+ "_model": "claude-sonnet-5-5"
+}

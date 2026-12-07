@@ -1,0 +1,34 @@
+{
+ "title": "Intake guard grace shortened to 100 ms",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "#define INTAKE_GRACE_NS 1000000000u",
+   "new": "#define INTAKE_GRACE_NS 100000000u"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "a machine that stood still for longer than the second of grace,"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "dcfe8f6d5dc7f449fb14be7168ad88e01b803d5e00746e8be317a5aea5c13dba"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "b4f557dbeb2b402ac3cbd8029162c1df11b61732487da7ce5ec3971d532af9b6"
+ },
+ "id": "AT028",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 7
+ }
+}

@@ -1,0 +1,58 @@
+--- a/tests/target/s10_reconnect.sh
++++ b/tests/target/s10_reconnect.sh
+@@ -0,0 +1,55 @@
++#!/bin/sh
++# S10: fs_sim's connection to a restarted AI. After each kill fs_sim connects to the restarted AI's channel
++# again and must close the old connection to the dead one (revive_ai): over a batch with many kill
++# scenarios the number of fs_sim's open descriptors and connections (pidin fds) stays flat, and does not grow
++# by four (one per vehicle) with every kill scenario.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-3600}
++. ./lib.sh
++echo "== S10: fs_sim closes the connection to a dead AI =="
++ONE="kill:3050000 kill:3050001 kill:3050002 kill:3050003 kill:3050010 kill:3050013 kill:3050020 kill:3050031"
++SEEDS="$ONE $ONE $ONE $ONE $ONE"
++MAXGROW=40
++
++if ! batch_start s10-out.txt 0123 $SEEDS; then
++    bad "the batch did not start"
++    finish
++fi
++
++base=
++max=0
++last=0
++ns=0
++i=0
++sleep 2
++while running "$BATCH_SIM" && [ "$i" -lt 3000 ]; do
++    c=$(pidin -p "$BATCH_SIM" fds 2>/dev/null | wc -l | tr -d ' ')
++    if [ -n "$c" ] && [ "$c" -gt 2 ]; then
++        ns=$((ns + 1))
++        [ -z "$base" ] && base=$c
++        last=$c
++        [ "$c" -gt "$max" ] && max=$c
++    fi
++    sleep 1
++    i=$((i + 1))
++done
++if running "$BATCH_SIM"; then
++    kill -KILL "$BATCH_SIM" 2>/dev/null
++    bad "fs_sim did not end"
++fi
++wait "$BATCH_SIM"
++rc=$?
++batch_stop
++
++[ "$rc" -eq 0 ] && ok "fs_sim ended normally" || bad "fs_sim ended with status $rc"
++if [ -z "$base" ]; then
++    bad "could not read fs_sim's descriptors with pidin"
++else
++    grow=$((max - base))
++    echo "  information: $ns samples; fs_sim's fds lines: first $base, last $last, most $max"
++    if [ "$grow" -le "$MAXGROW" ]; then
++        ok "fs_sim's connections stayed flat over 40 kill scenarios (growth $grow)"
++    else
++        bad "fs_sim's connections grew by $grow over 40 kill scenarios (the old connection to a dead AI is not closed)"
++    fi
++fi
++finish

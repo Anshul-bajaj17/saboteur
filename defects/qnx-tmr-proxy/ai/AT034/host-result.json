@@ -1,0 +1,15 @@
+{
+ "stage": "host",
+ "defect": "AT034",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "8df733ff58a005d11b639c4d366d924d7ca206aaafc8bfc5794ac66738f5c260"
+ },
+ "tests": [],
+ "status": "not-exercised",
+ "detail": "no host target depends on the changed files",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "8df733ff58a005d11b639c4d366d924d7ca206aaafc8bfc5794ac66738f5c260"
+ }
+}

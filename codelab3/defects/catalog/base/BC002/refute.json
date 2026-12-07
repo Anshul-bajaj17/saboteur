@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The verdict holds. The README states it as a contract: on the _PULSE_CODE_DISCONNECT pulse catalogd detaches its side of the connection, so that a long-running server does not collect dead connections.\n\nThe patch inverts that test. Disconnect pulses no longer reach ConnectDetach(scoid), and every other pulse does.\n\n[…]\n\nThe change is therefore not equivalent. The contract explicitly forbids the new behaviour, and the scenario the reviewer describes can happen.\n\ns01_basic sends only three requests and checks only the reply values. Those values are unaffected[…]. Nothing in the test counts connections or cycles clients, so the mutant survives. It is a real gap that can only be seen on the target.",
+ "_response": "msg_011Chi5DCKA1ukxF6fAFEyCh",
+ "_model": "claude-opus-5-5"
+}

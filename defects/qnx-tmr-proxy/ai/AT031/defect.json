@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "f1496f444552630618f5c8d582d9e6629e2d96c433f4e4ae94beebba155e0637"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "(void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSCHEDPARAM);",
+   "new": "(void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Base priority of the replicas; the worker sends a request at its client's priority. Default 5"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "b670856f58e8e94b4b81ea2135e3418f3fc0203472970e0b7ea9c7a1e531fcfb"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "bbc5796749352aea79c67af4183bb46cd3823475d3fed4a19c4ac85aa40d7bc8"
+ },
+ "id": "AT031",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 0
+ }
+}

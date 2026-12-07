@@ -1,0 +1,34 @@
+{
+ "title": "Pulse value sequence field unpacked with 32 bits",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/proxy/proxy.h",
+   "old": "return (uint64_t)v & 0xFFFFFFFFFFull;",
+   "new": "return (uint64_t)v & 0xFFFFFFFFull;"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "sends the voter a pulse that carries the slot, the replica's generation and the sequence number"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "8c9b79856c4ea0bf4230bffc427affc89a57a96dfbc9ab4ab5a051f14e7cc0dc"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "da57c4f208480bc061ed1c57802dc5e403ea24663cdd4552b20415e0da327994"
+ },
+ "id": "AT020",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 9
+ }
+}

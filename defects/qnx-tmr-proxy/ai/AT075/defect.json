@@ -1,0 +1,39 @@
+{
+ "title": "Resync deadline counted from the start of the drain",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "    rs.deadline_ns = 0;\n    rs.len = 0;",
+   "new": "    rs.deadline_ns = deadline_now() + (uint64_t)g.resync_ms * 1000000u;\n    rs.len = 0;"
+  },
+  {
+   "file": "src/proxy/resync.c",
+   "old": "enter(RESYNC_SNAPSHOT);\n    rs.deadline_ns = deadline_now() + (uint64_t)g.resync_ms * 1000000u;\n",
+   "new": "enter(RESYNC_SNAPSHOT);\n"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "The copy begins when the requests that were open have been answered; that wait is bounded by the request deadline and not counted here."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "8e02920fde728f8127d3c318f23c3908088c1070119a74199c48847726002a44"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "4b6677e8f070a651777c7e96fd7537f889ba7408c56fa6a5b2b879f5c261f721"
+ },
+ "id": "AT075",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 4
+ }
+}

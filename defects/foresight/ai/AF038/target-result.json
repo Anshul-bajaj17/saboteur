@@ -1,0 +1,78 @@
+{
+ "stage": "target",
+ "defect": "AF038",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "9bedf5d296747db4585acd6bb37a89e0b5d8dfb245bb0316ebd836b14dcd4cd2"
+ },
+ "tests": [
+  {
+   "name": "s08_security",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "9e6dccf291cf48fa7e7688b7529a724d6010362ea92dd8e852530f7c23830a20"
+   }
+  },
+  {
+   "name": "s09_ids",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "d73e887ce917b29abec1accbfc8da7d73872d2dfd0540e6ad12fd9c2688765d3"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "equiv_host": "the defect's own (host stage, full E2)",
+ "order": [
+  "s08_security",
+  "s09_ids",
+  "s05_handover",
+  "s06_death"
+ ],
+ "order_why": {
+  "s05_handover": {
+   "programs": [
+    "fs_ai",
+    "fs_loop",
+    "fs_sim",
+    "ho_test"
+   ]
+  },
+  "s06_death": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_sim"
+   ]
+  },
+  "s08_security": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_loop",
+    "fs_rec",
+    "fs_sim",
+    "sec_try"
+   ]
+  },
+  "s09_ids": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_loop",
+    "fs_rec",
+    "fs_sim",
+    "sec_try"
+   ]
+  }
+ },
+ "status": "killed",
+ "killed_by": "s09_ids",
+ "kind": "failed",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "af224b19527f2a79d99fe49848bab6cc0165d1f4534d6ed33634d3095dbde0be"
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -660,7 +660,7 @@
+             continue;
+         }
+         /* Zero-filled, so that the bytes a replica does not write compare equal (PLAN 2.4). */
+-        memset(rq->reply[i], 0, rq->reply_len);
++        memset(rq->reply[i], 0, rq->reply_len < 8u ? rq->reply_len : 8u);
+         rq->handed |= 1u << i;
+         rq->gen[i] = rp->gen;
+         (void)pthread_mutex_lock(&rp->mtx);

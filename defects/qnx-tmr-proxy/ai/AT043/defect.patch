@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -23,7 +23,7 @@
+ } kept[] = {
+     { PROCMGR_AID_PATHSPACE, "pathspace", KEEP_SELF, KEEP_NO },
+     { PROCMGR_AID_PUBLIC_CHANNEL, "public_channel", KEEP_AND_PASS_ON, KEEP_AND_PASS_ON },
+-    { PROCMGR_AID_SPAWN, "spawn", KEEP_SELF, KEEP_NO },
++    { PROCMGR_AID_SPAWN, "spawn", KEEP_SELF, KEEP_SELF },
+     { PROCMGR_AID_PROT_EXEC, "prot_exec", KEEP_SELF, KEEP_NO },
+     { PROCMGR_AID_MAP_FIXED, "map_fixed", KEEP_SELF, KEEP_NO },
+ };

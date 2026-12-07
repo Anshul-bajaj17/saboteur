@@ -1,0 +1,34 @@
+{
+ "title": "resync_busy ignores outstanding control messages",
+ "defect_class": "resource-manager",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "return rs.step != RESYNC_IDLE || ctl_outstanding();",
+   "new": "return rs.step != RESYNC_IDLE;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "While the state is copied the proxy takes no request: clients that send in"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "88698ca157fa9dace1deb25d50887400214d93c14e8fa10cdeebcd5fb2f81a73"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "4bfd896292386ce0a3cfcb1ec28c83618b7def87973616d1f67a3c0e2cbb25cc"
+ },
+ "id": "AT072",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 1
+ }
+}

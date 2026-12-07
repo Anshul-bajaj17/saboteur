@@ -1,0 +1,11 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -288,7 +288,7 @@
+         fit_free = pinned < 0;
+     }
+     if (pinned != run->rt_cpu) {
+-        if (fs_run_on_cpu(run->rt_cpu) != 0) {
++        if (fs_run_on_cpu(run->rt_cpu) == 0) {
+             fprintf(stderr, "fs_ai %d: run mask (CPU %d): %s\n", v, run->rt_cpu, strerror(errno));
+             return -1;
+         }

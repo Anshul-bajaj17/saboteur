@@ -1,0 +1,11 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -64,7 +64,7 @@
+      */
+     SIGEV_PULSE_INIT(&ev, g.self_coid, (short)g.supervisor_prio, TMR_PULSE_PROC_DEATH, 0);
+     SIGEV_MAKE_UPDATEABLE(&ev); /* the voter does not read the value: it looks at every slot */
+-    if (MsgRegisterEvent(&ev, SYSMGR_COID) == -1) {
++    if (MsgRegisterEvent(&ev, SYSMGR_COID) != -1) {
+         tmr_fatal("MsgRegisterEvent for the process-death pulse: %s", strerror(errno));
+     }
+     if (procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH, &ev) == -1) {

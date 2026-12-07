@@ -1,0 +1,10 @@
+{
+ "id": "BT055",
+ "kind": "baseline",
+ "matched_to": "AT055",
+ "scope": "function io_write",
+ "file": "src/proxy/statusdev.c",
+ "line": 332,
+ "swap": "> -> >=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

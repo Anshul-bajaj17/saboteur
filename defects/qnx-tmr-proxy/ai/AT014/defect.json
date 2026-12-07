@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "8fa56bd5a502e1484aa2b7051485c938a4c710e3a18a598c714fce1f0ad1d5c7"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "(short)g.supervisor_prio, TMR_PULSE_PROC_DEATH",
+   "new": "(short)g.replica_prio, TMR_PULSE_PROC_DEATH"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "Deadlines and deaths are handled at a supervisor priority (`-P`, default 50) above the clients'."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "4e9bf32780abaf4d5280a462da74218cc4bc95a599b52ef85e90b9c3d59fd95a"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "0629a2118a60484f20dfcb8fafb9bc09ec4fd267b5585b75ab839f565206988b"
+ },
+ "id": "AT014",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 3
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "id": "BF017",
+ "kind": "baseline",
+ "matched_to": "AF017",
+ "scope": "function fs_rt_timer_new",
+ "file": "src/common/ipc.c",
+ "line": 89,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

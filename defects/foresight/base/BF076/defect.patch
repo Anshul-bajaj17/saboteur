@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -520,7 +520,7 @@
+         /* gaps wider than 0.3 m, with sx0 + 1.0 <= 0.5 * (g0 + g1) <= sx0 + 36.0 + v0 * W_END */
+         if (!(g1 - g0 > 0.3)) continue;
+         double xc = 0.5 * (g0 + g1);
+-        if (!(sx0 + 1.0 <= xc && xc <= (sx0 + 36.0) + v0 * w_end)) continue;
++        if (!(sx0 + 1.0 <= xc || xc <= (sx0 + 36.0) + v0 * w_end)) continue;
+         for (int d = 0; d < 2; d++)
+             for (int a = 0; a < 3; a++)
+                 for (int g = 0; g < 3; g++)

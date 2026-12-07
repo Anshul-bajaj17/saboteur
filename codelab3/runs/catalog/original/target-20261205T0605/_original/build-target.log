@@ -1,0 +1,4 @@
+(Published with its measured times and timestamps removed, and unprintable bytes shown as "?". Our example's build log: the host's cross-build with qcc for QNX 8.0, not output from QNX.)
+$ bash -c . scripts/env.sh >/dev/null && make -j2 all
+make: Nothing to be done for 'all'.
+== status 0

@@ -1,0 +1,10 @@
+{
+ "id": "BF019",
+ "kind": "baseline",
+ "matched_to": "AF019",
+ "scope": "function fs_name_open",
+ "file": "src/common/ipc.c",
+ "line": 64,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

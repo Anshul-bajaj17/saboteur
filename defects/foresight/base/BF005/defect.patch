@@ -1,0 +1,11 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -68,7 +68,7 @@
+             }
+             close(fd);
+         }
+-        if (waited >= wait_ms) {
++        if (waited > wait_ms) {
+             errno = ENOENT;
+             return NULL;
+         }

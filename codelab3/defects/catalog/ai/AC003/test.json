@@ -1,0 +1,33 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    memset(&m, 0, sizeof m);",
+   "new": "    memset(&m, 0, sizeof m);\n    int exact = 0;"
+  },
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    } else if (argc == 2 && strcmp(argv[1], \"prio\") == 0) {",
+   "new": "    } else if (argc == 3 && strcmp(argv[1], \"exact\") == 0) {\n        m.req.type = CAT_GET;\n        m.req.id = (uint32_t)strtoul(argv[2], NULL, 10);\n        exact = 1;\n    } else if (argc == 2 && strcmp(argv[1], \"prio\") == 0) {"
+  },
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    long n = MsgSend(coid, &m, sizeof m, &m, sizeof m);",
+   "new": "    long n;\n    if (exact) {\n        struct cat_rec rec;\n        memset(&rec, 0, sizeof rec);\n        n = MsgSend(coid, &m.req, sizeof m.req, &rec, sizeof rec);\n        if (n != -1) m.rec = rec;\n    } else {\n        n = MsgSend(coid, &m, sizeof m, &m, sizeof m);\n    }"
+  },
+  {
+   "file": "tests/target/s02_exact_request.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_exact_request: a request of exactly sizeof(struct cat_req) bytes (separate reply buffer) is served, not refused with EBADMSG.\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"exact-size request, record 1\" \"$(./cat_client exact 1)\" \"record 1: bolt M6, stock 12 (24 bytes)\"\nexpect \"exact-size request, record 3\" \"$(./cat_client exact 3)\" \"record 3: washer 6 mm, stock 250 (24 bytes)\"\nexpect \"exact-size request, id not there\" \"$(./cat_client exact 9)\" \"error: No such file or directory\"\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_exact_request"
+ ],
+ "what_it_checks": "A CAT_GET request sent with exactly sizeof(struct cat_req) bytes and a separate record-sized reply buffer must be answered with the record (24 bytes), and an unknown id with ENOENT. The defect rejects the exact-length request with EBADMSG.",
+ "_response": "msg_011Chi5FXytumYHDwmdLVKnE",
+ "_model": "claude-sonnet-5-5"
+}

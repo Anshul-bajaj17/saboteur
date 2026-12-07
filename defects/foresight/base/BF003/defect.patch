@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -169,7 +169,7 @@
+          finite_run(R->epsi_plan, n);
+     for (int j = 0; ok && j < n; j++) ok = finite_run(R->thr_s[j], FS_ZE);
+     if (R->has_o)
+-        for (int j = 0; ok && j < n; j++) ok = finite_run(R->thr_o[j], FS_ZE);
++        for (int j = 0; ok && j > n; j++) ok = finite_run(R->thr_o[j], FS_ZE);
+     if (R->has_known)
+         for (int j = 0; ok && j < n; j++) ok = finite_run(R->known[j], 2);
+     if (R->has_ov) ok = ok && isfinite(R->ov);

@@ -1,0 +1,34 @@
+{
+ "title": "AI priority constant lowered to 19",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/common/shm.h",
+   "old": "#define FS_PRIO_AI 20",
+   "new": "#define FS_PRIO_AI 19"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`fs_ai` (one per vehicle) | 983, `fs_ai_t` | 20 RR | the AI: a cycle every 100 ms"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "76757cd4c164a45e7ed543deaa181c28766e7cfd4601e3ac5c49e79ec3dbe573"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "f0e94bfdd86135700974b2b0f86d893a347560a83e1a0667eeddcf70084b9ddb"
+ },
+ "id": "AF039",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 8
+ }
+}

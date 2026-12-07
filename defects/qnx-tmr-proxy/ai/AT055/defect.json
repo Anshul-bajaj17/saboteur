@@ -1,0 +1,34 @@
+{
+ "title": "operator pulse sent at the replicas' priority",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/statusdev.c",
+   "old": "MsgSendPulse(g.self_coid, g.supervisor_prio, TMR_PULSE_OPERATOR, op)",
+   "new": "MsgSendPulse(g.self_coid, g.replica_prio, TMR_PULSE_OPERATOR, op)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Priority at which the proxy handles deadlines and deaths; clients are expected to run below it."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "c05a0f7eaa766ceba26df395bb04526029d1617721a87d94be151385480d7f1f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "1f4bb01ed04bfc50d37a56026abab2527ea9f6e6675a47dd54ca81e5bf423999"
+ },
+ "id": "AT055",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 4
+ }
+}

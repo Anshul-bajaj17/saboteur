@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -245,7 +245,7 @@
+     if (resync != 0 && (earliest == 0 || resync < earliest)) {
+         earliest = resync;
+     }
+-    if (guard != 0 && (earliest == 0 || guard < earliest)) {
++    if (guard == 0 && (earliest == 0 || guard < earliest)) {
+         earliest = guard;
+     }
+ 

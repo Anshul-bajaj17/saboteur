@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "A CAT_PRIO reply now carries […] `sched_priority`, instead of `sched_curpriority`. […]",
+ "how_observable": "On the target, start catalogd[…]. Run the client at a different priority, e.g. `on -p 30 cat_client prio` (or `on -p 5 ...`). The original replies 30 (the priority the request was served at). […] s01_basic only does CAT_GET lookups and never sends CAT_PRIO, which is why the mutant survived.",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "The README promises that a CAT_PRIO request replies with the priority the request was served at, which is the client's priority […]. […] The behaviour exists only on a QNX target […], not on the host.",
+ "_response": "msg_011Chi58tXipddP8qJSYvZNY",
+ "_model": "claude-opus-5-5"
+}

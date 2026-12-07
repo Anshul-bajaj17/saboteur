@@ -1,0 +1,10 @@
+{
+ "id": "BF038",
+ "kind": "baseline",
+ "matched_to": "AF038",
+ "scope": "file",
+ "file": "src/common/shm.h",
+ "line": 83,
+ "swap": "<= -> <",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

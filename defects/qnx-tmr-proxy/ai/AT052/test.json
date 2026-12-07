@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s24_operator_ctl.sh",
+   "old": "expect_no_op \"two commands in one write\" printf 'reset\\nreset\\n'\n",
+   "new": "expect_no_op \"two commands in one write\" printf 'reset\\nreset\\n'\nexpect_no_op \"restart with a two-digit slot\" echo \"restart 12\"\nexpect_no_op \"restart with a letter after the slot\" echo \"restart 1x\"\nexpect_no_op \"restart with a word after the slot\" echo \"restart 0 now\"\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s24_operator_ctl"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "091118672e1dcfda9a319cc85ff307acedb821c0f9a88c760913206750aca078"
+ },
+ "_response": "msg_011Chg9AnbJDAQnfdArnuNe6",
+ "_model": "claude-sonnet-5-5"
+}

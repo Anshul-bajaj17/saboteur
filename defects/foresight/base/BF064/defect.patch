@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -154,7 +154,7 @@
+     int j = round_index(tau / FS_STEP);
+     if (j > R->n - 1) j = R->n - 1;
+     if (j < 0) j = j + R->n < 0 ? 0 : j + R->n;
+-    double dpsi = psi_dr - R->psi_plan[j];
++    double dpsi = psi_dr + R->psi_plan[j];
+     fs_rx_thr(R, s_dr, tau, dpsi, thr);
+     for (int z = 0; z < FS_ZN; z++) {
+         /* a zone deviates after DEV_N ticks below its threshold, and stops after DEV_OFF above it */

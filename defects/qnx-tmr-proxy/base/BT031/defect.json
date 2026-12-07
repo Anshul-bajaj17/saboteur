@@ -1,0 +1,10 @@
+{
+ "id": "BT031",
+ "kind": "baseline",
+ "matched_to": "AT031",
+ "scope": "function start_replica",
+ "file": "src/proxy/worker.c",
+ "line": 221,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

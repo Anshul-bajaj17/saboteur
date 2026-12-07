@@ -1,0 +1,48 @@
+{
+ "stage": "target",
+ "defect": "_original",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "a958d6ca386e208855022c1826f4dfadd7210fedaa6fe6ad085d7958d82f9f56"
+ },
+ "tests": [
+  {
+   "name": "s05_handover",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "e15274dcfe2d0cb541e8aa23fef7aaaa116bfcbc937d35ffda9d4506c8d7e785"
+   }
+  },
+  {
+   "name": "s06_death",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "ac9693c8d1e2e855d837d9255fc101de2d562c059d42118c37d496f63cd84f4a"
+   }
+  },
+  {
+   "name": "s08_security",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "4f6c844184d2bd6520b6b140175aced1422c81aa383e34a79bebf242c1e1cc26"
+   }
+  },
+  {
+   "name": "s09_ids",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "fb9b5e684aac320afb11ce0b754e7a8de530b3a4b2ffb1cb40394a94e8015920"
+   }
+  }
+ ],
+ "equiv_host": "the unchanged copy's (runs/foresight/original/host-2/_original/equiv-host.txt)",
+ "status": "original-passes",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "a99111482a2a5f5d330d3f5540f4d4a58d139062d56c9fe3e3d20fba8b502df9"
+ }
+}

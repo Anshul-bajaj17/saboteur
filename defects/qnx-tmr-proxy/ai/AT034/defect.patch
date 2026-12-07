@@ -1,0 +1,12 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -408,8 +408,8 @@
+              * and its CTL_DONE pulse at the supervisor priority, above all of
+              * them. Afterwards the thread is back at the priority it had.
+              */
++            (void)pthread_setschedprio(pthread_self(), g.supervisor_prio);
+             (void)pthread_getschedparam(pthread_self(), &policy, &before);
+-            (void)pthread_setschedprio(pthread_self(), g.supervisor_prio);
+             if (coid != -1 && !finished) {
+                 iov_t siov[2];
+                 iov_t riov[1];

@@ -1,0 +1,34 @@
+{
+ "title": "Lateral velocity needs three same-direction crossings instead of two",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/rules.c",
+   "old": "if (last - k + 1 < 2 || b->t - a->t < 0.04) return 0;",
+   "new": "if (last - k + 1 < 3 || b->t - a->t < 0.04) return 0;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Every run of the vehicles on QNX here is in step mode. Step mode makes every run reproducible: on all 1,204"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d53bb77d013664e03636a27551c62a7832a28c1271fc5049b033db416c3c9ef1"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "bcfb97fcd82eab4d2fb1a9233f4e8518d42ae409a8f77672168d19b4cdeaec4b"
+ },
+ "id": "AF069",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 8
+ }
+}

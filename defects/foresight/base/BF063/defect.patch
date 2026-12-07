@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -175,7 +175,7 @@
+         if (R->has_ov) mnow = mnow && F->rho_ema[z] > -FS_MOV_ONC * R->ov;
+         /* movcnt = where(mnow, movcnt + 1, where(movcnt >= MOV_N, movcnt + 0, 0)); movoff; reset after DEV_OFF */
+         F->movcnt[z] = mnow ? F->movcnt[z] + 1 : (F->movcnt[z] >= FS_MOV_N ? F->movcnt[z] : 0);
+-        F->movoff[z] = mnow ? 0 : F->movoff[z] + 1;
++        F->movoff[z] = mnow ? 0 : F->movoff[z] - 1;
+         if (F->movoff[z] >= FS_DEV_OFF) F->movcnt[z] = 0;
+         d = d || F->movcnt[z] >= FS_MOV_N;
+         dev[z] = (unsigned char)d;

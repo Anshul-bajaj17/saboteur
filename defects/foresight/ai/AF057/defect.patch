@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -236,7 +236,7 @@
+         case FS_PULSE_KILL:
+         case FS_PULSE_STOP:
+         case FS_PULSE_CONT:
+-            if (request(code == FS_PULSE_KILL ? SIGKILL : code == FS_PULSE_STOP ? SIGSTOP : SIGCONT, (unsigned)value) != 0)
++            if (request(code == FS_PULSE_KILL ? SIGTERM : code == FS_PULSE_STOP ? SIGSTOP : SIGCONT, (unsigned)value) != 0)
+                 return 1;
+             break;
+         case FS_PULSE_START:

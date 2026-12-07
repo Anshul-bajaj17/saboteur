@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -396,7 +396,7 @@
+             uint64_t at;
+             uint32_t gen;
+ 
+-            if (!rq->in_use || !in(rq->handed, slot) || in(rq->released, slot)) {
++            if (!rq->in_use && !in(rq->handed, slot) || in(rq->released, slot)) {
+                 continue;
+             }
+             (void)pthread_mutex_lock(&g.replica[slot].mtx);

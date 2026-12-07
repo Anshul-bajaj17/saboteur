@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -318,7 +318,7 @@
+         usage();
+         return 2;
+     }
+-    if (g.supervisor_prio > TMR_MAX_PRIO || g.replica_prio > TMR_MAX_PRIO) {
++    if (g.supervisor_prio >= TMR_MAX_PRIO || g.replica_prio > TMR_MAX_PRIO) {
+         fprintf(stderr, "tmr_proxy: a priority above %d needs the ability PRIORITY, which tmr_proxy does not keep\n",
+                 TMR_MAX_PRIO);
+         return 2;

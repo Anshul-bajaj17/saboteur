@@ -1,0 +1,35 @@
+{
+ "title": "replica keeps a remote sender as its proxy",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "if (MsgInfo(rcvid, &info) == -1 || info.nd != ND_LOCAL_NODE) {",
+   "new": "if (MsgInfo(rcvid, &info) == -1) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`MsgInfo()` and refuses every other sender with `EPERM`."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "923b5792673226fc9c2e4cd539f5dca548f5e112fa778ad690d22cbd7075fba4"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "62ae0eba3b7340dfe135cd57d7f7913a68befbd9c26ddaf9bcb0fa3cf7755c05"
+ },
+ "id": "AT056",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 5
+ },
+ "duplicate_of": "AT003"
+}

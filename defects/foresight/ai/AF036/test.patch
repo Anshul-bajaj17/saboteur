@@ -1,0 +1,106 @@
+--- a/tests/target/s17_rt_ai.sh
++++ b/tests/target/s17_rt_ai.sh
+@@ -0,0 +1,103 @@
++#!/bin/sh
++# S17: the AIs in real-time mode (fs_sim -R). The AI's cycle timer must carry the AI's own priority (FS_PRIO_AI, 20),
++# not the loops' (60). A pulse of priority 60 would run the AI's receiving thread at 60, ahead of any other work, although
++# the AI keeps no PRIORITY ability and is held to 20 (PLAN.md 5.1, decision 32). Seen from outside: while CPU hogs of
++# priority 21 (RR) are on every processor, an AI at 20 cannot run, so after its first wake-up it stays READY in pidin's
++# thread states. An AI whose timer pulses carry 60 runs at once and blocks again, and is READY in almost no sample.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S17: the AIs run at 20 in real-time mode, below a priority-21 load =="
++
++SEEDS=
++i=0
++while [ "$i" -lt 40 ]; do
++    SEEDS="$SEEDS benign:$((3060000 + i))"
++    i=$((i + 1))
++done
++[ -f scenarios-equiv.txt ] || { bad "scenarios-equiv.txt is not on the target"; finish; }
++[ -x ./fs_sim ] || { bad "fs_sim is not on the target"; finish; }
++
++# the load: copies of the shell under a name of their own, so that they can be found and ended
++SHBIN=$(command -v sh)
++if ! cp "$SHBIN" ./fs_hog || ! chmod +x ./fs_hog; then
++    bad "cannot make the load program from $SHBIN"
++    rm -f ./fs_hog
++    finish
++fi
++
++# fs_sim runs in real-time mode: the batch's fs_sim is a wrapper that adds -R
++mv ./fs_sim ./fs_sim.real
++printf '#!/bin/sh\nexec ./fs_sim.real -R "$@"\n' >./fs_sim
++chmod +x ./fs_sim
++
++restore_sim() {
++    rm -f ./fs_sim ./fs_hog s17-ctl.sh
++    mv ./fs_sim.real ./fs_sim
++}
++
++if ! batch_start s17-out.txt 0123 $SEEDS; then
++    bad "the real-time batch did not start"
++    restore_sim
++    finish
++fi
++AIS=$(pids_of fs_ai | tr '\n' ' ')
++set -- $AIS
++N_AIS=$#
++if [ "$N_AIS" -eq 4 ]; then
++    ok "four AIs are running (pids $AIS)"
++else
++    bad "four AIs are running: $N_AIS (pids $AIS)"
++fi
++
++# the controller runs at 22 RR, above the load, so that it can sample and then end the load
++cat >s17-ctl.sh <<'EOF'
++AIS="$1"
++HP=
++i=0
++while [ "$i" -lt 12 ]; do
++    on -p 21r ./fs_hog -c 'while :; do :; done' >/dev/null 2>&1 &
++    HP="$HP $!"
++    i=$((i + 1))
++done
++sleep 2
++: >s17-samples.txt
++n=0
++while [ "$n" -lt 12 ]; do
++    for p in $AIS; do
++        if pidin -p "$p" 2>/dev/null | grep -q READY; then
++            echo "$p ready" >>s17-samples.txt
++        else
++            echo "$p other" >>s17-samples.txt
++        fi
++    done
++    sleep 1
++    n=$((n + 1))
++done
++for h in $(pidin -f a_n 2>/dev/null | awk '/fs_hog/ { print $1 }') $HP; do
++    kill -9 "$h" 2>/dev/null
++done
++exit 0
++EOF
++rm -f s17-samples.txt
++on -p 22r sh ./s17-ctl.sh "$AIS"
++
++if [ ! -s s17-samples.txt ]; then
++    bad "no samples were taken"
++fi
++READY_BAD=
++for p in $AIS; do
++    nr=$(grep -c "^$p ready" s17-samples.txt)
++    echo "  AI $p: READY in $nr of 12 samples"
++    [ "$nr" -ge 10 ] || READY_BAD="$READY_BAD; AI $p was READY in only $nr of 12 samples"
++done
++if [ -z "$READY_BAD" ] && [ "$N_AIS" -eq 4 ]; then
++    ok "below a priority-21 load every AI stayed READY, so none runs above 20 in real-time mode"
++else
++    bad "an AI got the processor over a priority-21 load, so it ran above 20:${READY_BAD#;}"
++fi
++check "fs_sim (pid $BATCH_SIM) is still running" running "$BATCH_SIM"
++batch_stop >s17-batch.txt 2>&1
++sed 's/^/  | /' s17-batch.txt
++rm -f s17-samples.txt
++restore_sim
++finish

@@ -1,0 +1,10 @@
+{
+ "id": "BF070",
+ "kind": "baseline",
+ "matched_to": "AF070",
+ "scope": "function fs_rx_is_known",
+ "file": "src/common/reflex.c",
+ "line": 107,
+ "swap": "< -> <=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s12_rt_timer.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S12: real-time mode's timer (fs_rt_timer_new, src/common/ipc.c). In real-time mode the loop's 1 kHz timer reaches the\n# loop's own channel through a side-channel connection that fs_rt_timer_new attaches on its first call. A loop in\n# real-time mode (fs_sim -R) therefore holds one connection more than the same loop in step mode, which makes no\n# timer. The test runs the same scenario in both modes and samples the loop's connections with pidin while the batch\n# runs.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-900}\n. ./lib.sh\necho \"== S12: the real-time timer ==\"\n\n# the most lines pidin's list of the loop's descriptors and connections reached during a run; $1: the output file,\n# the rest: the arguments of step_run\nsampled_run() {\n    out=$1\n    shift\n    rm -f s12-done s12-samples\n    (\n        while [ ! -f s12-done ]; do\n            set -- $(pidin -p fs_loop fds 2>/dev/null | wc -l)\n            echo \"${1:-0}\" >> s12-samples\n        done\n    ) &\n    sp=$!\n    step_run \"$out\" \"$@\"\n    run_rc=$?\n    touch s12-done\n    wait $sp\n    sort -n s12-samples | tail -n 1\n    return $run_rc\n}\n\nSTEP_LIMIT=${STEP_LIMIT:-600}\n\n# step mode\nn_step=$(sampled_run s12-step.txt 3 child:3000161)\nrc_step=$?\n[ \"$rc_step\" -eq 0 ] && ok \"step mode: fs_sim ended normally\" || bad \"step mode: fs_sim ended with status $rc_step\"\n\n# real-time mode: fs_sim run with -R through a wrapper\nmv ./fs_sim ./fs_sim.real || { bad \"cannot move fs_sim aside\"; finish; }\ncat > ./fs_sim <<'EOF'\n#!/bin/sh\nexec ./fs_sim.real -R \"$@\"\nEOF\nchmod +x ./fs_sim\nn_rt=$(sampled_run s12-rt.txt 3 child:3000161)\nrc_rt=$?\nmv -f ./fs_sim.real ./fs_sim\n[ \"$rc_rt\" -eq 0 ] && ok \"fs_sim -R ended normally\" || bad \"fs_sim -R ended with status $rc_rt\"\n\necho \"  most pidin lines of the loop: step mode ${n_step:-0}, real-time mode ${n_rt:-0}\"\nif [ \"${n_step:-0}\" -gt 0 ] && [ \"${n_rt:-0}\" -gt \"${n_step:-0}\" ]; then\n    ok \"the real-time loop holds a connection more than the step-mode loop (its timer's side channel to its own channel)\"\nelse\n    bad \"the real-time loop does not hold a connection more than the step-mode loop (step ${n_step:-0}, real-time ${n_rt:-0})\"\nfi\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s12_rt_timer"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "036f16b5c999ccdedbb471964adc9de6a51e21c525ac34aa048937fd0b28e814"
+ },
+ "_response": "msg_011ChgCjEJcH6JBW45qYE4gA",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

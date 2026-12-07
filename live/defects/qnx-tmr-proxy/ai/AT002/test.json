@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s42_death_priority.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S42: a replica's death is handled at the proxy's supervisor priority (-P, 50), above the clients'.\n#\n# The proxy runs with its defaults (-b 5, -P 50) and -r off, and no request is\n# sent. CPU hogs run at priority 8, above the replicas' base priority (5) and\n# below this script's (10). One replica is killed while no request is in\n# flight, so only the process-death pulse can tell the proxy. That pulse must\n# carry the supervisor priority: the voter then preempts the hogs and takes\n# the replica out of the vote. If the pulse carried the replica base priority,\n# the voter would be starved by the hogs and the replica would stay HEALTHY\n# for as long as they run.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nHOGPIDS=\"\"\nstart_hogs() {\n    n=0\n    while [ $n -lt 8 ]; do\n        n=$((n + 1))\n        on -p 8 sh -c 'while :; do :; done' hog42 >/dev/null 2>&1 &\n        HOGPIDS=\"$HOGPIDS $!\"\n    done\n}\nstop_hogs() {\n    for H in $HOGPIDS; do\n        kill -KILL \"$H\" >/dev/null 2>&1\n    done\n    slay -f -Q -s SIGKILL hog42 >/dev/null 2>&1\n    HOGPIDS=\"\"\n}\n\nnot_healthy() {\n    NH=$(dstat replica.1.state)\n    [ -n \"$NH\" ] && [ \"$NH\" != HEALTHY ]\n}\n\nkill_leftovers\necho \"== S42: SIGKILL of an idle replica while CPU hogs run above the replicas' base priority ==\"\nstart_proxy s42.proxy.log -r off || finish S42\nVICTIM=$(replica_pid 1)\ncheck \"the victim replica has a pid ($VICTIM)\" [ -n \"$VICTIM\" ]\nstart_hogs\nsleep 1\nkill -KILL \"$VICTIM\"\nSEEN=no\nif wait_until 50 not_healthy; then\n    SEEN=yes\nfi\nSTATE_NOW=$(dstat replica.1.state)\nstop_hogs\ncheck \"while CPU hogs ran at priority 8 the proxy took the killed replica out of the vote (state $STATE_NOW)\" [ \"$SEEN\" = yes ]\nwait_until 50 dstat_is replica.1.state DOWN\nstop_proxy\nproxy_events\nexpect_stat detect_crash 1\nexpect_stat received 0\nfinish S42\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s42_death_priority"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "f006032abec1fdac26922e42b62512cb47688abe2931e778ca3883174a551c03"
+ },
+ "_response": "msg_011ChhL7tCqczXFwQ7Zpf3iR",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

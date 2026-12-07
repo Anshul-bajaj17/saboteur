@@ -1,0 +1,11 @@
+--- a/src/common/reflex.c
++++ b/src/common/reflex.c
+@@ -92,7 +92,7 @@
+ {
+     /* zs = ((z - self.mu) / self.sd)[ENV_IDX]; np.all(zs >= self.lo[ENV_IDX]) and np.all(zs <= self.hi[ENV_IDX]) */
+     for (int k = 0; k < FS_RX_NENV; k++) {
+-        double zs = (z[k] - R->mu_z[k]) / R->sd[k];
++        double zs = (z[k] + R->mu_z[k]) / R->sd[k];
+         if (!(zs >= R->lo[k]) || !(zs <= R->hi[k])) return 0;
+     }
+     return 1;

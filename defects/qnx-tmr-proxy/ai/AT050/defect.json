@@ -1,0 +1,34 @@
+{
+ "title": "The ability loop stops one short of the last ability id",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "for (unsigned id = 0; id <= PROCMGR_AID_MAX; id++) {",
+   "new": "for (unsigned id = 0; id < PROCMGR_AID_MAX; id++) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "it denies itself every QNX process-manager\n  ability except the five below"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "40e2fba8c634c2c03d68c406a3ca0c0c2e96f5b0a8cb0d3e36bf20a29d3e0b64"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "986f52eedb527d09b6487df89631e7aa7f7fc651ee6adc23d5f1ae00245118a4"
+ },
+ "id": "AT050",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 9
+ }
+}

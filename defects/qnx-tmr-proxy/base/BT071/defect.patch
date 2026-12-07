@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -554,7 +554,7 @@
+             snprintf(why, sizeof why, "set_state_send_error(%s)", strerror(err));
+         } else if (rc == -1) {
+             snprintf(why, sizeof why, "set_state_error(%s)", strerror(err));
+-        } else if (rc != 0) {
++        } else if (rc == 0) {
+             snprintf(why, sizeof why, "set_state_error(status %ld)", rc);
+         } else {
+             enter(RESYNC_VERIFY);

@@ -1,0 +1,15 @@
+{
+ "stage": "host",
+ "defect": "AC003",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "dc1123e75e26d972340750cba52fa225af0e47b37143459461735f8bb321f976"
+ },
+ "tests": [],
+ "status": "not-exercised",
+ "detail": "the subject has no host tests",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "dc1123e75e26d972340750cba52fa225af0e47b37143459461735f8bb321f976"
+ }
+}

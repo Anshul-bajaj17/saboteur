@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s20_rt_fault.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S20: fs_fault in real-time mode arms its timer for the scenario's kill. A kill scenario is run with fs_sim -R (lib.sh rt_run_slm)\n# under fs_slm; fs_fault must kill the four AIs at the kill time on its own timer, and fs_slm must start each of them again, so that\n# each AI has at least two start lines in the batch's log (the first process and its restart before the batch's end line).\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-900}\n. ./lib.sh\necho \"== S20: the real-time kill by fs_fault ==\"\nSEED=${S20_SEED:-kill:3050013}\nrt_run_slm s20-out.txt 0123 $SEED\nrc=$?\ngrep '^#' s20-out.txt 2>/dev/null\necho \"  information: fs_sim -R ended with status $rc\"\nfor v in 0 1 2 3; do\n    set -- $(awk -v v=\"$v\" '{\n            line = $0\n            while ((i = index(line, \"fs_ai \" v \": \")) > 0) {\n                line = substr(line, i + length(\"fs_ai \" v \": \"))\n                if (index(line, \"started (pid \") == 1) { if (ends) after++; else n++ }\n                else if (index(line, \"ends: the batch is over\") == 1) ends++\n            }\n        } END { print n + 0, ends + 0, after + 0 }' s20-out.txt.slm.log 2>/dev/null)\n    ns=${1:-0}\n    if [ \"$ns\" -ge 2 ]; then\n        ok \"vehicle $v's AI: $ns processes started: killed by fs_fault in real-time mode and started again\"\n    else\n        bad \"vehicle $v's AI: $ns processes started, the real-time kill never happened (at least 2 expected)\"\n    fi\ndone\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s20_rt_fault"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "66f38a072cd8a6bf694a9795eedf5328c12bbb4df7a8e74737deb91639260e8b"
+ },
+ "_response": "msg_011Chg9ZnuJNVX7BzZQyasac",
+ "_model": "claude-sonnet-5-5"
+}

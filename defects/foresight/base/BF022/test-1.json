@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s12_rt_timer.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S12: real-time mode's timer (fs_rt_timer_new, src/common/ipc.c): fs_sim -R drives its period with a timer whose\n# pulse reaches the server's own channel through a side-channel connection made on the first call. A batch run\n# in real-time mode must end normally and print its run line; with no such connection no timer pulse arrives\n# (or the timer cannot be created) and the run fails or hangs.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-600}\n. ./lib.sh\necho \"== S12: the real-time timer ==\"\n\n# fs_sim is run in real-time mode through a wrapper that puts -R first, under the helper the other tests use\nmv ./fs_sim ./fs_sim.real || { bad \"cannot move fs_sim aside\"; finish; }\ncat > ./fs_sim <<'EOF'\n#!/bin/sh\nexec ./fs_sim.real -R \"$@\"\nEOF\nchmod +x ./fs_sim\n\nSTEP_LIMIT=${STEP_LIMIT:-600}\nstep_run s12-rt.txt 3 child:3000161\nrc=$?\ncat s12-rt.txt\n\nmv -f ./fs_sim.real ./fs_sim\n\n[ \"$rc\" -eq 0 ] && ok \"fs_sim -R ended normally\" || bad \"fs_sim -R ended with status $rc\"\nnr=0\nwhile read -r c sd veh rest; do\n    case \"$c\" in \"#\"*|\"\") continue ;; esac\n    nr=$((nr + 1))\ndone < s12-rt.txt\n[ \"$nr\" -ge 1 ] && ok \"fs_sim -R printed $nr run line(s): its timer pulses woke it every period\" || bad \"fs_sim -R printed no run line\"\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s12_rt_timer"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "87a42c24d99ab1136af1ff4fd82749a7b3d0c34e6d16eaa695e955203cf19ec9"
+ },
+ "_response": "msg_011Chg9YLdx4WpZBceLZzg9V",
+ "_model": "claude-sonnet-5-5"
+}

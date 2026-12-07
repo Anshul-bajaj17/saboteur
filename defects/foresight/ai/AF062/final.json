@@ -1,0 +1,13 @@
+{
+ "intended_behaviour": true,
+ "concerns": {
+  "withheld": "model-written text",
+  "sha256": "c842f838ec79732eda3003a4efedd598d67dbccc596043ff8b69a4c903950aab"
+ },
+ "reasoning": {
+  "withheld": "model-written text",
+  "sha256": "257c01b4317c57ab6f06446525dcdb16e997a27d5e35b72b9f175184e4eeb3a6"
+ },
+ "_response": "msg_011ChgFGpqbXNMzr7kRvPKVA",
+ "_model": "claude-opus-5-5"
+}

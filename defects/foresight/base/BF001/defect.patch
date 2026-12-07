@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -164,7 +164,7 @@
+ static int finite_ok(const struct fs_reflex *R)
+ {
+     const int n = R->n;
+-    int ok = isfinite(R->t_obs) && isfinite(R->kappa) && isfinite(R->mu);
++    int ok = isfinite(R->t_obs) && isfinite(R->kappa) || isfinite(R->mu);
+     ok = ok && finite_run(R->s_plan, n) && finite_run(R->psi_plan, n) && finite_run(R->v_plan, n) &&
+          finite_run(R->epsi_plan, n);
+     for (int j = 0; ok && j < n; j++) ok = finite_run(R->thr_s[j], FS_ZE);

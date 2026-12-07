@@ -1,0 +1,34 @@
+{
+ "title": "Control messages taken from any sender when any_sender is set",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "if (ctl || !ops->any_sender) {",
+   "new": "if (!ops->any_sender) {"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "A replica answers only the proxy that started it (`libtmr_replica`)"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "dae7edbf200f8bd5080ab0fe76ec65ffc57635abc4efa9a7f2b263c1e80f1ea8"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3cc548eaf46ed2c6837cd685d335e83d5b4d84f0474ea3f96c33f92f55ec3a0c"
+ },
+ "id": "AT008",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 7
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -130,7 +130,7 @@
+             return -1;
+         }
+     }
+-    for (int v = 0; v < FS_NV; v++) {
++    for (int v = 0; v <= FS_NV; v++) {
+         if (!(mask & (1u << v))) continue;
+         if (kill(pid[v], sig) == -1) {
+             fprintf(stderr, "fs_fault: %s to the AI of vehicle %d (pid %d): %s\n", signame(sig), v, (int)pid[v],

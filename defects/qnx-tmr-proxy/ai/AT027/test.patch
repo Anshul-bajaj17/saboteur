@@ -1,0 +1,50 @@
+--- a/tests/target/s36_late_answer_deadline.sh
++++ b/tests/target/s36_late_answer_deadline.sh
+@@ -0,0 +1,47 @@
++#!/bin/sh
++# S36: with -k, an answer that came after the request deadline is late, even if the voter reads the
++# worker's note only after the deadline pulse is already waiting for it. take_answers_in_time() takes only
++# answers noted at or before rq->deadline_ns; a replica whose answer was stamped later is faulty (a lag bound).
++#
++# Per trial, with -k, -d 400 and every write of the record delayed 1200 ms (TMR_TEST_KEEP_PUT_MS, -X):
++# a client sends without a pause; the replica of slot 1 is frozen, so the request in flight owes an answer
++# from it. At once the replica of slot 2 is killed: the voter condemns it and blocks in the write of the
++# record. The deadline passes meanwhile. Then slot 1 is thawed: its worker stamps an answer that is later
++# than the deadline, before the voter is back. The voter then handles the deadline pulse.
++# Passes when slot 1 is taken out as a timeout (detect_timeout 1). With the answer taken as in time it would
++# stay in the vote and detect_timeout would stay 0.
++TMR_TEST_LIMIT=400
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++RECDIR=/var/tmr/s36
++
++for TRIAL in 1 2; do
++    echo "== S36 trial $TRIAL: slot 1 answers after the deadline while the voter is blocked in the record's write =="
++    kill_leftovers
++    mkdir -p "$RECDIR"
++    rm -f "$RECDIR/record"
++    TMR_TEST_KEEP_PUT_MS=1200
++    export TMR_TEST_KEEP_PUT_MS
++    start_proxy s36.proxy.$TRIAL.log -X -k "$RECDIR/record" -d 400
++    RC=$?
++    unset TMR_TEST_KEEP_PUT_MS
++    [ $RC -eq 0 ] || finish S36
++    V1=$(replica_pid 1)
++    V2=$(replica_pid 2)
++    ./counter_client -s $SERVICE 0 >s36.client.$TRIAL.log 2>&1 &
++    CLIENT=$!
++    sleep 1
++    kill -STOP "$V1"
++    kill -KILL "$V2"
++    sleep 0.8
++    kill -CONT "$V1"
++    sleep 4
++    expect_dstat detect_timeout 1
++    grep -E '^tmr_proxy: fault: ' "$PLOG" | sed 's/^/  | /'
++    kill -TERM "$CLIENT" 2>/dev/null
++    wait "$CLIENT" 2>/dev/null
++    stop_proxy
++done
++kill_leftovers
++finish S36

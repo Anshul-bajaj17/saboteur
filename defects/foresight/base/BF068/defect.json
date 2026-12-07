@@ -1,0 +1,10 @@
+{
+ "id": "BF068",
+ "kind": "baseline",
+ "matched_to": "AF068",
+ "scope": "function fs_rule_fast",
+ "file": "src/loop/rules.c",
+ "line": 265,
+ "swap": "+ -> -",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

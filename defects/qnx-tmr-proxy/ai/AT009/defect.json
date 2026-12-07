@@ -1,0 +1,34 @@
+{
+ "title": "A reader of the proxy's type is allowed to send SET_STATE",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST",
+   "new": "hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST || hdr.op == TMR_CTL_SET_STATE"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "With -k: a replica gives its state, to read only, to a process of the proxy's security type, and to no process without it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "599c15ee7e10d559483e499d1375f6cbd8c73d464331b885c692f99d296a06e1"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "29b6c4b13cca3a227a626db132c739b1ebaf5ed3221bf4a26bc4d91e4e92783d"
+ },
+ "id": "AT009",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 8
+ }
+}

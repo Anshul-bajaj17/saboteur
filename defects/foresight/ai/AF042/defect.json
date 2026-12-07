@@ -1,0 +1,34 @@
+{
+ "title": "fs_not_root no longer fails closed when the image's policy is not in force",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "if (access(\"/proc/boot/secpol.bin\", F_OK) == 0) flags = 0;",
+   "new": "if (access(\"/proc/boot/secpol.bin\", F_OK) == 0) flags = FS_DROP_POLICY_OPTIONAL;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "**The security policy.** [image/fs.secpol](image/fs.secpol) gives each process a type of its own and"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9bbb0230ac25229d6ad24aea8333d7a32ebf318fbad5e5b38f5dd6ba11ae2e3f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3fb99867d9797d1a28c31e5d1e3215900b6cc7c8b771710e072103b837401cdb"
+ },
+ "id": "AF042",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ8xDg1iwDzSnpKw7Lk",
+  "index_in_response": 1
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "title": "fs_fault's timer pulse sent at its own priority 58",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/fault/fs_fault.c",
+   "old": "SIGEV_PULSE_INIT(&ev, self, FS_PRIO_PULSE, _PULSE_CODE_MINAVAIL + FAULT_PULSE_TIMER, 0);",
+   "new": "SIGEV_PULSE_INIT(&ev, self, FS_PRIO_FAULT, _PULSE_CODE_MINAVAIL + FAULT_PULSE_TIMER, 0);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "AIs keep none and run at 20; `fs_fault` is started at 58 by `fs_slm` and gives PRIORITY up with root."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "4c21531b239c7d66a7922a263d7959e1b95d0896b8ae7b1be0d851f3a00a9eda"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "de3382e718dbb3e91cf18e055359ec4fe850d94ebacd3eb372f93853fb6ee0bf"
+ },
+ "id": "AF035",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 4
+ }
+}

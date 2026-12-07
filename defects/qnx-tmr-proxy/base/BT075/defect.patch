@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -214,7 +214,7 @@
+ 
+     rs.slot = slot;
+     rs.gen = g.replica[slot].gen;
+-    for (int i = 0; i < TMR_SLOTS; i++) {
++    for (int i = 0; i <= TMR_SLOTS; i++) {
+         if (lc_votes(g.replica[i].lc.state) && n < 2) {
+             rs.donor[n++] = i;
+         }

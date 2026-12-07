@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -127,7 +127,7 @@
+         return fail(why, why_size, EINVAL, "the user and the group to run as must not be root (0)");
+     }
+     rc = take_type(role, &typed);
+-    if (rc != 0) {
++    if (rc == 0) {
+         return fail(why, why_size, rc, "the security policy's type for the proxy (tmr_proxy_t) could not be taken");
+     }
+     memset(keep, 0, sizeof keep);

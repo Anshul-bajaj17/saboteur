@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "a2ec2abbbc0ef1bb500bf9401a3397de943666aa621d4e33102c5bdb4d13ed92"
+ },
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "if (MsgInfo(rcvid, &info) == -1 || info.nd != ND_LOCAL_NODE) {",
+   "new": "if (MsgInfo(rcvid, &info) == -1) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A replica answers only the process that started it, so nothing reaches a replica past the vote; the proxy sizes the reply from the client's own buffer"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "214c0a7673b4e0b25991ec4ee7a6a311d3b2f80bf24380a749f06e17a4579bce"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "9fbb5c1b0b94bc231d1b067a5280c40cfe1e029639eed0b78fd0ac12815b8b87"
+ },
+ "id": "AT003",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 2
+ }
+}

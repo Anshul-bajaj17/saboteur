@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -237,7 +237,7 @@
+         refuse("%.60s...: the path of the record is too long%s", path, "");
+     }
+     snprintf(dir_buf, sizeof dir_buf, "%s", path);
+-    if (stat(dirname(dir_buf), &st) == -1 || !S_ISDIR(st.st_mode) || st.st_uid != 0 || (st.st_mode & (S_IWGRP | S_IWOTH)) != 0) {
++    if (stat(dirname(dir_buf), &st) == -1 || !S_ISDIR(st.st_mode) || st.st_uid != 0 || (st.st_mode & S_IWOTH) != 0) {
+         refuse("%s: the directory of the record must be root's, and nobody else may write it%s", path, "");
+     }
+     if (lstat(path, &st) == 0

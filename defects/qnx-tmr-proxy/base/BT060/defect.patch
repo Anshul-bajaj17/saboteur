@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -68,7 +68,7 @@
+ 
+     bool ctl = false;
+ 
+-    if (len >= sizeof hdr) {
++    if (len > sizeof hdr) {
+         memcpy(&hdr, msg, sizeof hdr);
+         ctl = hdr.type == TMR_CTL_TYPE && hdr.magic == TMR_CTL_MAGIC;
+     }

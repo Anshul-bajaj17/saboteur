@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -214,7 +214,7 @@
+      * for the moment, for the setgid() and setuid() below; they are denied and locked after them.
+      */
+     for (unsigned id = 0; id <= PROCMGR_AID_MAX; id++) {
+-        unsigned pass_on = keep[id] ? PROCMGR_AOP_INHERIT_NO : PROCMGR_AOP_INHERIT_YES;
++        unsigned pass_on = keep[id] ? PROCMGR_AOP_INHERIT_YES : PROCMGR_AOP_INHERIT_NO;
+         if (has_type && id == PROCMGR_AID_CHANNEL_CONNECT) {
+             /* The policy's, for the channel types this type may connect to (image/fs.secpol), as Trimaran's
+                proxy left it */

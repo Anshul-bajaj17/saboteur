@@ -1,0 +1,51 @@
+--- a/tests/target/s36_takeover_readback.sh
++++ b/tests/target/s36_takeover_readback.sh
+@@ -0,0 +1,48 @@
++#!/bin/sh
++# S36: the read-back of a take-over (tmr_proxy -k) is byte for byte, length included. A new replica that
++# gives back more bytes than were installed must not be promoted: the take-over must not commit, and the
++# old replicas, which hold the only checked state, must stay.
++# Uses the counter build with the longer state that S24 part 7 uses. If none is found, nothing is checked.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++if ! policy_in_force; then
++    echo "== S36: no security policy is in force: tmr_proxy -k does not start here; nothing to check =="
++    finish S36
++fi
++
++LONGBIN=$(grep -ho 'counter_svc[A-Za-z0-9_.-]*' s24*.sh 2>/dev/null | sort -u | grep -i long | head -1)
++
++alive_count() {
++    ac_n=0
++    for ac_p in "$@"; do
++        [ "${ac_p:-0}" -gt 0 ] && [ -e "/proc/$ac_p" ] && ac_n=$((ac_n + 1))
++    done
++    echo $ac_n
++}
++
++if [ -z "$LONGBIN" ] || [ ! -x "./$LONGBIN" ]; then
++    echo "== S36: no longer-state counter build found ('$LONGBIN'); nothing to check =="
++    finish S36
++fi
++
++echo "== S36: take-over with a program whose read-back is longer than the installed state ($LONGBIN) =="
++forget_group
++if start_keep s36.proxy.a.log; then
++    ./counter_client $SERVICE 50 >s36.client.tmp 2>&1 || bad "the first client failed"
++    note_replicas
++    kill_proxy
++    PLOG=s36.proxy.b.log
++    ./tmr_proxy -k "$KEEP" $SERVICE "./$LONGBIN" >"$PLOG" 2>&1 &
++    PROXY=$!
++    sleep 6
++    grep -E '^tmr_proxy: (keep|takeover)' "$PLOG" | sed 's/^/  | /'
++    expect_log_count "no new replica was taken for installed" '^tmr_proxy: takeover: installed ' 0
++    expect_log_count "the take-over was not completed" '^tmr_proxy: takeover completed' 0
++    check "the service name is not attached" [ ! -e /dev/name/local/$SERVICE ]
++    check "the old replicas still hold the state ($(alive_count $OLD0 $OLD1 $OLD2) running)" [ "$(alive_count $OLD0 $OLD1 $OLD2)" -eq 3 ]
++    kill -KILL "$PROXY" 2>/dev/null
++    wait "$PROXY" 2>/dev/null
++fi
++kill_leftovers
++finish S36

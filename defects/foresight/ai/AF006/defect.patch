@@ -1,0 +1,11 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -20,7 +20,7 @@
+     void *p;
+     if (fd == -1) return NULL;
+     /* the mode is set again: shm_open's is masked by the umask */
+-    if (fchmod(fd, 0644) == -1 || ftruncate(fd, (off_t)size) == -1) {
++    if (fchmod(fd, 0666) == -1 || ftruncate(fd, (off_t)size) == -1) {
+         int e = errno;
+         close(fd);
+         errno = e;

@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test matches the exact output text of cat_client (\"served at priority N\"). That is a test-client format, not something catalogd's contract defines. It passes on the original, so the format matches today. […]",
+ "reasoning": "The README promises two things about priority. catalogd never sets its own priority and serves each request at the priority of the client that sent it. A CAT_PRIO request replies with the priority the request was served at. So a client running at priority N must get N back. The test runs cat_client prio at priorities 15, 25 and 8 and expects each reply to equal the client's own priority. Using three different values rules out a server that happens to sit at one fixed priority. The defect inverts the error check so every reply is -1, which breaks this promise. […] The check follows directly from the documented contract, not from an implementation detail.",
+ "_response": "msg_011ChiANEP1Uz1QUBSm9oyDr",
+ "_model": "claude-opus-5-5"
+}

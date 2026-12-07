@@ -1,0 +1,34 @@
+--- a/tests/target/s36_replica_prio_limit.sh
++++ b/tests/target/s36_replica_prio_limit.sh
+@@ -0,0 +1,31 @@
++#!/bin/sh
++# S36: the proxy refuses a replica priority above 63 (-b), as it refuses a supervisor
++# priority above 63 (-P): it keeps no PRIORITY ability. It must end at once with
++# status 2 and say why, before it creates anything.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++echo "== S36: tmr_proxy -b 64 and -P 64 are refused at start =="
++kill_leftovers
++for OPT in b P; do
++    LOG=s36.$OPT.log
++    ./tmr_proxy -$OPT 64 s36prio ./counter_svc >$LOG 2>&1 &
++    PID=$!
++    sleep 2
++    if kill -0 $PID 2>/dev/null; then
++        ALIVE=1
++        kill -9 $PID 2>/dev/null
++        wait $PID 2>/dev/null
++        RC=-1
++    else
++        ALIVE=0
++        wait $PID
++        RC=$?
++    fi
++    kill_leftovers
++    cat $LOG
++    check "-$OPT 64: the proxy did not go on running" [ "$ALIVE" -eq 0 ]
++    check "-$OPT 64: exit status 2" [ "$RC" -eq 2 ]
++    check "-$OPT 64: the message names the PRIORITY ability" grep -q 'needs the ability PRIORITY' $LOG
++done
++finish S36

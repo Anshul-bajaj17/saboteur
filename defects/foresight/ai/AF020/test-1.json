@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s10_reconnect.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S10: fs_sim's connection to a restarted AI. After each kill fs_sim connects to the restarted AI's channel\n# again and must close the old connection to the dead one (revive_ai): over a batch with many kill\n# scenarios the number of fs_sim's open descriptors and connections (pidin fds) stays flat, and does not grow\n# by four (one per vehicle) with every kill scenario.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-3600}\n. ./lib.sh\necho \"== S10: fs_sim closes the connection to a dead AI ==\"\nONE=\"kill:3050000 kill:3050001 kill:3050002 kill:3050003 kill:3050010 kill:3050013 kill:3050020 kill:3050031\"\nSEEDS=\"$ONE $ONE $ONE $ONE $ONE\"\nMAXGROW=40\n\nif ! batch_start s10-out.txt 0123 $SEEDS; then\n    bad \"the batch did not start\"\n    finish\nfi\n\nbase=\nmax=0\nlast=0\nns=0\ni=0\nsleep 2\nwhile running \"$BATCH_SIM\" && [ \"$i\" -lt 3000 ]; do\n    c=$(pidin -p \"$BATCH_SIM\" fds 2>/dev/null | wc -l | tr -d ' ')\n    if [ -n \"$c\" ] && [ \"$c\" -gt 2 ]; then\n        ns=$((ns + 1))\n        [ -z \"$base\" ] && base=$c\n        last=$c\n        [ \"$c\" -gt \"$max\" ] && max=$c\n    fi\n    sleep 1\n    i=$((i + 1))\ndone\nif running \"$BATCH_SIM\"; then\n    kill -KILL \"$BATCH_SIM\" 2>/dev/null\n    bad \"fs_sim did not end\"\nfi\nwait \"$BATCH_SIM\"\nrc=$?\nbatch_stop\n\n[ \"$rc\" -eq 0 ] && ok \"fs_sim ended normally\" || bad \"fs_sim ended with status $rc\"\nif [ -z \"$base\" ]; then\n    bad \"could not read fs_sim's descriptors with pidin\"\nelse\n    grow=$((max - base))\n    echo \"  information: $ns samples; fs_sim's fds lines: first $base, last $last, most $max\"\n    if [ \"$grow\" -le \"$MAXGROW\" ]; then\n        ok \"fs_sim's connections stayed flat over 40 kill scenarios (growth $grow)\"\n    else\n        bad \"fs_sim's connections grew by $grow over 40 kill scenarios (the old connection to a dead AI is not closed)\"\n    fi\nfi\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s10_reconnect"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "3ef7fda93cb94e0ce7fc05b232bb1354efca502c5761ce0fa4788cf687c757fa"
+ },
+ "_response": "msg_011Chg9TXZeLPaFCdVDQ5KTZ",
+ "_model": "claude-sonnet-5-5"
+}

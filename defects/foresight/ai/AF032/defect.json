@@ -1,0 +1,34 @@
+{
+ "title": "Loop thread scheduled SCHED_RR instead of FIFO",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/loop/fs_loop.c",
+   "old": "pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp)",
+   "new": "pthread_setschedparam(pthread_self(), SCHED_RR, &sp)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`fs_loop` (one per vehicle) | 982, `fs_loop_t` | 60 FIFO | the 1 kHz loop"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ab76caabd904963decb8a22a58103812d8be69ae790eb35cc0ca6e944f761f9b"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "5d35f2b4a67b654629e90650cebf7cf8992c3e15529d55dc4eda55141c521d02"
+ },
+ "id": "AF032",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 1
+ }
+}

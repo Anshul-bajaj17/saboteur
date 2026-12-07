@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s08_priority.sh",
+   "old": "pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d\n",
+   "new": "BASE=$(pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d)\necho \"$BASE\"\nNREP=$(echo \"$BASE\" | awk 'NF>=3 {n++} END{print n+0}')\nNBAD=$(echo \"$BASE\" | awk 'NF>=3 {p=$3; sub(/[^0-9].*/,\"\",p); if (p!=\"5\") b++} END{print b+0}')\ncheck \"three replica threads are listed ($NREP)\" [ \"$NREP\" -ge 3 ]\ncheck \"every replica runs at the default base priority 5 before any request ($NBAD at another priority)\" [ \"$NBAD\" -eq 0 ]\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s08_priority"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "131e3ffc43edf4dc1997747dc50c897b6bc183177be93934077fa5e169b6d59c"
+ },
+ "_response": "msg_011Chg993j5dYVFWpt6Q7QH7",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -218,7 +218,7 @@
+     free(argv);
+     if (rc != 0) {
+         tmr_warn("replica slot=%d gen=%u: cannot start %s: %s", rp->slot, (unsigned)gen,
+-                 program[0] != '\0' ? program : g.svc_argv[0], strerror(rc));
++                 program[0] == '\0' ? program : g.svc_argv[0], strerror(rc));
+         return -1;
+     }
+     /* The voter can now kill and collect the process, whatever becomes of the rest of the start. */

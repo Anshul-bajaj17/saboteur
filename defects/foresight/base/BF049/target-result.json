@@ -1,0 +1,86 @@
+{
+ "stage": "target",
+ "defect": "BF049",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "00e9012fb2d27b15d71ad69d1143878c50b86ffb0aade8b07574da45774b10b0"
+ },
+ "tests": [
+  {
+   "name": "s08_security",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "32209ccbf8a8e509b9027698cc173343a2695e8ecdbe899bf5335a3100c956fc"
+   }
+  },
+  {
+   "name": "s09_ids",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "36ce4028850a1b72bcf8c70132670c708527a5e4e45f803772bcb19a22a83f54"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "equiv_host": "the unchanged copy's (runs/foresight/original/host-2/_original/equiv-host.txt; the host build is the same)",
+ "order": [
+  "s08_security",
+  "s09_ids",
+  "s05_handover",
+  "s06_death"
+ ],
+ "order_why": {
+  "s05_handover": {
+   "programs": [
+    "fs_ai",
+    "fs_loop",
+    "fs_sim"
+   ]
+  },
+  "s06_death": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_sim"
+   ]
+  },
+  "s08_security": {
+   "kills": 3,
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_loop",
+    "fs_rec",
+    "fs_sim",
+    "sec_try"
+   ],
+   "words": [
+    "keep",
+    "privilege"
+   ]
+  },
+  "s09_ids": {
+   "programs": [
+    "fs_ai",
+    "fs_fault",
+    "fs_loop",
+    "fs_rec",
+    "fs_sim",
+    "sec_try"
+   ],
+   "words": [
+    "keep",
+    "privilege"
+   ]
+  }
+ },
+ "status": "killed",
+ "killed_by": "s09_ids",
+ "kind": "failed",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "2d244117991c6498a5bde1534c89b3a397183ef95f292200abd92c123038d07d"
+ }
+}

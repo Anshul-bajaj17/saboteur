@@ -1,0 +1,118 @@
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -60,6 +60,7 @@
+ #include <sys/mman.h>
+ #include <sys/neutrino.h>
+ #include <sys/stat.h>
++#include <sys/wait.h>
+ #include <unistd.h>
+ #include <secpol/secpol.h>
+ 
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -408,6 +408,51 @@
+     back(op, rc, errno);
+ }
+ 
++/* -G: a process started already as its user (not root) but with a supplementary group besides its own: the drop
++   must refuse it (fs_drop_root's check of the group list). Done in a child, so that sec_try itself stays root.
++   The child takes the policy's type while still root (as the type would be there for a process started by slm
++   with a type), then becomes the user with two groups, then drops. */
++static void try_extra_groups(const struct fs_identity *id)
++{
++    const char *op = "extra-groups";
++    char why[256];
++    fflush(stdout);
++    pid_t pid = fork();
++    if (pid == -1) {
++        say(op, "not tried (fork: %s)", strerror(errno));
++        return;
++    }
++    if (pid == 0) {
++        gid_t groups[2];
++        char derive[64];
++        size_t len = strlen(id->type);
++        uint32_t policy = 0;
++        groups[0] = id->gid;
++        groups[1] = (gid_t)(id->gid + 1);
++        why[0] = '\0';
++        if (len >= 3 && len < sizeof derive && secpol_get_policy_id(&policy) == 0 &&
++            policy != SECPOL_POLICY_ID_NO_POLICY && secpol_type_id() == 0) {
++            memcpy(derive, id->type, len - 2);
++            derive[len - 2] = '\0';
++            if (secpol_transition_type(NULL, derive, 0) != 0) {
++                say(op, "not tried (could not take the type %s: %s)", id->type, strerror(errno));
++                _exit(0);
++            }
++        }
++        if (setgroups(2, groups) == -1 || setgid(id->gid) == -1 || setuid(id->uid) == -1) {
++            say(op, "not tried (could not become the user with two groups: %s)", strerror(errno));
++            _exit(0);
++        }
++        unsigned flags = access("/proc/boot/secpol.bin", F_OK) == 0 ? 0u : FS_DROP_POLICY_OPTIONAL;
++        int rc = fs_drop_root(id->type, id->uid, id->gid, id->keep, flags, why, sizeof why);
++        if (rc == 0) say(op, "ALLOWED (given up root with a group besides its own left)");
++        else if (strstr(why, "a group other than") != NULL) say(op, "refused (%s)", why);
++        else say(op, "error (%s)", why);
++        _exit(0);
++    }
++    waitpid(pid, NULL, 0);
++}
++
+ static void usage(void)
+ {
+     fprintf(stderr, "usage: sec_try -w sim|loop|ai|rec|fault [-R OBJ] [-N OBJ] [-O OBJ] [-W OBJ] [-C NAME] [-P PRIO] "
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -483,7 +483,7 @@
+ {
+     const struct fs_identity *id = NULL;
+     struct list ro = {0}, rn = {0}, rw = {0}, wr = {0}, co = {0}, pr = {0}, ctl = {0}, sg = {0}, de = {0};
+-    int root_back = 0, opt, bad = 0;
++    int root_back = 0, opt, bad = 0, extra = 0;
+     while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:U")) != -1) {
+         switch (opt) {
+         case 'w': id = fs_identity_by_name(optarg); break;
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -484,8 +484,9 @@
+     const struct fs_identity *id = NULL;
+     struct list ro = {0}, rn = {0}, rw = {0}, wr = {0}, co = {0}, pr = {0}, ctl = {0}, sg = {0}, de = {0};
+     int root_back = 0, opt, bad = 0, extra = 0;
+-    while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:U")) != -1) {
++    while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:UG")) != -1) {
+         switch (opt) {
++        case 'G': extra = 1; break;
+         case 'w': id = fs_identity_by_name(optarg); break;
+         case 'R': bad |= add(&ro, optarg); break;
+         case 'N': bad |= add(&rn, optarg); break;
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -525,6 +525,7 @@
+     (void)secpol_open(NULL, SECPOL_USE_AS_DEFAULT);
+ 
+     /* exactly as the process gives up root (privilege.h) */
++    if (extra) try_extra_groups(id);
+     if (fs_not_root((enum fs_who)(id - fs_identities)) != 0) {
+         printf("sec_try: give up root as %s: failed (see above)\n", id->program);
+         return 1;
+--- a/tests/target/s09_ids.sh
++++ b/tests/target/s09_ids.sh
+@@ -254,6 +254,17 @@
+ else
+     echo "-- no security policy is in force: the types are not checked --"
+ fi
++
++# A process started as its own user (not root) with a supplementary group besides its own must be refused by
++# the drop: the group list is checked at its end, and it is the only guard when the start is not as root.
++./sec_try -w ai -G >s09-groups.txt 2>&1
++echo "-- sec_try -G (started as user 983 with two groups) --"
++sed 's/^/  | /' s09-groups.txt
++g_r=$(sed -n 's|^sec_try: extra-groups: ||p' s09-groups.txt | sed -n 1p)
++case "$g_r" in
++refused*"a group other than"*) ok "a drop started as the user with a group besides its own is refused: $g_r" ;;
++*) bad "a drop started as the user with a group besides its own is refused: ${g_r:-sec_try said nothing}" ;;
++esac
+ 
+ if ! batch_start s09-out.txt 0123 $SEEDS; then
+     bad "the batch did not start (fs_sim, then the AIs, the loops and fs_fault under fs_slm)"

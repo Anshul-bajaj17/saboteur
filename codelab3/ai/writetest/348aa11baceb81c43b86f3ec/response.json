@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chi5FY66f9iuQosf9QaHg",
+ "container": null,
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"where\": \"target\", \"edits\": [{\"file\": \"tests/target/s02_prio.sh\", \"old\": \"\", \"new\": \"# SPDX-License-Identifier: MIT\\n# s02_prio: catalogd serves a request at the priority of the client that sent it, also above 20.\\ncd \\\"$(dirname \\\"$0\\\")\\\" || exit 1\\n. ./lib.sh\\nstart_server\\nexpect \\\"client at priority 30\\\" \\\"$(on -p 30 ./cat_client prio)\\\" \\\"served at priority 30\\\"\\nexpect \\\"record from a client at priority 30\\\" \\\"$(on -p 30 ./cat_client get 2)\\\" \\\"record 2: nut M6, stock 0 (24 bytes)\\\"\\nexpect \\\"client at priority 40 after one at 30\\\" \\\"$(on -p 40 ./cat_client prio)\\\" \\\"served at priority 40\\\"\\nexpect \\\"client at priority 10\\\" \\\"$(on -p 10 ./cat_client prio)\\\" \\\"served at priority 10\\\"\\nexpect \\\"client at priority 30 again\\\" \\\"$(on -p 30 ./cat_client prio)\\\" \\\"served at priority 30\\\"\\nfinish S02\\n\"}], \"build_targets\": [], \"command\": [\"scripts/run_target_tests.sh\", \"s02_prio\"], \"what_it_checks\": \"A CAT_PRIO request sent from a client running at priority 30 or 40 must be reported as served at that same priority (README: catalogd never sets its own priority and serves each request at the client's priority). The defect lowers the server thread to 20 for clients above 20[…]. Clients at 10 and a repeat at 30 confirm the priority follows each client and is not stuck.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-sonnet-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1811
+  },
+  "cache_creation_input_tokens": 1811,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 4605,
+  "output_tokens": 932,
+  "output_tokens_details": {
+   "thinking_tokens": 365
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "c4495da75095c64bf4e0587e45d7426f496ca4fc9fe72111715005361cfe0041"
+  },
+  "counted_input_tokens": 5817,
+  "checked": {
+   "text_sha256_as_answered": "9e74d34bab80e43efc7312c7257a467ce60cd81bc58cf055ce0e00b1339ac0d9",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

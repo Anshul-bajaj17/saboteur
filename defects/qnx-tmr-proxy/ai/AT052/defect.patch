@@ -1,0 +1,11 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -266,7 +266,7 @@
+     if (strcmp(word, "reset") == 0) {
+         return tmr_op(TMR_OP_RESET, 0);
+     }
+-    if (strncmp(word, "restart ", 8) == 0 && word[8] >= '0' && word[8] < '0' + TMR_SLOTS && word[9] == '\0') {
++    if (strncmp(word, "restart ", 8) == 0 && word[8] >= '0' && word[8] < '0' + TMR_SLOTS) {
+         return tmr_op(TMR_OP_RESTART, word[8] - '0');
+     }
+     if (strncmp(word, "program ", 8) == 0 && word[8] >= '0' && word[8] < '0' + TMR_SLOTS && word[9] == ' '

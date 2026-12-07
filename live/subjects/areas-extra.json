@@ -1,0 +1,8 @@
+{"qnx-tmr-proxy": {
+  "message passing": ["tests/target/s36_ping_magic.sh"],
+  "timers and deadlines": ["tests/target/s37_guard_limit.sh", "tests/target/s38_resync_default.sh"],
+  "priorities": ["tests/target/s39_priority_bound.sh"],
+  "resource manager and sender rules": ["tests/target/s36_ping_magic.sh"],
+  "take-over with -k": ["tests/target/s40_takeover_stops_old.sh"],
+  "vote, resync and lifecycle logic": ["tests/target/s38_resync_default.sh", "tests/target/s41_scrub_duplex.sh"]
+}}

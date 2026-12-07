@@ -1,0 +1,42 @@
+--- a/tests/target/s10_stall.sh
++++ b/tests/target/s10_stall.sh
+@@ -0,0 +1,39 @@
++#!/bin/sh
++# S10: the stall request of fs_fault (SIGSTOP, then SIGCONT) must not be waited on like a kill: a stopped AI stays in
++# the process table with its pid in its object, so fs_fault must add one to done as soon as the signals are sent. Only a
++# SIGKILL request waits for the AI to be gone. fs_fault is configured with -S and a real-time kill run is made;
++# fs_fault must not report "still there ... after SIGKILL" and fs_sim must end normally.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-600}
++. ./lib.sh
++echo "== S10: fs_fault stalls the AIs without waiting for them to be gone =="
++FS_DIR=${FS_DIR:-$PWD}
++LOG=$FS_DIR/s10-slm.log
++fs_slm_stop
++if ! [ -x "$FS_DIR/fs_slm" ]; then
++    [ -x "${FS_SLM_BIN:-/proc/boot/slm}" ] || FS_SLM_BIN=/usr/sbin/slm
++    cp "$FS_SLM_BIN" "$FS_DIR/fs_slm" 2>/dev/null || { bad "slm is not on this image"; finish; }
++fi
++: >"$LOG"
++fs_slm_config 0123 "$LOG" | sed 's|<SLM:command>\(.*\)/fs_fault</SLM:command>|<SLM:command>\1/fs_fault</SLM:command>\n    <SLM:args>-S</SLM:args>|' >"$FS_DIR/fs-slm-s10.xml"
++grep -q -e '-S' "$FS_DIR/fs-slm-s10.xml" && ok "fs_fault is configured with -S" || bad "the configuration has no -S for fs_fault"
++"$FS_DIR/fs_slm" -n "$FS_SLM_AP" -V -R 1000/min "$FS_DIR/fs-slm-s10.xml" >"$FS_DIR/fs_slm-s10.out" 2>&1 &
++for n in fs-fault fs-ai-0 fs-loop-0 fs-ai-1 fs-loop-1 fs-ai-2 fs-loop-2 fs-ai-3 fs-loop-3; do
++    i=0
++    while [ "$i" -lt 300 ] && ! [ -e "/dev/name/local/$n" ]; do
++        sleep 0.1
++        i=$((i + 1))
++    done
++done
++./fs_sim -R -K 0123 kill:3050013 >s10-out.txt 2>s10-err.txt
++rc=$?
++cat s10-out.txt s10-err.txt | grep '^#'
++sleep 1
++fs_slm_stop
++[ "$rc" -eq 0 ] && ok "fs_sim ended normally" || bad "fs_sim ended with status $rc"
++if grep -q 'still there' "$LOG" s10-err.txt 2>/dev/null; then
++    bad "fs_fault waited for a stopped AI to be gone (still there after SIGKILL)"
++    grep 'still there' "$LOG" s10-err.txt
++else
++    ok "fs_fault did not wait for stopped AIs to disappear"
++fi
++finish

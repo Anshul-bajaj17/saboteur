@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -125,7 +125,7 @@
+             break;
+         }
+         rc = ops->set_state(ops->ctx, state, hdr.len);
+-        if (rc == 0) {
++        if (rc != 0) {
+             (void)MsgReply(rcvid, 0, NULL, 0);
+         } else {
+             (void)MsgError(rcvid, rc);

@@ -1,0 +1,11 @@
+--- a/src/common/shm.h
++++ b/src/common/shm.h
+@@ -68,7 +68,7 @@
+ #define FS_PRIO_LOOP 60
+ #define FS_PRIO_SIM 55
+ #define FS_PRIO_AI 20
+-#define FS_PRIO_SIM_STEP 10
++#define FS_PRIO_SIM_STEP 20
+ #define FS_PRIO_FAULT 58
+ /* The top of the priority range our image asks for a process without the PRIORITY ability (scripts/image.sh: procnto
+    -P 21; PLAN.md 5.1, decision 32). Above it: fs_sim's 55 and the loops' 60, each kept as PRIORITY for that

@@ -1,0 +1,28 @@
+{
+ "title": "Cache the first measured serving priority",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/catalogd.c",
+   "old": "    struct sched_param sp;\n    int policy;\n\n    if (pthread_getschedparam(pthread_self(), &policy, &sp) != EOK) return -1;\n    return sp.sched_curpriority;",
+   "new": "    static int cached = -1;\n    struct sched_param sp;\n    int policy;\n\n    if (cached >= 0) return cached;\n    if (pthread_getschedparam(pthread_self(), &policy, &sp) != EOK) return -1;\n    cached = sp.sched_curpriority;\n    return cached;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "catalogd never sets its own priority: it serves each request at the priority of the client that sent it, and a `CAT_PRIO` request replies with the priority the request was served at"
+ },
+ "plausible_mistake": "Querying the priority on every request looks wasteful, so a developer caches it, forgetting that the server's priority changes with every sender […].",
+ "expected_effect": "The first CAT_PRIO request after startup replies correctly. Every later CAT_PRIO request replies with that first client's priority, even when the client runs at a different priority. A test that sends CAT_PRIO from two clients at different priorities to one server instance sees the stale value. A single-request test, and s01, do not.",
+ "id": "AC006",
+ "kind": "ai",
+ "subject": "catalog",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chi3W9Fbdr33z4bzZMUhK",
+  "index_in_response": 2
+ }
+}

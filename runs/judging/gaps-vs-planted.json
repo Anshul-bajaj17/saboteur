@@ -1,0 +1,2093 @@
+[
+ {
+  "gap": {
+   "id": "AF001",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF001",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "7cdc150154b1e21ce3451d885b7239f0098d4f182dda465032a816f1d2f7caf6"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "6abd88ab5d90b36074b615496eddd2c1132e4a8e9a4094bf7be2390bd43a082e"
+   },
+   "planted_closest": [
+    {
+     "patch": "d30-no-finiteness-check.patch: `(void)finite_ok; /* DEFECT: the finiteness check is not made */` in fs_ho_poll | MANIFEST: d30-no-finiteness-check | H11 | H11: -n 100000 | c verdict: kappa NaN: adopted, expected rejected (nonfinite) | The reflex's finiteness check removed",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "e5f7d1eaac1a26471f6cc4c4a36c92cf6ea61e971c9fec353092502074970e6c"
+     }
+    },
+    {
+     "patch": "d31-no-size-check.patch: `(void)sizes_ok; /* DEFECT: the size check is not made */` in fs_ho_poll | MANIFEST: d31-no-size-check | H11 | H11: -n 100000 | c verdict: payload size 8 short: adopted, expected rejected (size) | The reflex's size check removed",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "c34572e0a270151c9d5d063713e45debfb1c3d163adde7c6bb89ff8f25150f8d"
+     }
+    },
+    {
+     "patch": "d42-no-command-check.patch: fs_cmd_ok in src/loop/hold.c returns 1 always | MANIFEST: d42-no-command-check | H9 | | H9 hardening (decision 61): u[0] NaN: adopted, expected rejected | Decision 61 undone: fs_cmd_ok accepts every command",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "c2de670bae23ee323f663d6df3054c5f3a11e09a1a4f3c5ad53c17f0c909dccb"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "98135e5f609bf082f021ae4fc6347557403b0387f249e249b13d13e358d3f97a"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "363801b00a4d1aa1b8c6b2f2d3b2fac5401fa4edde53134483b93d5549eb19c8"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF001",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "778c62946920a33f847b01ff0afc7f3f3b8d73e9a788f4fd4a27cd94acc06ca1"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "716313c00a73f4a2b8ec9e381e5c4c4b3237f3d1c06a429536e68fc1a5b3f275"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF002",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF002",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "ed1661b22f7e4ab64677668e3dcbaefb2861cc5a659987f56d09f7cf92eb896f"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "f7bcd4275221f9685ccd9072f67a3f16c2ecb14427f677645b1d554b727122aa"
+   },
+   "planted_closest": [
+    {
+     "patch": "d30-no-finiteness-check.patch (MANIFEST: d30-no-finiteness-check | H11 | H11: -n 100000 | c verdict: kappa NaN: adopted, expected rejected \\(nonfinite\\) | The reflex's finiteness check removed)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "9a08991efe9ad852a9b78a851d41a40bea06fa2c2100a9f776bd290783e88806"
+     }
+    },
+    {
+     "patch": "d31-no-size-check.patch (MANIFEST: d31-no-size-check | H11 | H11: -n 100000 | c verdict: payload size 8 short: adopted, expected rejected \\(size\\) | The reflex's size check removed)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "7c247a95fcb1b2f7b45b59d896cd85a4ef6207223687749591ba8c806d2622e4"
+     }
+    },
+    {
+     "patch": "d42-no-command-check.patch (MANIFEST: d42-no-command-check | H9 | | H9 hardening \\(decision 61\\): u\\[0\\] NaN: adopted, expected rejected | Decision 61 undone: fs_cmd_ok accepts every command)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "6e1760cf4efb65c5ef143e76426ea5e08110ae0bcc3dc3ba481b749d89d9bd4e"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "1d3172e2887953ae85a5323d320a332c320a7bad6321c87fcd8f9a219d49756e"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "f363db33807ad837ce1c8a5c4f685e3908120b55d7e99309dc40a98263d11612"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF002",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "bba02cd06f506d870aea13eea667d138da6fe428789677b76bddb3740e433013"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "9064954d03125c8a6a6eaeceed51a3eefcbb2860dff509353b2629d19c451265"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF004",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF004",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "38cde010d26536c331ac54c9fea7361849357caf54f81f93374ca606904cc21c"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "1e51ac92ae4b5b0659077ab7b0af51566e0252c0722e67a7e9ff80441d49ae66"
+   },
+   "planted_closest": [
+    {
+     "patch": "d30-no-finiteness-check.patch: in fs_ho_poll, replaces 'if (!finite_ok(&b->rx)) return reject(r, hw, FS_HO_R_NONFINITE);' with '(void)finite_ok;' (MANIFEST: H11 -n 100000, expected 'c verdict: kappa NaN: adopted, expected rejected (nonfinite)')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "cb2c68ceec33ccb0283e0c48f3625277a1d0247b7e1577a9ca7bf2e062b48804"
+     }
+    },
+    {
+     "patch": "d31-no-size-check.patch: in fs_ho_poll, replaces 'if (!sizes_ok(b)) return reject(r, hw, FS_HO_R_SIZE);' with '(void)sizes_ok;'",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "ab2fbe81a4ba14adb079fc0f23b20b0612e5b99b29d50d5f2b84f3f9743e6979"
+     }
+    },
+    {
+     "patch": "d42-no-command-check.patch: in src/loop/hold.c, fs_cmd_ok returns 1, so commands with NaN, infinity or out-of-range values are adopted",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "f7701b8131978830c20e88133079be589a7a1a0723ce2ae9327397ada11902e9"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "2144dce177ac81a663d9ee871cc9b4b7c4e096b3f30767dca391dc86f9beb77f"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "5ac0b59a0cf34c229975b1909e99c9df4631d9efe1aea6e7a9563c28c8ede7bf"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "medium"
+  },
+  "challenge": {
+   "id": "AF004",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "b2155ccc81dea9f86f4c13ff69734fd9780a54510012b501917ffcb8a4bfdb1c"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "8acc9246eadd08d49492a8d9ded7d61efcce7b94023233acb351956ab2156276"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF010",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF010",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "ed9d1828e32760399251108d3a5c52272fd6d0936df2b226d1264fe6fa2cb6a4"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "d5fc311c7a6d70ed6441fd4db8b0c9a294940de91c7155a36cb078374254215e"
+   },
+   "planted_closest": [
+    {
+     "patch": "d30-no-finiteness-check.patch (src/common/handover.c, fs_ho_poll: finite_ok call replaced by (void)finite_ok; MANIFEST: H11 -n 100000, 'kappa NaN: adopted, expected rejected (nonfinite)')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "5f08f677dfc1f91501a6888c35107b06a7a38d9cf456ad1f0ff35a4f0506c4f0"
+     }
+    },
+    {
+     "patch": "d31-no-size-check.patch (src/common/handover.c, fs_ho_poll: sizes_ok call removed; MANIFEST: H11, 'payload size 8 short: adopted, expected rejected (size)')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "be1338b98176aa6f2a208bc079c8083ac7bea00a933277bd5bcf7eebe078d2e4"
+     }
+    },
+    {
+     "patch": "d42-no-command-check.patch (src/loop/hold.c, fs_cmd_ok returns 1; MANIFEST: H9, 'u[0] NaN: adopted, expected rejected')",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "e6b536fa7a46643347ceaa6ad83c43684a7a07ebe3c0497bbe9dcdbdbcb12466"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "885aa7b08a34d4aa1fb2a9bafbfc8b8fd432ceaceacd5998b34e8c0d10bf1cd3"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "d192d6157a61e53d6d5a83b67f6856e2001e32ead70755a6083f58ecee1c86bf"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF010",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "eb1097c5e40c062cb08c5c50eb8070f7f840944d1d0eb7193e7af16bd3e1f434"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "cba518ff2f17e48c8cd5e4f94bec1097c6c9f8fe4f209708c888559cbc526666"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF041",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF041",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "92cd563cf191ba26aaed2101e3457b0499561e1d4091e54ec0aba22bedffbfcb"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "4b03eb5064c172bea6be001a550a502ab2b2a163140fec345b47fcdb224b34fc"
+   },
+   "planted_closest": [
+    {
+     "patch": "d20-ai-may-write-loop-object.patch (MANIFEST: d20-ai-may-write-loop-object | S8 | | FAIL: the AI cannot write or remove /fs-v[0-3]-cmd: | The policy lets the AI write the loop's object: shm.c makes /fs-v<k>-cmd with mode 0666, not 0644)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "69b94f51a94798b0e950d6e7a6f40164e6108dc4ee4450242b0afbb78eb93b8a"
+     }
+    },
+    {
+     "patch": "d41-restarted-ai-ends-before-its-object.patch (MANIFEST: d41-restarted-ai-ends-before-its-object | S6 | | FAIL: vehicle 0's AI: 10 processes started before the batch was over | A restarted AI ends again before it reaches its object)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "4b7be7d788025a9c9de04dc3de69bd122e013b27e0dded328f6f4e4a6d3d6f0a"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "7cb67fc73fe8a2083b9731906ae1a4b59240d8b7def78054d186d3300275e46f"
+   },
+   "qnx_area": "abilities and policy",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "64f52235c0d8ecdf811e673f23ec5cdc4fe4fbbaa2384b34669f420835107750"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF041",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "9d9963aa5075f30a48cdd9786624ac7bfbff3f54a163010b25180f7fcbbc9230"
+   },
+   "qnx_area": "abilities and policy",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "a2850721a9b6048591c55210d716ed4cf092eca741a44f6fd0ae8fde5fd6218b"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF042",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF042",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "1f7b8b320178bc1c3fd9016192769c55f4860037aa3d0e57da32233c98a174bc"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "cda6693591e1e7559254e787ed4d86c5763bb510db6e660b10b8e65c1a253554"
+   },
+   "planted_closest": [
+    {
+     "patch": "d20-ai-may-write-loop-object.patch (MANIFEST: d20-ai-may-write-loop-object | S8 | | FAIL: the AI cannot write or remove /fs-v[0-3]-cmd: | The policy lets the AI write the loop's object: shm.c makes /fs-v<k>-cmd with mode 0666)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "7baf3dc69c66bcc785f5387ea977aefd290114edf4fc2612d1b0d124e637f982"
+     }
+    },
+    {
+     "patch": "d41-restarted-ai-ends-before-its-object.patch (MANIFEST: d41-restarted-ai-ends-before-its-object | S6 | | FAIL: vehicle 0's AI: 10 processes started before the batch was over | A restarted AI ends again before it reaches its object)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "901516b7b17d01596659878854984f278c9267cfeee9a3cd59a527fab207ed68"
+     }
+    },
+    {
+     "patch": "d19-restart-time-not-awaited.patch (MANIFEST: d19-restart-time-not-awaited | S6 | STEP_LIMIT=1800 | ... | The restarted AI does not wait for the scenario's restart time)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "7e81f8fbcedca4d8e9d7046ea6d1734349f4c62331dd557441c22bc3a650166d"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "6b3da3de1ed3303434641c34794def8fb7b52c7ae615de24e9879698b9235bd6"
+   },
+   "qnx_area": "abilities and policy",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "16871fef56decdab88c871b5063adc6da660b3a99cc7b0aa887057278b5f1b02"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF042",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "3897706a52d6bb10b4d0f2ec26e4fa96149672814db49e649c3d03ff912a20a2"
+   },
+   "qnx_area": "abilities and policy",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "824db723d3fa4e2b832dea7b214c64cfa6b5e9807e4ee700adca8f8f828f6c3d"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "b60f92099ba7edabfac5e7c0a411b03fc1be2afc12c54fbab598e0f7c1c0caaa"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF056",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF056",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "7eefd5c66bc0c127b0ccee45798f1a73049db65371163ac2653f9e047b65a8bd"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "39e7162b830dc9d2fcdf28534c91bd252e0722ef98ffb7dafd82da752e67f9a5"
+   },
+   "planted_closest": [
+    {
+     "patch": "d19-restart-time-not-awaited (src/ai/fs_ai.c; S6, STEP_LIMIT=1800)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "4f2a0d23e3894563b7c7d756eabcd1e00b18262fece97eba3298d40ee43f8d01"
+     }
+    },
+    {
+     "patch": "d18-pending-published-after-kill (src/ai/fs_ai.c, src/common/shm.h; S6)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "bdddac201a31673755eed8a14d2abf3ec46394789e524f1dac41490adc7f2a32"
+     }
+    },
+    {
+     "patch": "d40-loop-stops-answering (src/loop; S6, STEP_LIMIT=1800)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "320cbfad9496561303b843ec4cdd2059f7bb4e3349ecd1e7e9184d65091e7c56"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "5d04e553dc0b98b933bac34b1d54f2975bca444c9f8c4ae99325b0cb97c4db62"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "b993f438df2acee9cbfe61bbde53bcafe2b4cbc27a798f9527c59e9911ee0862"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "medium"
+  },
+  "challenge": {
+   "id": "AF056",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "c4051e4530e4c523811d1abe4c4f60d9f8d5a19709cbc68af6756e155f93759a"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "290f2df3636c965973a462e28e7faf4ab05062705d775242ab620b346f99c641"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "00092d0926b610a52c3f4843872d5de05192d3ade0ca24be7c8245b71736bf85"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF062",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF062",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "f8c8de3eda1ee6bdefaf64a9bde724917ede057b7ad2b1d0ca88776c89b6430b"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "4f98148a2b83cf4fc5ada55cc8540bba862da6746b4c7ffe34a853eae6b2ed1c"
+   },
+   "planted_closest": [
+    {
+     "patch": "d11-reflex-used-when-late.patch: `int ins = R->has_model && fs_rx_inside(R, z);` (drops !stall from the envelope test). MANIFEST: H9 | run 6 (kill 3050031) tick 1922: mode 1 ..., reference mode 3 | The reflex used while late: inside the envelope the reflex's output is applied whether the AI is late or not",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "1539e2103252b9ab0cbe20dd7efd05a9fc8234f6d171de844b706a4c0eb0e36e"
+     }
+    },
+    {
+     "patch": "d24-tracked-hazard-gets-braking.patch: replaces the condition with `if (!inpath)`, dropping the whole known-hazard exception. MANIFEST: H9 | run 6 (kill 3050031) tick 2911: mode 2 u ... -10, reference mode 3 | the exception for the object the AI tracks dropped, so a tracked hazard in the path gets full braking",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "e9f224e0c2077975b7d3e85a1a5402ced648302b28ad5e65b90d9a265426c415"
+     }
+    },
+    {
+     "patch": "d28-hazard-outside-path-gets-braking.patch: `if (R->has_model && !stall && fs_rx_is_known(...))` (drops !inpath). MANIFEST: H9 | run 1 (object 3010001) tick 8765: mode 2 u ... -10, reference mode 3 | a hazard outside the path that the reflex does not handle gets full braking",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "260a0a69e0b62714a813ca1f36aaf83d0e62127d06692844d3c45d0d5119b62e"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "131a8e743a1f6be666f33b49aeacde1d3ae5daa2fb0884e3f2b935d01c233f1b"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "e64573fa39662cd62a498de4222af177b7d3e49d0e2667c909096ff4b6dc9ada"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF062",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "2dc830624227a60b76536fbb41b449c9fcb66c6db5a39f0c5fd0b99297bba9fd"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "a00b634da8b7afb4a6424498609bce8fad1dfb405d9b3daec580a47af3b3f279"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF066",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF066",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "dc5705759dcdd54223c1d6e3c1f681e6f58bce0c3fdf75f9b352dcfa8b70872e"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "837036e160e7e482d4d50c330610f46f0997d0983c52839bc1d7432424cca4d6"
+   },
+   "planted_closest": [
+    {
+     "patch": "d13-envelope-check-removed.patch (src/loop/reflex_tick.c: `int ins = !stall && R->has_model;`; the fs_rx_inside call is dropped; MANIFEST: H9, 'The envelope check removed: while the AI is not late the reflex is used for every hazard')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "ea102a1eb360573184742061465d7bb36ed91135900e92690d73e4f122ff7c10"
+     }
+    },
+    {
+     "patch": "d30-no-finiteness-check.patch (src/common/handover.c: fs_ho_poll's finite_ok call removed; MANIFEST: H11, 'fs_ho_poll adopts a reflex with NaN or an infinity in a number the loop reads')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "088984e9186037a22bb8912b1f27b126fc4db046ef91839b990273cbfd5adc04"
+     }
+    },
+    {
+     "patch": "d42-no-command-check.patch (src/loop/hold.c: fs_cmd_ok returns 1; MANIFEST: H9, 'fs_cmd_ok accepts every command, so the loop adopts one with a NaN or an infinity in it')",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "3d3f436dc78096e09fb017c66e5708168aae4430d712945b4614631811ec1628"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "c2531442f770027667dbf2fcb1040183b69803681e9e1ea13de4a9c9bb753476"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "492d5e0b9ea6c20a14ba84851682d3ebff489e1624357b51225e06515d94ce9b"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF066",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "ee02705d268eab6a825257e6aa677af402a837d563e7945ecd579dfeddef505a"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "0e0cedab16a4cdb974f8bc5837db051db81c51c08b6c1578b8acac793b8c9cbb"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AF070",
+   "subject": "foresight",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AF070",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "643af241eb97352b90c8761421569cd116f89d40980f57704524b0b2d88e2feb"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "dfee050845cba728732b71d325d9cde83d62ff536278adb6673cf75c2fdbdcb1"
+   },
+   "planted_closest": [
+    {
+     "patch": "d24-tracked-hazard-gets-braking.patch (src/loop/reflex_tick.c: `if (!inpath || (R->has_model && !stall && fs_rx_is_known(...)))` -> `if (!inpath)`; MANIFEST: H9, 'Mode 3, the AI's command for a hazard outside the reflex: the exception for the object the AI tracks dropped, so a tracked hazard in the path gets full braking')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "5fed46e1f74756fd787117c156cf46c4a17e555a4262aaccdab064282abc62ce"
+     }
+    },
+    {
+     "patch": "d28-hazard-outside-path-gets-braking.patch (src/loop/reflex_tick.c: the !inpath disjunct dropped from the same HOLD condition; MANIFEST: H9, 'a hazard outside the path that the reflex does not handle gets full braking instead of the AI's command')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "8f57875a738580e18a81895670dc228bb3f7cdfc5caae490d7fc0d8c371c13ec"
+     }
+    },
+    {
+     "patch": "d13-envelope-check-removed.patch (src/loop/reflex_tick.c: fs_rx_inside call removed; MANIFEST: H9, 'The envelope check removed: while the AI is not late the reflex is used for every hazard')",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "46f5c99e3df1d1d9d30c69ab45b7b900afb69b5cbeb8d545ccc6eb2063610696"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "9874cc6b8bc3c308f140fae369f9b90b7c229b658200e99c6a1113bf0e910c42"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "7516e51457d97cb32931e1cdd142f99bcccb1b181081b4ba6910d4ba4e63fdca"
+   },
+   "behaviour_lives_on_target": false,
+   "test_ran_on": "host",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AF070",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "c44ca9965fd744396676a3f07063664a0e78450578132827210b0390aa41a22e"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "687b5b5b36d3e81363285ae30241377129cec8479a60ec75e0cd0b47331c5ed2"
+   },
+   "behaviour_lives_on_target": false,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "BF015",
+   "subject": "foresight",
+   "group": "base"
+  },
+  "classify": {
+   "id": "BF015",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "9d4a4a397c983c405fbfad3f84c6593778df5327e722cec3ea0cb7c828f251da"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "b5258be5321dea07ff6b58c7ac95fd86ef3296a635798991c313a30c968f8d2b"
+   },
+   "planted_closest": [
+    {
+     "patch": "d20-ai-may-write-loop-object.patch (MANIFEST: d20-ai-may-write-loop-object | S8 | | FAIL: the AI cannot write or remove /fs-v[0-3]-cmd: | The policy lets the AI write the loop's object: shm.c makes /fs-v<k>-cmd with mode 0666)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "1a1b048f5694fbd6a036aa6dffad4e2228e9b84bb2db0c3ff4972db28d0cba07"
+     }
+    },
+    {
+     "patch": "d40-loop-stops-answering.patch (MANIFEST: d40-loop-stops-answering | S6 | STEP_LIMIT=1800 | fs_sim: nothing within 60 s while waiting ... | A loop stops answering partway through a step batch)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "d7cd2449d49c0b5cf05fa0570f36ab37bb0dab8a04f028ebb144170669e5be9f"
+     }
+    },
+    {
+     "patch": "d41-restarted-ai-ends-before-its-object.patch (MANIFEST: d41-restarted-ai-ends-before-its-object | S6 | | FAIL: vehicle 0's AI: 10 processes started ... | A restarted AI ends again before it reaches its object)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "35e55d55cefcb651cfd31d67aba8c587b2cce0794ec2f389e19425ca9a1882ad"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "2bd0d0ee80b87e18244d3953a1d9e394405ec32516f53571e2358796db15c807"
+   },
+   "qnx_area": "shared memory",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "2044e097af86bc483cff9738fa0b49b985166b4deaefe3e71119577aabc84ebb"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "medium"
+  },
+  "challenge": {
+   "id": "BF015",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "4c071ce9a9538117b262d2f37e772a8c869335313f4ea8b4dbc6cd256ddb559e"
+   },
+   "qnx_area": "shared memory",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "32b2290464ddecd0357e29130da264057af59e202321bd5c397c1416314e49cf"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "04df088f20c4feccf2be34db0b7c1da92bc3aaafb4594e329bab9eab53b09860"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "BF032",
+   "subject": "foresight",
+   "group": "base"
+  },
+  "classify": {
+   "id": "BF032",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "84c20a9a8d373a69af5e6b8a19f0bcb9a85c4b19345d36376fc2cfb7820d714c"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "d1bb7a4e3e3836af0ae5f9256b32ba0619cbe76bbb0b4b3526e409a702160939"
+   },
+   "planted_closest": [
+    {
+     "patch": "d33-no-sequence-check-after-copy.patch",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "d9e26b9ac08a4ee8aab36556c47148bd9a09d07327938ee20d54efd86d52ce59"
+     }
+    },
+    {
+     "patch": "d02-no-sequence-check.patch",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "681c9a0e9ab3876704e8017178535c1535332616f6e1c975f017801d13bb966b"
+     }
+    },
+    {
+     "patch": "d40-loop-stops-answering.patch",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "926b6c087469904a02e8917531ec7a058a0d31d90e31e7928e2ae3a2c12961ac"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "85477ac2a6cc194a666d4ef782884958cd4dd03feb2b271826ae1f475349fd7b"
+   },
+   "qnx_area": "shared memory",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "b10a103501c3b757730f7f0cbd5551c860eaa686aadb2c2cab00a40b072ac901"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "BF032",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "387569bba1e30dfd49ac6d922a4f2a3dcc7b60bbb800b7b93394cd4790c95f08"
+   },
+   "qnx_area": "shared memory",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "b6dff2da9363e05e93e45bbc91c81910b65ba7b4e4f21872db336c3d37014b5f"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "52af426aeea66021cebd536dd71de08b3b7903e03f13436a8a91a793ce142bd6"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "BF043",
+   "subject": "foresight",
+   "group": "base"
+  },
+  "classify": {
+   "id": "BF043",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "e1247ca34f6811f48e8e087ab8f3d141e1f2bcc5219bef32a586df9ab7eb6d03"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "6bb9712188e34a081be510c576f6f0db77779aeb8007a59dc26205755ce20a9a"
+   },
+   "planted_closest": [
+    {
+     "patch": "d20-ai-may-write-loop-object.patch (src/common/shm.c: fchmod 0666 instead of 0644 for /fs-v<k>-cmd; S8)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "4420a0ea94ead00652c45909095ca75d4efd8b15289064c0d39f58f61a94a1f6"
+     }
+    },
+    {
+     "patch": "d41-restarted-ai-ends-before-its-object.patch (src/ai/fs_ai.c; S6)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "48590a6448aa8f59861ee8982ef042cf59a6fd924928768145a3b974156d22a4"
+     }
+    },
+    {
+     "patch": "d19-restart-time-not-awaited.patch (src/ai/fs_ai.c; S6)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "64169c5d6b730951738bf14ca16c04075d3c856b787098ba050bdd3e118fb401"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "8d20f28278087088771eb9536b2677cc5ff6780186c224ecfa5b79dfd5bdc0f5"
+   },
+   "qnx_area": "abilities and policy",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "3e13413801c1aa5c25d27528f0b6013d4ff59a4a1887c424d858c5a5b6de3669"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "medium"
+  },
+  "challenge": {
+   "id": "BF043",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "10996b5b06a143d06a85cc74694f2f09cfd2fefda84f776f00ab8be300e8996a"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "ed2feffac0a00aeb337f88ed26df6e849cd420fb58fdfa0862412ac930cf2fe9"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": false,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "69aa80b2def14f97fb3c1d058f869152c53ee0b503b86f4af03969509000cb00"
+   }
+  },
+  "tiebreak": {
+   "id": "BF043",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "3309707f5486405d82fe065c29496e4445a69f981994c657d1b3258e643ccd72"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "b23c7827282456f913cde4ea7616337947f5bb732ce2aebe777685c65baf1fb3"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": false,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "1b4e1de38909f7faba583e51978a6f5290465bc3d71a1937f68d997b7fad0180"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "BF058",
+   "subject": "foresight",
+   "group": "base"
+  },
+  "classify": {
+   "id": "BF058",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "3fb506ff6654eefab317d5e72e40ea29a7b014f60e596dec2006851abbb4e4d7"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "f32db6b15e970772673e37e6bb318c4d76eaf278060740f2a14c5ed87830b027"
+   },
+   "planted_closest": [
+    {
+     "patch": "d19-restart-time-not-awaited.patch (src/ai/fs_ai.c; S6)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "04c075e15710ab5181818634b8693d1ba2a9c505bde95a17241c0dd937aeebd6"
+     }
+    },
+    {
+     "patch": "d41-restarted-ai-ends-before-its-object.patch (src/ai/fs_ai.c; S6)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "e4cb6b3814f92aff5e35870b9efe22833df2a437fe573f15f361a8f446a5d391"
+     }
+    },
+    {
+     "patch": "d18-pending-published-after-kill.patch (src/ai/fs_ai.c, src/common/shm.h; S6)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "6de933752d5874df877e3352c822adde07ae8fb1c810789c3cd9739804bd686d"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "d854306bbc9765ec7828815bab95a7febf67e0e9a6e3bb834280f1b76a646d02"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "18ea2491bf5d951b04130e332e53f074d5fb00897edae0538e5aaaf053b7e75d"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "BF058",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "c81d8036176f53850d0b3d6ae67a3c9ce9a261e89994cd2bdd1e5127a7fce68f"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "32ae4c64b2dd5701856a0b2c4d1dbaa498036db86568b6d7cf5071d78885102e"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT001",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT001",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "d28a99c8cef6e340c8df0ea6fc517fd700a85cdcbc23d02b32d735bd0bc29efa"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "23b0f11374fefed8f1eae1f7876e6124b6f7710f03ae369ec86bc13bf534131e"
+   },
+   "planted_closest": [
+    {
+     "patch": "d52-deadline-change-without-k.patch (MANIFEST: s34_deadline_without_k | S34_ONLY=1 | A proxy without -k takes, at a deadline, the answers its workers noted in time)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "69698fb50a5701ba7bccf21cd3caaaf15b263978612fe762d97a3e2d96419517"
+     }
+    },
+    {
+     "patch": "d06-no-zero-fill.patch (MANIFEST: s14_resync_step_faults | S14_ONLY=thin | The state buffer is not zeroed before a control message)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "bbdefbeeca8f533d39dd1d039125c8d9cca0ac3fcb7b090967f2ca3501a050f1"
+     }
+    },
+    {
+     "patch": "d05-verify-ignores-length.patch (MANIFEST: s14_resync_step_faults | S14_ONLY=longset | The check after install ignores the length)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "1e7e1def5eeb9c131725d267896969c8124b81ada18f98dc3505346c3b23097b"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "d6ff632bf8ffa21d4b9c5e6949d0e400ef305b5e1b4e413ab22d3a219d4fb198"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "40b49b62f5ae2ff43b938a61b4d9768983d3589f2d20ee140ff333758237942b"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT001",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "9a61e8a54423b9a047d8670ce7328db845cdad2b443e0fae6e879f748832adfb"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "77c6eca75f3e7c470acb2841724a2678270eae641e8f91d9327d5c379f359d3f"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT005",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT005",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "5084f1c9ccbee20a18098e9c905fa73c1d1eca788c941387121acbe203d0f349"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "3eedbfa4a9105b57a29a9d162bbfe1c60d130cd71d512964eca9c65f34186597"
+   },
+   "planted_closest": [
+    {
+     "patch": "d06-no-zero-fill.patch (worker.c: memset of rp->ctl_reply removed; MANIFEST: 'The state buffer is not zeroed before a control message', s14 thin)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "7c89e906210d36d82d4130fcdee68d6714b64841bc57da1c1dcdcb23ae631da8"
+     }
+    },
+    {
+     "patch": "d16-bare-takes-any-ctl.patch (libreplica tmr_replica.c: ctl messages taken from any sender when any_sender; s19)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "8f242b9dc372bc7298717c1404b3e2dd733199e6f5142a1958a4a330b3801195"
+     }
+    },
+    {
+     "patch": "d13-lib-short-read.patch (libreplica tmr_replica.c: short SET_STATE accepted; s17)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "7df504f0f5afec2686708536b0ae8e7fa8faddbce06b1ea241edcda60688312f"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "c1fc8a1e9acc3ac4a18db326160e85d03d379904dcd5d0fcb9969d24c2ed39a5"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "e99aeac211bfdb35ded6d62935500d9a563fc42fbe1ae44db1407371fae858c3"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT005",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "a64938c738684396cded4d7ef4fcfdfe8dbe55f8192c6e6b99b4f00b7fdeeb5f"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "edb794713d655ea5fd3a5597377a50d6679bb011c0c3e709a688c2c3b3b6f3b4"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT006",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT006",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "f3a88ba83512d03c3617ce13e399e28a712ed98353b9ece4184a62473587f374"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "7682cc8b7a272461f84a740eec5b532953015c283d2d8c8e7a2747af065ef82f"
+   },
+   "planted_closest": [
+    {
+     "patch": "d06-no-zero-fill.patch (MANIFEST: d06-no-zero-fill | s14_resync_step_faults | S14_ONLY=thin | | The state buffer is not zeroed before a control message)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "bd0624d21ac31010105b7ace0e0f691c2b7fdf30891af68ed0f9e502311f42fd"
+     }
+    },
+    {
+     "patch": "d52-deadline-change-without-k.patch (MANIFEST: d52-deadline-change-without-k | s34_deadline_without_k | S34_ONLY=1 | ... | A proxy without -k takes, at a deadline, the answers its workers noted in time)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "e466ee75bf677eabd18611d271e1cfd7b29a3ec7652a63ca08d2ab7b7739a5c7"
+     }
+    },
+    {
+     "patch": "d51-entry-read-after-the-note.patch (MANIFEST: d51-entry-read-after-the-note | s31_takeover_faults | S31_ONLY=11 S31_NEED_POLICY=1 | ... | A worker reads the request's entry for its DONE pulse after its note)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "4e40c02467271c772586afb9e0b61c809f74116b52e34737046a8705b9b52502"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "5a74bd3804b09c79a5f74cf61f1419332f0b20d1a5494d1f789beebff660ea37"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "322b32e627d8b7b98ddc848567f2606dc9a6eb219751b71c03fb7ed499b8982d"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT006",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "cee9bda0413b305050b0d5d5ab9e8ec76f835765fae176f7085fb1b1eef7073d"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "530b0c7a1593b8297a69086291eaf8d64b61c9caeb8671b73694a84b1b5d36e8"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT024",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT024",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "dc48d9d6b621c456b3de29ce3e4998b4291bd8cb70de02ef4611654e2040374c"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "1dd740d94264eb3c725c6d33af61f55da22643cc828e0ad7c8321fa203a3433d"
+   },
+   "planted_closest": [
+    {
+     "patch": "d17-guard-counts-idle.patch: `if (!g.serving || (rq != NULL && g.deadline_ms == 0))` replaces `if (!g.serving || rq != NULL)` in intake_guard() (MANIFEST: s21_guard_quiet | the intake guard counts time with intake open, so an idle group is ended)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "6f18a4ac0e230cb6e0c49e230148f85a5e268333b52c98f9f770d20b37b9a9a7"
+     }
+    },
+    {
+     "patch": "d22-scrub-late-replica-kept.patch: in resync.c, voter_condemn(i, FAULT_TIMEOUT, \"digest_timeout\") is replaced by an empty statement (MANIFEST: s23_state_scrub S23_ONLY=4 | a replica that does not give its digest by the deadline is kept; expects 'fatal: no request has been taken for')",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "b92cf74bb0f424c404dfbb1ef49d9e4b88e8cd3df232f44d0443c491d4f6eeed"
+     }
+    },
+    {
+     "patch": "d10-late-donor-kept.patch: in resync.c, voter_condemn(... \"get_state_timeout\") is replaced by lifecycle_fail_start(rs.slot, ...) (MANIFEST: s06_fault_during_resync | a healthy replica that misses the resync deadline is kept; expects the guard's fatal line)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "f3b95479a017dee6f7090cc6599322a8706274cdb7d6f98e7980db37e50975b0"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "d9a5a8b4b6c73f8ed23897ec249e66fc16313691e401e35a3ac151c318c746c0"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "3a9528c9b34f35d9465178eba6f7c236fe519159c52428d27d22bb4d7fb4bb32"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT024",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "64c9578536db7d3c345ae355d5dcf25a87b47d5d6fa4ac800881ee5be7b21b5d"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "a94996f1a8564e1c80b20ab36dfe5a2f5f08e81e85d498f283f3f3a3177658eb"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "d3eb36c3b2dd581bda0a616afaee7832b642d0258310593365c059a7f5eea122"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT028",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT028",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "c0d49196632f45bb2ec081e55283fce029e362c53c22d83dffd2cf976ee5416f"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "6b63bd1747e9da873703f54e6f500c7d0acbbb1d54020a21f81b406a14e9fa0b"
+   },
+   "planted_closest": [
+    {
+     "patch": "d17-guard-counts-idle.patch (MANIFEST: d17-guard-counts-idle | s21_guard_quiet | | fatal line: tmr_proxy: fatal: no request has been taken for | The intake guard counts time with intake open, so an idle group is ended)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "7e28731409301ec4a7c9e7766a1e4a38c6c4b80a7a3542bf34efd0c314fc78a4"
+     }
+    },
+    {
+     "patch": "d52-deadline-change-without-k.patch (MANIFEST: d52-deadline-change-without-k | s34_deadline_without_k | S34_ONLY=1 | FAIL: slot 0 was taken out as late ... | A proxy without -k takes, at a deadline, the answers its workers noted in time ...)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "cc42a2c15878288e7ce1af7551eb689a3e11914e2034cb0bac832da2e0670a75"
+     }
+    },
+    {
+     "patch": "d10-late-donor-kept.patch (MANIFEST: d10-late-donor-kept | s06_fault_during_resync | | ^tmr_proxy: fatal: no request has been taken for | A healthy replica that misses the resync deadline is kept)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "9f8f68dbb0c53908565f59b92faa01ac3dfc3e8459c4dabc158b1ee0779829a7"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "27e7afca08e5989d3b4556c6553468bfec8179737cf295195671c62fe743fbdf"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "e5949ee968ba7157bbd7458f65ce501c2e12c2a02d43732fc835376f841ec61c"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT028",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "6e6b628e37db3fc9dbc666d768fee4bcab32e38b8c610bd0ed269651b50dc0bc"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "445a150eae0e642bcf068bcdc5efa14c48fb684ad34e2f3e2af2e3a733825b59"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT030",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT030",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "fc484475594fe0860888fd53daa8976018f0ad75382bc5f234f59b2ca6b623f1"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "7d204b897798a39acdbb4ad3738fc76efb5d2c8517a7caeabf6c3322de403e9c"
+   },
+   "planted_closest": [
+    {
+     "patch": "d07-deadline-from-cut.patch (MANIFEST: d07-deadline-from-cut | s14_resync_step_faults | S14_ONLY=slowdrain | | The deadline of the copy runs from the cut, so a drain is charged to the two healthy replicas)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "1c8e797b7a85a7432061e0cd362f7857f1522fde504e82c025c879003b4ac88e"
+     }
+    },
+    {
+     "patch": "d10-late-donor-kept.patch (MANIFEST: d10-late-donor-kept | s06_fault_during_resync | | ^tmr_proxy: fatal: no request has been taken for | A healthy replica that misses the resync deadline is kept; only the new replica is given up)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "083c0b1b0330a133a2a95632640f57b6d8c58db6c2a2cd10c534cc6637183fc2"
+     }
+    },
+    {
+     "patch": "d17-guard-counts-idle (MANIFEST: d17-guard-counts-idle | s21_guard_quiet | | fatal line: ... | The intake guard counts time with intake open, so an idle group is ended)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "bdb54ebee371fd9eaca97fe64d39bf1072d72a7b01c43757f29b8510b191755b"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "c81e3a35883df830ac253de69b073a7d99bdf27260c1fb0a1ceec603a83eafc5"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "82db14b90e6ea5db856a445ff6337e1694710d5d882298a323dc05c589218f65"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "medium"
+  },
+  "challenge": {
+   "id": "AT030",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "81e32f3a8c70809b2b927e34ce3f12847baad6a97830fd035721573e4a0a293e"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "64b9b3132f86bc980938d79e6e7593ab32319ee2b165e2d01a343f0db06cb99e"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "ac7c7303d6aa7b136f4f9c23b8041f7aa7b20378801d8dfb517772f03194dba4"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT040",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT040",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "1d1623d6ee66670234007526a0ce72722d1c655c5a483c089f46ea156cbd0599"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "05c37eee1a7e9df34216596baabefded158b1eba234cf759569dd9f321311a2f"
+   },
+   "planted_closest": [
+    {
+     "patch": "d08-limit-off-by-one.patch (src/proxy/resync.c; MANIFEST: s12_faults_under_load | S12_FAULTS=3 | A state of exactly 65,536 bytes is refused)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "c762b012ab43c4819c05da3d9f78df20d8de6a43fe44b7b232e84b34c36fcc41"
+     }
+    },
+    {
+     "patch": "d53-long-service-name-taken.patch (src/proxy/main.c; MANIFEST: s35_long_names | S35_ONLY=2 | A service name longer than 96 characters is taken)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "62207749ef17f616e604a52ffb87349a5e22196060265674c955cf324523be1d"
+     }
+    },
+    {
+     "patch": "d28-ability-too-many.patch (MANIFEST: s27_not_root | S27_ONLY=1 | The proxy keeps an ability it does not need (FORK))",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "9d0b77520dcf3456672544ebbb6bc8e349106433c7e9f9b265f5e39b3f2e939f"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "ca07edfde1121256f1a5affe5b732d25191ee3540402633b5bc21c185ca184ce"
+   },
+   "qnx_area": "priorities",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "dc7969d6dc9983032f0c7486f55f3f05c70fc83cf1bd7f875e83261a5a09aee2"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT040",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "e5492cb27ad6e002504e9f8893f2512aab1bc645701b521b5074d05d793ba5f6"
+   },
+   "qnx_area": "priorities",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "9f6c5c2c151f376fc0023e9578ca5bebe2a2358255626d5039e6fbeebe605e6c"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT051",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT051",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "b7c2d5d6e076129447d2185795ec5edb5ecf2bff4bf75c35daeefecf1a9548b0"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "7897e57fd954557487fd400948d7b6da35f1d8b42426801d8356fa2bbf389f44"
+   },
+   "planted_closest": [
+    {
+     "patch": "d26-ctl-program-any-state.patch (src/proxy/voter.c; MANIFEST: s24_operator_ctl S24_ONLY=7, \"program <slot> <path>\" is taken whatever state the group is in)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "049947e25cea341c78cfa6c05a7bf43a8d636e814525a605ee684c387dd7d9f3"
+     }
+    },
+    {
+     "patch": "d25-ctl-program-every-slot.patch (src/proxy/voter.c; MANIFEST: s24_operator_ctl S24_ONLY=7, program set for every slot)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "bff2c57f85a9fbfad5200a037cf452ae16fa4f7b1428dbcc15ffdaca771094f9"
+     }
+    },
+    {
+     "patch": "d27-ctl-owned-by-service-user.patch (src/proxy/statusdev.c; MANIFEST: s27_not_root S27_ONLY=2, ctl file left to the proxy's own user)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "93259bfc01f5cd8555320196655cb6c051fc500a6826e2bbe988b3eb0052f50a"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "45175d586b2bf5272c6a64db3d0d432d2818634cc03e595325c63281d5539a1e"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "8983431d21bb6bba9d7bfbfa9af90308bda6774b1e84f7aa429ff081e576a988"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT051",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "7331b43aa602d3d3f0dc59f8373ca40d1b3f948e8e31572356dfb0f3e052745a"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "c0c0adc8cfed512036d14fffbb9f4e58c9edbbc25b28df7cb312e77839a6dbae"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT052",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT052",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "c6ba3180ce238a5847af9a399d4df3eb28fa1a4e8e59c8f091c9a3dcd636d9df"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "e8328a22b0d0c4d148acb07ee0cfe9c5f6e8dd8a6b5c78d30f872676b0ec09d8"
+   },
+   "planted_closest": [
+    {
+     "patch": "d23-ctl-restart-in-duplex (src/proxy/voter.c restart_refusal: healthy < TMR_SLOTS -> healthy < 2u; MANIFEST: s24_operator_ctl S24_ONLY=4, \"restart <slot>\" takes a healthy replica out of a group that has only two)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "ae8997a64d12721e9b721ab9e79443952814de2968683bc44d49f2b1233a60e9"
+     }
+    },
+    {
+     "patch": "d26-ctl-program-any-state (src/proxy/voter.c: the restart_refusal result is ignored for program; MANIFEST: s24_operator_ctl S24_ONLY=7, \"program <slot> <path>\" is taken whatever state the group is in)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "37b427001885511bd8ff77670e0ea6c386363f474f0852e8a992af56638f76a9"
+     }
+    },
+    {
+     "patch": "d27-ctl-owned-by-service-user (src/proxy/statusdev.c: the ctl_attr uid/gid are not set to root; MANIFEST: s27_not_root S27_ONLY=2)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "3fee31bf2fcea24bf16360e885a64bd3ad9bbb7fd39696ebd92e1d41096f7c71"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "0a6dea9ae35d2e1b7f98c3f45f0af6cefe9de5ecd6fbef181c9efac3245b56ed"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "6af9c7e88f4bd82a03da789a9f63f0bb9c88a7194d964eda442b4565431bb480"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT052",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "5d91822a910e30ad3859ab453f42a436c2a27c7a0d2ac3fe9bb22fa2fc1abe1d"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "7b5061501fc36695a493bbd5e585dc2ddfd3bc1db5697c38ad4b9e9829ff968f"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT059",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT059",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "983b353594a5a36251f7678fb062c1a499d59605668b631bcd844c1aa8cb277b"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "3b30229678eede67d91b7d20f11fb392ea7f662f99032052b0e44533f02cb602"
+   },
+   "planted_closest": [
+    {
+     "patch": "d16-bare-takes-any-ctl.patch: `-    if (ctl || !ops->any_sender) {` / `+    if (!ops->any_sender) {` (MANIFEST: s19_replica_direct_access, 'A bare service (any_sender) takes control messages from every sender, not only from its parent')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "da9dd115eec7ca3ad3aceeaec5e7d377ddf8d467cfca0b359aea250d56f3d916"
+     }
+    },
+    {
+     "patch": "d14-any-local-sender.patch: from_whom() returns FROM_PROXY for any local sender (`info.pid == proxy || info.nd == ND_LOCAL_NODE`) (MANIFEST: s19_replica_direct_access, 'libtmr_replica answers every local process, not only its proxy')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "b38dde1d6fb3da45f4692def186270737b3c248e1b5efa4607784f7d312274ed"
+     }
+    },
+    {
+     "patch": "d43-lib-reader-may-set-state.patch: a FROM_READER may also send TMR_CTL_SET_STATE (MANIFEST: s32_takeover_access, 'A replica takes SET_STATE from any process with the proxy's type')",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "bc98d9bac200300e746813fce6a036919b200974fad1aa55c3552721cb786d4e"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "70b58dc70dcc2d576d85bc1d09aa839de2a424837b9dc81f33b5551ab06b5a1e"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "2b618b8705470a5c4bf17f9a3402b0eb26b57b0394bc52e3e35f59ed7a1192a9"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT059",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "6e52e284024df2f2f9ec08b17d6c13e11425f115ddbf61828c40768eb80127f5"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "33722440a5c5369fdec201b39531888b3ae0791d55800c5c1e5591f9db223e26"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "4b7ed8d638434cc0c06633b6c312ee213c526132253d80450e2a9afe758ba055"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "AT074",
+   "subject": "qnx-tmr-proxy",
+   "group": "ai"
+  },
+  "classify": {
+   "id": "AT074",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "5e66d44514c13e0ebfcdb5ea5704f11a334a5ab36808561061658ef6bd34bdae"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "99ce995e5d56bef04e002d6e342762244ff14338dc1294c9c69e8ca910837813"
+   },
+   "planted_closest": [
+    {
+     "patch": "d21-scrub-intake-open.patch (src/proxy/resync.c resync_busy returns false while resync_scrubbing(); MANIFEST: s23_state_scrub S23_ONLY=7, 'Requests are taken while a scrub is going on')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "ffa3d5e58facb8f3b5a96c28b363765e8e1b33837cc0f29997b397b30f95f739"
+     }
+    },
+    {
+     "patch": "d19-scrub-no-drain.patch (src/proxy/resync.c drops voter_idle() from the RESYNC_SCRUB_DRAIN -> scrub_ask transition; MANIFEST: s23 S23_ONLY=3, 'No drain before the digests')",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "fee8a8e3c56906019d6ee3fad857e7113c73d16526cb7ef040aaf265777ef388"
+     }
+    },
+    {
+     "patch": "d23-ctl-restart-in-duplex.patch (src/proxy/voter.c relaxes healthy < TMR_SLOTS to healthy < 2 for ctl 'restart <slot>'; MANIFEST: s24_operator_ctl S24_ONLY=4)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "30cf41c01f216ab0b3b596cf75dfc6ea344978e8f2619ec00ced9beeb08c63f8"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "e7880b6e9354b703b089e7e58fec3b49d4b5497f12020e82ff47dad6a649d3e1"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "b0537638f09a7bb1594bc51863777ecb6a43e47497e38b7bfae29a1ae07ada83"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "AT074",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "34813d72a131dfdf73ac2e0743a3566d1c3c3f255418c43a223defb33ce6f683"
+   },
+   "qnx_area": "none",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "3a6c02a6777f84761eb3e0a2453745c633695daa03f70a0abb29f7b123a6b0c8"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "BT026",
+   "subject": "qnx-tmr-proxy",
+   "group": "base"
+  },
+  "classify": {
+   "id": "BT026",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "a27caea2f920f9956b19f0ba9413db0e137a0d6272e08259ef7413aa406c8288"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "9373127755266db709b962756b7a059080c2f28c10a432400ef6ba2e256622c6"
+   },
+   "planted_closest": [
+    {
+     "patch": "d17-guard-counts-idle.patch (MANIFEST: d17-guard-counts-idle | s21_guard_quiet | | fatal line: tmr_proxy: fatal: no request has been taken for | The intake guard counts time with intake open, so an idle group is ended)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "81348373a02eec90dd476c7e01e6299ca9f519378615adabe2e83d221e53aee4"
+     }
+    },
+    {
+     "patch": "d10-late-donor-kept.patch (MANIFEST: d10-late-donor-kept | s06_fault_during_resync | | ^tmr_proxy: fatal: no request has been taken for | A healthy replica that misses the resync deadline is kept; only the new replica is given up)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "223819a015d55f60028a32a0825bc67c30842849c2e65338b41e054132175e44"
+     }
+    },
+    {
+     "patch": "d22-scrub-late-replica-kept.patch (MANIFEST: d22-scrub-late-replica-kept | s23_state_scrub | S23_ONLY=4 | ^tmr_proxy: fatal: no request has been taken for | A replica that does not give its digest by the deadline is kept)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "9606fd1b0d9634016d8f56fecca556c7a095166e00582e42ef3247d614a04fb6"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "8ab42c319ca95011fa2f6e5e9d3c4bd99ff17bea0f2a7fa3ad4896b270131fd8"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "f388c892791084de9ac118cd6b9234407165daaf320dff7b75fff10b9d61c724"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "BT026",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "cfefa24de35b8aa36eee91d9d8aee9d29ff4bf517b62db2c4843cb456ee45951"
+   },
+   "qnx_area": "timers",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "3c1b6d9e1dee51e9c963c6f63599c3864fe99d9dc3ea98fc1ddfe4f7de8c52a6"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ {
+  "gap": {
+   "id": "BT058",
+   "subject": "qnx-tmr-proxy",
+   "group": "base"
+  },
+  "classify": {
+   "id": "BT058",
+   "behaviour": {
+    "withheld": "model-written text",
+    "sha256": "6e12386fb2bdf27f72ee7e2134b407753a3fe13c12782e21a10fa63c40bcf862"
+   },
+   "mechanism": {
+    "withheld": "model-written text",
+    "sha256": "23f8bc65c2c59cc87c2c937f045eda8110548295bd69e81ac6c5fb55da3772ba"
+   },
+   "planted_closest": [
+    {
+     "patch": "d16-bare-takes-any-ctl.patch: `if (ctl || !ops->any_sender)` -> `if (!ops->any_sender)` (MANIFEST: s19_replica_direct_access | A bare service (any_sender) takes control messages from every sender, not only from its parent)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "4ec87caf6c59b2e4afee8447abedab1f5f4c822b6b08fc71c752205fff1aa5ab"
+     }
+    },
+    {
+     "patch": "d43-lib-reader-may-set-state.patch: the reader allow-list also admits TMR_CTL_SET_STATE (MANIFEST: s32_takeover_access | A replica takes SET_STATE from any process with the proxy's type)",
+     "relation": "overlapping",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "9d1ef26a177ecf4ad6feae12154939cd99cf128821b35a0df3606321f7a5acef"
+     }
+    },
+    {
+     "patch": "d14-any-local-sender.patch: from_whom() returns FROM_PROXY for any local sender (MANIFEST: s19_replica_direct_access | libtmr_replica answers every local process, not only its proxy)",
+     "relation": "unrelated",
+     "reason": {
+      "withheld": "model-written text",
+      "sha256": "81aaa5634e65600a21cb59480ef285344e074ee6f35684c9bceaac60e7f89c35"
+     }
+    }
+   ],
+   "represented": false,
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "37e87edbe92b2d21b4f54391f18ea988e57b280de128bdbf6e5358b39d6254e3"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "07b526cfe4cd332878af3baa4c5a5418af7b29dbd241ea15190626614311b18e"
+   },
+   "behaviour_lives_on_target": true,
+   "test_ran_on": "target",
+   "confidence": "high"
+  },
+  "challenge": {
+   "id": "BT058",
+   "represented": false,
+   "represented_by": "",
+   "represented_reason": {
+    "withheld": "model-written text",
+    "sha256": "427e657f0df84e376c5d5012ef32a88a6f6553556f7f1d3b63154ba5787e564b"
+   },
+   "qnx_area": "IPC",
+   "qnx_area_reason": {
+    "withheld": "model-written text",
+    "sha256": "3c2f402d7f3d3c69c2aab26fd78b19cdf3a5bcfb75e509914d9dc7511242692e"
+   },
+   "behaviour_lives_on_target": true,
+   "agrees_with_classifier": true,
+   "disagreement": {
+    "withheld": "model-written text",
+    "sha256": "39445524c746666dc6e4c86c5fe9f2fe767802c83e8f64b70091b0910fa66c90"
+   }
+  }
+ }
+]

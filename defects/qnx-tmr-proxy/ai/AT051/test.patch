@@ -1,0 +1,11 @@
+--- a/tests/target/s24_operator_ctl.sh
++++ b/tests/target/s24_operator_ctl.sh
+@@ -606,6 +606,8 @@
+ expect_no_op "a path that is not absolute" echo "program 1 v_same/counter_svc"
+ expect_no_op "a file that is not there" echo "program 1 $V/v_same/no_such_program"
+ expect_no_op "a directory" echo "program 1 $V/v_same"
++cp ./counter_svc v_same/notexec && chmod 644 v_same/notexec || bad "could not make the non-executable file"
++expect_no_op "a readable file that cannot be run (mode 0644)" echo "program 1 $V/v_same/notexec"
+ expect_no_op "a path of 300 characters" echo "program 1 /$(printf '%0300d' 0)"
+ expect_dstat ctl_accepted 0
+ expect_dstat ctl_refused 0

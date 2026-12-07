@@ -1,0 +1,34 @@
+{
+ "title": "A typed proxy keeps MAP_FIXED",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "if (typed && (kept[i].id == PROCMGR_AID_PROT_EXEC || kept[i].id == PROCMGR_AID_MAP_FIXED)) {",
+   "new": "if (typed && kept[i].id == PROCMGR_AID_PROT_EXEC) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`PATHSPACE`, `PUBLIC_CHANNEL`, `SPAWN`, and from the policy `SETTYPEID` and `CHANNEL_CONNECT`, each for the replicas' type alone"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "94ddd03acbda56af2149ac75c8eaa49aa8033a6ed3b9aae797c18c506508aa01"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "5a0a9784b0ba2fb584690b89db8335ef7567585f4aa7a710e70dca784e1a3ff6"
+ },
+ "id": "AT044",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 3
+ }
+}

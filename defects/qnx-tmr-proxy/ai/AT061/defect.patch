@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -303,7 +303,7 @@
+     struct tmr_ctl_hdr hdr = { (uint16_t)TMR_CTL_TYPE, (uint16_t)op, TMR_CTL_MAGIC, 0, 0 };
+     uint64_t ns = (uint64_t)g.deadline_ms * 1000000u;
+ 
+-    (void)TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, NULL, &ns, NULL);
++    (void)TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND, NULL, &ns, NULL);
+     return MsgSend(coid, &hdr, sizeof hdr, reply, size);
+ }
+ 

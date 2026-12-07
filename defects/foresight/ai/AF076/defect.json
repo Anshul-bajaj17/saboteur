@@ -1,0 +1,34 @@
+{
+ "title": "Gap filter ignores the distance the vehicle travels",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/ai/foresee.c",
+   "old": "        if (!(sx0 + 1.0 <= xc && xc <= (sx0 + 36.0) + v0 * w_end)) continue;",
+   "new": "        if (!(sx0 + 1.0 <= xc && xc <= sx0 + 36.0)) continue;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Foresight the AI prepares for it: every 100 ms it imagines what may show up in the next quarter of a"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "cafb2f9682c812c47a397aa4ebcfc1f0191f912f371e14dcdc832d8bb55d0d7f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "9511f89626e9ab29eed0aa3527b48043d29f306bc3e140460a5a25ca86b7d965"
+ },
+ "id": "AF076",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 5
+ }
+}

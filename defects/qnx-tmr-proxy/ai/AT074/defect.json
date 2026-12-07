@@ -1,0 +1,34 @@
+{
+ "title": "Scrub started with only two healthy replicas",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "&& all_healthy()) {\n        scrub_begin();",
+   "new": "&& lifecycle_voting() >= 2) {\n        scrub_begin();"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "it is made only while all three replicas are healthy and only in a group"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "923dc78fd349bdfef8641727f0d82b5cab811db0b22868a298e75713fa1487af"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "d75bc4ab58b2ce360cd4fe57d4537e63410c20e290d1603a080e7a07bd4d9beb"
+ },
+ "id": "AT074",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 3
+ }
+}

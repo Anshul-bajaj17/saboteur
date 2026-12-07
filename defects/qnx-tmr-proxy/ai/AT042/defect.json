@@ -1,0 +1,34 @@
+{
+ "title": "Demo clients run as the services' user instead of their own user",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "tmr_drop_root(TMR_ROLE_CLIENT, TMR_CLIENT_UID, TMR_CLIENT_GID, why, sizeof why)",
+   "new": "tmr_drop_root(TMR_ROLE_CLIENT, TMR_DEFAULT_UID, TMR_DEFAULT_GID, why, sizeof why)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "take uid 991 and gid 991 when they start and keep no ability at all."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "db3ea0e451434b13c3e207e02663b096bef8e257d7d99bcc83affcd800c2fcbb"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "7a299dbd0f5494a229d9bacf37f94a36e94e994b6782870e67f2aabcfd364d62"
+ },
+ "id": "AT042",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s31_takeover_faults.sh",
+   "old": "if only 5; then\n    echo \"== S31 part 5a:",
+   "new": "if only 12; then\n    echo \"== S31 part 12: in SAFE_STOP the record's owners are not rewritten when a replica dies ==\"\n    if group s31.proxy.12a.log 50; then\n        inject flip 0\n        inject flip 1\n        sleep 0.3\n        OUT=$(bounded 50 ./counter_client -a 1 $SERVICE 2>&1 | head -1)\n        expect_dstat mode SAFE_STOP\n        expect_record phase SAFE_STOP\n        OWN_BEFORE=$(record_value owners)\n        kill -KILL \"$OLD2\"\n        wait_until 50 test ! -e \"/proc/$OLD2\"\n        sleep 1\n        OUT=$(bounded 50 ./counter_client -a 1 $SERVICE 2>&1 | head -1)\n        sleep 0.5\n        expect_record phase SAFE_STOP\n        check \"the record's owners are unchanged by a replica's death in SAFE_STOP (was $OWN_BEFORE, now $(record_value owners))\" \\\n            [ \"$(record_value owners)\" = \"$OWN_BEFORE\" ]\n        check \"the record's owners are still the three replicas that held the state ($(record_value owners))\" [ \"$(record_value owners)\" = 7 ]\n    fi\n    kill_leftovers\n    echo \"== S31 part 12: during a take-over the record's owners stay the old replicas' when a new one is lost ==\"\n    if group s31.proxy.12b.log 50; then\n        kill_proxy\n        PLOG=s31.proxy.12c.log\n        ./tmr_proxy -k \"$KEEP\" -R 20000 $SERVICE ./counter_svc -f \".r1.g2:hangset:1\" >\"$PLOG\" 2>&1 &\n        PROXY=$!\n        wait_until 100 grep -q '^counter_svc: counter.r1.g2 hanging inside SET_STATE$' \"$PLOG\" \\\n            || bad \"the new replica of slot 1 did not hang in SET_STATE\"\n        wait_until 100 grep -q '^tmr_proxy: takeover: installed slot=0 gen=2 ' \"$PLOG\" \\\n            || bad \"slot 0 was not installed while slot 1 hangs\"\n        NEW0=$(sed -n 's/^tmr_proxy: takeover: installed slot=0 gen=2 pid=\\([0-9]*\\) .*/\\1/p' \"$PLOG\" | head -1)\n        if [ -n \"$NEW0\" ]; then\n            kill -KILL \"$NEW0\" 2>/dev/null\n        fi\n        wait_until 100 grep -q '^tmr_proxy: takeover: installed slot=0 gen=3 ' \"$PLOG\"\n        sleep 0.5\n        expect_record phase TAKEOVER\n        check \"the record's owners still name the three old replicas ($(record_value owners))\" [ \"$(record_value owners)\" = 7 ]\n        stop_proxy\n        wait_until 50 proxy_gone\n    fi\n    kill_leftovers\nfi\n\nif only 5; then\n    echo \"== S31 part 5a:"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s31_takeover_faults"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "b8c7c25ca9a2bb9c13329bb3f729020eeb9b8aaaf60440e18e62b72497d49722"
+ },
+ "_response": "msg_011ChgSTdtsJQ7aYXoomAZr8",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

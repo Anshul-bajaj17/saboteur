@@ -1,0 +1,34 @@
+{
+ "title": "Loop's own timer first expiry at T0 instead of T0 + 1 ms",
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/loop/fs_loop.c",
+   "old": "int64_t first_ns = run->epoch_ns + LOOP_SLOT_NS, period_ns = 1000000;",
+   "new": "int64_t first_ns = run->epoch_ns, period_ns = 1000000;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "the 1 kHz loop: adopts the AI's command (and foresight's reflex), computes the vehicle's command of each tick"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "dcd04d139b96540e644c65f0fe0321906cedc64c7180ebbe56cc7efc9238f8f3"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "6c579971ceb3a90531f0341fdb0029d2f8d1b9f091ea4c7da40fc93ea7d99cd9"
+ },
+ "id": "AF030",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPuVibuziZtxhLphEA2",
+  "index_in_response": 9
+ }
+}

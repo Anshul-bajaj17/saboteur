@@ -1,0 +1,34 @@
+{
+ "title": "AI still starts a cycle in the kill's tick",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/sim/run.c",
+   "old": "int dead = scn->has_kill && k >= k_kill && next_cycle < scn->t_restart;",
+   "new": "int dead = scn->has_kill && k > k_kill && next_cycle < scn->t_restart;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "S6 checks one restart per kill, nothing published while an AI is dead, and"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ecbe9138bb1d19e1e5904ed7876d77778ec1a9cb7957ba34563f0cc2af4d0b3c"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "95e74b6a39f3af1989962cb6d20ca8b4293d66ce58e3255b26d056784e4401f8"
+ },
+ "id": "AF052",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI's death and restart",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQKX9qenSSjk2R1crhA",
+  "index_in_response": 1
+ }
+}

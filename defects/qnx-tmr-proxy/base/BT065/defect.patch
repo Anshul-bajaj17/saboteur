@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -934,7 +934,7 @@
+     int err;
+     bool dead;
+ 
+-    if (!k.on || !k.pending || slot < 0 || slot >= TMR_SLOTS || !g.replica[slot].ctl_outstanding
++    if (!k.on || !k.pending && slot < 0 || slot >= TMR_SLOTS || !g.replica[slot].ctl_outstanding
+         || tmr_pack_seq(value) != (g.replica[slot].ctl_id & 0xFFFFFFFFFFull)
+         || (k.step[slot] != KS_SET && k.step[slot] != KS_VERIFY)) {
+         return false;

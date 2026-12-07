@@ -1,0 +1,15 @@
+{
+ "defect": "AF001",
+ "where": "host",
+ "runs": {
+  "original": [
+   0,
+   0
+  ],
+  "defect": [
+   1,
+   1
+  ]
+ },
+ "verdict": "confirmed"
+}

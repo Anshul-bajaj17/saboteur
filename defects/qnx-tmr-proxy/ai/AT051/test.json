@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s24_operator_ctl.sh",
+   "old": "expect_no_op \"a directory\" echo \"program 1 $V/v_same\"",
+   "new": "expect_no_op \"a directory\" echo \"program 1 $V/v_same\"\ncp ./counter_svc v_same/notexec && chmod 644 v_same/notexec || bad \"could not make the non-executable file\"\nexpect_no_op \"a readable file that cannot be run (mode 0644)\" echo \"program 1 $V/v_same/notexec\""
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s24_operator_ctl"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "a8e0b8d0125bac1ce124b9a41782ce43d1f499d43ece6050e9783987fa2ac9a1"
+ },
+ "_response": "msg_011Chg9A6yZxVSRKEUegB748",
+ "_model": "claude-sonnet-5-5"
+}

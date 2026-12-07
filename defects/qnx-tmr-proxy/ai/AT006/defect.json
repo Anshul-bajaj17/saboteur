@@ -1,0 +1,34 @@
+{
+ "title": "Reply buffer zero-filled only for its first 8 bytes",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "memset(rq->reply[i], 0, rq->reply_len);",
+   "new": "memset(rq->reply[i], 0, rq->reply_len < 8u ? rq->reply_len : 8u);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "- **Reply buffers.** Bytes of the client's reply buffer beyond the service's real reply are set to zero."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "6bbc18f8037f8163adda4e63ab9dee09c244d8a8ae862e634d7fd4d78e365f6e"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "f8db91a6b0203ed78e9965181ab7869d4d4fe83ffa14d53f9fddf08b85482755"
+ },
+ "id": "AT006",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 5
+ }
+}

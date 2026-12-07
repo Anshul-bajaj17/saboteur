@@ -1,0 +1,32 @@
+{
+ "stage": "target",
+ "defect": "_original",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "8c33deffade95e0fed46fa1ba298ab8a635f9679df08011c77938fccaf7db94a"
+ },
+ "tests": [
+  {
+   "name": "s05_handover",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "c2068c8abdd8d15e7c7e5f4b4d103c162fbe4fd0b578c1742d129b2a5565bcd3"
+   }
+  },
+  {
+   "name": "s06_death",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "77ac319bfe1979e2d799d9e6987e65feb54f61511c03552ebae990826c208590"
+   }
+  }
+ ],
+ "status": "original-fails",
+ "failed": "s06_death",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "5bef24ce19eeaa87e53d86e1a056794a9a0c497d8874e68bc0ee1bcf158bde0c"
+ }
+}

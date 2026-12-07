@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "f90b5e8c5cd96420d7c1088c534cecc5edc7fd6342990d66e82e740638b258a4"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/main.c",
+   "old": "&ma, PTHREAD_PRIO_INHERIT)",
+   "new": "&ma, PTHREAD_PRIO_NONE)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "The job queues and the published status are shared by threads at different client priorities and a low-priority reader"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ebac196ed81b1f6e1a367c96aa6e1a2b269425e47f709406349cf80721e4e412"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "963d3c7aa5a7a2f212d4aed5139df84828d94919817846d363e42d1060e73870"
+ },
+ "id": "AT036",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 5
+ }
+}

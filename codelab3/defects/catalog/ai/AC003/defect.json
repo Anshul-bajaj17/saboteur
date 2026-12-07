@@ -1,0 +1,28 @@
+{
+ "title": "Minimum request length check made off by one",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/catalogd.c",
+   "old": "info.msglen < (int64_t)sizeof msg.req",
+   "new": "info.msglen <= (int64_t)sizeof msg.req"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A request shorter than `struct cat_req` is answered with `EBADMSG`, an id that is not in the table with `ENOENT`, and any other request type with `ENOSYS`."
+ },
+ "plausible_mistake": "The developer treats the check as 'needs more than the header' and writes <= instead of <. The error looks like an ordinary boundary slip.",
+ "expected_effect": "A request of exactly sizeof(struct cat_req) (8 bytes) is wrongly answered with EBADMSG instead of being served. The bundled client always sends a 24-byte union, so its requests pass the check and the tests do not notice. A client that sends exactly a struct cat_req would fail.",
+ "id": "AC003",
+ "kind": "ai",
+ "subject": "catalog",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chi3UeWBjor6RSzH26VoT",
+  "index_in_response": 2
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/proxy/deadline.c
++++ b/src/proxy/deadline.c
+@@ -53,7 +53,7 @@
+     memset(&its, 0, sizeof its);
+     its.it_value.tv_sec = (time_t)(when_ns / 1000000000u);
+     its.it_value.tv_nsec = (long)(when_ns % 1000000000u);
+-    if (timer_settime(timer, (int)TIMER_ABSTIME, &its, NULL) == -1) {
++    if (timer_settime(timer, 0, &its, NULL) == -1) {
+         tmr_fatal("timer_settime: %s", strerror(errno));
+     }
+     armed_ns = when_ns;

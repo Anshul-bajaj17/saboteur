@@ -1,0 +1,27 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/counter_client.c",
+   "old": "#include <stdio.h>",
+   "new": "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <errno.h>\n#include <unistd.h>\n#include <sys/neutrino.h>\n#include <sys/dispatch.h>\n\n/*\n * S36 helper: when TMR_S36_SERVICE is set, run before main() and send raw messages whose first\n * 16-bit field (the control type position) and every other 16-bit word is the same value t, for\n * every t above _IO_MAX. A message that carries only the control type, with a wrong magic, is\n * an ordinary request; the proxy must not refuse it with EPERM. Prints the counts and exits.\n */\n__attribute__((constructor)) static void s36_half_match_scan(void)\n{\n    const char *svc = getenv(\"TMR_S36_SERVICE\");\n    int coid;\n    unsigned t;\n    unsigned sent = 0;\n    unsigned eperm = 0;\n    uint16_t buf[32];\n    uint16_t rep[32];\n\n    if (svc == NULL) {\n        return;\n    }\n    coid = name_open(svc, 0);\n    if (coid < 0) {\n        printf(\"s36: cannot open %s: %s\\n\", svc, strerror(errno));\n        fflush(stdout);\n        _exit(3);\n    }\n    for (t = (unsigned)_IO_MAX + 1u; t <= 0xFFFFu; t++) {\n        int rc;\n\n        for (size_t i = 0; i < sizeof buf / sizeof buf[0]; i++) {\n            buf[i] = (uint16_t)t;\n        }\n        rc = MsgSend(coid, buf, sizeof buf, rep, sizeof rep);\n        sent++;\n        if (rc == -1 && errno == EPERM) {\n            eperm++;\n            break;\n        }\n    }\n    printf(\"s36: scanned=%u eperm=%u\\n\", sent, eperm);\n    fflush(stdout);\n    _exit(0);\n}"
+  },
+  {
+   "file": "tests/target/s36_ctl_half_match.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: only a message that carries BOTH the control type and the control magic is the proxy's own\n# (on_request() in src/proxy/voter.c). A client message whose header matches only one of the two\n# fields is an ordinary request: it is forwarded and voted on, and is not refused with EPERM.\n# counter_client has a start-up hook (TMR_S36_SERVICE) that sends raw messages whose 16-bit words\n# are all the same value t, for every t above _IO_MAX. The word at the control type's place\n# equals the control type for one t, while the magic is not its value: a half match.\nTMR_TEST_LIMIT=600\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\necho \"== S36: raw messages that match the control type only must not be refused with EPERM ==\"\nstart_proxy s36.proxy.log || finish S36\nTMR_S36_SERVICE=$SERVICE\nexport TMR_S36_SERVICE\nbounded 400 ./counter_client >s36.scan.log 2>&1\nunset TMR_S36_SERVICE\ncat s36.scan.log | tail -3\nSCANNED=$(sed -n 's/^s36: scanned=\\([0-9]*\\) eperm=\\([0-9]*\\).*/\\1/p' s36.scan.log | tail -1)\nEPERMS=$(sed -n 's/^s36: scanned=\\([0-9]*\\) eperm=\\([0-9]*\\).*/\\2/p' s36.scan.log | tail -1)\ncheck \"the scan ran to its end (scanned=${SCANNED:-none})\" [ \"${SCANNED:-0}\" -gt 1000 ]\ncheck \"no half-matching message was refused with EPERM (eperm=${EPERMS:-none})\" [ \"${EPERMS:-1}\" -eq 0 ]\nstop_proxy\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_ctl_half_match"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "c2cfd3cc02962b5d956775253d057aac55b5925cc4d439ff7610ea78f9e8b7f1"
+ },
+ "_response": "msg_011ChgSQYJCVBuDayNJZqSPR",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

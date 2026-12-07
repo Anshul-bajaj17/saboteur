@@ -1,0 +1,34 @@
+{
+ "title": "Record write no longer waits for fsync()",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "(ssize_t)sizeof buf || fsync(k.fd) == -1) {",
+   "new": "(ssize_t)sizeof buf) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A file opened before root is given up; `pwrite()`, `fsync()`"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9e39057464e5b171fe7bad10f34979a43e74cbe99b1c2df5759106c9b4839aca"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3460ae1ecf4f4cb375cf4df6f5792f53f245c13a8142ea78e8b0d3e298ab0be1"
+ },
+ "id": "AT067",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 6
+ }
+}

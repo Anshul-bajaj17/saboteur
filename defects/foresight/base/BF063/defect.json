@@ -1,0 +1,10 @@
+{
+ "id": "BF063",
+ "kind": "baseline",
+ "matched_to": "AF063",
+ "scope": "function fast_tick",
+ "file": "src/loop/reflex_tick.c",
+ "line": 178,
+ "swap": "+ -> -",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

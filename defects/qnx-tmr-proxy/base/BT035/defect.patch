@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -270,7 +270,7 @@
+                 g.restart = RESTART_RESYNC;
+             } else if (strcmp(optarg, "stateless") == 0) {
+                 g.restart = RESTART_STATELESS;
+-            } else if (strcmp(optarg, "off") == 0) {
++            } else if (strcmp(optarg, "off") != 0) {
+                 g.restart = RESTART_OFF;
+             } else {
+                 bad = true;

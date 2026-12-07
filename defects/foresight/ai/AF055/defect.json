@@ -1,0 +1,34 @@
+{
+ "title": "A NaN in the epsi/ey fields is no longer checked in the held command",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/hold.c",
+   "old": "isfinite(p->epsi) && isfinite(p->ey);",
+   "new": "isfinite(p->epsi);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "the checksum, magic number, sizes and publication number match, every number it reads is finite, its"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "0e9ee86249d460b1f3782dcb4e08f8aa7d486e60c681bf728c5ae82b71489e65"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "b579b0e952975d724441ffe1851c976d6001c02f34149ad0ae9715e045fe9c55"
+ },
+ "id": "AF055",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI's death and restart",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQKX9qenSSjk2R1crhA",
+  "index_in_response": 4
+ }
+}

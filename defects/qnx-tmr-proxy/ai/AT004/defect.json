@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "1cb8f5d261edc186b66c77b028cbe05eeb413ca702330af18b909033d2f4e47b"
+ },
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "return keep && proxy_type != 0 && info.type_id == proxy_type ? FROM_READER : FROM_NOBODY;",
+   "new": "return proxy_type != 0 && info.type_id == proxy_type ? FROM_READER : FROM_NOBODY;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "With -k: a replica gives its state, to read only, to a process of the proxy's security type, and to no process without it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "b5178ee9487bacdb2cdc42252711a640fcbf9d4554c34d260c5ed0aaa5889088"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "6c49b2c85042b5bcf0b88a9c1b05029a293876854d57dd6b540fefafb91e9e50"
+ },
+ "id": "AT004",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 3
+ }
+}

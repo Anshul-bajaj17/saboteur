@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -203,7 +203,7 @@
+     sp.sched_priority = g.replica_prio;
+     (void)sigemptyset(&none);
+     (void)posix_spawnattr_init(&attr);
+-    (void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSCHEDPARAM);
++    (void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK);
+     (void)posix_spawnattr_setsigmask(&attr, &none);
+     (void)posix_spawnattr_setschedparam(&attr, &sp);
+ 

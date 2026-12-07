@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s42_death_priority.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S42: a replica's death is handled at the proxy's supervisor priority (-P, 50), above the clients'.\n#\n# The proxy runs with its defaults (-b 5, -P 50), -r off, and no request is\n# sent. CPU hogs run at priority 8, above the replicas' base priority (5) and\n# below this script's. One replica is killed while no request is in flight, so\n# only the process-death pulse can tell the proxy. That pulse must carry the\n# supervisor priority: the voter then preempts the hogs and takes the replica\n# out of the vote. If it carried the replica base priority, the voter would\n# be starved by the hogs and the status would stay HEALTHY for as long as\n# they run.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nHOGS=\"\"\nstop_hogs() {\n    for H in $HOGS; do\n        kill -KILL \"$H\" >/dev/null 2>&1\n    done\n    HOGS=\"\"\n}\n\nnot_healthy() {\n    NH=$(dstat replica.1.state)\n    [ -n \"$NH\" ] && [ \"$NH\" != HEALTHY ]\n}\n\nkill_leftovers\necho \"== S42: SIGKILL of an idle replica while CPU hogs run above the replicas' base priority =="
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s42_death_priority"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "64846f90f98f4053ee4e638e61882d6fe3eebb1e2bcbd2fbd6175bfd9a543e69"
+ },
+ "_response": "msg_011ChhJcKJkSy8yzy6DZyVVN",
+ "_model": "claude-sonnet-5-5"
+}

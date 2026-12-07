@@ -1,0 +1,34 @@
+{
+ "title": "restart command accepts trailing characters after the slot digit",
+ "defect_class": "resource-manager",
+ "edits": [
+  {
+   "file": "src/proxy/statusdev.c",
+   "old": "word[8] < '0' + TMR_SLOTS && word[9] == '\\0') {",
+   "new": "word[8] < '0' + TMR_SLOTS) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A write succeeds when the text is a command; the file is a resource"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d2d6c204eeda5b49c11f9078799a347bcd3b5d7397495f12341eebe5a6048185"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "184bddc4385dd9505320ba2f54c394d02d604f896aa3f29739b9433294fc7993"
+ },
+ "id": "AT052",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 1
+ }
+}

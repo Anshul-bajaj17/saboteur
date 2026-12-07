@@ -1,0 +1,31 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "    } else {\n        fprintf(stderr, \"edge_client: unknown case %s\\n\", what);",
+   "new": "    } else if (strcmp(what, \"wide\") == 0) {\n        uint8_t buf[64];\n        counter_req_t greq = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_GET };\n        unsigned tail_zero = 1;\n\n        memset(buf, 0xFF, sizeof buf);\n        status = MsgSend(coid, &greq, sizeof greq, buf, sizeof buf);\n        err = errno;\n        for (size_t i = sizeof(counter_rep_t); i < sizeof buf; i++) {\n            if (buf[i] != 0) {\n                tail_zero = 0;\n            }\n        }\n        printf(\"edge_client: wide: status=%ld result=\\\"%s\\\" tail_zero=%u\\n\", status, result_text(status, err), tail_zero);\n    } else {\n        fprintf(stderr, \"edge_client: unknown case %s\\n\", what);"
+  },
+  {
+   "file": "tests/target/s09_client_edges.sh",
+   "old": "./edge_client $SERVICE pulse >>s09.edge.log 2>&1\n",
+   "new": "./edge_client $SERVICE pulse >>s09.edge.log 2>&1\n./edge_client $SERVICE wide >>s09.edge.log 2>&1\n"
+  },
+  {
+   "file": "tests/target/s09_client_edges.sh",
+   "old": "check \"next client exit status 0\" [ \"$CLIENT_RC\" -eq 0 ]",
+   "new": "check \"reply sized from the client's reply buffer: bytes of a 64-byte buffer beyond the reply are zeroed\" \\\n    grep -q '^edge_client: wide: status=0 .* tail_zero=1$' s09.edge.log\ncheck \"next client exit status 0\" [ \"$CLIENT_RC\" -eq 0 ]"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s09_client_edges"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "0ec75215a844648e06811702d15bcefba7a6354fc33c1f62e4a53595f7603ce4"
+ },
+ "_response": "msg_011Chg8wQgKQbyNeE6WSDeqk",
+ "_model": "claude-sonnet-5-5"
+}

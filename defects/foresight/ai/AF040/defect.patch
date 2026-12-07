@@ -1,0 +1,11 @@
+--- a/scripts/image.sh
++++ b/scripts/image.sh
+@@ -152,7 +152,7 @@
+     {
+         echo "# procnto -P $((top + 1)): our image asks procnto to end the priority range of a process without the PRIORITY ability at"
+         echo "# $top (src/common/shm.h, FS_PRIO_UNPRIV_MAX; PLAN.md 5.1, decision 32)"
+-        echo "PROC_OPTIONS=\"-P $((top + 1))\""
++        echo "PROC_OPTIONS=\"-P $((top + 2))\""
+     } >"$work/options"
+     put_block "$SNIP/options.foresight" "$work/options"
+     echo "image: procnto -P $((top + 1)): our image asks procnto to end the priority range of a process without the PRIORITY ability at $top"

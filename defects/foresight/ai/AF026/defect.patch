@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -155,7 +155,7 @@
+         struct fs_ai_pub p = ai->pub;
+         atomic_thread_fence(memory_order_acquire);
+         if (!(q0 & 1) && atomic_load_explicit(&ai->pub_seq, memory_order_relaxed) == q0 && p.pubno > seen &&
+-            p.release_tick <= k) {
++            p.release_tick <= k + 1) {
+             if (p.pubno > seen + 1) me->cmd_skipped += (uint32_t)(p.pubno - seen - 1);
+             seen = p.pubno;
+             /* a command that is not usable (fs_cmd_ok, decision 61) is read once, and counts as no command */

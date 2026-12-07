@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -166,7 +166,7 @@
+             rc = procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | pass_on | id,
+                                  PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | pass_on | id, PROCMGR_AID_EOL);
+         } else {
+-            rc = procmgr_ability(0, PROCMGR_ADN_NONROOT | (root && !typed ? PROCMGR_AOP_ALLOW : 0u) | PROCMGR_AOP_LOCK | pass_on | id,
++            rc = procmgr_ability(0, PROCMGR_ADN_NONROOT | (root && !typed ? PROCMGR_AOP_ALLOW : 0u) | pass_on | id,
+                                  PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | pass_on | id, PROCMGR_AID_EOL);
+         }
+         if (rc != EOK) {

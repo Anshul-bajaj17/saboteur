@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -260,7 +260,7 @@
+     g.replica_prio = TMR_DEFAULT_REPLICA_PRIO;
+     g.scrub_every = TMR_DEFAULT_SCRUB_EVERY;
+     /* getopt() stops at the first non-option, the service name, so the replica program keeps its own options. */
+-    while ((opt = getopt(argc, argv, "d:r:R:n:t:P:b:s:u:k:X")) != -1) {
++    while ((opt = getopt(argc, argv, "d:r:R:n:t:P:b:s:u:k:X")) == -1) {
+         switch (opt) {
+         case 'd':
+             g.deadline_ms = (unsigned)strtoul(optarg, NULL, 10);

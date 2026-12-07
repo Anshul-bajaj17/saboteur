@@ -1,0 +1,34 @@
+{
+ "title": "Kill pulse sends SIGTERM instead of SIGKILL",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/fault/fs_fault.c",
+   "old": "if (request(code == FS_PULSE_KILL ? SIGKILL : code == FS_PULSE_STOP ? SIGSTOP : SIGCONT, (unsigned)value) != 0)",
+   "new": "if (request(code == FS_PULSE_KILL ? SIGTERM : code == FS_PULSE_STOP ? SIGSTOP : SIGCONT, (unsigned)value) != 0)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "kills the four AIs with SIGKILL at the scenario's kill time"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ddf6df8d4868c2ee74505673f18e4c7583bafdf2969612ccabceab74ac8c4437"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "562af9265c7654261157f36ba341fb602f5be367cb51a4ac97f8f83ca3b2f08e"
+ },
+ "id": "AF057",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI's death and restart",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQKX9qenSSjk2R1crhA",
+  "index_in_response": 6
+ }
+}

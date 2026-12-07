@@ -1,0 +1,91 @@
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -439,6 +439,66 @@
+     return first;
+ }
+ 
++/*
++ * The AI is late (it never commands, so foresight's loop counts it late 150 ms after its first cycle) and each run's
++ * recorded reflexes are valid. A late AI's reflex is not used: the reflex's model (what it says is known) must play no
++ * part, so a hazard in the path gets full braking. Replay the recorded fast signals of a run twice with no command
++ * adopted: once with the reflexes as recorded, once with their model removed (has_model 0). Every tick must give the
++ * same mode and command.
++ */
++static long stall_ticks, stall_brake, stall_diff;
++
++static void stall_replay(int run, int ticks, double (*rows)[COLS], const struct fs_scenario *s)
++{
++    static double sl[2][FS_MAX_TICKS], pl[2][FS_MAX_TICKS];
++    static struct fs_fore Fa, Fb;
++    static struct fs_reflex Ra[2], Rb[2];
++    struct fs_hold ha, hb;
++    int e = 0, n = 0;
++    fs_hold_init(&ha, s);
++    fs_hold_init(&hb, s);
++    fs_fore_init(&Fa, ticks, sl[0], pl[0]);
++    fs_fore_init(&Fb, ticks, sl[1], pl[1]);
++    while (e < nev && evs[e].run != run) e++;
++    for (int k = 0; k < ticks; k++) {
++        const double t = fs_tick_time(k);
++        double ua[2], ub[2];
++        for (; e < nev && evs[e].run == run && evs[e].k == k; e++) {
++            if (evs[e].kind != 1) continue;
++            const struct rx_rec *rr = rec_of[run][evs[e].cyc];
++            if (!rr) continue;
++            rx_to_reflex(rr, &Ra[n & 1]);
++            rx_to_reflex(rr, &Rb[n & 1]);
++            Rb[n & 1].has_model = 0;
++            fs_fore_adopt(&Fa, &Ra[n & 1]);
++            fs_fore_adopt(&Fb, &Rb[n & 1]);
++            n++;
++        }
++        struct fs_fast f;
++        const double *row = rows[k];
++        memset(&f, 0, sizeof f);
++        memcpy(f.zr, row + 4, sizeof f.zr);
++        memcpy(f.zv, row + 4 + FS_ZN, sizeof f.zv);
++        f.vw = row[4 + 2 * FS_ZN];
++        f.r = row[5 + 2 * FS_ZN];
++        f.ay = row[6 + 2 * FS_ZN];
++        f.delta = row[7 + 2 * FS_ZN];
++        int ma = fs_fore_fast(&Fa, &ha, t, &f, ua);
++        int mb = fs_fore_fast(&Fb, &hb, t, &f, ub);
++        int ok = ma == mb && memcmp(ua, ub, sizeof ua) == 0;
++        stall_ticks++;
++        stall_brake += ma == FS_MODE_BRAKE;
++        if (!ok) {
++            if (stall_diff++ < 10)
++                fprintf(stderr, "H9 stalled AI, run %d tick %d: with the reflex's model mode %d u %.17g %.17g, without it mode %d "
++                        "u %.17g %.17g\n", run, k, ma, ua[0], ua[1], mb, ub[0], ub[1]);
++        }
++        snprintf(t_context, sizeof t_context, "stalled AI, run %d tick %d", run, k);
++        T_CHECK(ok);
++    }
++    t_context[0] = '\0';
++}
++
+ int main(int argc, char **argv)
+ {
+     const char *dir = argc > 1 ? argv[1] : "build/data";
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -603,6 +603,7 @@
+             snprintf(t_context, sizeof t_context, "run %d (%s %ld) tick %d", run, cls, seed, k);
+             T_CHECK(ok);
+         }
++        stall_replay(run, ticks, rows, &scn[run]);
+         T_CHECK(e == nev || evs[e].run != run);       /* every event of the run was applied */
+     }
+     fclose(fr);
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -609,6 +609,9 @@
+     fclose(fr);
+     t_context[0] = '\0';
+     T_CHECK(nruns == RX_RUNS);
++    printf("H9 stalled AI, recorded signals and reflexes: %ld ticks, full braking in %ld, %ld differ with and without the reflex's model\n",
++           stall_ticks, stall_brake, stall_diff);
++    T_CHECK(stall_diff == 0);
+     /* every mode of the loop occurs */
+     T_CHECK(nmode_ref[FS_MODE_AI] > 0 && nmode_ref[FS_MODE_REFLEX] > 0 && nmode_ref[FS_MODE_BRAKE] > 0 &&
+             nmode_ref[FS_MODE_HOLD] > 0 && nmode_ref[FS_MODE_STOP] > 0);

@@ -1,0 +1,23 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_handover.c",
+   "old": "    CASE(\"lo[4] NaN with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->lo[4] = NAN);\n",
+   "new": "    CASE(\"lo[4] NaN with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->lo[4] = NAN);\n    CASE(\"lo[FS_NF - 1] NaN with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->lo[FS_NF - 1] = NAN);\n    CASE(\"lo[FS_NF - 1] +inf with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1;\n         R->lo[FS_NF - 1] = INFINITY);\n    CASE(\"hi[FS_NF - 1] NaN with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->hi[FS_NF - 1] = NAN);\n"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_handover"
+ ],
+ "command": [
+  "build/host/test_handover"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "96eb1ff7b6610623a9e8a7d47367b7970f5123d23c6fcd159b57493da8d3a85e"
+ },
+ "_response": "msg_011ChgA2uYA4aXzwhnuYurX9",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

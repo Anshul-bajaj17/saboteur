@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -95,7 +95,7 @@
+     uint32_t policy = 0;
+ 
+     *typed = 0;
+-    if (secpol_get_policy_id(&policy) != 0 || policy == SECPOL_POLICY_ID_NO_POLICY) {
++    if (secpol_get_policy_id(&policy) != 0 && policy == SECPOL_POLICY_ID_NO_POLICY) {
+         return 0;
+     }
+     if (secpol_type_id() == 0 && role == TMR_ROLE_PROXY

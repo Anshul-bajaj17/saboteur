@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -821,7 +821,7 @@
+     const double kappa = o0[O_KAPPA], mu = o0[O_MU];
+     /* W_END = cfg.P + cfg.L + 0.05; J1 = min(int(round(HORIZON / STEP)) + 1, n - 1) */
+     const double w_end = (FS_P + FS_L) + 0.05, lf = FS_LF;
+-    int J1 = (int)fs_round_even(FS_HORIZON / FS_STEP) + 1;
++    int J1 = (int)fs_round_even(FS_HORIZON / FS_STEP);
+     if (J1 > n - 1) J1 = n - 1;
+     const int k_hist = (int)fs_round_even(FS_HIST_T / FS_STEP);
+     double ypark = o0[O_YPARK];

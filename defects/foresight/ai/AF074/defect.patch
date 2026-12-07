@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -919,7 +919,7 @@
+         memcpy(F->h_yhi[slot], F->fyhi, sizeof(double) * (size_t)H);
+         memcpy(F->h_rho[slot], F->frho, sizeof(double) * (size_t)H);
+         /* training samples: reacting futures with a hazard return, from the reflex's publication on */
+-        if (tau >= lf - 1e-9) {
++        if (tau > lf + 1e-9) {
+             int k5 = j - k_hist > 0 ? j - k_hist : 0, s0 = F->nsamp, ns = 0;
+             for (int i = 0; i < H; i++) {
+                 if (!(F->react[i] && F->has[i])) continue;

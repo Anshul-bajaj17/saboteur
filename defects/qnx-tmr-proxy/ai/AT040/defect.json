@@ -1,0 +1,34 @@
+{
+ "title": "Supervisor priority limit off by one",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/main.c",
+   "old": "    if (g.supervisor_prio > TMR_MAX_PRIO || g.replica_prio > TMR_MAX_PRIO) {",
+   "new": "    if (g.supervisor_prio >= TMR_MAX_PRIO || g.replica_prio > TMR_MAX_PRIO) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "supervisor or replica priority above 63 (`-P`, `-b`)"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "5f7bb23df51aca9297a3185f5ab17fb5f9475c2dd6fbb203d2447a6375fb5c5c"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "be306f68404bded5b71b121b733282d0e72a6b23d3149cc330591a7e8cccd501"
+ },
+ "id": "AT040",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 9
+ }
+}

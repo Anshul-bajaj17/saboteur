@@ -1,0 +1,34 @@
+{
+ "title": "Clients are handled with the service ability column",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "keep[kept[i].id] = role == TMR_ROLE_PROXY ? kept[i].proxy : role == TMR_ROLE_SERVICE ? kept[i].service : KEEP_NO;",
+   "new": "keep[kept[i].id] = role == TMR_ROLE_PROXY ? kept[i].proxy : kept[i].service;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "take uid 991 and gid 991 when they start and keep no ability at all."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "5e827bcdd6e8d14429b0555b5f4bc31ed826932886f19c804fef198b044bd0c1"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a0bc95c55d610a1238bdbe968e6caaafd8bdb0d930c286881fb2ae5cab5afaf6"
+ },
+ "id": "AT048",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 7
+ }
+}

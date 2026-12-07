@@ -1,0 +1,10 @@
+--- a/image/fs.secpol
++++ b/image/fs.secpol
+@@ -59,6 +59,7 @@
+ # Where each attaches its name, and nowhere else (ipc.h: "fs-sim", "fs-loop-<k>", "fs-ai-<k>", "fs-fault").
+ # The recorder attaches nothing.
+ allow_attach fs_sim_t /dev/name/local/fs-sim;
++allow_attach fs_ai_t /dev/name/local/fs-sim;
+ allow_attach fs_loop_t /dev/name/local/fs-loop-0;
+ allow_attach fs_loop_t /dev/name/local/fs-loop-1;
+ allow_attach fs_loop_t /dev/name/local/fs-loop-2;

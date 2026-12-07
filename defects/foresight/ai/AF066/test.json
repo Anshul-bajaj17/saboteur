@@ -1,0 +1,23 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_tick.c",
+   "old": "    free(buf);\n    return t_report(\"test_tick (H9)\");",
+   "new": "    /* a NaN envelope feature is not inside the reflex's envelope (NumPy: np.all(zs >= lo) is False for NaN) */\n    {\n        static struct fs_reflex Rn;\n        double zin[FS_NF];\n        memset(&Rn, 0, sizeof Rn);\n        for (int k = 0; k < FS_NF; k++) {\n            Rn.mu_z[k] = 0.0;\n            Rn.sd[k] = 1.0;\n            Rn.lo[k] = -1.0;\n            Rn.hi[k] = 1.0;\n            zin[k] = 0.25;\n        }\n        T_CHECK(fs_rx_inside(&Rn, zin) == 1);\n        for (int k = 0; k < FS_RX_NENV; k++) {\n            double zz[FS_NF];\n            memcpy(zz, zin, sizeof zz);\n            zz[k] = NAN;\n            snprintf(t_context, sizeof t_context, \"fs_rx_inside with NaN in feature %d\", k);\n            T_CHECK(fs_rx_inside(&Rn, zz) == 0);\n            zz[k] = INFINITY;\n            T_CHECK(fs_rx_inside(&Rn, zz) == 0);\n            zz[k] = -INFINITY;\n            T_CHECK(fs_rx_inside(&Rn, zz) == 0);\n        }\n        t_context[0] = '\\0';\n    }\n    free(buf);\n    return t_report(\"test_tick (H9)\");"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_tick"
+ ],
+ "command": [
+  "build/host/test_tick",
+  "build/data"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "202097c49b19c5da85657d555bad22ee0800ee8854d1e900d1d1684ae95676d7"
+ },
+ "_response": "msg_011Chg9WYxoypopz8YZNaosy",
+ "_model": "claude-sonnet-5-5"
+}

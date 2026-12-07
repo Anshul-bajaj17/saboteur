@@ -1,0 +1,34 @@
+{
+ "title": "Process-death event not made updateable",
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "    SIGEV_MAKE_UPDATEABLE(&ev); /* the voter does not read the value: it looks at every slot */\n",
+   "new": ""
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "The proxy asks to be told of a replica's death, so that it learns of it also when nothing is in flight and while the replica starts"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "53afe1b74f4955549c0769bfc7f73bbee3a8c01047307c9597550894ada65bb6"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "94aae0e4dac4a7d6afee717ab08446c7864cfa59359ceec62dba3da7ed499fe1"
+ },
+ "id": "AT015",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 4
+ }
+}

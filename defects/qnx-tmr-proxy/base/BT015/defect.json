@@ -1,0 +1,10 @@
+{
+ "id": "BT015",
+ "kind": "baseline",
+ "matched_to": "AT015",
+ "scope": "function lifecycle_watch_deaths",
+ "file": "src/proxy/lifecycle.c",
+ "line": 70,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

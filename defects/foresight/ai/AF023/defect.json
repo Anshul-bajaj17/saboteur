@@ -1,0 +1,35 @@
+{
+ "title": "Real-time timer created on CLOCK_REALTIME",
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "timer_create(CLOCK_MONOTONIC, &ev, &t->tid)",
+   "new": "timer_create(CLOCK_REALTIME, &ev, &t->tid)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "the 1 kHz loop: adopts the AI's command (and foresight's reflex), computes the vehicle's command of each tick"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "3f6d65e805f836d6a95493420a3f1c7ec1849f7c5ca33020e98b11b8d3251973"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "4c04ac729db74339aae8018fa0a478312d06694e20e7939b36d347c3590ffc5e"
+ },
+ "id": "AF023",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPuVibuziZtxhLphEA2",
+  "index_in_response": 2
+ },
+ "duplicate_of": "AF018"
+}

@@ -1,0 +1,34 @@
+{
+ "title": "Scrub counter not restarted after a completed resync",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "rs.scrub_seq = g.next_seq;\n            g.stats.resyncs_completed++;",
+   "new": "g.stats.resyncs_completed++;"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "the proxy does not go longer than `d + R` without taking a request"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "b95672c1ce6c4e5950a89e6376ce436f7b6349a2602c7b71c37ad2ecdde7d55f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "e04956d0d9f9cd1c47f2cf9dc9041e435a60dbd4305e15bbe8f2047592a47ec5"
+ },
+ "id": "AT071",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 0
+ }
+}

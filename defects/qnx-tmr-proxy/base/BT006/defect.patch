@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -640,7 +640,7 @@
+     rq->seq = ++g.next_seq;
+     rq->rcvid = rcvid;
+     rq->priority = info->priority;
+-    rq->deadline_ns = deadline_now() + (uint64_t)g.deadline_ms * 1000000u;
++    rq->deadline_ns = deadline_now() + (uint64_t)g.deadline_ms / 1000000u;
+     rq->req_len = (size_t)info->msglen;
+     rq->reply_len = info->dstmsglen < (int64_t)TMR_MAX_REPLY ? (size_t)info->dstmsglen : TMR_MAX_REPLY;
+     rq->handed = 0;

@@ -1,0 +1,23 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_tick.c",
+   "old": "    free(buf);\n    return t_report(\"test_tick (H9)\");",
+   "new": "    {\n        /* fs_rx_is_known: the lateral margin KNOWN_GY applies on both sides of [ylo, yhi] (reference Reflex.is_known) */\n        static struct fs_reflex KR;\n        const double ylo = 0.0, yhi = 1.0, x0 = 10.0;\n        memset(&KR, 0, sizeof KR);\n        KR.has_known = 1;\n        KR.n = 1;\n        KR.s_plan[0] = 0.0;\n        KR.known[0][0] = x0;\n        KR.known[0][1] = ylo - FS_KNOWN_GY / 2.0;\n        snprintf(t_context, sizeof t_context, \"is_known, ye below ylo within the margin\");\n        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 1);\n        KR.known[0][1] = yhi + FS_KNOWN_GY / 2.0;\n        snprintf(t_context, sizeof t_context, \"is_known, ye above yhi within the margin\");\n        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 1);\n        KR.known[0][1] = ylo - 2.0 * FS_KNOWN_GY;\n        snprintf(t_context, sizeof t_context, \"is_known, ye below ylo beyond the margin\");\n        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 0);\n        KR.known[0][1] = yhi + 2.0 * FS_KNOWN_GY;\n        snprintf(t_context, sizeof t_context, \"is_known, ye above yhi beyond the margin\");\n        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 0);\n        t_context[0] = '\\0';\n    }\n    free(buf);\n    return t_report(\"test_tick (H9)\");"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_tick"
+ ],
+ "command": [
+  "build/host/test_tick",
+  "build/data"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "79f13f5f65a7dbbda6d35417d05c15c6618bd5b6bf5222c58e101c28cb227dfe"
+ },
+ "_response": "msg_011Chg9XPnBnLsddV4PdPD1Q",
+ "_model": "claude-sonnet-5-5"
+}

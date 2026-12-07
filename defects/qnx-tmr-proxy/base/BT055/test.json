@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s24_operator_ctl.sh",
+   "old": "expect_dstat reset_in_progress 0\nstop_proxy\nproxy_events\nexpect_end\n}\n\nfor SLOT in 0 1 2; do",
+   "new": "expect_dstat reset_in_progress 0\n# The size limit of one write: a valid command padded with blanks and a newline must be accepted up to the\n# full size of the handler's command buffer (CTL_TEXT_MAX), and refused above it. Find the largest accepted\n# write by doubling and then bisection. The buffer size is even (a power of two in practice), so the largest\n# accepted write is even; with a limit one byte lower it is odd.\npad_write() {\n    pw_n=$1\n    { printf 'reset'; dd if=/dev/zero bs=$((pw_n - 6)) count=1 2>/dev/null | tr '\\000' ' '; printf '\\n'; } >s24.ctl.pad\n    dd if=s24.ctl.pad bs=\"$pw_n\" count=1 2>/dev/null >\"$CTL\"\n}\nLO=8\nif pad_write $LO; then\n    ok \"ctl: a padded 'reset' of $LO bytes is accepted\"\nelse\n    bad \"ctl: a padded 'reset' of $LO bytes was refused\"\nfi\nHI=16\nwhile [ $HI -le 65536 ] && pad_write $HI; do\n    LO=$HI\n    HI=$((HI * 2))\ndone\nif [ $HI -gt 65536 ]; then\n    bad \"ctl: no write size up to 65536 bytes was refused\"\nelse\n    while [ $((HI - LO)) -gt 1 ]; do\n        MID=$(((LO + HI) / 2))\n        if pad_write $MID; then\n            LO=$MID\n        else\n            HI=$MID\n        fi\n    done\n    echo \"-- the largest accepted write to the ctl file is $LO bytes\"\n    if [ $((LO % 2)) -eq 0 ]; then\n        ok \"ctl: the largest accepted write ($LO bytes) is the full size of the command buffer\"\n    else\n        bad \"ctl: the largest accepted write ($LO bytes) is one byte less than the command buffer\"\n    fi\n    if pad_write $HI; then\n        bad \"ctl: a write of $HI bytes was accepted\"\n    else\n        ok \"ctl: a write of $HI bytes is refused\"\n    fi\nfi\nexpect_dstat mode TRIPLEX\nexpect_dstat group_resets 0\nstop_proxy\nproxy_events\nexpect_end\n}\n\nfor SLOT in 0 1 2; do"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s24_operator_ctl"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "5b82f710105809d49d9b3429a58beaf36be1cab713e57f81e08deb85dcc0e011"
+ },
+ "_response": "msg_011ChgSREXdZFCcFY1upVYm3",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

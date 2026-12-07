@@ -1,0 +1,34 @@
+{
+ "title": "fs_shm_create no longer unlinks an existing object",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/shm.c",
+   "old": "    (void)shm_unlink(name);\n    int fd = shm_open(name, O_RDWR | O_CREAT | O_EXCL, 0644);",
+   "new": "    int fd = shm_open(name, O_RDWR | O_CREAT | O_EXCL, 0644);"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "src/common/shm.h",
+  "quote": "Creates the object name afresh (an existing one is unlinked first), of size bytes, zeroed, and maps it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f8507cc17c123784aa53e9d061c79487937665d29c2f5e3e60e0c29336477635"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3f6272b38130ce4496fd5a73674df366b58c5a55f5a807e55609f4a4d69272e6"
+ },
+ "id": "AF009",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 8
+ }
+}

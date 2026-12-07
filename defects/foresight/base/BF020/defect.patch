@@ -1,0 +1,11 @@
+--- a/src/sim/fs_sim.c
++++ b/src/sim/fs_sim.c
+@@ -110,7 +110,7 @@
+ {
+     char name[32];
+     int64_t give_up = limit_ms > 0 ? fs_now_ns() + (int64_t)limit_ms * 1000000 : 0;
+-    while (!(atomic_load_explicit(&ai->back, memory_order_acquire) == run_no && ai->incarnation != gen)) {
++    while (!(atomic_load_explicit(&ai->back, memory_order_acquire) == run_no || ai->incarnation != gen)) {
+         if (give_up && fs_now_ns() > give_up) {
+             fprintf(stderr, "fs_sim: the AI of vehicle %d was not back in run %d after %d ms\n", v, run_no, limit_ms);
+             return -1;

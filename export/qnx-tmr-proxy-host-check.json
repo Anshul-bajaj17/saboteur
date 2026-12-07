@@ -1,0 +1,7 @@
+{
+ "subject": "qnx-tmr-proxy",
+ "patch": "export/qnx-tmr-proxy-tests.patch",
+ "log": "build/verify-export-qnx-tmr-proxy.log",
+ "host_gaps": {},
+ "target_build_with_patch": "ok"
+}

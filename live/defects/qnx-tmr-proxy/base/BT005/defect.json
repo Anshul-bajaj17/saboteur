@@ -1,0 +1,10 @@
+{
+ "id": "BT005",
+ "kind": "baseline",
+ "matched_to": "AT005",
+ "scope": "function tmr_drop_root",
+ "file": "src/common/privilege.c",
+ "line": 211,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

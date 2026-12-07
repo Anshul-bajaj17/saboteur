@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -321,7 +321,7 @@
+         return;
+     }
+     g.stats.scrubs_completed++;
+-    if (n == 2) {
++    if (n != 2) {
+         if (digests_equal(have[0], have[1])) {
+             tmr_log("scrub completed: seq=%llu slots %d and %d hold %s; the third replica was lost on the way", seq,
+                     have[0], have[1], digest_text(have[0], ta, sizeof ta));

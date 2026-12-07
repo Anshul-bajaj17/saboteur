@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -578,7 +578,7 @@
+             for (int a = 0; a < 3; a++)
+                 for (int g = 0; g < 3; g++)
+                     for (int t = 0; t < 3; t++)
+-                        for (int d = 0; d < 2; d++) {
++                        for (int d = 0; d <= 2; d++) {
+                             double ar = angs[g] * (PI / 180.0);
+                             if (hz_add(h, x0, y0, fs_sin(ar), toward * fs_cos(ar), 0.0, vcs[a], 4.0, tss[t], INFINITY,
+                                        tss[t] + decs[d], -INFINITY, FS_PED_R, kind, 0.0, h->n) != 0)

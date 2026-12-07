@@ -1,0 +1,28 @@
+{
+ "title": "Disconnect pulse matched against the wrong pulse code",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/catalogd.c",
+   "old": "msg.pulse.code == _PULSE_CODE_DISCONNECT",
+   "new": "msg.pulse.code == _PULSE_CODE_COIDDEATH"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "When a client's connection goes away, catalogd detaches its side of that connection on the `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections."
+ },
+ "plausible_mistake": "_PULSE_CODE_COIDDEATH sounds like the pulse for a connection that died […], so a developer could pick it by mistake. […]",
+ "expected_effect": "The server no longer detaches client connections when they disconnect. Their dead connections [reworded] pile up in a long-running catalogd. The tests do not look at connection state, so they still pass; it would show only by running many clients and watching connection resources.",
+ "id": "AC001",
+ "kind": "ai",
+ "subject": "catalog",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chi3UeWBjor6RSzH26VoT",
+  "index_in_response": 0
+ }
+}

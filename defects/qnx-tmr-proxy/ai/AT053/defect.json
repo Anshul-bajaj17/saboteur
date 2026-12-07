@@ -1,0 +1,34 @@
+{
+ "title": "program path length check dropped in parse_command",
+ "defect_class": "resource-manager",
+ "edits": [
+  {
+   "file": "src/proxy/statusdev.c",
+   "old": " && strlen(word + 10) < TMR_PROGRAM_MAX) {",
+   "new": ") {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "absolute and name a file that can be run; a write that names none fails."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "a6275898c2115febd9e05ce9b57ba68a93c4f41db1f54e7be95e59d7c4065dd5"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "894f5f375e6d16b6ceb8c9c72418aea0fc5e99dde73dfe34348beba0c6e51430"
+ },
+ "id": "AT053",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 2
+ }
+}

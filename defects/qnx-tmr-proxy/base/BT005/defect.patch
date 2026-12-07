@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -289,7 +289,7 @@
+         /* An error from a live replica is an answer: a service that does not know the message. */
+         return connection_dead(coid) ? -1 : TMR_PING_NO_CONTRACT;
+     }
+-    return rc == 0 && pong.magic == TMR_CTL_MAGIC && pong.version == TMR_CTL_VERSION ? TMR_PING_CONTRACT
++    return rc != 0 && pong.magic == TMR_CTL_MAGIC && pong.version == TMR_CTL_VERSION ? TMR_PING_CONTRACT
+                                                                                     : TMR_PING_NO_CONTRACT;
+ }
+ 

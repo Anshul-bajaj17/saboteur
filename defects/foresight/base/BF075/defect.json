@@ -1,0 +1,10 @@
+{
+ "id": "BF075",
+ "kind": "baseline",
+ "matched_to": "AF075",
+ "scope": "function hz_step",
+ "file": "src/ai/foresee.c",
+ "line": 494,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

@@ -1,0 +1,35 @@
+--- a/tests/target/s12_rt_timer.sh
++++ b/tests/target/s12_rt_timer.sh
+@@ -0,0 +1,32 @@
++#!/bin/sh
++# S12: real-time mode's timer (fs_rt_timer_new, src/common/ipc.c): fs_sim -R drives its period with a timer whose
++# pulse reaches the server's own channel through a side-channel connection made on the first call. A batch run
++# in real-time mode must end normally and print its run line; with no such connection no timer pulse arrives
++# (or the timer cannot be created) and the run fails or hangs.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-600}
++. ./lib.sh
++echo "== S12: the real-time timer =="
++
++# fs_sim is run in real-time mode through a wrapper that puts -R first, under the helper the other tests use
++mv ./fs_sim ./fs_sim.real || { bad "cannot move fs_sim aside"; finish; }
++cat > ./fs_sim <<'EOF'
++#!/bin/sh
++exec ./fs_sim.real -R "$@"
++EOF
++chmod +x ./fs_sim
++
++STEP_LIMIT=${STEP_LIMIT:-600}
++step_run s12-rt.txt 3 child:3000161
++rc=$?
++cat s12-rt.txt
++
++mv -f ./fs_sim.real ./fs_sim
++
++[ "$rc" -eq 0 ] && ok "fs_sim -R ended normally" || bad "fs_sim -R ended with status $rc"
++nr=0
++while read -r c sd veh rest; do
++    case "$c" in "#"*|"") continue ;; esac
++    nr=$((nr + 1))
++done < s12-rt.txt
++[ "$nr" -ge 1 ] && ok "fs_sim -R printed $nr run line(s): its timer pulses woke it every period" || bad "fs_sim -R printed no run line"
++finish

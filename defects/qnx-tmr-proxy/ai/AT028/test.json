@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s34_deadline_without_k.sh",
+   "old": "finish S34",
+   "new": "if only 4; then\n    echo \"== S34 part 4: with -k, a worker held 1300 ms after its answer keeps intake closed past the guard's limit (800 ms) but inside the limit plus one second of grace: the proxy must go on serving ==\"\n    kill_leftovers\n    S34_REC=/tmp/s34k.$$\n    rm -rf \"$S34_REC\"\n    mkdir -p \"$S34_REC\"\n    chmod 755 \"$S34_REC\"\n    TMR_TEST_WORKER_HOLD=300:0:1300\n    export TMR_TEST_WORKER_HOLD\n    start_proxy s34.proxy.4.log -d 100 -R 300 -X -k \"$S34_REC/record\"\n    s34_rc=$?\n    unset TMR_TEST_WORKER_HOLD\n    [ $s34_rc -eq 0 ] || finish S34\n    bounded 900 ./counter_client -u 0:20 $SERVICE 400 >s34.client.4.log 2>&1\n    client_counts s34.client.4.log\n    check \"the proxy is still running after intake was closed beyond the limit\" running \"$PROXY\"\n    if grep -q 'fatal' \"$PLOG\"; then\n        bad \"the proxy's log has a fatal line: $(grep fatal \"$PLOG\" | head -1)\"\n    else\n        ok \"no fatal line in the proxy's log\"\n    fi\n    check \"the client: every one of its 400 requests answered right ($(grep '^counter_client: requests=' s34.client.4.log | tail -1))\" \\\n        grep -q '^counter_client: requests=400 correct=400 wrong=0 errors=0$' s34.client.4.log\n    wait_until 100 dstat_is mode TRIPLEX || bad \"the group is not TRIPLEX (mode=$(dstat mode))\"\n    expect_dstat mode TRIPLEX\n    stop_proxy\n    rm -rf \"$S34_REC\"\n    kill_leftovers\nfi\n\nfinish S34"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s34_deadline_without_k"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "fe39bef71c4f941463f710064d2fd59f3d2f5812d9526421fa90fb99cdcc1ab9"
+ },
+ "_response": "msg_011Chg93eL1uYT9JYNAoW1VW",
+ "_model": "claude-sonnet-5-5"
+}

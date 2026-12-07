@@ -1,0 +1,10 @@
+{
+ "id": "BT062",
+ "kind": "baseline",
+ "matched_to": "AT062",
+ "scope": "function keep_decided",
+ "file": "src/proxy/keep.c",
+ "line": 872,
+ "swap": "|| -> &&",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

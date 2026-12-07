@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -333,7 +333,7 @@
+     /* not root from here on (PLAN.md 5.1; privilege.h) */
+     if (fs_not_root(FS_WHO_LOOP) != 0) return 1;
+     struct sched_param sp = {.sched_priority = FS_PRIO_LOOP};
+-    if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp) != 0) return die("priority");
++    if (pthread_setschedparam(pthread_self(), SCHED_RR, &sp) != 0) return die("priority");
+     /* the tick allocates nothing and touches no new page (PLAN.md 2.1) */
+     memset(&rule, 0, sizeof rule);
+     memset(logs, 0, sizeof logs);

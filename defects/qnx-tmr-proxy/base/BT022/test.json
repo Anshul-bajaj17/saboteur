@@ -1,0 +1,32 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_ctl_half_match.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: only a message that carries BOTH the control type and the control magic is the proxy's own\n# (on_request() in src/proxy/voter.c). A client message that matches just one of the two header\n# fields is an ordinary request: it is forwarded and voted on, and the proxy's 'rejected' counter\n# must not rise for it. A message with both fields is refused and does count as rejected.\n# The messages are sent by edge_client --half <service> type|magic|both.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\nstart_proxy s36.proxy.log || finish S36\n\n./counter_client $SERVICE 5 >s36.client.0.log 2>&1\nexpect_client s36.client.0.log 5\nR0=$(dstat rejected)\necho \"-- rejected before the probes: '$R0' --\"\ncheck \"the status file has a rejected counter\" [ -n \"$R0\" ]\n\necho \"== S36: header with the control type only =="
+  },
+  {
+   "file": "tests/target/s36_ctl_half_match.sh",
+   "old": "",
+   "new": "./edge_client --half $SERVICE type >s36.half.type.log 2>&1\ncat s36.half.type.log\ncheck \"the type-only probe ran\" grep -q '^half type: ' s36.half.type.log\n\necho \"== S36: header with the control magic only ==\"\n./edge_client --half $SERVICE magic >s36.half.magic.log 2>&1\ncat s36.half.magic.log\ncheck \"the magic-only probe ran\" grep -q '^half magic: ' s36.half.magic.log\n\n./counter_client $SERVICE 5 >s36.client.1.log 2>&1\nexpect_client s36.client.1.log 5\nR1=$(dstat rejected)\necho \"-- rejected after the half-matching messages: '$R1' --\"\ncheck \"neither half-matching message was rejected as a control message (rejected $R0 -> $R1)\" [ \"${R1:-x}\" = \"${R0:-y}\" ]\n\necho \"== S36: header with both the control type and the control magic ==\"\n./edge_client --half $SERVICE both >s36.half.both.log 2>&1\ncat s36.half.both.log\ncheck \"the full control probe ran\" grep -q '^half both: ' s36.half.both.log\n./counter_client $SERVICE 5 >s36.client.2.log 2>&1\nexpect_client s36.client.2.log 5\nR2=$(dstat rejected)\necho \"-- rejected after the full control message: '$R2' --\"\ncheck \"the message with both fields was rejected (rejected $R1 -> $R2)\" [ \"${R2:-x}\" = \"$((R0 + 1))\" ]\n\nstop_proxy\nfinish S36\n"
+  },
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "int main(",
+   "new": "#include <errno.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <sys/neutrino.h>\n#include <sys/dispatch.h>\n#if defined(__has_include)\n#if __has_include(\"tmr/protocol.h\")\n#include \"tmr/protocol.h\"\n#endif\n#if __has_include(\"tmr/proto.h\")\n#include \"tmr/proto.h\"\n#endif\n#if __has_include(\"tmr/wire.h\")\n#include \"tmr/wire.h\"\n#endif\n#if __has_include(\"tmr/control.h\")\n#include \"tmr/control.h\"\n#endif\n#if __has_include(\"tmr/ctl.h\")\n#include \"tmr/ctl.h\"\n#endif\n#if __has_include(\"tmr/messages.h\")\n#include \"tmr/messages.h\"\n#endif\n#if __has_include(\"tmr/msg.h\")\n#include \"tmr/msg.h\"\n#endif\n#if __has_include(\"tmr/replica.h\")\n#include \"tmr/replica.h\"\n#endif\n#if __has_include(\"tmr/common.h\")\n#include \"tmr/common.h\"\n#endif\n#if __has_include(\"protocol.h\")\n#include \"protocol.h\"\n#endif\n#if __has_include(\"proto.h\")\n#include \"proto.h\"\n#endif\n#if __has_include(\"wire.h\")\n#include \"wire.h\"\n#endif\n#endif\n\n/* --half <service> type|magic|both: one message whose header matches the control type, the control magic, or both. */\nstatic int half_probe(int argc, char **argv)\n{\n    struct tmr_ctl_hdr hdr;\n    unsigned char out[64];\n    unsigned char in[64];\n    int coid;\n    long rc;\n    int err;\n\n    if (argc < 4) {\n        fprintf(stderr, \"usage: edge_client --half <service> type|magic|both\\n\");\n        return 2;\n    }\n    coid = name_open(argv[2], 0);\n    if (coid < 0) {\n        fprintf(stderr, \"edge_client: cannot open %s: %s\\n\", argv[2], strerror(errno));\n        return 2;\n    }\n    memset(&hdr, 0, sizeof hdr);\n    hdr.type = TMR_CTL_TYPE;\n    hdr.magic = TMR_CTL_MAGIC;\n    if (strcmp(argv[3], \"type\") == 0) {\n        hdr.magic = (__typeof__(hdr.magic))(hdr.magic ^ 1);\n    } else if (strcmp(argv[3], \"magic\") == 0) {\n        hdr.type = (__typeof__(hdr.type))(hdr.type ^ 1);\n    }\n    memset(out, 0, sizeof out);\n    memcpy(out, &hdr, sizeof hdr);\n    memset(in, 0, sizeof in);\n    errno = 0;\n    rc = (long)MsgSend(coid, out, sizeof out, in, sizeof in);\n    err = errno;\n    printf(\"half %s: rc=%ld errno=%d\\n\", argv[3], rc, err);\n    (void)name_close(coid);\n    return 0;\n}\n\nstatic int real_main(int argc, char **argv);\n\nint main(int argc, char **argv)\n{\n    if (argc > 1 && strcmp(argv[1], \"--half\") == 0) {\n        return half_probe(argc, argv);\n    }\n    return real_main(argc, argv);\n}\n\nstatic int real_main("
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_ctl_half_match"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "00edb5f563952754c4944e33737eb6eb075d82a2e38df5fae1ed502bdd14ebb3"
+ },
+ "_response": "msg_011ChgSf7HTdSB12E2edxJxC",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

@@ -1,0 +1,12 @@
+--- a/tests/target/s02_prio.sh
++++ b/tests/target/s02_prio.sh
+@@ -0,0 +1,9 @@
++# SPDX-License-Identifier: MIT
++# s02_prio: a CAT_PRIO reply is the priority that particular request was served at (the client's priority).
++cd "$(dirname "$0")" || exit 1
++. ./lib.sh
++start_server
++expect "prio of a client at 20" "$(on -p 20 ./cat_client prio)" "served at priority 20"
++expect "prio of a client at 30" "$(on -p 30 ./cat_client prio)" "served at priority 30"
++expect "prio of a client at 15" "$(on -p 15 ./cat_client prio)" "served at priority 15"
++finish S02

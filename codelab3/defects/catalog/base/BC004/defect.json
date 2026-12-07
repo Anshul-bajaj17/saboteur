@@ -1,0 +1,10 @@
+{
+ "id": "BC004",
+ "kind": "baseline",
+ "matched_to": "AC004",
+ "scope": "function served_priority",
+ "file": "src/catalogd.c",
+ "line": 36,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

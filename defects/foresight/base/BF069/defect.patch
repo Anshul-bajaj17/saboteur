@@ -1,0 +1,11 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -75,7 +75,7 @@
+     while (first < tr->nc && !(t - cross_at(tr, first)->t <= FS_HIST)) first++;
+     if (tr->nc - first < 2) return 0;
+     int last = tr->nc - 1, d = cross_at(tr, last)->dir, k = last;
+-    while (k > first && cross_at(tr, k - 1)->dir == d) k--;
++    while (k > first && cross_at(tr, k + 1)->dir == d) k--;
+     const struct fs_cross *a = cross_at(tr, k), *b = cross_at(tr, last);
+     if (last - k + 1 < 2 || b->t - a->t < 0.04) return 0;
+     double sl = (b->y - a->y) / (b->t - a->t);

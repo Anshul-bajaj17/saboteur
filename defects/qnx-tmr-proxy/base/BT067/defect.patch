@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -179,7 +179,7 @@
+     if (k.put_ms != 0) {
+         sleep_ms(k.put_ms); /* test hook: every write of the record takes put_ms longer */
+     }
+-    if (pwrite(k.fd, buf, sizeof buf, (off_t)(k.next_copy * TK_RECORD_COPY)) != (ssize_t)sizeof buf || fsync(k.fd) == -1) {
++    if (pwrite(k.fd, buf, sizeof buf, (off_t)(k.next_copy * TK_RECORD_COPY)) != (ssize_t)sizeof buf && fsync(k.fd) == -1) {
+         k.broken = true;
+         return false;
+     }

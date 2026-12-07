@@ -1,0 +1,10 @@
+{
+ "id": "BT019",
+ "kind": "baseline",
+ "matched_to": "AT019",
+ "scope": "function lifecycle_on_worker",
+ "file": "src/proxy/lifecycle.c",
+ "line": 410,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

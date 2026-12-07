@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chi5A5mBNcyMTrURFE17E",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS3QkKEAgUGAI4AUIIdGhpbmtpbmcSDNcZJT5hfyWQeG4WCBoMQnKjGaQPr84qwrc9IjDsCQm4aSaJfNvpI3DhA71bgFuaqyCN6UWtCNtOnoZnaanXW1+XRQ6C4jGQo8W0Y8wq+gifC55CDKEXGLiHcv0FaGSlq+Gvs5CLNsGCuM/sgIxBq2qAxVC4U7Qu5qe7trXSloFjgB52+GajmT16InMYVhIJdwX0N5boRSrsky1lgnUl02TRZzOr/7rLzKxjlepklf/bzcnxHf/Rh5HMWcZoOaW/ty7d7FZrmExE8ybL9x8xX0M1cLp0rz+QJQPn34b35B+ERFI1Z+irbr53vOP1vhcyVcKeClSNNrNLSHVFxEZ2hYPHLlp2YLlZ1urvOYVfMI2DCwlOIYcZkOo8u48t+Fb/Sp4a9N/LUcC3ELilASDfnVNHVBBUpGkh3mZuLGzgrLBN5L6wCRIoLE+jF5dwquH2OP9+eusbTJ3wtFP9FRefwkg70WtmNg1pLkDvEQ4fG2A7Rt1xpyx/VfEiC/Q9stIBLJf7F1osqzHtZoWJCtHMKbQWtkxqNSJjg5w9zpCwNtsSXs7CWjBtc7pJsWunr3OdW+PBOobfyPdknI2SUZT5eSF5RCmVyMfYvXbVGqtAUgFb9xNlR7MbIil87VXpNBkY7NXSBHEOXvVXOZiFUNi33ms1ac1FcvDNMSg/O6x9HNbhIIsRGBu5fHq29v97S9Kcw9+yC20nlfNAuHOtp6GeQdXeJi4yNehvlDh43Nepg22AXjDZZh/9EHYp+VCCuq0eZ3YmWoOKiJWaMrcrvRXz51A51gA8sLztNPN7bQ/gj8bZOi+OeOHMwYkniaG+ux2ph8MQ8czVwx+3Fcl2yMAXbk6KJWxwSMHIvxWPSM8l3uFFeQ1ycBDDc6/tbCqRvl3e2qxlZwvLd3oZF8l0op5FdrvIgYJg8Yxg1XEmBkubqR05k1kKT/90vLUVjzUsUsLr0RMApHmXjUCnAT0KP668xuPqcgZP9bHydQCtF4I3eFhzjm/fQSPrJ8FEyg+Voz6dXaaUgfDD2zq8VB6MFWPCwz1xFCtIVPMhPcQplInkKUhSeNUjQyDQ6q9Tsiu7j4QyaMmB+qo23FPinh7TQl9f4iwFl/KNSGadiRH+xeKQlPybz0b96Ov3Mbkqc2qHdvxEX4zn5pnyy7Bs4+q16ufoYGcidWkQZzxxE3Dg39I+PfYjdb7pIVjEfoKoxGdVx1x7t4I5a+ja6bb7ZS2t5H8WrIX/tzYNjZ6so5aUjjOnoNETBeZCRhGS0h6sbzyFgOiM5wKzwPiSk63bJ/CGEcQzA1vW2fSCU7BLFFRtoNwzs+kcdZdNInR86MtQbWzgTkVcDMzz7PX8L2b6gWIQ8VB7J1Glp8vUdoA2wN+qPzPYixSLx6ighBbY3DLCgPyzKqmcgxgGH1ZgqQFI1muTkCjymT0S5atgo6DLYeogvt0POQ0/t4An6txAu5+TQ7YVu86zeXzQGMn7goUPC5GLpVNeP6b4Y+6YrhfO0e7gwfkH+AnSJFZRyroeaX3IM7vv+cUR9FSTr8fiD7L3mj77yp5ddhQmbViDGJtHmvXuCbuIT+TmKMQoWEP4qFWamax5Ol1SOfmUOpXaWam9yRBD16WTaDMmivfaUueJP7cYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"equivalent\", \"behaviour_change\": \"Only if pthread_getschedparam() fails for the calling thread would a CAT_PRIO reply carry +1 instead of -1. […] On a successful call nothing changes.\", \"how_observable\": \"No test or client input can reach this. […]\", \"where_observable\": \"none\", \"qnx_specific\": true, \"reasoning\": \"The mutation is confined to the error branch of served_priority(). That branch runs only when pthread_getschedparam(pthread_self(), &policy, &sp) returns something other than EOK. […] The normal path still returns sp.sched_curpriority, so the CAT_PRIO reply […] and the MsgSend() return of 4 bytes are unchanged. CAT_GET, the error replies and disconnect handling never call this function. The README promises nothing about a failure sentinel; it only says CAT_PRIO replies with the served priority, which the mutant still does. The swap would matter only as a matter of defensive design […]. It survived s01_basic because that test does not even send CAT_PRIO. […]\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1719,
+  "inference_geo": "global",
+  "input_tokens": 1913,
+  "output_tokens": 863,
+  "output_tokens_details": {
+   "thinking_tokens": 244
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "fd263f51d2398f2219b7f31c9c964dc7eff00b31bab1a7b7e59426fd52500de0"
+  },
+  "counted_input_tokens": 3134,
+  "checked": {
+   "text_sha256_as_answered": "798a38f960626af5dd2c1af63baaf06daf0dbd20b403dcc6f76db59956f21c28",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

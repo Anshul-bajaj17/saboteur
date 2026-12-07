@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -394,7 +394,7 @@
+                 test_hold(rp->slot, rq->seq);
+                 done = tmr_pack(rp->slot, gen, rq->seq);
+             }
+-            /* Sent at the client's priority, which this thread has. */
++            (void)pthread_setschedprio(pthread_self(), g.replica_prio);
+             pulse_voter(TMR_PULSE_DONE, done);
+         } else if (ctl) {
+             struct sched_param before;

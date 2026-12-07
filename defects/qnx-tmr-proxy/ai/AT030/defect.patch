@@ -1,0 +1,11 @@
+--- a/src/proxy/proxy.h
++++ b/src/proxy/proxy.h
+@@ -51,7 +51,7 @@
+ /* Defaults; each has a command-line option (see main.c). The values are configuration, not claims. */
+ #define TMR_DEFAULT_DEADLINE_MS     100u  /* a replica that has not answered a request by then is faulty */
+ #define TMR_DEFAULT_START_MS        2000u /* a replica that is not connected that long after its start is faulty */
+-#define TMR_DEFAULT_RESYNC_MS       1000u /* a state copy that is not finished that long after it began is given up */
++#define TMR_DEFAULT_RESYNC_MS       500u /* a state copy that is not finished that long after it began is given up */
+ #define TMR_DEFAULT_RESTART_BUDGET  5u    /* starts in a row without a right answer before a slot is FAILED */
+ #define TMR_DEFAULT_SUPERVISOR_PRIO 50    /* priority of deadline and death pulses; above the clients */
+ #define TMR_DEFAULT_REPLICA_PRIO    5     /* base priority of a replica; the worker sends a request at its client's */

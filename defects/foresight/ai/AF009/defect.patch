@@ -1,0 +1,10 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -15,7 +15,6 @@
+ void *fs_shm_create(const char *name, size_t size)
+ {
+     /* a fresh object: a reader that mapped one of an earlier run keeps that one, never a half-made one */
+-    (void)shm_unlink(name);
+     int fd = shm_open(name, O_RDWR | O_CREAT | O_EXCL, 0644);
+     void *p;
+     if (fd == -1) return NULL;

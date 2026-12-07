@@ -1,0 +1,11 @@
+--- a/src/sim/run.c
++++ b/src/sim/run.c
+@@ -163,7 +163,7 @@
+                     in.nsched = 1;
+                     for (int i = 0; i < npend && in.nsched < FS_MAX_SCHED; i++) {
+                         if (pend[i].kind != 0) continue;
+-                        in.sched[in.nsched].tau = pend[i].t_rel - next_cycle;
++                        in.sched[in.nsched].tau = pend[i].t_rel + next_cycle;
+                         in.sched[in.nsched].u[0] = pend[i].pub.u[0];
+                         in.sched[in.nsched].u[1] = pend[i].pub.u[1];
+                         in.nsched++;

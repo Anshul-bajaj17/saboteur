@@ -1,0 +1,10 @@
+{
+ "id": "BF067",
+ "kind": "baseline",
+ "matched_to": "AF067",
+ "scope": "function fs_ttc_trigger",
+ "file": "src/loop/rules.c",
+ "line": 211,
+ "swap": "* -> /",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

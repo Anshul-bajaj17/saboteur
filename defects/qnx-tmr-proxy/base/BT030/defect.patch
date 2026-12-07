@@ -1,0 +1,11 @@
+--- a/src/proxy/proxy.h
++++ b/src/proxy/proxy.h
+@@ -73,7 +73,7 @@
+ #define TMR_OP_RESET   1 /* "reset": a FAILED slot is tried again; a group in SAFE_STOP is formed anew */
+ #define TMR_OP_RESTART 2 /* "restart <slot>": that replica is replaced */
+ #define TMR_OP_PROGRAM 3 /* "program <slot> <path>": the slot's next generation is started from that program. The path
+-                            does not fit a pulse: the status thread leaves it in g.program_asked[slot] */
++                            does not fit a pulse: the status thread leaves it in g.program_asked[slot] **
+ 
+ /* The longest path "program <slot> <path>" takes, with its end. */
+ #define TMR_PROGRAM_MAX 256

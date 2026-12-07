@@ -1,0 +1,300 @@
+{
+ "subject": "foresight",
+ "pinned_revision": "509a5be46def13bfe1cb8de5a01a5b535acdca70",
+ "patch": "export/foresight-tests.patch",
+ "hand_merged": [
+  {
+   "file": "tests/host/test_tick.c",
+   "when_adding": "AF070",
+   "resolution": "export/resolutions/foresight/tests/host/test_tick.c"
+  },
+  {
+   "file": "tests/target/s09_ids.sh",
+   "when_adding": "BF043",
+   "resolution": "export/resolutions/foresight/tests/target/s09_ids.sh"
+  },
+  {
+   "file": "tests/target/sec_try.c",
+   "when_adding": "BF043",
+   "resolution": "export/resolutions/foresight/tests/target/sec_try.c"
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "AF041",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Policy type check accepts any valid type id",
+   "defect_file": "src/common/privilege.c",
+   "qnx_area": "abilities and policy",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s09_ids"
+   ],
+   "test_files": [
+    "tests/target/s09_ids.sh",
+    "tests/target/sec_try.c"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 11:26 IST",
+    "transcript": "defects/foresight/ai/AF041/test-check-target.txt",
+    "record": "defects/foresight/ai/AF041/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/ai/AF041"
+  },
+  {
+   "gap": "AF042",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "fs_not_root no longer fails closed when the image's policy is not in force",
+   "defect_file": "src/common/privilege.c",
+   "qnx_area": "abilities and policy",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s14_policy_required"
+   ],
+   "test_files": [
+    "tests/target/s14_policy_required.sh",
+    "tests/target/sec_try.c"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:20 IST",
+    "transcript": "defects/foresight/ai/AF042/test-check-target.txt",
+    "record": "defects/foresight/ai/AF042/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/ai/AF042"
+  },
+  {
+   "gap": "AF056",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "fs_fault no longer waits for SIGKILLed AIs to be gone",
+   "defect_file": "src/fault/fs_fault.c",
+   "qnx_area": "none",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s10_stall"
+   ],
+   "test_files": [
+    "tests/target/fs_slm.sh",
+    "tests/target/s10_stall.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:23 IST",
+    "transcript": "defects/foresight/ai/AF056/test-check-target.txt",
+    "record": "defects/foresight/ai/AF056/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/ai/AF056"
+  },
+  {
+   "gap": "AF062",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "A hazard the stale reflex 'knows' is not braked for after the AI stalls",
+   "defect_file": "src/loop/reflex_tick.c",
+   "qnx_area": "none",
+   "test_command": [
+    "build/host/test_tick",
+    "build/data"
+   ],
+   "test_files": [
+    "tests/host/test_tick.c"
+   ],
+   "confirming_runs": {
+    "where": "host",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 11:27 IST",
+    "transcript": "defects/foresight/ai/AF062/test-check.txt",
+    "record": "defects/foresight/ai/AF062/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/ai/AF062"
+  },
+  {
+   "gap": "AF066",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Envelope test no longer rejects NaN features",
+   "defect_file": "src/common/reflex.c",
+   "qnx_area": "none",
+   "test_command": [
+    "build/host/test_tick",
+    "build/data"
+   ],
+   "test_files": [
+    "tests/host/test_tick.c"
+   ],
+   "confirming_runs": {
+    "where": "host",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 11:13 IST",
+    "transcript": "defects/foresight/ai/AF066/test-check.txt",
+    "record": "defects/foresight/ai/AF066/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/ai/AF066"
+  },
+  {
+   "gap": "AF070",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Known-track match loses the lower lateral margin",
+   "defect_file": "src/common/reflex.c",
+   "qnx_area": "none",
+   "test_command": [
+    "build/host/test_tick",
+    "build/data"
+   ],
+   "test_files": [
+    "tests/host/test_tick.c"
+   ],
+   "confirming_runs": {
+    "where": "host",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 11:14 IST",
+    "transcript": "defects/foresight/ai/AF070/test-check.txt",
+    "record": "defects/foresight/ai/AF070/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/ai/AF070"
+  },
+  {
+   "gap": "BF043",
+   "same_gap_also_confirmed_by": [],
+   "group": "baseline",
+   "defect": "> -> < in function fs_drop_root",
+   "defect_file": "src/common/privilege.c",
+   "qnx_area": "none",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s09_ids"
+   ],
+   "test_files": [
+    "tests/target/s09_ids.sh",
+    "tests/target/sec_try.c"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:22 IST",
+    "transcript": "defects/foresight/base/BF043/test-check-target.txt",
+    "record": "defects/foresight/base/BF043/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/base/BF043"
+  },
+  {
+   "gap": "BF058",
+   "same_gap_also_confirmed_by": [],
+   "group": "baseline",
+   "defect": "== -> != in function main",
+   "defect_file": "src/fault/fs_fault.c",
+   "qnx_area": "timers",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s20_rt_fault"
+   ],
+   "test_files": [
+    "tests/target/s20_rt_fault.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 11:30 IST",
+    "transcript": "defects/foresight/base/BF058/test-check-target.txt",
+    "record": "defects/foresight/base/BF058/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/foresight/base/BF058"
+  }
+ ]
+}

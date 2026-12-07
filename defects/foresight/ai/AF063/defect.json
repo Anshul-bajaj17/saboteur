@@ -1,0 +1,34 @@
+{
+ "title": "Envelope re-entry counter is not reset when the hazard leaves the envelope",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "F->incnt = ins ? F->incnt + 1 : 0;",
+   "new": "F->incnt = ins ? F->incnt + 1 : F->incnt;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "reflex's envelope and that the AI does not track, it brakes fully. A reflex is valid until 1.0 s after"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "6a3f65b7e82d8fafcfaaa862d86aeccebd051ac1692cb363692d273b1910009a"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a0d46ca9556c6c285323da9d3513aa6bd74ac5765b32352d8d2696f6a13938f9"
+ },
+ "id": "AF063",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 2
+ }
+}

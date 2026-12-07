@@ -1,0 +1,34 @@
+{
+ "title": "With -k the intake no longer waits for the replicas to answer the previous request",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "&& (!keep_on() || g.safe_stop || voter_idle())) {",
+   "new": "&& (!keep_on() || g.safe_stop)) {"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "With `-k` a request is sequenced only when every voting replica has"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "4c72967083d248c842f2640ef7ee99daeacea91b0f0b5b040fa28f6b2a36b22b"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "e25a693e4597c9544e70fefb922eaefd82b771693ce6866b9fa2627777225782"
+ },
+ "id": "AT029",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 8
+ }
+}

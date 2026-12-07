@@ -1,0 +1,10 @@
+{
+ "id": "BT021",
+ "kind": "baseline",
+ "matched_to": "AT021",
+ "scope": "function deadline_arm",
+ "file": "src/proxy/deadline.c",
+ "line": 55,
+ "swap": "% -> *",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

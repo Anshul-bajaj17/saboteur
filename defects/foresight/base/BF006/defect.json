@@ -1,0 +1,10 @@
+{
+ "id": "BF006",
+ "kind": "baseline",
+ "matched_to": "AF006",
+ "scope": "function fs_shm_create",
+ "file": "src/common/shm.c",
+ "line": 23,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

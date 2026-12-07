@@ -1,0 +1,34 @@
+{
+ "title": "System pulses no longer filtered out of the pulse server",
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "            if (msg.pulse.code < _PULSE_CODE_MINAVAIL) continue;\n",
+   "new": ""
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "AIs (\"tick k\"), each loop to `fs_sim` (\"done\"). An AI connects to no channel"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "366126ee4cc419b55200f702fe0ea53b9c5de71b6a99a23e389cf125c52a72c3"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "60aa25b75ff5c7876444b2edcb42c441c1ab42791a7a0a40f50cdae1a2cc304c"
+ },
+ "id": "AF014",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 3
+ }
+}

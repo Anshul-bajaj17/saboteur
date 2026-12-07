@@ -1,0 +1,193 @@
+{
+ "stage": "host",
+ "defect": "_original",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "f851f3e97f7251e86a5e9e9efd3abed30edd3eae7fff92f8dd6e5338c77379d8"
+ },
+ "tests": [
+  {
+   "name": "H1",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "0fa04adf7214e7f48f259079f7fae9332d5c37a43070769f3d052f1a98e2952f"
+   }
+  },
+  {
+   "name": "H2",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "9c193c604ad7de942961af97b39ff541f2e611fdf0b93a3044e16dfbd808f41b"
+   }
+  },
+  {
+   "name": "H3",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+   }
+  },
+  {
+   "name": "H5",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "f3e360d89952f40d3b79d0b07dd0b94f1cbf9017cba5d2a5f8128e4146d6e3c1"
+   }
+  },
+  {
+   "name": "H4",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "d2cbad71ff333de67d07ec676e352ab7f38248eb69c942950157220607c55e84"
+   }
+  },
+  {
+   "name": "H9",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "eca06fdd26e513a7b8510c86602285041a916de5491de13373d94fe0d7e04737"
+   }
+  },
+  {
+   "name": "H11-fast",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "66bc4f39340efdc0090ac8393855c5c5026d516251b581ffacd7bb3b5e5b6d79"
+   }
+  },
+  {
+   "name": "test_feed",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "c020bad937ece011339d7447ee0ac9fa11686eea100845466c64863f161899f1"
+   }
+  },
+  {
+   "name": "test_scene_c9",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6"
+   }
+  },
+  {
+   "name": "test_stream_formats",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+   }
+  },
+  {
+   "name": "E2-normal",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "01037eaa1fcec91500773550a3a47b59b2e19676af8702bce87db4aeebce7cb2"
+   }
+  },
+  {
+   "name": "H8",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "d978b6fd23fe948eb58ebc9d61bad83c288f3b8e34d003dee9eaaf7cfd492df0"
+   }
+  },
+  {
+   "name": "H6",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "9c7f38a9ac4f5de592be486948ac944aff688f914e3b74e6917c7fe4715a561e"
+   }
+  },
+  {
+   "name": "H7",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "3b9503ed4c717ca2dabffe4f52d964897d436ec2bf3f94087a58a79992a1c7b2"
+   }
+  },
+  {
+   "name": "H10",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "4f5572d1cbfd209f40ddb9fbe98de3a3e15b55d05211bc6db1f47b45c7b141ff"
+   }
+  },
+  {
+   "name": "test_observe",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "cd88b719a57531183ba373a6f6df8889113fb30119717f6ddf52d7dd2ba09a70"
+   }
+  },
+  {
+   "name": "test_rec_stream",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a9dfa32a5ff5e8e4d6a000be33536b66be51ee0780eb207aef0eb71fada6c37d"
+   }
+  },
+  {
+   "name": "test_equiv_info",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "cd50e496949bce880c44665519c4fe1d70b53b010f0ed73dd50fc27cabb6f4a2"
+   }
+  },
+  {
+   "name": "test_m4_floor",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "f3e360d89952f40d3b79d0b07dd0b94f1cbf9017cba5d2a5f8128e4146d6e3c1"
+   }
+  },
+  {
+   "name": "test_equiv_allrows",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+   }
+  },
+  {
+   "name": "H11",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "df3b23c01a4897f43b3cb38f457326bc05862aeb152bd87ac7fbc6ee0fe81e5f"
+   }
+  },
+  {
+   "name": "E2",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "9f07f564ba425770a51fe6c08dfb32feae822455039f7106f87adcb66fb4c469"
+   }
+  }
+ ],
+ "build_seconds": 0.0,
+ "status": "survived",
+ "lists": "fast+full",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "7b2a6bcf61114d5fbd0eb9d9d0036ae7bdc4717826933f47d715478a834e5e4c"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "defect": "BT022",
+ "where": "target",
+ "verdict": "bad-edits",
+ "detail": "new file exists already: tests/target/s36_ctl_half_match.sh"
+}

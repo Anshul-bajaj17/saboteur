@@ -1,0 +1,34 @@
+{
+ "title": "Envelope test no longer rejects NaN features",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/common/reflex.c",
+   "old": "if (!(zs >= R->lo[k]) || !(zs <= R->hi[k])) return 0;",
+   "new": "if (zs < R->lo[k] || zs > R->hi[k]) return 0;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "reflex's envelope and that the AI does not track, it brakes fully. A reflex is valid until 1.0 s after"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "15ae0070e376d0dcfb2ba25f5ceae4718384c8965e71e15dfddd3f640d399c98"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "03fd056b42edcd57214676d0b652745cea9535c1c2b281457b56648005cd9d56"
+ },
+ "id": "AF066",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 5
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "title": "parse_keep silently widens a subrange-only keep to a whole ability",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "            if (keep[id] == 2)\n                return fail(why, why_size, EINVAL, \"%s is listed both whole and with a subrange\", entry);\n            keep[id] = 1;",
+   "new": "            keep[id] = 1;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "gives up root when it starts and asks to keep only the abilities it uses"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "e3a1fe2eedf22517151970966d3fd1f581c093ccdb4fdb2e8a21f121f917591d"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "7d758de24549866c6dc2290a9bfe2e8423d1bdc01f075cab0df50670663e2112"
+ },
+ "id": "AF044",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ8xDg1iwDzSnpKw7Lk",
+  "index_in_response": 3
+ }
+}

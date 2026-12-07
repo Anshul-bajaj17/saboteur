@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The reply length is now capped by info.srcmsglen […] instead of info.dstmsglen […]. […]",
+ "how_observable": "On the target, write a client that uses separate buffers. Call MsgSend(coid, &req, sizeof req, &rec, sizeof rec) for CAT_GET id 1, with req sized as struct cat_req (about 8 bytes) and rec a struct cat_rec pre-filled with 0xAA. The original server fills the whole record (id 1, qty 12, name \"bolt M6\"). […]",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "The README says the reply is sized from the client's reply buffer: a full record when the buffer is large enough, zeros past it. […] The only test client sends and receives through a single buffer […]. That is why the mutant survived, not because it is equivalent. […]",
+ "_response": "msg_011Chi58tXiuwcAHSHmf35ej",
+ "_model": "claude-opus-5-5"
+}

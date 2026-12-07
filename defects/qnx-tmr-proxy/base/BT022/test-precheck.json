@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "problems": [
+  "new file exists already: tests/target/s36_ctl_half_match.sh"
+ ],
+ "anchors_mapped": []
+}

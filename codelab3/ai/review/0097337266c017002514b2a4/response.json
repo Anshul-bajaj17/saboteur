@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chi59sGbSqeMSh97ppQe1",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS0AgKEAgUGAI4AUIIdGhpbmtpbmcSDMP14kTc90YZhfeJ7RoMcAY3n5qe/KZS6DsqIjAoxR7HX1hmh2PGv1+63idjNlwaUb+jIelCZaySGugEd2NikOkNzwcGeWMKCAOnuRIq7QfgIyqtkAC0wmC65AsI+x6Aq9B/pv4CoFjnHo8TLGEhDrbriDqYP7S840K8Qc9NceE7Y+rSpoLb+W+jY0GQGPCrSP6PpwH21OGJ+Lj7D1yQcGq4tMbcHxsLgavz5c1sE3jKksUFHIwbtn8Ptw2ER6ls4wCjeiVwpLjp9v/iEws7BKP7iVYDo7YC+RQWy59zZGD6xo6pVdz3xkqCGNclGLXjC41QCjQMkXNSHoxlZ0mLCVxhq8vOpFU/PJfmNrFqFl92vHfwZSbwQbYeQG+2jTNpg/V57k0cDVdV1dhvGSfQS89WujRy+K8Ru3AOJ/LN7+kgrd2pEbePqsOPwjLu8V7g2aQ/8U8hiNwtlvcphVCeNXfZmULSqFTprc63OE1fVa/LUVq4R1O4wGc/6kR2d8/zfs1lTKjU4jmrQPSODy8whsxcfI01g5hv2ROmqAXmIkSpJxBk6iK44y6GFJBiOCpXPKYpvYgdd+qiBX00RlD3zGjv+7Fof3MRZ+fkLKHb+evVCK8mXOqRuM7dhw8+RGsBz5g9AK/6nWArubxnVcCxs1X71Riq+K0ktG+EVreXy6XibHxRme7q0zv8S8oZ4G/SzV4ch+WAHkKagPrhgJKUpsnViwUNQrtJkc/qi126v+lcctP4Tddb688JgXcewVJh5fWDUC5/4nsh1Jw0ageebZj8/FcmuwvjsTPH3kIrLG7MvCYKYIVfLbsFng81X/jOB2R8TKEEvoJJGuE35Y1CSRVTxWbp+Rsx9ybAMLhEj8VdE2UM+ejgh07sZG0w89XJWRQRToeaY+1kA5bSpdziwUa9Kps7K3/72Tvd+r49yJfeQSk4wDYx1Xg7OHFya24dY4s2xnUiuX1tWj4QZ8WxYj6S8D5ozFmE3EXRdGe7fs5reJiZZx91gjoSzW8pjkSCwOiqphmP/imjhmlm/LjLhCLENu/3Ys5wy4DTXpesd2hfWif34RGFukbVYiknzzX8K5vdZb9rjQ+RjgJAXPvUcvT4UpUuwg/ZwN+zAVVjQlgs3GRc5iklSlOR8XyDTA2pcTlq+bVyzqxsrbX+6lBZkWEpAHEjX8eqGE53INQVnrrEat9/b5fu2fdCgLAyXR7btMBprXCOAoNV3jA6i3pRSl0j4EvoiZPPY7feisk3fUiFYhGvePPBGhCRz4oRN5o8MYRv2Irvs+pedQxGamAQZszSBONa2J3wfwcKpiFjPaZ/VpSNo6JnBDl9yZ+TMgxYCbGE/TTZU+eCntYRjuXol6Br1DsSzU2gsZKkoJS6D0TIkDLpx2BfuGp/8uc9HUoBZaLZ/AdJNwLdFsWIh5yVOgu4gCvnA/XZB5+9R2cYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"equivalent\", \"behaviour_change\": \"None. The two comparisons disagree only when info.dstmsglen equals sizeof out (64). There the original takes the else branch and yields sizeof out (64), and the mutant takes the then branch and yields (size_t)info.dstmsglen, which is also 64. n is identical for every dstmsglen.\", \"how_observable\": \"No input can show a difference. […]\", \"where_observable\": \"none\", \"qnx_specific\": false, \"reasoning\": \"The change is '<' to '<=' in a min() computation: n = dstmsglen < 64 ? dstmsglen : 64. The only value where the predicates differ is dstmsglen == 64, and there both branches produce 64. For all other values the branch taken is the same. The cast and signedness of dstmsglen don't matter, because at equality both arms are the same number. The README contract (full record, then zeros, never more than CAT_MAX_REPLY) is preserved exactly. The mutant is a boundary-equivalent operator swap, so no test, host or target, could kill it.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1719,
+  "inference_geo": "global",
+  "input_tokens": 1964,
+  "output_tokens": 647,
+  "output_tokens_details": {
+   "thinking_tokens": 244
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "ddedc367715e5881092070805ac65fab905b69056ff843f5873977ea335c92a9"
+  },
+  "counted_input_tokens": 3185,
+  "checked": {
+   "text_sha256_as_answered": "d7eb9fb55318f812f6a797a941023e4e7a948b16573de63cb390c6d8b1e2a679",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

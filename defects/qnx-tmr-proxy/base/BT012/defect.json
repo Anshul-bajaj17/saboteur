@@ -1,0 +1,10 @@
+{
+ "id": "BT012",
+ "kind": "baseline",
+ "matched_to": "AT012",
+ "scope": "function main",
+ "file": "src/proxy/main.c",
+ "line": 269,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

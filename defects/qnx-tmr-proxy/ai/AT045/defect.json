@@ -1,0 +1,34 @@
+{
+ "title": "Supplementary groups are no longer cleared when taking the user",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "        if (setgroups(1, &gid) == -1) {\n            return fail(why, why_size, errno, \"setgroups()\");\n        }\n",
+   "new": ""
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "real, effective and saved ids, and no other group"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "b5f47ffb0399e799f1e69eacaa051764e4d1b6a53df8181676330632191b0cf4"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a85709ef63e112ee95108eab5b732b275f946169c3ffbed63bcea426a0a4382b"
+ },
+ "id": "AT045",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 4
+ }
+}

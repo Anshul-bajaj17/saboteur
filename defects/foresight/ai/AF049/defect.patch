@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -131,7 +131,7 @@
+             return fail(why, why_size, EINVAL, "%s's subrange is not \"lo\" or \"lo-hi\" with lo <= hi", entry);
+         if (names[i].flags & ABLE_NO_SUBRANGE) return fail(why, why_size, EINVAL, "%s has ABLE_NO_SUBRANGE: no subrange may be given", entry);
+         if (keep[id] == 1) return fail(why, why_size, EINVAL, "%s is listed both whole and with a subrange", entry);
+-        if (*nsub >= FS_MAX_SUBRANGES) return fail(why, why_size, EINVAL, "more than %d subranges", FS_MAX_SUBRANGES);
++        if (*nsub > FS_MAX_SUBRANGES) return fail(why, why_size, EINVAL, "more than %d subranges", FS_MAX_SUBRANGES);
+         keep[id] = 2;
+         sub[*nsub].id = id;
+         sub[*nsub].lo = lo;

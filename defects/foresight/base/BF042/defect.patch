@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -290,7 +290,7 @@
+     if (access("/proc/boot/secpol.bin", F_OK) == 0) flags = 0;
+     if (fs_drop_root(id->type, id->uid, id->gid, id->keep, flags, why, sizeof why) != 0) {
+         fprintf(stderr, "%s: cannot give up root and the abilities it does not need: %s\n", id->program, why);
+-        return -1;
++        return +1;
+     }
+     if (!fs_policy_typed())
+         fprintf(stderr, "%s: no security policy is in force: running as %d:%d without a type\n", id->program,

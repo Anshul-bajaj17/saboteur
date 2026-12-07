@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s31_takeover_faults.sh",
+   "old": "if only 7; then\n    echo \"== S31 part 7: a proxy that ends by a fatal error leaves the latch ==\"\n",
+   "new": "if only 12; then\n    echo \"== S31 part 12: a record that cannot be written ends the proxy; it does not go on serving on it ==\"\n    # The proxy runs with a file size limit of one block and SIGXFSZ ignored, so a write of the record that\n    # goes past it fails (short write or EFBIG). The proxy must say that the record cannot be written and end,\n    # and must not serve on a record it could not write.\n    forget_group\n    rm -f \"$KEEP\"\n    P12LOG=s31.proxy.12.log\n    : >\"$P12LOG\"\n    ( trap '' XFSZ; ulimit -f 1 || echo 'test: ulimit -f 1 was refused' >&2; exec ./tmr_proxy -k \"$KEEP\" $SERVICE ./counter_svc 2>&1 ) | cat >\"$P12LOG\" &\n    if wait_until 150 grep -q 'keep: the record .* cannot be written' \"$P12LOG\"; then\n        ok \"the proxy says that the record cannot be written\"\n    else\n        bad \"the proxy did not end for a record that cannot be written (log: $(tail -3 \"$P12LOG\" | tr '\\n' ' '))\"\n    fi\n    sleep 1\n    check \"the service name was never attached\" [ ! -e /dev/name/local/$SERVICE ]\n    slay -f -Q -s SIGKILL tmr_proxy >/dev/null 2>&1\n    kill_leftovers\nfi\n\nif only 7; then\n    echo \"== S31 part 7: a proxy that ends by a fatal error leaves the latch ==\"\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s31_takeover_faults"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "5ef001428dbe71cd7d7b1bf5a49687c2c305f8e9f20a660aeff2bb4b5e0df699"
+ },
+ "_response": "msg_011ChgSTA8HNdHYx19TDfuVC",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

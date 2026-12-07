@@ -1,0 +1,34 @@
+{
+ "title": "Envelope's upper bound shrinks instead of widening",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/ai/foresee.c",
+   "old": "        R->hi[k] = hi[k] + m;",
+   "new": "        R->hi[k] = hi[k] - m;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "and adds its output to the AI's command in the same tick; for a hazard in the path that lies outside the"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "5a31a68941f77953996fd58caa760ca085b563a85d79b864de971e6be78b6b35"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "202239ef00ff17a637ece7be611ea4318529f69756ce9e569484962b26168d3d"
+ },
+ "id": "AF072",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 1
+ }
+}

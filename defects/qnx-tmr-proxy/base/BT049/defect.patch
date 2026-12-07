@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -154,7 +154,7 @@
+     for (unsigned id = 0; id <= PROCMGR_AID_MAX; id++) {
+         unsigned pass_on = keep[id] == KEEP_SELF ? PROCMGR_AOP_INHERIT_NO : PROCMGR_AOP_INHERIT_YES;
+ 
+-        if (typed && role == TMR_ROLE_PROXY && (id == PROCMGR_AID_SETTYPEID || id == PROCMGR_AID_CHANNEL_CONNECT)) {
++        if (typed && role == TMR_ROLE_PROXY && (id == PROCMGR_AID_SETTYPEID || id != PROCMGR_AID_CHANNEL_CONNECT)) {
+             /* The policy's, left here as the policy gives them, each for the replicas' type alone: the type a
+              * replica is started with, and the one channel type the policy lets the proxy connect to. */
+             continue;

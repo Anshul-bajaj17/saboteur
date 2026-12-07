@@ -1,0 +1,34 @@
+{
+ "title": "Root-back checks removed from fs_drop_root",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "    if (setuid(0) == 0 || seteuid(0) == 0) return fail(why, why_size, EPERM, \"root could be taken back\");\n    if (setgid(0) == 0 || setegid(0) == 0) return fail(why, why_size, EPERM, \"root's group could be taken back\");",
+   "new": "    /* root cannot be taken back: SETUID and SETGID were denied and locked above */"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "gives up root when it starts and asks to keep only the abilities it uses"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "880e22abf450f26e296d1ae843f7720ab5f4b5167cd072fe0f47df4560207ba5"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "0eb96f8253178d766f8e9b6fb2d0c206c211393c0bbaac9921612e86c23c44cf"
+ },
+ "id": "AF048",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ8xDg1iwDzSnpKw7Lk",
+  "index_in_response": 7
+ }
+}

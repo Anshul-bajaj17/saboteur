@@ -1,0 +1,26 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_ctl_half_match.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: only a message that carries BOTH the control type and the control magic is the proxy's own.\n# A client message that matches just one of the two header fields is an ordinary request: it must be\n# forwarded and voted on, not refused with EPERM. (on_request() in src/proxy/voter.c)\n# NOTE: it relies on edge_client sending a header with only the type (-T) or only the magic (-M) set\n# to the control value, followed by a counter request body.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\nstart_proxy s36.proxy.log || finish S36\n\nfor HALF in T M; do\n    echo \"== S36: a message whose header matches the control $HALF only =="
+  },
+  {
+   "file": "tests/target/s36_ctl_half_match.sh",
+   "old": "",
+   "new": ""
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_ctl_half_match"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "30661e37b564226f7af1354017dab1ab5e05c40203ed0aa3dbe92edb7fdc1956"
+ },
+ "_response": "msg_011Chg9Ex1wd71jMnnqzoDJq",
+ "_model": "claude-sonnet-5-5"
+}

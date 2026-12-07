@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -405,7 +405,7 @@
+     }
+     /* Learn how the proxy's own connection is identified in a pulse, to tell its pulses from a client's. */
+     if (MsgSendPulse(g.self_coid, -1, TMR_PULSE_SIGNAL, TMR_SIG_NONE) == -1
+-        || MsgReceivePulse(g.chid, &p, sizeof p, NULL) == -1) {
++        || MsgReceivePulse(g.chid, &p, sizeof p, NULL) != -1) {
+         tmr_fatal("pulse to own channel: %s", strerror(errno));
+     }
+     g.self_scoid = p.scoid;

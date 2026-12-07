@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s02_prio.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_prio: catalogd serves a request at the priority of the client that sent it, also above 20.\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"client at priority 30\" \"$(on -p 30 ./cat_client prio)\" \"served at priority 30\"\nexpect \"record from a client at priority 30\" \"$(on -p 30 ./cat_client get 2)\" \"record 2: nut M6, stock 0 (24 bytes)\"\nexpect \"client at priority 40 after one at 30\" \"$(on -p 40 ./cat_client prio)\" \"served at priority 40\"\nexpect \"client at priority 10\" \"$(on -p 10 ./cat_client prio)\" \"served at priority 10\"\nexpect \"client at priority 30 again\" \"$(on -p 30 ./cat_client prio)\" \"served at priority 30\"\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_prio"
+ ],
+ "what_it_checks": "A CAT_PRIO request sent from a client running at priority 30 or 40 must be reported as served at that same priority (README: catalogd never sets its own priority and serves each request at the client's priority). The defect lowers the server thread to 20 for clients above 20[…]. Clients at 10 and a repeat at 30 confirm the priority follows each client and is not stuck.",
+ "_response": "msg_011Chi5FY66f9iuQosf9QaHg",
+ "_model": "claude-sonnet-5-5"
+}

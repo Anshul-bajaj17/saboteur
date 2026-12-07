@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -48,7 +48,7 @@
+             *value = msg.pulse.value.sival_int;
+             return 0;
+         }
+-        if (msg.type == _IO_CONNECT) {
++        if (msg.type != _IO_CONNECT) {
+             MsgReply(rcvid, EOK, NULL, 0);
+             continue;
+         }

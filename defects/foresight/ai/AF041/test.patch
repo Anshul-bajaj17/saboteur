@@ -1,0 +1,72 @@
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -438,6 +438,7 @@
+     const struct fs_identity *id = NULL;
+     struct list ro = {0}, rn = {0}, rw = {0}, wr = {0}, co = {0}, pr = {0}, ctl = {0}, sg = {0}, de = {0};
+     int root_back = 0, opt, bad = 0;
++    const char *pre_type = NULL;
+     while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:U")) != -1) {
+         switch (opt) {
+         case 'w': id = fs_identity_by_name(optarg); break;
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -439,7 +439,7 @@
+     struct list ro = {0}, rn = {0}, rw = {0}, wr = {0}, co = {0}, pr = {0}, ctl = {0}, sg = {0}, de = {0};
+     int root_back = 0, opt, bad = 0;
+     const char *pre_type = NULL;
+-    while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:U")) != -1) {
++    while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:UX:")) != -1) {
+         switch (opt) {
+         case 'w': id = fs_identity_by_name(optarg); break;
+         case 'R': bad |= add(&ro, optarg); break;
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -452,6 +452,7 @@
+         case 'S': bad |= add(&sg, optarg); break;
+         case 'D': bad |= add(&de, optarg); break;
+         case 'U': root_back = 1; break;
++        case 'X': pre_type = optarg; break;
+         default: bad = 1; break;
+         }
+     }
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -480,6 +480,12 @@
+     (void)secpol_open(NULL, SECPOL_USE_AS_DEFAULT);
+ 
+     /* exactly as the process gives up root (privilege.h) */
++    /* -X NAME: take the type the policy derives from NAME while still root, before giving up root, so that the
++       process starts with a type that may not be the one it asks for (a mis-typed launch) */
++    if (pre_type != NULL && secpol_transition_type(NULL, pre_type, 0) != 0) {
++        printf("sec_try: could not take the type derived from %s first: %s\n", pre_type, strerror(errno));
++        return 4;
++    }
+     if (fs_not_root((enum fs_who)(id - fs_identities)) != 0) {
+         printf("sec_try: give up root as %s: failed (see above)\n", id->program);
+         return 1;
+--- a/tests/target/s09_ids.sh
++++ b/tests/target/s09_ids.sh
+@@ -255,6 +255,23 @@
+     echo "-- no security policy is in force: the types are not checked --"
+ fi
+ 
++if [ "$POLICY" = yes ]; then
++    echo "-- a process that starts with another type than the one it asks for must be refused --"
++    ./sec_try -w loop -X fs_loop >s09-typed-ok.txt 2>&1
++    rc_tok=$?
++    sed 's/^/  | /' s09-typed-ok.txt
++    check "control: started with its own type (fs_loop_t), sec_try as the loop gives up root (status $rc_tok)" grep -q '^sec_try: as fs_loop: .* type=fs_loop_t ' s09-typed-ok.txt
++    ./sec_try -w loop -X fs_ai >s09-mistyped.txt 2>&1
++    rc_mis=$?
++    sed 's/^/  | /' s09-mistyped.txt
++    check "started with the type fs_ai_t, the loop (fs_loop_t) is refused: it says which type it has (status $rc_mis)" grep -q 'the process has the type id .*, not fs_loop_t' s09-mistyped.txt
++    if grep -q '^sec_try: as fs_loop: ' s09-mistyped.txt; then
++        bad "started with the type fs_ai_t, the loop went on as fs_loop (status $rc_mis)"
++    else
++        ok "started with the type fs_ai_t, the loop did not give up root and run"
++    fi
++    check "sec_try ended with status 1 (could not give up root) for the mis-typed start (status $rc_mis)" [ "$rc_mis" -eq 1 ]
++fi
+ if ! batch_start s09-out.txt 0123 $SEEDS; then
+     bad "the batch did not start (fs_sim, then the AIs, the loops and fs_fault under fs_slm)"
+     finish

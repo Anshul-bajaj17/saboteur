@@ -1,0 +1,47 @@
+{
+ "id": "msg_011Chi5G7ntRWGdyKmzf6TTn",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSwAsKEAgUGAI4AUIIdGhpbmtpbmcSDDUD7IK5j5+dhV9VeBoMs+MwIw0AuWj104xYIjBAwSk0/k+LPJGvcWvXdQyin3SAwV1MB6Pboa/K5sbrE4HSF+WEazFg3KQXhyZDOosq3Qry85H5RMIWC9V8sndx/182jpgCg71NVpXP/7Z++kXZTJIS0WGSAnh/yU1D76hfo9C497r+tAfrpAncxONCCbnBMEg4jwztzuWN8XsD0ZOCbGs3zbny3fDou/awaZbi99QuAFjzpIKgbXVtVg6VXykPWitoQMPbzitYrc0ab7s94gH4+ZFupuxrMbeK8U3cM2/nXxIHeM+JUYAQEl64kHRmdd7LIPBmnVCyujpux7hlnQ3Y8LnmE9YjA4HNRXs0LYS6gfikBCXoTPjKmoGWS5KKDOuAXrBWlKDwLRaMTeI4OG//Xo1RAP/TERA2dvlgYAS9Ec7I2oLM+e6tJ7gPlr6iyE2x0hzei866w5ixfF/LuSN7WkOjZCATqKRNMrYd5FKKETi3eg5COkGbeKD192XTHtfn1lNtsGCYU21D4gMuo4TKC0vl90boJUdt1PKmxUcgcYQRRhuoYhkuNAjsNpIYSNz4U1GH3/j8V0jEm/YbWtYepAbwkGEk7vsRJSob45x7rIQEeiwcxgcwhxyH9HhRN7LnoEqjGXp5MWcxTzEtc4YTYvKyfgbiUa21NHSsuksWDCjIVHS71rpXU6Qt3NKY9/7E7wt4z87geNIQcasDWgbMNHU808/An9siEYMEyvAdoH0nk7+Pht2kH86qrHfkW6LiEIxpI1d91CAUCgvzLyGPxWDjjiU459lwaxt91L0mol8eugXlpZSGqdLyId9eydypfOE4qoCwQr8T9ezEKgRML8yNkJdn+1MvQ0DpAB4QM7ptXBLgvIPOOIwHkLqVMQArRutJ9R9jAHOntB7hi/5nFvKtFbty8R2xKHP3TPdIX745/kdn0BhCFrHNZVylQfBn4EeoPIe9e6OY/YWbJE+6K9vxr72lkXKgt2ViwFEpo0OiFFama+SI1fHJ2+gxvOJte0NqTHVWuEy7TLAOinvzN6fF5tNYl9BxjZOxNDARP0xZDQAvU9spD10AJ2Tbp4mCsVj6Q7GbbUG5WeOD+TAkpX9ricZY7yYRrttGwNv1l+U+gCLAMdAjcN3Y629Gd9XemzGbyZBxc4yWjein+4DUuv+Z1Khgu9Y7jGeUYWXA9ksrf1kXNf1zWIh95fJ66SNqC6C54aejjQz0RvWvFgeC5UJkb//jOoNK8eZnLTKegy/QqJAeihO1HwriPbB4rXy58ZoYSJkW/asvBhiPeyP0DBCDglPxtyktkS2Qo4z5YNE7v6jZedHRjPz8wMKvn2Ofkng9rbaHOtqkRvTH4vzCsIzgwbsRtfzeem101ZU5fRuLcibxPhWLsysjeKMSGUOIiW5vMz76CWSvLwrcHSo+k7KRbL1mvje6gkRHeAfYVZZIRPRbhyKU/50WnyYwuKCJ13ZpQzCFf2TItF48uFKQKYSZ1aHBEJVO4yUczdNr3L/lnmtpXV1Wvbi03VWBgzOMfyuu2Rcz2XPq8eh0NAVIvmRSVeQh9IdPMQ0aNq+Z8xdJQcAsANIRGR2xkquXPS3+gTsSN78+iL6sQdxpcId5N6cbtGi9dosSiAr8dABJSkhdleH7UJ3lTnBK6tUIIKpM6KS8DP9/HzlK+i/60ayDOclbJmAN7oS0aJsqDlyniG+LzKXz4oezDZtvItQdWZPsNacxrukK+YIqkk6hM6U8uaqX4Ehisid1Ur4nXnZRIlZl5EexBU9WqjT/iii9tG8WTp/3kv8ooTAmzm8YqyHpmtCb72r7BDTNrvit+HyvDdQA7DAs4wVG+S1C4+G4HYu5fxa2ULfYTMEpyYoh9EXj1jdfW38yVD6lblwCbcnpuXbiDW3RiFAhDIPOg5d8J8ZquYXRlMTBK0wGQBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"where\":\"target\",\"edits\":[{\"file\":\"tests/target/s02_prio.sh\",\"old\":\"\",\"new\":\"# SPDX-License-Identifier: MIT\\n# s02_prio: a CAT_PRIO reply is the priority that particular request was served at (the client's priority).\\ncd \\\"$(dirname \\\"$0\\\")\\\" || exit 1\\n. ./lib.sh\\nstart_server\\nexpect \\\"prio of a client at 20\\\" \\\"$(on -p 20 ./cat_client prio)\\\" \\\"served at priority 20\\\"\\nexpect \\\"prio of a client at 30\\\" \\\"$(on -p 30 ./cat_client prio)\\\" \\\"served at priority 30\\\"\\nexpect \\\"prio of a client at 15\\\" \\\"$(on -p 15 ./cat_client prio)\\\" \\\"served at priority 15\\\"\\nfinish S02\\n\"}],\"build_targets\":[],\"command\":[\"scripts/run_target_tests.sh\",\"s02_prio\"],\"what_it_checks\":\"Starts catalogd and sends CAT_PRIO from clients at different priorities (20, 30, 15) with `on -p`. Each reply must be the priority of that client, since the server serves each request at the client's priority. The original passes; the defect caches the first priority (20) and answers 20 to the later requests, so it fails.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-sonnet-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1811,
+  "inference_geo": "global",
+  "input_tokens": 4462,
+  "output_tokens": 762,
+  "output_tokens_details": {
+   "thinking_tokens": 327
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "4f6c844184d2bd6520b6b140175aced1422c81aa383e34a79bebf242c1e1cc26"
+  },
+  "counted_input_tokens": 5674
+ }
+}

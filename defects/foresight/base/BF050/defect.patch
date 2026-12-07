@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -229,7 +229,7 @@
+                                  PROCMGR_AID_EOL);
+         } else if (keep[id] == 1) {
+             rc = procmgr_ability(0,
+-                                 PROCMGR_ADN_NONROOT | (root && !has_type ? PROCMGR_AOP_ALLOW : 0u) | PROCMGR_AOP_LOCK |
++                                 PROCMGR_ADN_NONROOT | (root || !has_type ? PROCMGR_AOP_ALLOW : 0u) | PROCMGR_AOP_LOCK |
+                                      pass_on | id,
+                                  PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | pass_on | id, PROCMGR_AID_EOL);
+         } else {

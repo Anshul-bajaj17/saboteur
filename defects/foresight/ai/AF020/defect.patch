@@ -1,0 +1,10 @@
+--- a/src/sim/fs_sim.c
++++ b/src/sim/fs_sim.c
+@@ -117,7 +117,6 @@
+         }
+         sched_yield();
+     }
+-    if (*coid != -1) name_close(*coid);
+     snprintf(name, sizeof name, "fs-ai-%d", v);
+     if ((*coid = fs_name_open(name, 20000)) == -1) return -1;
+     return 0;

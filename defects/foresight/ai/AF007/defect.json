@@ -1,0 +1,34 @@
+{
+ "title": "fchown arguments swapped in fs_shm_create_owned",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/shm.c",
+   "old": "fchown(fd, uid, gid) == -1",
+   "new": "fchown(fd, gid, uid) == -1"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "src/common/shm.h",
+  "quote": "the object is then given the owner uid, the group gid and the mode"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "07554fa11cc07f11f85b3e5ae3a7299eb23c582565533f0c06ca8e366e79b5b8"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "38d90c9e1ceb482e434dfdceff64c83dd8d88fdda64545da87904194a4705bcd"
+ },
+ "id": "AF007",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 6
+ }
+}

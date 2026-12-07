@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -266,7 +266,7 @@
+             g.deadline_ms = (unsigned)strtoul(optarg, NULL, 10);
+             break;
+         case 'r':
+-            if (strcmp(optarg, "resync") == 0) {
++            if (strcmp(optarg, "resync") != 0) {
+                 g.restart = RESTART_RESYNC;
+             } else if (strcmp(optarg, "stateless") == 0) {
+                 g.restart = RESTART_STATELESS;

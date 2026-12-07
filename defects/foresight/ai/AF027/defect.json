@@ -1,0 +1,34 @@
+{
+ "title": "Reflex's logged start index truncated instead of rounded",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "int k = round_index(t / 0.001);",
+   "new": "int k = (int)(t / 0.001);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A reflex is valid until 1.0 s after the AI's observation."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "56d9aa0ac42d4d57d3bfc3bd73bebc272c73715e0adc391a1800be1d607ef800"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "dc4465636c577a7ec6ebad2f1e59ee96dbc7dc15b1cdeb2fad1441734feee6c6"
+ },
+ "id": "AF027",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPuVibuziZtxhLphEA2",
+  "index_in_response": 6
+ }
+}

@@ -1,0 +1,433 @@
+{
+ "subject": "qnx-tmr-proxy",
+ "pinned_revision": "a1a9bb2873f2e77853ceb176033218105d4453cd",
+ "patch": "export/qnx-tmr-proxy-tests.patch",
+ "hand_merged": [
+  {
+   "file": "tests/clients/edge_client.c",
+   "when_adding": "AT006",
+   "resolution": "export/resolutions/qnx-tmr-proxy/tests/clients/edge_client.c"
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "AT001",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": {
+    "withheld": "model-written text",
+    "sha256": "62a8fca9e63820a111597b33866292d8ad11a663ad6349aedfbe542e52001fd3"
+   },
+   "defect_file": "src/proxy/voter.c",
+   "qnx_area": "IPC",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s09_client_edges"
+   ],
+   "test_files": [
+    "tests/clients/edge_client.c",
+    "tests/target/s09_client_edges.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 11:29 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT001/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT001/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT001"
+  },
+  {
+   "gap": "AT005",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "PING accepted as the state contract on status 0 alone",
+   "defect_file": "src/proxy/worker.c",
+   "qnx_area": "IPC",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s36_ping_magic"
+   ],
+   "test_files": [
+    "tests/clients/edge_client.c",
+    "tests/target/s36_ping_magic.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 14:01 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT005/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT005/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT005"
+  },
+  {
+   "gap": "AT006",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Reply buffer zero-filled only for its first 8 bytes",
+   "defect_file": "src/proxy/voter.c",
+   "qnx_area": "IPC",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s09_client_edges"
+   ],
+   "test_files": [
+    "tests/clients/edge_client.c",
+    "tests/target/s09_client_edges.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 14:01 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT006/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT006/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT006"
+  },
+  {
+   "gap": "AT024",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Intake guard limit built from the start deadline",
+   "defect_file": "src/proxy/voter.c",
+   "qnx_area": "timers",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s36_guard_limit"
+   ],
+   "test_files": [
+    "tests/target/s36_guard_limit.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:43 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT024/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT024/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT024"
+  },
+  {
+   "gap": "AT028",
+   "same_gap_also_confirmed_by": [
+    "BT026"
+   ],
+   "group": "ai",
+   "defect": "Intake guard grace shortened to 100 ms",
+   "defect_file": "src/proxy/voter.c",
+   "qnx_area": "timers",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s34_deadline_without_k"
+   ],
+   "test_files": [
+    "tests/target/s34_deadline_without_k.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:50 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT028/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT028/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT028"
+  },
+  {
+   "gap": "AT030",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Default resync deadline lowered to 500 ms",
+   "defect_file": "src/proxy/proxy.h",
+   "qnx_area": "timers",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s36_resync_default"
+   ],
+   "test_files": [
+    "tests/target/s36_resync_default.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:50 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT030/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT030/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT030"
+  },
+  {
+   "gap": "AT040",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Supervisor priority limit off by one",
+   "defect_file": "src/proxy/main.c",
+   "qnx_area": "priorities",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s36_priority_bound"
+   ],
+   "test_files": [
+    "tests/target/s36_priority_bound.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:13 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT040/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT040/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT040"
+  },
+  {
+   "gap": "AT051",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "program path check accepts a readable file that cannot be run",
+   "defect_file": "src/proxy/statusdev.c",
+   "qnx_area": "none",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s24_operator_ctl"
+   ],
+   "test_files": [
+    "tests/target/s24_operator_ctl.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:27 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT051/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT051/test-check.json",
+    "other_vm_busy": true,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT051"
+  },
+  {
+   "gap": "AT052",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "restart command accepts trailing characters after the slot digit",
+   "defect_file": "src/proxy/statusdev.c",
+   "qnx_area": "none",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s24_operator_ctl"
+   ],
+   "test_files": [
+    "tests/target/s24_operator_ctl.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:31 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT052/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT052/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT052"
+  },
+  {
+   "gap": "AT059",
+   "same_gap_also_confirmed_by": [
+    "BT058"
+   ],
+   "group": "ai",
+   "defect": "control messages recognised by type alone, without the magic number",
+   "defect_file": "src/libreplica/tmr_replica.c",
+   "qnx_area": "IPC",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s19_replica_direct_access"
+   ],
+   "test_files": [
+    "tests/clients/ctl_client.c",
+    "tests/target/s19_replica_direct_access.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 12:41 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT059/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT059/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT059"
+  },
+  {
+   "gap": "AT068",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Old replicas are stopped with SIGTERM instead of SIGKILL",
+   "defect_file": "src/proxy/keep.c",
+   "qnx_area": "none",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s36_takeover_stops_old"
+   ],
+   "test_files": [
+    "tests/target/s36_takeover_stops_old.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 15:21 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT068/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT068/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": true
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT068"
+  },
+  {
+   "gap": "AT074",
+   "same_gap_also_confirmed_by": [],
+   "group": "ai",
+   "defect": "Scrub started with only two healthy replicas",
+   "defect_file": "src/proxy/resync.c",
+   "qnx_area": "none",
+   "test_command": [
+    "scripts/run_target_tests.sh",
+    "s36_scrub_duplex"
+   ],
+   "test_files": [
+    "tests/target/s36_scrub_duplex.sh"
+   ],
+   "confirming_runs": {
+    "where": "target",
+    "original_exit_statuses": [
+     0,
+     0
+    ],
+    "defect_exit_statuses": [
+     1,
+     1
+    ],
+    "verdict": "confirmed",
+    "recorded": "04 Dec 2026 14:00 IST",
+    "transcript": "defects/qnx-tmr-proxy/ai/AT074/test-check-target.txt",
+    "record": "defects/qnx-tmr-proxy/ai/AT074/test-check.json",
+    "other_vm_busy": false,
+    "repaired_once": false
+   },
+   "final_review": "passed (final.json)",
+   "folder": "defects/qnx-tmr-proxy/ai/AT074"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -1107,7 +1107,7 @@
+     for (int k = 0; k < FS_NF; k++) {
+         double w = hi[k] - lo[k], m = fs_nmax(FS_ENV_MARGIN + FS_ENV_FRAC * w, FS_ENV_ABS[k] / sd[k]);
+         R->lo[k] = lo[k] - m;
+-        R->hi[k] = hi[k] + m;
++        R->hi[k] = hi[k] - m;
+     }
+     /* ylo, yhi = Y.min(0), Y.max(0); R.ylo = ylo - OUT_MARGIN * (yhi - ylo); R.yhi = yhi + OUT_MARGIN * (yhi - ylo) */
+     for (int k = 0; k < 2; k++) {

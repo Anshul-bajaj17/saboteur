@@ -1,0 +1,34 @@
+{
+ "title": "Worker pulses accepted for stale generations",
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "if (slot < 0 || slot >= TMR_SLOTS || tmr_pack_gen(value) != (g.replica[slot].gen & 0xFFFFu)) {",
+   "new": "if (slot < 0 || slot >= TMR_SLOTS) {"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "sends the voter a pulse that carries the slot, the replica's generation and the sequence number"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9ef7a20e0c75ea3d985201414785f7b31abd2240b881e0103699ffc9868b6cc5"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "6ca6ea3dd3ad9a436cae1bfc53c3811386b8c5e94bac0ce7d442255a70199672"
+ },
+ "id": "AT017",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 6
+ }
+}

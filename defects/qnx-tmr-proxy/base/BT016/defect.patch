@@ -1,0 +1,11 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -155,7 +155,7 @@
+     int status = 0;
+ 
+     learn_pid(rp);
+-    if (rp->pid <= 0 || rp->reaped || waitpid(rp->pid, &status, WNOHANG) != rp->pid) {
++    if (rp->pid <= 0 && rp->reaped || waitpid(rp->pid, &status, WNOHANG) != rp->pid) {
+         return false;
+     }
+     rp->reaped = true;

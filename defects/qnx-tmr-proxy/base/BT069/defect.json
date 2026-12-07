@@ -1,0 +1,10 @@
+{
+ "id": "BT069",
+ "kind": "baseline",
+ "matched_to": "AT069",
+ "scope": "function keep_owners",
+ "file": "src/proxy/keep.c",
+ "line": 857,
+ "swap": "|| -> &&",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

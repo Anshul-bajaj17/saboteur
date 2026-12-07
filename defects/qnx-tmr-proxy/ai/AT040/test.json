@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_priority_bound.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the supervisor priority limit is 63 (TMR_MAX_PRIO) and 63 itself is allowed:\n# tmr_proxy -P 63 must form the group and serve, while -P 64 is refused with status 2.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\necho \"== S36: tmr_proxy -P 63 is accepted, -P 64 is refused ==\"\nkill_leftovers\n\n./tmr_proxy -P 64 $SERVICE ./counter_svc >s36.p64.log 2>&1\nRC64=$?\ncat s36.p64.log\ncheck \"-P 64 is refused with exit status 2\" [ \"$RC64\" -eq 2 ]\nkill_leftovers\n\n./tmr_proxy -P 63 $SERVICE ./counter_svc >s36.p63.log 2>&1 &\nPROXY63=$!\n./prio_check $SERVICE 10 >s36.client.log 2>&1\nCLIENT_RC=$?\nALIVE=1\nkill -0 $PROXY63 2>/dev/null || ALIVE=0\nkill -TERM $PROXY63 2>/dev/null\nwait $PROXY63 2>/dev/null\ncat s36.client.log\ncat s36.p63.log\nkill_leftovers\n\ncheck \"-P 63: the proxy kept running\" [ \"$ALIVE\" -eq 1 ]\ncheck \"-P 63: a client was served through the proxy\" [ \"$CLIENT_RC\" -eq 0 ]\ncheck \"-P 63: no refusal message\" sh -c '! grep -q \"needs the ability PRIORITY\" s36.p63.log'\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_priority_bound"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "e3cb4043de7d9c435fa2409f02f6dc06fefd0fc8a6560e2d782bfc8c936d66d2"
+ },
+ "_response": "msg_011Chg9A4G6tzGFTMHzzZf1P",
+ "_model": "claude-sonnet-5-5"
+}

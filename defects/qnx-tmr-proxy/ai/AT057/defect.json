@@ -1,0 +1,34 @@
+{
+ "title": "replica treats a type-matching reader as allowed even without -k",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "static bool keep; /* the parent has sent TMR_CTL_KEEP */",
+   "new": "static bool keep = true; /* the parent has sent TMR_CTL_KEEP */"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Without `-k` only the replica's own proxy may ask for it."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1a73faa7c2be4ebda2ec8aa663a585bbee56ca574bb7addd407ef0b362975507"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "2aa01532d0eba9b9f14394000d5b6db1cb6b0042969c93b678aafd4a21f42045"
+ },
+ "id": "AT057",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 6
+ }
+}

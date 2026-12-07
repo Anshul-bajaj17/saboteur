@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -962,7 +962,7 @@
+         }
+     } else if (dead) {
+         snprintf(why, sizeof why, "get_state_send_error(%s)", strerror(err));
+-    } else if (rc < 0 || (size_t)rc != k.len || memcmp(rp->ctl_reply, k.state, k.len) != 0) {
++    } else if (rc < 0 || (size_t)rc < k.len || memcmp(rp->ctl_reply, k.state, k.len) != 0) {
+         snprintf(why, sizeof why, "verify_mismatch");
+     } else {
+         k.step[slot] = KS_DONE;

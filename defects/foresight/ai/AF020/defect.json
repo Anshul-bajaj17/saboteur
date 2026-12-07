@@ -1,0 +1,34 @@
+{
+ "title": "Old connection to a killed AI is no longer closed on revival",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/sim/fs_sim.c",
+   "old": "    if (*coid != -1) name_close(*coid);\n",
+   "new": ""
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "kill time `fs_fault` sends SIGKILL to the four AIs; the restarted AI waits for the scenario's restart time"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "806499a5c78818cd19e4913632797b7ed4684e9111d1f430d9aa0c2e7ac9aef0"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "afa1d119cca3c1647624c6043f8550c49749515d75a52e586bbd1c2cc11e8816"
+ },
+ "id": "AF020",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 9
+ }
+}

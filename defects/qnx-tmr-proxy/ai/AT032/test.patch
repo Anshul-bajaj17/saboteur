@@ -1,0 +1,21 @@
+--- a/tests/target/s08_priority.sh
++++ b/tests/target/s08_priority.sh
+@@ -11,7 +11,17 @@
+ kill_leftovers
+ start_proxy s08.proxy.log || finish S8
+ echo "-- replicas before any request (pid name prio state): base priority --"
+-pidin -P counter_svc -F "%a %N %p %J" | sed 1d
++BASE=$(pidin -P counter_svc -F "%a %N %p %J" | sed 1d)
++echo "$BASE"
++PROXY=$(pidin -P tmr_proxy -F "%a %N %p %J" | sed 1d)
++echo "-- proxy threads (pid name prio state) --"
++echo "$PROXY"
++NREP=$(echo "$BASE" | awk 'NF>=3 {n++} END{print n+0}')
++RMAX=$(echo "$BASE" | awk 'NF>=3 {p=$3; sub(/[^0-9].*/,"",p); if (p+0>m) m=p+0} END{print m+0}')
++SMAX=$(echo "$PROXY" | awk 'NF>=3 {p=$3; sub(/[^0-9].*/,"",p); if (p+0>m) m=p+0} END{print m+0}')
++check "three replica threads are listed ($NREP)" [ "$NREP" -ge 3 ]
++check "the proxy's supervisor priority is visible ($SMAX)" [ "$SMAX" -gt 0 ]
++check "replicas run below the proxy's supervisor priority before any request (replica max $RMAX, proxy max $SMAX)" [ "$RMAX" -lt "$SMAX" ]
+ ./prio_check $SERVICE $PRIOS >s08.client.log 2>&1
+ CLIENT_RC=$?
+ stop_proxy

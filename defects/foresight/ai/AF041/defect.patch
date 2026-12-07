@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -176,7 +176,7 @@
+     uint32_t now = secpol_type_id();
+     if (want == SECPOL_INVALID_TYPE)
+         return fail(why, why_size, ESRCH, "the security policy in force has no type %s", type);
+-    if (now != want)
++    if (now == SECPOL_INVALID_TYPE)
+         return fail(why, why_size, EPERM, "the process has the type id %u, not %s (id %u)", (unsigned)now, type,
+                     (unsigned)want);
+     has_type = 1;

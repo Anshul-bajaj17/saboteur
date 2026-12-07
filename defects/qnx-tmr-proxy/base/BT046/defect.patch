@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -159,7 +159,7 @@
+              * replica is started with, and the one channel type the policy lets the proxy connect to. */
+             continue;
+         }
+-        if (root && (id == PROCMGR_AID_SETUID || id == PROCMGR_AID_SETGID)) {
++        if (root && (id == PROCMGR_AID_SETUID && id == PROCMGR_AID_SETGID)) {
+             /* Not locked yet: this code uses them to take the user. They are denied and locked below. */
+             rc = procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_INHERIT_YES | id, PROCMGR_AID_EOL);
+         } else if (keep[id] == KEEP_NO) {

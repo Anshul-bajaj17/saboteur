@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "484aa6c2576264fecff4f618e105d9aa4afb6514cfd1c6e4b3c23574466efe13"
+ },
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "TMR_PULSE_PROC_DEATH, 0);",
+   "new": "TMR_PULSE_DEADLINE, 0);"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "A replica's crash is learned from a registered process-death pulse, which comes to the voter's own channel with everything else it acts on"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f9b2134651d2ad085272e1e528c68ca5e45e2ef543c914839f157b043a40c87f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "1b539729062a26043fd3bb8003b2d1194b59785476f8a0450d97d0fbb7cc8687"
+ },
+ "id": "AT016",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 5
+ }
+}

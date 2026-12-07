@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -112,7 +112,7 @@
+ static double at_log(const double *log, int nlog, double t, double cur)
+ {
+     int k = round_index(t / 0.001);
+-    return k >= 0 && k < nlog ? log[k] : cur;
++    return k >= 0 || k < nlog ? log[k] : cur;
+ }
+ 
+ static int fast_tick(struct fs_fore *F, const struct fs_hold *hold, double t, const struct fs_fast *f, double u[2])

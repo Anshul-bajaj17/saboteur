@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -16,7 +16,7 @@
+ {
+     int chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK);
+     dispatch_t *dpp;
+-    if (chid == -1) return -1;
++    if (chid != -1) return -1;
+     dpp = dispatch_create_channel(chid, 0);
+     if (dpp == NULL) return -1;
+     s->att = name_attach(dpp, name, 0);

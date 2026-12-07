@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s42_replica_base_prio.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S42: tmr_proxy -b <prio> is the replicas' base priority. A replica must start at that\n# priority, not at the priority of the worker thread that spawned it. With the group\n# formed and idle, every thread of every counter_svc replica must run at the -b value.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nBASE=3\necho \"== S42: replicas run at the base priority given with -b ($BASE) ==\"\nkill_leftovers\n\n./tmr_proxy -b $BASE $SERVICE ./counter_svc >s42.proxy.log 2>&1 &\nPROXY=$!\n# prio_check waits for the service name, which exists only once the group is formed\n./prio_check $SERVICE 10 >s42.client.log 2>&1\nCLIENT_RC=$?\nsleep 1\npidin -P counter_svc -F \"%a %N %p %J\" | sed 1d >s42.pidin.log 2>&1\nkill -TERM $PROXY 2>/dev/null\nwait $PROXY 2>/dev/null\ncat s42.client.log\necho \"-- replica threads (pid name prio state) --\"\ncat s42.pidin.log\nkill_leftovers\n\nTOTAL=$(awk 'NF >= 3 { n++ } END { print n + 0 }' s42.pidin.log)\nWRONG=$(awk -v b=$BASE 'NF >= 3 { p = $3; gsub(/[^0-9]/, \"\", p); if (p + 0 != b) n++ } END { print n + 0 }' s42.pidin.log)\n\ncheck \"the group was formed and served a client\" [ \"$CLIENT_RC\" -eq 0 ]\ncheck \"replica threads were found ($TOTAL)\" [ \"$TOTAL\" -ge 3 ]\ncheck \"every replica thread runs at priority $BASE ($WRONG do not)\" [ \"$WRONG\" -eq 0 ]\nfinish S42\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s42_replica_base_prio"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "8f6fd9dd7c6bff53489224c16293ea7c75bd91e96f87f17d2c62c39adf31ac1d"
+ },
+ "_response": "msg_011ChhJcGgVgUZYrNKM2f54m",
+ "_model": "claude-sonnet-5-5"
+}

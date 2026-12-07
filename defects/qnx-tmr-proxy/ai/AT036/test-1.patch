@@ -1,0 +1,44 @@
+--- a/tests/target/s36_prio_inheritance.sh
++++ b/tests/target/s36_prio_inheritance.sh
+@@ -0,0 +1,41 @@
++#!/bin/sh
++# S36: priority inheritance on the proxy's shared mutexes. Low-priority readers of the status file
++# (the status thread then runs at their priority and holds the published-status mutex) and CPU hogs at a
++# middle priority run beside a client above the hogs. With priority-inheriting mutexes the voter
++# (priority 50) is never held up by a low-priority holder starved by the hogs: every batch of requests
++# finishes promptly with no error and no fault is detected. Without inheritance the voter can stall for
++# as long as the hogs run, so a batch takes far longer, the client errors, or a fault is counted.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++DUR=12
++echo "== S36: low-priority status readers and middle-priority hogs against a client at priority 40 =="
++kill_leftovers
++start_proxy s36.proxy.log || finish S36
++END=$(( $(date +%s) + DUR ))
++export END SERVICE
++spin='j=0; while [ $j -lt 20000 ]; do j=$((j+1)); done'
++for H in 1 2 3 4; do
++    on -p 30 sh -c "while [ \$(date +%s) -lt $END ]; do $spin; done" >/dev/null 2>&1 &
++done
++for R in 1 2 3; do
++    on -p 8 sh -c "while [ \$(date +%s) -lt $END ]; do cat /dev/tmr/$SERVICE/status >/dev/null 2>&1; done" >/dev/null 2>&1 &
++done
++LOOP='MAXD=0; B=0; BAD=0; while [ $(date +%s) -lt $END ]; do T0=$(date +%s); ./counter_client -s -p 40 $SERVICE 500 >s36.batch.log 2>&1 || BAD=$((BAD+1)); D=$(( $(date +%s) - T0 )); if [ $D -gt $MAXD ]; then MAXD=$D; fi; B=$((B+1)); done; echo "batches=$B bad=$BAD maxdur=$MAXD"'
++on -p 45 sh -c "$LOOP" >s36.loop.log 2>&1
++wait
++stop_proxy
++cat s36.loop.log
++proxy_events
++
++BATCHES=$(sed -n 's/^batches=\([0-9]*\) .*/\1/p' s36.loop.log)
++BAD=$(sed -n 's/.* bad=\([0-9]*\) .*/\1/p' s36.loop.log)
++MAXD=$(sed -n 's/.* maxdur=\([0-9]*\)$/\1/p' s36.loop.log)
++check "at least 3 batches of requests ran beside the hogs (${BATCHES:-none})" [ "${BATCHES:-0}" -ge 3 ]
++check "no batch of requests ended with an error (${BAD:-?})" [ "${BAD:-1}" -eq 0 ]
++check "no batch of 500 requests took more than 3 s: the voter was not held up (longest ${MAXD:-?} s)" [ "${MAXD:-99}" -le 3 ]
++expect_stat faults_detected 0
++expect_stat no_majority 0
++expect_stat refused 0
++expect_states HEALTHY HEALTHY HEALTHY
++finish S36

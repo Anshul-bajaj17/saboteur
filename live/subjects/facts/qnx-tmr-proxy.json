@@ -1,0 +1,253 @@
+{
+ "target_programs": {
+  "build/x86_64/tmr_proxy": [
+   "src/proxy/main.c",
+   "src/proxy/voter.c",
+   "src/proxy/worker.c",
+   "src/proxy/deadline.c",
+   "src/proxy/lifecycle.c",
+   "src/proxy/resync.c",
+   "src/proxy/statusdev.c",
+   "src/proxy/log.c",
+   "src/proxy/keep.c",
+   "src/core/record.c",
+   "src/core/takeover.c",
+   "src/core/vote.c",
+   "src/core/fsm.c",
+   "src/core/digest.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/counter_svc": [
+   "demo/counter/counter_svc.c",
+   "src/libreplica/tmr_replica.c",
+   "src/core/digest.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/counter_svc_v_answer": [
+   "demo/counter/counter_svc.c",
+   "src/libreplica/tmr_replica.c",
+   "src/core/digest.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/counter_svc_v_state": [
+   "demo/counter/counter_svc.c",
+   "src/libreplica/tmr_replica.c",
+   "src/core/digest.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/counter_client": [
+   "demo/counter/counter_client.c"
+  ],
+  "build/x86_64/prio_check": [
+   "tests/clients/prio_check.c"
+  ],
+  "build/x86_64/edge_client": [
+   "tests/clients/edge_client.c"
+  ],
+  "build/x86_64/ctl_client": [
+   "tests/clients/ctl_client.c",
+   "src/core/digest.c"
+  ],
+  "build/x86_64/policy_probe": [
+   "tests/clients/policy_probe.c"
+  ],
+  "build/x86_64/guidance_svc": [
+   "demo/lander/guidance_svc.c",
+   "demo/lander/lander_model.c",
+   "src/libreplica/tmr_replica.c",
+   "src/core/digest.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/lander_sim": [
+   "demo/lander/lander_sim.c",
+   "demo/lander/lander_model.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/faultctl": [
+   "demo/lander/faultctl.c",
+   "demo/lander/lander_model.c"
+  ],
+  "build/x86_64/dash": [
+   "demo/lander/dash.c",
+   "demo/lander/lander_model.c",
+   "demo/viewer_feed.c"
+  ],
+  "build/x86_64/dose_svc": [
+   "demo/pump/dose_svc.c",
+   "demo/pump/pump_model.c",
+   "src/libreplica/tmr_replica.c",
+   "src/core/digest.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/pump_sim": [
+   "demo/pump/pump_sim.c",
+   "demo/pump/pump_model.c",
+   "src/common/privilege.c"
+  ],
+  "build/x86_64/pumpctl": [
+   "demo/pump/pumpctl.c",
+   "demo/pump/pump_model.c"
+  ],
+  "build/x86_64/pump_dash": [
+   "demo/pump/pump_dash.c",
+   "demo/pump/pump_model.c",
+   "demo/viewer_feed.c"
+  ],
+  "build/x86_64/restarter": [
+   "demo/restarter.c"
+  ]
+ },
+ "host_programs": {
+  "build/host/test_vote": [
+   "tests/host/test_vote.c",
+   "src/core/vote.c"
+  ],
+  "build/host/test_fsm": [
+   "tests/host/test_fsm.c",
+   "src/core/fsm.c"
+  ],
+  "build/host/test_digest": [
+   "tests/host/test_digest.c",
+   "src/core/digest.c"
+  ],
+  "build/host/test_models": [
+   "tests/host/test_models.c",
+   "demo/lander/lander_model.c"
+  ],
+  "build/host/test_pump": [
+   "tests/host/test_pump.c",
+   "demo/pump/pump_model.c"
+  ],
+  "build/host/test_feed": [
+   "tests/host/test_feed.c",
+   "demo/viewer_feed.c"
+  ],
+  "build/host/test_record": [
+   "tests/host/test_record.c",
+   "src/core/record.c",
+   "src/core/digest.c"
+  ],
+  "build/host/test_takeover": [
+   "tests/host/test_takeover.c",
+   "src/core/takeover.c"
+  ]
+ },
+ "host_test_commands": [
+  [
+   "build/host/test_record"
+  ],
+  [
+   "build/host/test_takeover"
+  ],
+  [
+   "build/host/test_vote"
+  ],
+  [
+   "build/host/test_fsm"
+  ],
+  [
+   "build/host/test_digest"
+  ],
+  [
+   "build/host/test_models"
+  ],
+  [
+   "build/host/test_pump"
+  ],
+  [
+   "build/host/test_feed"
+  ],
+  [
+   "python3",
+   "tests/host/test_newest.py"
+  ]
+ ],
+ "target_tests": [
+  "s01_no_faults",
+  "s02_kill_one",
+  "s02m_kill_mid_request",
+  "s03_freeze",
+  "s04_corrupt_reply",
+  "s05_state_bit_flip",
+  "s06_fault_during_resync",
+  "s07_two_faults",
+  "s08_priority",
+  "s09_client_edges",
+  "s10_multi_priority",
+  "s11_restart_budget",
+  "s12_faults_under_load",
+  "s13_status_device",
+  "s14_resync_step_faults",
+  "s15_requests_during_resync",
+  "s16_no_state_contract",
+  "s17_state_contract",
+  "s18_random_faults",
+  "s19_replica_direct_access",
+  "s20_stop_in_flight",
+  "s21_guard_quiet",
+  "s22_lander_scenes",
+  "s23_state_scrub",
+  "s24_operator_ctl",
+  "s25_pump_scenes",
+  "s26_demo_screens",
+  "s27_not_root",
+  "s28_policy",
+  "s29_proxy_killed",
+  "s30_takeover",
+  "s31_takeover_faults",
+  "s32_takeover_access",
+  "s33_random_proxy_kills",
+  "s34_deadline_without_k",
+  "s35_long_names",
+  "s36_ping_magic",
+  "s37_guard_limit",
+  "s38_resync_default",
+  "s39_priority_bound",
+  "s40_takeover_stops_old",
+  "s41_scrub_duplex"
+ ],
+ "used_numbers": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+  "41"
+ ],
+ "tree": "build/base/qnx-tmr-proxy"
+}

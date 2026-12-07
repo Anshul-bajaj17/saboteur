@@ -1,0 +1,35 @@
+{
+ "title": "Loop's real-time timer armed with a relative time instead of TIMER_ABSTIME",
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "return timer_settime(t->tid, (int)TIMER_ABSTIME, &its, NULL);",
+   "new": "return timer_settime(t->tid, 0, &its, NULL);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "the 1 kHz loop: adopts the AI's command (and foresight's reflex), computes the vehicle's command of each tick"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "6c4423ccedebd3242502f1717d77cf80eb57091dfe602400d7aa3e25eccf8b3e"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "11c8fd47ebc51a1a31eba919162a614e943afed53468239d08acfc9477cf00fc"
+ },
+ "id": "AF021",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPuVibuziZtxhLphEA2",
+  "index_in_response": 0
+ },
+ "duplicate_of": "AF016"
+}

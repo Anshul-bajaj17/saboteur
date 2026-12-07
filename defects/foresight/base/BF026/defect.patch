@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -179,7 +179,7 @@
+                 uint64_t no = rd.seen >> 2;
+                 /* the reflexes never seen before this one; for the run's first, from the run's first number */
+                 if (rx_last != 0 && no > rx_last + 1) me->rx_skipped += (uint32_t)(no - rx_last - 1);
+-                else if (rx_last == 0 && ai->rx_first != 0 && no > ai->rx_first)
++                else if (rx_last == 0 && ai->rx_first == 0 && no > ai->rx_first)
+                     me->rx_skipped += (uint32_t)(no - ai->rx_first);
+                 rx_last = no;
+             }

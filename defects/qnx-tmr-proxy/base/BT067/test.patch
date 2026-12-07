@@ -1,0 +1,30 @@
+--- a/tests/target/s31_takeover_faults.sh
++++ b/tests/target/s31_takeover_faults.sh
+@@ -588,6 +588,27 @@
+     kill_leftovers
+ fi
+ 
++if only 12; then
++    echo "== S31 part 12: a record that cannot be written ends the proxy; it does not go on serving on it =="
++    # The proxy runs with a file size limit of one block and SIGXFSZ ignored, so a write of the record that
++    # goes past it fails (short write or EFBIG). The proxy must say that the record cannot be written and end,
++    # and must not serve on a record it could not write.
++    forget_group
++    rm -f "$KEEP"
++    P12LOG=s31.proxy.12.log
++    : >"$P12LOG"
++    ( trap '' XFSZ; ulimit -f 1 || echo 'test: ulimit -f 1 was refused' >&2; exec ./tmr_proxy -k "$KEEP" $SERVICE ./counter_svc 2>&1 ) | cat >"$P12LOG" &
++    if wait_until 150 grep -q 'keep: the record .* cannot be written' "$P12LOG"; then
++        ok "the proxy says that the record cannot be written"
++    else
++        bad "the proxy did not end for a record that cannot be written (log: $(tail -3 "$P12LOG" | tr '\n' ' '))"
++    fi
++    sleep 1
++    check "the service name was never attached" [ ! -e /dev/name/local/$SERVICE ]
++    slay -f -Q -s SIGKILL tmr_proxy >/dev/null 2>&1
++    kill_leftovers
++fi
++
+ if only 7; then
+     echo "== S31 part 7: a proxy that ends by a fatal error leaves the latch =="
+     forget_group

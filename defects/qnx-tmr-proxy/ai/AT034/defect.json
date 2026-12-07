@@ -1,0 +1,34 @@
+{
+ "title": "Worker saves its priority after raising it",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "(void)pthread_getschedparam(pthread_self(), &policy, &before);\n            (void)pthread_setschedprio(pthread_self(), g.supervisor_prio);",
+   "new": "(void)pthread_setschedprio(pthread_self(), g.supervisor_prio);\n            (void)pthread_getschedparam(pthread_self(), &policy, &before);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Each worker sends a request to its replica at the priority of the client that sent it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "540c1852471890ee966a00d3d1a4fb6a073fd5babcb3869958a11c8e791a0800"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a96c90e6efab0855dc04ba2c96a6d6c2886b7db4b98b03350103551781368820"
+ },
+ "id": "AT034",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 3
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -869,7 +869,7 @@
+         return;
+     }
+     (void)pthread_mutex_lock(&k.mtx);
+-    if (k.rec.starts == 0 || k.rec.phase != TK_SERVING) {
++    if (k.rec.phase != TK_SERVING) {
+         (void)pthread_mutex_unlock(&k.mtx);
+     } else {
+         k.rec.starts = 0;

@@ -1,0 +1,34 @@
+{
+ "title": "CHANNEL_CONNECT is left alone even with no policy in force",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "if (has_type && id == PROCMGR_AID_CHANNEL_CONNECT) {",
+   "new": "if (id == PROCMGR_AID_CHANNEL_CONNECT) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "gives up root when it starts and asks to keep only the abilities it uses"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "5e5fffdd8044ca3de69aaac99610e3060fb3f73e5f8fa25cadf2c97e33a12dbd"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "6b4178b123cefef3c9222ddba74409b89a01c38528c4b6954a86505304565530"
+ },
+ "id": "AF050",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ8xDg1iwDzSnpKw7Lk",
+  "index_in_response": 9
+ }
+}

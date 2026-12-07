@@ -1,0 +1,34 @@
+{
+ "title": "fs_shm_open_ro accepts an object larger than expected",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/shm.c",
+   "old": "fstat(fd, &st) == 0 && (size_t)st.st_size == size",
+   "new": "fstat(fd, &st) == 0 && (size_t)st.st_size >= size"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "src/common/shm.h",
+  "quote": "Maps an existing object read-only, waiting up to wait_ms for it to appear with the right size;"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1f1ec0ba1fb5898c9d6467761620b2acf45eacf25db65211f87678d542cef0f9"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "ca04ec04dbd2a229acb52b2e8b1cf39c5ccce6e0f291f5f5522b29b19315c47a"
+ },
+ "id": "AF008",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 7
+ }
+}

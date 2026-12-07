@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -59,7 +59,7 @@
+ int fs_name_open(const char *name, int wait_ms)
+ {
+     struct timespec ten_ms = {0, 10000000L};
+-    for (int waited = 0;; waited += 10) {
++    for (int waited = 0;; waited += 20) {
+         int coid = name_open(name, 0);
+         if (coid != -1 || errno != ENOENT || waited >= wait_ms) return coid;
+         nanosleep(&ten_ms, NULL);

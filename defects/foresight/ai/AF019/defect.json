@@ -1,0 +1,34 @@
+{
+ "title": "name_open retry budget runs twice as fast",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "for (int waited = 0;; waited += 10) {",
+   "new": "for (int waited = 0;; waited += 20) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "whenever it ends, and to start each loop once its AI's name is there, and not again. At the scenario's"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "671225ddbff7f708213f5d5a5101fbc388c9c821ee849f777ca63524e8bc4141"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "4b124a31ffed6703263369d3edc2dff1cbb694868355c97a4213bdd739e0e9bd"
+ },
+ "id": "AF019",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 8
+ }
+}

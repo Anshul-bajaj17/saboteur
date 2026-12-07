@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "problems": [
+  "no such file: tests/clients/counter_client.c"
+ ],
+ "anchors_mapped": []
+}

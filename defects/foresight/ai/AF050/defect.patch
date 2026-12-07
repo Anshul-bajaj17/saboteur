@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -215,7 +215,7 @@
+      */
+     for (unsigned id = 0; id <= PROCMGR_AID_MAX; id++) {
+         unsigned pass_on = keep[id] ? PROCMGR_AOP_INHERIT_NO : PROCMGR_AOP_INHERIT_YES;
+-        if (has_type && id == PROCMGR_AID_CHANNEL_CONNECT) {
++        if (id == PROCMGR_AID_CHANNEL_CONNECT) {
+             /* The policy's, for the channel types this type may connect to (image/fs.secpol), as Trimaran's
+                proxy left it */
+             continue;

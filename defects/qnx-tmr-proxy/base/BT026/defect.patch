@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -780,7 +780,7 @@
+     if (now - closed_since < limit) {
+         return closed_since + limit;
+     }
+-    if (overdue_since == 0) {
++    if (overdue_since != 0) {
+         overdue_since = now;
+     }
+     if (now - overdue_since < INTAKE_GRACE_NS) {

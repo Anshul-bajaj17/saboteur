@@ -1,0 +1,11 @@
+--- a/src/sim/fs_sim.c
++++ b/src/sim/fs_sim.c
+@@ -719,7 +719,7 @@
+         struct fs_recack_obj *ra = NULL;
+         truth = fs_shm_create_owned(FS_TRUTH_NAME, sizeof *truth, FS_UID_SIM, FS_UID_REC, FS_TRUTH_MODE);
+         if (truth) ra = fs_shm_create_owned(FS_RECACK_NAME, sizeof *ra, FS_UID_SIM, FS_UID_REC, FS_RECACK_MODE);
+-        if (!truth || !ra) {
++        if (!truth && !ra) {
+             if (recording) return die(!truth ? FS_TRUTH_NAME : FS_RECACK_NAME);
+             fprintf(stderr, "fs_sim: %s could not be made (%s): this batch makes no truth object (it does not record)\n",
+                     !truth ? FS_TRUTH_NAME : FS_RECACK_NAME, strerror(errno));

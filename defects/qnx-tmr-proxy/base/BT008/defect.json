@@ -1,0 +1,10 @@
+{
+ "id": "BT008",
+ "kind": "baseline",
+ "matched_to": "AT008",
+ "scope": "function tmr_replica_filter",
+ "file": "src/libreplica/tmr_replica.c",
+ "line": 128,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "BF076",
+ "kind": "baseline",
+ "matched_to": "AF076",
+ "scope": "function unknown_children",
+ "file": "src/ai/foresee.c",
+ "line": 523,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

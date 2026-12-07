@@ -1,0 +1,11 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -346,7 +346,7 @@
+         }
+     }
+     /* Sent at the supervisor priority, like a deadline's pulse, above the clients' priority. */
+-    if (MsgSendPulse(g.self_coid, g.supervisor_prio, TMR_PULSE_OPERATOR, op) == -1) {
++    if (MsgSendPulse(g.self_coid, g.replica_prio, TMR_PULSE_OPERATOR, op) == -1) {
+         status = errno;
+         if ((op & 0xFF) == TMR_OP_PROGRAM) {
+             (void)pthread_mutex_lock(&g.pub_mtx);

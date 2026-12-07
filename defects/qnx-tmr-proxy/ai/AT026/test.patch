@@ -1,0 +1,43 @@
+--- a/tests/target/s21_guard_quiet.sh
++++ b/tests/target/s21_guard_quiet.sh
+@@ -158,4 +158,40 @@
+ expect_stat faults_detected 1
+ expect_stat faults_masked 1
+ expect_stat mode TRIPLEX
++
++echo "== S21 part 7: the second of grace is given once per closed stretch, not once per proxy =="
++# -d 1500 -R 200 makes the limit 3400 ms. One replica is frozen, so the window of open requests fills
++# and intake closes with no request undecided. The proxy is then stopped (SIGSTOP) for 4 s, longer than
++# the limit. After SIGCONT the voter handles the passed request deadline, kills the frozen replica,
++# and its guard sees the limit passed while the worker's DONE pulse is still to come. It grants the
++# second of grace, and the DONE pulse reopens intake inside it. This is done three times, in each slot.
++# Each overrun must get a fresh second of grace, so the proxy must never end.
++start_proxy s21.proxy.7.log -d 1500 -R 200 || finish S21
++for SLOT in 0 1 2; do
++    ./counter_client -s $SERVICE 0 >s21.client.7.$SLOT.log 2>&1 &
++    CLIENT=$!
++    sleep 1
++    VICTIM=$(dstat replica.$SLOT.pid)
++    kill -STOP "$VICTIM"
++    sleep 1
++    kill -STOP "$PROXY"
++    sleep 4
++    kill -CONT "$PROXY"
++    sleep 2
++    check "part 7: after the stall in slot $SLOT the proxy is still running" running "$PROXY"
++    if grep -q 'fatal' "$PLOG"; then
++        bad "part 7: after the stall in slot $SLOT the proxy's log has a fatal line: $(grep fatal "$PLOG" | head -1)"
++        kill -TERM "$CLIENT" 2>/dev/null
++        wait_client "$CLIENT" 100
++        break
++    fi
++    wait_until 150 dstat_is mode TRIPLEX || bad "part 7: slot $SLOT was not replaced (mode=$(dstat mode))"
++    kill -TERM "$CLIENT"
++    wait_client "$CLIENT" 100
++done
++check "part 7: the proxy is still running after three stalls" running "$PROXY"
++./counter_client -s $SERVICE 20 >s21.client.7.final.log 2>&1
++expect_client s21.client.7.final.log 20
++expect_dstat mode TRIPLEX
++stopped_clean
+ finish S21

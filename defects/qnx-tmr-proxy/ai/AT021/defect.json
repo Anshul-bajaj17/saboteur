@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "c5cc198843c220830a98ce9e6c879636e0c9ae4652782aee7ba92a110133731d"
+ },
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/proxy/deadline.c",
+   "old": "timer_settime(timer, (int)TIMER_ABSTIME, &its, NULL)",
+   "new": "timer_settime(timer, 0, &its, NULL)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "The request, start and resync deadlines, at a priority above the clients"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "422d5d3cde892c8945cbca5a1445d3762b16719827db2b544caa76dc243c022b"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "035a01539b6dc7233be3d96a7f67888acee1baec3924ae5e8cf483d2847f6ca5"
+ },
+ "id": "AT021",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 0
+ }
+}

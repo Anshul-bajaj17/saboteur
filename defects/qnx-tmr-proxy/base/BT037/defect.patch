@@ -1,0 +1,11 @@
+--- a/demo/counter/counter_svc.c
++++ b/demo/counter/counter_svc.c
+@@ -600,7 +600,7 @@
+         if (!no_contract) {
+             int ctl = info.msglen >= (int64_t)sizeof rx.ctl && rx.ctl.type == TMR_CTL_TYPE
+                       && rx.ctl.magic == TMR_CTL_MAGIC;
+-            int ping = ctl && rx.ctl.op == TMR_CTL_PING;
++            int ping = ctl && rx.ctl.op != TMR_CTL_PING;
+ 
+             if (ctl && rx.ctl.op == TMR_CTL_GET_STATE && planted(FAULT_THINGET, svc.gets + 1, 1) != NULL) {
+                 /* Answered here and not by the library, which always sends what it announces. */

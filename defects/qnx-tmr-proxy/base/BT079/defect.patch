@@ -1,0 +1,11 @@
+--- a/src/core/vote.c
++++ b/src/core/vote.c
+@@ -61,7 +61,7 @@
+     }
+     if (v->decision == VOTE_UNDECIDED) {
+         /* Two equal values can still appear if two replicas are pending, or one is and a value waits. */
+-        bool possible = pending >= 2 || (pending >= 1 && values >= 1);
++        bool possible = pending >= 2 || (pending >= 1 && values <= 1);
+         if (!possible) {
+             v->decision = VOTE_NO_MAJORITY;
+         }

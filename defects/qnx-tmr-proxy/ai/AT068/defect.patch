@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -453,7 +453,7 @@
+                      (int)p->pid, kind);
+             continue;
+         }
+-        (void)kill(p->pid, SIGKILL);
++        (void)kill(p->pid, SIGTERM);
+         p->stopped = true;
+         if (p->holder) {
+             tmr_log("takeover: survivor slot=%d pid=%d stopped", p->slot, (int)p->pid);

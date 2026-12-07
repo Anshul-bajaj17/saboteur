@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s12_rt_frame.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S12: real-time mode (fs_sim -R): the loop must accept a consistent frame (seqlock: even and unchanged sequence\n# word). A batch is run in real-time mode; every loop must have run ticks (rt_ticks > 0) and not have turned\n# every pulse away as 'nothing new' (rt_nonew must stay below rt_pulses).\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-900}\n. ./lib.sh\necho \"== S12: real-time mode, the loop reads a consistent frame ==\"\n[ -f scenarios-equiv.txt ] || { bad \"scenarios-equiv.txt is not on the target\"; finish; }\nFS_SIM_EXTRA=-R\nexport FS_SIM_EXTRA\nSEEDS=\"benign:3060000 benign:3060001 benign:3060002\"\nif ! batch_start s12-out.txt 0123 $SEEDS; then\n    bad \"the real-time batch did not start\"\n    finish\nfi\nn=0\nwhile running \"$BATCH_SIM\" && [ \"$n\" -lt 600 ]; do\n    sleep 1\n    n=$((n + 1))\ndone\nbatch_stop >s12-batch.txt 2>&1\nsed 's/^/  | /' s12-batch.txt\nsed 's/^/  | /' s12-out.txt\n# every loop's counts, as the programs print them: rt_ticks=N ... rt_pulses=N ... rt_nonew=N\nTICKS=$(cat s12-out.txt s12-batch.txt | sed -n 's/.*rt_ticks[= ]\\([0-9][0-9]*\\).*/\\1/p' | awk '{ s += $1 } END { print s + 0 }')\nPULSES=$(cat s12-out.txt s12-batch.txt | sed -n 's/.*rt_pulses[= ]\\([0-9][0-9]*\\).*/\\1/p' | awk '{ s += $1 } END { print s + 0 }')\nNONEW=$(cat s12-out.txt s12-batch.txt | sed -n 's/.*rt_nonew[= ]\\([0-9][0-9]*\\).*/\\1/p' | awk '{ s += $1 } END { print s + 0 }')\necho \"-- rt_ticks $TICKS, rt_pulses $PULSES, rt_nonew $NONEW --\"\ncheck \"the loops ran ticks in real-time mode (rt_ticks > 0)\" [ \"$TICKS\" -gt 0 ]\ncheck \"most pulses found a consistent new frame (rt_nonew * 2 < rt_pulses)\" [ \"$((NONEW * 2))\" -lt \"$PULSES\" ]\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s12_rt_frame"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "2f520ce5ed200032b9588c5088a285ede9edb3b1161b6cd38206ba38d1584126"
+ },
+ "_response": "msg_011Chg9YSBq7xcoTmqQQqMNk",
+ "_model": "claude-sonnet-5-5"
+}

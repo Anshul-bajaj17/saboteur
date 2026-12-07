@@ -1,0 +1,34 @@
+{
+ "title": "Training samples start one step late",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/ai/foresee.c",
+   "old": "        if (tau >= lf - 1e-9) {",
+   "new": "        if (tau > lf + 1e-9) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "100 ms, with its command and reflex taking effect 100 ms after its observation"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "543b64e3d9f4ba5cb9348bc1a07ceb50d7797a5fc89a27cc78059e5c7d9b05dd"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "4957b80b135e4c603248c8a6015feecccbbd6e8d1f95c264094bb790f3fec201"
+ },
+ "id": "AF074",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 3
+ }
+}

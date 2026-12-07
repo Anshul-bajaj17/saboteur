@@ -1,0 +1,34 @@
+{
+ "title": "Default resync deadline lowered to 500 ms",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/proxy.h",
+   "old": "TMR_DEFAULT_RESYNC_MS       1000u",
+   "new": "TMR_DEFAULT_RESYNC_MS       500u"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "that wait is bounded by the request deadline and not counted here. Default setting 1000"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "94bcb54c77e4e56bc17278f1a35ebcf7768817c9e8121d7ea7f4b98fe9618561"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "c265ba5abf3e8239cbc5c760055cda3fbad2fe8881710bdbe7f29706b616eead"
+ },
+ "id": "AT030",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 9
+ }
+}

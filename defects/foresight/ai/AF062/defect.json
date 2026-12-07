@@ -1,0 +1,34 @@
+{
+ "title": "A hazard the stale reflex 'knows' is not braked for after the AI stalls",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "if (!inpath || (R->has_model && !stall && fs_rx_is_known(R, s_dr, tau, x, ylo, yhi))) {",
+   "new": "if (!inpath || (R->has_model && fs_rx_is_known(R, s_dr, tau, x, ylo, yhi))) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "stops using the reflex; until the last reflex expires, its street thresholds still detect hazards, and a"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d2b84c37e10f112d7baea69dc770542fd428f0d035fd34a20523cb9369305cb4"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "808e2f7d58e9c58048eacb43f9cc3581a0db9e8d5798b8f9a47b6ddddee688ca"
+ },
+ "id": "AF062",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 1
+ }
+}

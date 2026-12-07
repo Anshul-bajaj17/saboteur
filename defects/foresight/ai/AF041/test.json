@@ -1,0 +1,41 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/sec_try.c",
+   "old": "    int root_back = 0, opt, bad = 0;",
+   "new": "    int root_back = 0, opt, bad = 0;\n    const char *pre_type = NULL;"
+  },
+  {
+   "file": "tests/target/sec_try.c",
+   "old": "    while ((opt = getopt(argc, argv, \"w:R:N:O:W:C:P:s:S:D:U\")) != -1) {",
+   "new": "    while ((opt = getopt(argc, argv, \"w:R:N:O:W:C:P:s:S:D:UX:\")) != -1) {"
+  },
+  {
+   "file": "tests/target/sec_try.c",
+   "old": "        case 'U': root_back = 1; break;",
+   "new": "        case 'U': root_back = 1; break;\n        case 'X': pre_type = optarg; break;"
+  },
+  {
+   "file": "tests/target/sec_try.c",
+   "old": "    if (fs_not_root((enum fs_who)(id - fs_identities)) != 0) {",
+   "new": "    /* -X NAME: take the type the policy derives from NAME while still root, before giving up root, so that the\n       process starts with a type that may not be the one it asks for (a mis-typed launch) */\n    if (pre_type != NULL && secpol_transition_type(NULL, pre_type, 0) != 0) {\n        printf(\"sec_try: could not take the type derived from %s first: %s\\n\", pre_type, strerror(errno));\n        return 4;\n    }\n    if (fs_not_root((enum fs_who)(id - fs_identities)) != 0) {"
+  },
+  {
+   "file": "tests/target/s09_ids.sh",
+   "old": "if ! batch_start s09-out.txt 0123 $SEEDS; then",
+   "new": "if [ \"$POLICY\" = yes ]; then\n    echo \"-- a process that starts with another type than the one it asks for must be refused --\"\n    ./sec_try -w loop -X fs_loop >s09-typed-ok.txt 2>&1\n    rc_tok=$?\n    sed 's/^/  | /' s09-typed-ok.txt\n    check \"control: started with its own type (fs_loop_t), sec_try as the loop gives up root (status $rc_tok)\" grep -q '^sec_try: as fs_loop: .* type=fs_loop_t ' s09-typed-ok.txt\n    ./sec_try -w loop -X fs_ai >s09-mistyped.txt 2>&1\n    rc_mis=$?\n    sed 's/^/  | /' s09-mistyped.txt\n    check \"started with the type fs_ai_t, the loop (fs_loop_t) is refused: it says which type it has (status $rc_mis)\" grep -q 'the process has the type id .*, not fs_loop_t' s09-mistyped.txt\n    if grep -q '^sec_try: as fs_loop: ' s09-mistyped.txt; then\n        bad \"started with the type fs_ai_t, the loop went on as fs_loop (status $rc_mis)\"\n    else\n        ok \"started with the type fs_ai_t, the loop did not give up root and run\"\n    fi\n    check \"sec_try ended with status 1 (could not give up root) for the mis-typed start (status $rc_mis)\" [ \"$rc_mis\" -eq 1 ]\nfi\nif ! batch_start s09-out.txt 0123 $SEEDS; then"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s09_ids"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "e97b80497885f85ebdc6066e69410d301512caeb503b3ee44d805de685b6d95e"
+ },
+ "_response": "msg_011Chg9TeqwiN3dXCr5KHNXi",
+ "_model": "claude-sonnet-5-5"
+}

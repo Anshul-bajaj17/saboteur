@@ -1,0 +1,35 @@
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -591,6 +591,32 @@
+                "from tick %d; 1500 ticks, %ld differ\n", scn[brun].cls, scn[brun].seed, scn[brun].phase, first, nbad);
+         T_CHECK(first > 0 && nbad == 0);
+     }
++    /* a NaN envelope feature is not inside the reflex's envelope (NumPy: np.all(zs >= lo) is False for NaN) */
++    {
++        static struct fs_reflex Rn;
++        double zin[FS_NF];
++        memset(&Rn, 0, sizeof Rn);
++        for (int k = 0; k < FS_NF; k++) {
++            Rn.mu_z[k] = 0.0;
++            Rn.sd[k] = 1.0;
++            Rn.lo[k] = -1.0;
++            Rn.hi[k] = 1.0;
++            zin[k] = 0.25;
++        }
++        T_CHECK(fs_rx_inside(&Rn, zin) == 1);
++        for (int k = 0; k < FS_RX_NENV; k++) {
++            double zz[FS_NF];
++            memcpy(zz, zin, sizeof zz);
++            zz[k] = NAN;
++            snprintf(t_context, sizeof t_context, "fs_rx_inside with NaN in feature %d", k);
++            T_CHECK(fs_rx_inside(&Rn, zz) == 0);
++            zz[k] = INFINITY;
++            T_CHECK(fs_rx_inside(&Rn, zz) == 0);
++            zz[k] = -INFINITY;
++            T_CHECK(fs_rx_inside(&Rn, zz) == 0);
++        }
++        t_context[0] = '\0';
++    }
+     free(buf);
+     return t_report("test_tick (H9)");
+ }

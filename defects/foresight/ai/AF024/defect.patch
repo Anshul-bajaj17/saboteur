@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -244,7 +244,7 @@
+     unsigned c = TI_RAN;
+     if (v == 3) {
+         c |= (unsigned)mode & TI_MODE;
+-        if (hold.cmd_obs_t >= 0.0 && t - hold.last_out_t > FS_P + 0.05) c |= TI_AI_LATE;   /* reflex_tick.c's */
++        if (hold.cmd_obs_t >= 0.0 && t - hold.last_out_t > FS_P) c |= TI_AI_LATE;   /* reflex_tick.c's */
+         if (fore.R && !(t > fore.R->t_obs + FS_T_VALID)) c |= TI_RX_VALID;
+     } else {
+         int silent = fs_hold_silent(&hold, t);

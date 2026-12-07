@@ -1,0 +1,34 @@
+{
+ "title": "epsi_plan finiteness checked for n-1 rows",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/handover.c",
+   "old": "finite_run(R->epsi_plan, n);",
+   "new": "finite_run(R->epsi_plan, n - 1);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "checksum, magic number, sizes and publication number match, every number it reads is finite, its"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "de2b5f5fd3932c85ea3bb21271d948a2ff8195f56661f35893d1fa905dafa641"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "1645f796c8853d1fe4e1392a19df06e798ffb07919f43ccbf7bd8ec1d065fa64"
+ },
+ "id": "AF004",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 3
+ }
+}

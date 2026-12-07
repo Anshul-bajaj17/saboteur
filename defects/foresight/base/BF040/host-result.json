@@ -1,0 +1,36 @@
+{
+ "stage": "host",
+ "defect": "BF040",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "7dcbb712bc83b070e7fc83096459b4c8e9f26c61e4b298da7eaf6b73b1cb0697"
+ },
+ "tests": [
+  {
+   "name": "H1",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "f54f1e8b9a3810596ef045f25d69c96911a0f3bf616071e97262ed9c55462aff"
+   }
+  },
+  {
+   "name": "H2",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a97b042d7bd59d92a46e8ab17f7dff7326067c74b938e6f6daabf1768932330d"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "build_seconds": 30.0,
+ "status": "killed",
+ "killed_by": "H2",
+ "kind": "failed",
+ "lists": "fast+full",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "3cca80a32bf1fd8393ae926200a3139e459fe076555a9702128ac9b54c758df3"
+ }
+}

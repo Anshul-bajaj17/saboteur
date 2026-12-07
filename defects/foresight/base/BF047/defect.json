@@ -1,0 +1,10 @@
+{
+ "id": "BF047",
+ "kind": "baseline",
+ "matched_to": "AF047",
+ "scope": "product sources",
+ "file": "src/sim/world.c",
+ "line": 129,
+ "swap": "<= -> >=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

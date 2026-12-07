@@ -1,0 +1,33 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    memset(&m, 0, sizeof m);\n",
+   "new": "    int want_scoid = 0;\n\n    memset(&m, 0, sizeof m);\n"
+  },
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    } else if (argc == 2 && strcmp(argv[1], \"prio\") == 0) {\n        m.req.type = CAT_PRIO;\n    } else {",
+   "new": "    } else if (argc == 2 && strcmp(argv[1], \"prio\") == 0) {\n        m.req.type = CAT_PRIO;\n    } else if (argc == 2 && strcmp(argv[1], \"scoid\") == 0) {\n        m.req.type = CAT_GET;\n        m.req.id = 1;\n        want_scoid = 1;\n    } else {"
+  },
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    if (n == -1) { printf(\"error: %s\\n\", strerror(errno)); return 1; }\n",
+   "new": "    if (n == -1) { printf(\"error: %s\\n\", strerror(errno)); return 1; }\n    if (want_scoid) {\n        struct _server_info si;\n        if (ConnectServerInfo(0, coid, &si) == -1) { perror(\"cat_client: ConnectServerInfo\"); return 2; }\n        printf(\"scoid %d\\n\", si.scoid);\n        name_close(coid);\n        return 0;\n    }\n"
+  },
+  {
+   "file": "tests/target/s02_scoid.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_scoid: catalogd detaches its side of a connection when the client goes away, so the server-side\n# connection ids (scoids) are reused instead of growing by one per client.\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nruns=20\nall=\"\"\ni=0\nwhile [ $i -lt $runs ]; do\n    out=\"$(./cat_client scoid)\"\n    case \"$out\" in\n        scoid\\ *) all=\"$all$out\n\" ;;\n        *) bad \"client $i: got '$out'\" ;;\n    esac\n    i=$((i + 1))\n    sleep 0.2\ndone\ndistinct=$(( $(printf '%s' \"$all\" | sort -u | grep -c scoid) ))\necho \"  scoids seen: $(printf '%s' \"$all\" | sort -u | tr '\\n' ' ')\"\nif [ \"$distinct\" -ge 1 ] && [ \"$distinct\" -le 10 ]; then\n    ok \"scoids are reused: $distinct distinct in $runs clients\"\nelse\n    bad \"scoids are not reused: $distinct distinct in $runs clients (dead connections pile up)\"\nfi\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_scoid"
+ ],
+ "what_it_checks": "Runs cat_client 20 times in sequence, each printing the scoid [reworded] it got via ConnectServerInfo. […] With the defect, disconnect pulses are ignored[…] and the test fails.",
+ "_response": "msg_011Chi5GNDoLYCTMfV96D1Vg",
+ "_model": "claude-sonnet-5-5"
+}

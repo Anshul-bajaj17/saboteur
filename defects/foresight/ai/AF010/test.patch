@@ -1,0 +1,13 @@
+--- a/tests/host/test_handover.c
++++ b/tests/host/test_handover.c
+@@ -623,6 +623,10 @@
+     CASE("mu_z[8] NaN with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->mu_z[8] = NAN);
+     CASE("sd[0] +inf with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->sd[0] = INFINITY);
+     CASE("lo[4] NaN with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->lo[4] = NAN);
++    CASE("lo[FS_NF - 1] NaN with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->lo[FS_NF - 1] = NAN);
++    CASE("lo[FS_NF - 1] +inf with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1;
++         R->lo[FS_NF - 1] = INFINITY);
++    CASE("hi[FS_NF - 1] NaN with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->hi[FS_NF - 1] = NAN);
+     CASE("hi[8] -inf with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->hi[8] = -INFINITY);
+     CASE("ylo[1] NaN with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->ylo[1] = NAN);
+     CASE("yhi[0] +inf with has_model", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->yhi[0] = INFINITY);

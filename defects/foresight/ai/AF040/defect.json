@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "fa94cfaab0fb9e00f6122a2c31af42b51221fa2e8c9dd724ed0c26ec78284433"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "scripts/image.sh",
+   "old": "echo \"PROC_OPTIONS=\\\"-P $((top + 1))\\\"\"",
+   "new": "echo \"PROC_OPTIONS=\\\"-P $((top + 2))\\\"\""
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Our image asks procnto, with `-P 21`, to end the priority range of a process without the PRIORITY ability at 20."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "2484d1055f4f4f2735de0030e8afd9c996440342b5fc145cf59b2c9eff0e3f75"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a6f7d608046338463799b6ae4525d545e64f472743045712a25cf134cd9d48a9"
+ },
+ "id": "AF040",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 9
+ }
+}

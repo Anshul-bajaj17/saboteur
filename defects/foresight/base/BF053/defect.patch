@@ -1,0 +1,11 @@
+--- a/src/loop/hold.c
++++ b/src/loop/hold.c
+@@ -55,7 +55,7 @@
+ void fs_cstop_law(double v, double r, double kappa, double u[2])
+ {
+     /* v = max(v, 0.0); d = (NOM.L + K_US * v * v) * kappa - 0.1 * (r - v * kappa) */
+-    v = 0.0 > v ? 0.0 : v;
++    v = 0.0 < v ? 0.0 : v;
+     double d = (FS_NOM_L + FS_K_US * v * v) * kappa - 0.1 * (r - v * kappa);
+     /* float(np.clip(d, -0.5, 0.5)) */
+     double m = d > -0.5 ? d : -0.5;

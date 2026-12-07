@@ -1,0 +1,39 @@
+{
+ "title": "Readers open and map the shared objects read-write",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/shm.c",
+   "old": "int fd = shm_open(name, O_RDONLY, 0);",
+   "new": "int fd = shm_open(name, O_RDWR, 0);"
+  },
+  {
+   "file": "src/common/shm.c",
+   "old": "void *p = mmap(NULL, size, PROT_READ, MAP_SHARED, fd, 0);",
+   "new": "void *p = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Each object has one writer, and every reader maps it read-only"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9da80bb3d53aede988a174bdb8065c876997e1dbeb91965036d5f0949d3bc261"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "942bdc1e2a8e4b60dca6c4df19f65eb2ca925edf8650f42d85ee1cd02dd495e2"
+ },
+ "id": "AF005",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 4
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -238,7 +238,7 @@
+         if (coid != -1) {
+             struct _server_info info;
+ 
+-            if (ConnectServerInfo(0, coid, &info) == coid && info.pid == pid) {
++            if (ConnectServerInfo(0, coid, &info) == coid && info.pid != pid) {
+                 return coid;
+             }
+             tmr_warn("replica slot=%d gen=%u pid=%d: the name %s belongs to another process (pid %d)", rp->slot,

@@ -1,0 +1,16 @@
+--- a/tests/target/s08_priority.sh
++++ b/tests/target/s08_priority.sh
+@@ -11,7 +11,12 @@
+ kill_leftovers
+ start_proxy s08.proxy.log || finish S8
+ echo "-- replicas before any request (pid name prio state): base priority --"
+-pidin -P counter_svc -F "%a %N %p %J" | sed 1d
++BASE=$(pidin -P counter_svc -F "%a %N %p %J" | sed 1d)
++echo "$BASE"
++NREP=$(echo "$BASE" | awk 'NF>=3 {n++} END{print n+0}')
++NBAD=$(echo "$BASE" | awk 'NF>=3 {p=$3; sub(/[^0-9].*/,"",p); if (p!="5") b++} END{print b+0}')
++check "three replica threads are listed ($NREP)" [ "$NREP" -ge 3 ]
++check "every replica runs at the default base priority 5 before any request ($NBAD at another priority)" [ "$NBAD" -eq 0 ]
+ ./prio_check $SERVICE $PRIOS >s08.client.log 2>&1
+ CLIENT_RC=$?
+ stop_proxy

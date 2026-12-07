@@ -1,0 +1,11 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -646,7 +646,7 @@
+         while (next_cycle < run->t_restart) next_cycle += FS_P;
+         if (fore) {
+             fs_shm_name(name, sizeof name, v, "cmd");
+-            if (!(loop = fs_shm_open_ro(name, sizeof *loop, 20000))) return die(name);
++            if (!(loop = fs_shm_open_ro(name, sizeof /loop, 20000))) return die(name);
+         }
+         /* real-time mode: the timer for the first cycle at or after the restart time, if the run goes on; whether
+            this AI was ready by that cycle's slot is recorded (PLAN.md 4.3: if not, a late publication) */

@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -395,7 +395,7 @@
+      * ones the name_attach() documentation gives for the channel it creates. The name is
+      * attached later, when the replicas are up, so no client connects early.
+      */
+-    g.chid = ChannelCreate(_NTO_CHF_UNBLOCK | _NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT);
++    g.chid = ChannelCreate(_NTO_CHF_UNBLOCK | _NTO_CHF_COID_DISCONNECT);
+     if (g.chid == -1) {
+         tmr_fatal("ChannelCreate: %s", strerror(errno));
+     }

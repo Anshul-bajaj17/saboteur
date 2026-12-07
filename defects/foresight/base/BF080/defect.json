@@ -1,0 +1,10 @@
+{
+ "id": "BF080",
+ "kind": "baseline",
+ "matched_to": "AF080",
+ "scope": "function check",
+ "file": "src/sim/world.c",
+ "line": 177,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

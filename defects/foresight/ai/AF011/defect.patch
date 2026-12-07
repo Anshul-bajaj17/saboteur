@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -70,7 +70,7 @@
+ {
+     /* every pulse of ours is sent within the range our image asks for a process without the PRIORITY ability (shm.h,
+        FS_PRIO_PULSE; PLAN.md 5.1, decision 32): one above it is a defect of the caller, refused before it is sent */
+-    if (prio > FS_PRIO_UNPRIV_MAX) {
++    if (prio > FS_PRIO_UNPRIV_MAX + 1) {
+         errno = EINVAL;
+         return -1;
+     }

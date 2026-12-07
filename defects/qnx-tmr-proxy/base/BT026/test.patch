@@ -1,0 +1,49 @@
+--- a/tests/target/s36_guard_grace.sh
++++ b/tests/target/s36_guard_grace.sh
+@@ -0,0 +1,46 @@
++#!/bin/sh
++# S36: the intake guard's second of grace (intake_guard() in src/proxy/voter.c).
++#
++# The proxy ends itself when it has taken no request for twice the sum of the request deadline and the
++# resync deadline, and one second more. The second is there for a machine that stood still: when it runs
++# again every deadline has passed at once, and that must not be taken for a stall of the proxy.
++#
++# Here the whole proxy is stopped with SIGSTOP for longer than the limit while one request is undecided
++# (the workers of slots 0 and 1 are held by the test hook after their answers, before their DONE pulses).
++# While it is stopped, the replica in slot 0 is killed, so that the first pulse the voter takes after
++# SIGCONT is a death notice that does not decide the request. The guard then sees the limit passed and
++# must allow the second of grace and not end the proxy.
++# Passes when the proxy is still running some seconds after it continued, with no fatal line in its log.
++TMR_TEST_LIMIT=300
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++kill_leftovers
++echo "== S36: the proxy stood still for longer than the guard's limit while a request was undecided =="
++TMR_TEST_WORKER_HOLD=100:01:700
++export TMR_TEST_WORKER_HOLD
++start_proxy s36.proxy.log -d 1000 -R 100 -X
++START_RC=$?
++unset TMR_TEST_WORKER_HOLD
++[ $START_RC -eq 0 ] || finish S36
++
++R0=$(dstat replica.0.pid)
++./counter_client -s $SERVICE 0 >s36.client.log 2>&1 &
++CLIENT=$!
++wait_until 100 grep -q 'is held 700 ms after the answer' "$PLOG" || bad "no worker was held by the hook"
++kill -STOP "$PROXY"
++kill -KILL "$R0"
++sleep 3
++kill -CONT "$PROXY"
++sleep 2
++check "the proxy is still running after it stood still for longer than the limit" running "$PROXY"
++if grep -q 'fatal' "$PLOG"; then
++    bad "the proxy's log has a fatal line: $(grep fatal "$PLOG" | head -1)"
++else
++    ok "no fatal line in the proxy's log"
++fi
++kill -TERM "$CLIENT" 2>/dev/null
++wait "$CLIENT" 2>/dev/null
++stop_proxy
++check "the proxy stopped with exit status 0 (it was $PROXY_RC)" [ "$PROXY_RC" -eq 0 ]
++finish S36

@@ -1,0 +1,34 @@
+{
+ "title": "AI's real-time timer pulse made at the loop's priority",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/ai/fs_ai.c",
+   "old": "fs_rt_timer_new(&tm, &srv, FS_PRIO_AI, run_no)",
+   "new": "fs_rt_timer_new(&tm, &srv, FS_PRIO_LOOP, run_no)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "AIs keep none and run at 20; `fs_fault` is started at 58 by `fs_slm` and gives PRIORITY up with root."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1cabc6d2cc742f936c5d38939cb1b1463ba306b7e07c8ea6872e47fbc01daa1e"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "35ec5a49cc5aaa1f1fcfa04c709891bd7a0596bc4674ed48a0ee149857617b3d"
+ },
+ "id": "AF036",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 5
+ }
+}

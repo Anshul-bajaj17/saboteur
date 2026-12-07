@@ -1,0 +1,34 @@
+{
+ "title": "Channel created without _NTO_CHF_UNBLOCK",
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/proxy/main.c",
+   "old": "g.chid = ChannelCreate(_NTO_CHF_UNBLOCK | _NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT);",
+   "new": "g.chid = ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Workers report results to the voter; the operator's commands reach it; a client that leaves or gives up is handled"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1b2490b2d0c43061b4190b9d99f1475a30abbc13f5efab2be84090ffafd03283"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "ad341223352e514c49ca90592bfb621c260c8ae93a79e6f0cccaf29b7e897e05"
+ },
+ "id": "AT011",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 0
+ }
+}

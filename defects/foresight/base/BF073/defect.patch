@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -1117,7 +1117,7 @@
+             ymax = fs_nmax(ymax, Y[s][k]);
+         }
+         R->ylo[k] = ymin - FS_OUT_MARGIN * (ymax - ymin);
+-        R->yhi[k] = ymax + FS_OUT_MARGIN * (ymax - ymin);
++        R->yhi[k] = ymax + FS_OUT_MARGIN * (ymax + ymin);
+     }
+     R->has_model = 1;
+     return 0;

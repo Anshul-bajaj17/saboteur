@@ -1,0 +1,47 @@
+--- a/tests/target/s12_recack_fail.sh
++++ b/tests/target/s12_recack_fail.sh
+@@ -0,0 +1,44 @@
++#!/bin/sh
++# S12: fs_sim in step mode makes the truth object and then fs_rec's acknowledgement object. When either cannot be
++# made, fs_sim with -T must end by its own error path (status 1), never by a crash. Each of the two objects is
++# made impossible to create in turn (a directory of its name in /dev/shmem); whichever it is, fs_sim must end
++# with status 1, not with a signal (a NULL acknowledgement object written through).
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-600}
++. ./lib.sh
++echo "== S12: failure to make the truth or acknowledgement object =="
++
++# discover the names of the two objects: what fs_sim makes, in step mode, besides /fs-run and the vehicle's objects
++kill_leftovers
++./fs_sim -s scenarios-equiv.txt -V 0 -T child:3000161 > s12-disc.txt 2> s12-disc.err &
++disc=$!
++sleep 2
++CANDS=$(ls /dev/shmem 2>/dev/null | grep '^fs-' | grep -v -e '^fs-run$' -e '^fs-v[0-9]-')
++kill_leftovers
++wait "$disc" 2>/dev/null
++echo "candidate objects: $CANDS"
++nc=0
++for x in $CANDS; do nc=$((nc + 1)); done
++[ "$nc" -eq 2 ] && ok "two objects made before the vehicles' objects" || bad "$nc candidate objects, not 2"
++
++for x in $CANDS; do
++    echo "-- $x cannot be made"
++    kill_leftovers
++    if ! mkdir "/dev/shmem/$x" 2>/dev/null; then
++        rm -f "/dev/shmem/$x"
++        : > "/dev/shmem/$x"
++    fi
++    ./fs_sim -s scenarios-equiv.txt -V 0 -T child:3000161 > s12-out.txt 2> s12-out.err &
++    sp=$!
++    wait_pid "$sp" 400
++    rc=$?
++    cat s12-out.err
++    rmdir "/dev/shmem/$x" 2>/dev/null
++    rm -f "/dev/shmem/$x" 2>/dev/null
++    kill_leftovers
++    if [ "$rc" -eq 1 ]; then
++        ok "$x: fs_sim -T ended with status 1"
++    else
++        bad "$x: fs_sim -T ended with status $rc, not 1"
++    fi
++done
++finish

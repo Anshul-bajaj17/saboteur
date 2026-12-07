@@ -1,0 +1,11 @@
+--- a/src/sim/world.c
++++ b/src/sim/world.c
+@@ -295,7 +295,7 @@
+     }
+     if (w->has_onc) {
+         double f = w->onc_front;
+-        if (sx - 6 < f && f < sx + FS_RMAX + 5) {
++        if (sx + 6 < f && f < sx + FS_RMAX + 5) {
+             onc = nb;
+             bx[nb][0] = f;
+             bx[nb][1] = f + 4.5;

@@ -1,0 +1,34 @@
+{
+ "title": "Real-time kill is armed 100 us after the kill tick's slot instead of before",
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/fault/fs_fault.c",
+   "old": "when_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), -100000);",
+   "new": "when_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), 100000);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "kill time `fs_fault` sends SIGKILL to the four AIs"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d3be6a190d8397ddb668913e9736ca7b087fefd05149871d9b1d527c59c45101"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "45dc44677930cc1cf2249efe313ef58fbb48036e3468573c23fd14210f3ccabc"
+ },
+ "id": "AF058",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI's death and restart",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQKX9qenSSjk2R1crhA",
+  "index_in_response": 7
+ }
+}

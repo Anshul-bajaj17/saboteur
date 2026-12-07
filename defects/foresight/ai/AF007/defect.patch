@@ -1,0 +1,11 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -40,7 +40,7 @@
+     int fd = shm_open(name, O_RDWR | O_CREAT | O_EXCL, 0600);
+     void *p;
+     if (fd == -1) return NULL;
+-    if (fchown(fd, uid, gid) == -1 || fchmod(fd, mode) == -1 || ftruncate(fd, (off_t)size) == -1) {
++    if (fchown(fd, gid, uid) == -1 || fchmod(fd, mode) == -1 || ftruncate(fd, (off_t)size) == -1) {
+         int e = errno;
+         close(fd);
+         (void)shm_unlink(name);

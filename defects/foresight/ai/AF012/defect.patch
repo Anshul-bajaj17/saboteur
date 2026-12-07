@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -14,7 +14,7 @@
+ 
+ int fs_server_attach(struct fs_server *s, const char *name)
+ {
+-    int chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK);
++    int chid = ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK);
+     dispatch_t *dpp;
+     if (chid == -1) return -1;
+     dpp = dispatch_create_channel(chid, 0);

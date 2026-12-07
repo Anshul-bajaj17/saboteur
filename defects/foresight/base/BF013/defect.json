@@ -1,0 +1,10 @@
+{
+ "id": "BF013",
+ "kind": "baseline",
+ "matched_to": "AF013",
+ "scope": "function fs_server_pulse",
+ "file": "src/common/ipc.c",
+ "line": 39,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

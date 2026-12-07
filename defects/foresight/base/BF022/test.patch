@@ -1,0 +1,60 @@
+--- a/tests/target/s12_rt_timer.sh
++++ b/tests/target/s12_rt_timer.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++# S12: real-time mode's timer (fs_rt_timer_new, src/common/ipc.c). In real-time mode the loop's 1 kHz timer reaches the
++# loop's own channel through a side-channel connection that fs_rt_timer_new attaches on its first call. A loop in
++# real-time mode (fs_sim -R) therefore holds one connection more than the same loop in step mode, which makes no
++# timer. The test runs the same scenario in both modes and samples the loop's connections with pidin while the batch
++# runs.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S12: the real-time timer =="
++
++# the most lines pidin's list of the loop's descriptors and connections reached during a run; $1: the output file,
++# the rest: the arguments of step_run
++sampled_run() {
++    out=$1
++    shift
++    rm -f s12-done s12-samples
++    (
++        while [ ! -f s12-done ]; do
++            set -- $(pidin -p fs_loop fds 2>/dev/null | wc -l)
++            echo "${1:-0}" >> s12-samples
++        done
++    ) &
++    sp=$!
++    step_run "$out" "$@"
++    run_rc=$?
++    touch s12-done
++    wait $sp
++    sort -n s12-samples | tail -n 1
++    return $run_rc
++}
++
++STEP_LIMIT=${STEP_LIMIT:-600}
++
++# step mode
++n_step=$(sampled_run s12-step.txt 3 child:3000161)
++rc_step=$?
++[ "$rc_step" -eq 0 ] && ok "step mode: fs_sim ended normally" || bad "step mode: fs_sim ended with status $rc_step"
++
++# real-time mode: fs_sim run with -R through a wrapper
++mv ./fs_sim ./fs_sim.real || { bad "cannot move fs_sim aside"; finish; }
++cat > ./fs_sim <<'EOF'
++#!/bin/sh
++exec ./fs_sim.real -R "$@"
++EOF
++chmod +x ./fs_sim
++n_rt=$(sampled_run s12-rt.txt 3 child:3000161)
++rc_rt=$?
++mv -f ./fs_sim.real ./fs_sim
++[ "$rc_rt" -eq 0 ] && ok "fs_sim -R ended normally" || bad "fs_sim -R ended with status $rc_rt"
++
++echo "  most pidin lines of the loop: step mode ${n_step:-0}, real-time mode ${n_rt:-0}"
++if [ "${n_step:-0}" -gt 0 ] && [ "${n_rt:-0}" -gt "${n_step:-0}" ]; then
++    ok "the real-time loop holds a connection more than the step-mode loop (its timer's side channel to its own channel)"
++else
++    bad "the real-time loop does not hold a connection more than the step-mode loop (step ${n_step:-0}, real-time ${n_rt:-0})"
++fi
++finish

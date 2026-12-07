@@ -1,0 +1,10 @@
+{
+ "id": "BT054",
+ "kind": "baseline",
+ "matched_to": "AT054",
+ "scope": "function status_start",
+ "file": "src/proxy/statusdev.c",
+ "line": 476,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

@@ -1,0 +1,4 @@
+{"phase": "build",
+ "phases": {"feasibility": {"limit_usd": 40.0, "source": "addendum 3: $40 for the feasibility study"},
+            "build": {"limit_usd": 100.0, "source": "D14 (4 Dec 2026): the budget limit rises to $100 in total, including what's spent. Budget.state() sums the whole ledger, every phase, so this is a cap on all spending to date."}},
+ "note": "Phases only label ledger entries; the limit of the current phase applies to everything spent and held in the ledger."}

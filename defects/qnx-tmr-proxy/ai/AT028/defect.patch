@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -757,7 +757,7 @@
+  * here has passed at once when it runs again; the voter may still be waiting
+  * for what was killed for that, and that moment must not be taken for a stall.
+  */
+-#define INTAKE_GRACE_NS 1000000000u
++#define INTAKE_GRACE_NS 100000000u
+ 
+ static uint64_t intake_guard(const request_t *rq)
+ {

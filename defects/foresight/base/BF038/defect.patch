@@ -1,0 +1,11 @@
+--- a/src/common/shm.h
++++ b/src/common/shm.h
+@@ -80,7 +80,7 @@
+    and each process sets its own (above). fs_sim's, the loops' and the AIs' timers pulse their own channels at their
+    own priorities (fs_rt_timer_new), which their PRIORITY subranges or that range cover. */
+ #define FS_PRIO_PULSE FS_PRIO_UNPRIV_MAX
+-_Static_assert(FS_PRIO_AI <= FS_PRIO_UNPRIV_MAX && FS_PRIO_SIM_STEP <= FS_PRIO_UNPRIV_MAX,
++_Static_assert(FS_PRIO_AI < FS_PRIO_UNPRIV_MAX && FS_PRIO_SIM_STEP <= FS_PRIO_UNPRIV_MAX,
+                "the AI and fs_sim in step mode keep no PRIORITY ability (privilege.h)");
+ _Static_assert(FS_PRIO_PULSE <= FS_PRIO_UNPRIV_MAX, "a pulse between our processes is within the range of a process without PRIORITY");
+ 

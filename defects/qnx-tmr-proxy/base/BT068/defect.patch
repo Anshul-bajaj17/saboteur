@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -421,7 +421,7 @@
+     uint64_t until = deadline_now() + (uint64_t)g.start_ms * 1000000u;
+     bool waiting = true;
+ 
+-    for (int i = 0; i < k.nlisted; i++) {
++    for (int i = 0; i <= k.nlisted; i++) {
+         listed_t *p = &k.listed[i];
+ 
+         if (p->stopped || !(p->holder ? holders : others) || p->pid <= 0 || !exists(p->pid)) {

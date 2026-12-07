@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -373,7 +373,7 @@
+      * different priorities: priority inheritance, set explicitly.
+      */
+     (void)pthread_mutexattr_init(&ma);
+-    if (pthread_mutexattr_setprotocol(&ma, PTHREAD_PRIO_INHERIT) != 0) {
++    if (pthread_mutexattr_setprotocol(&ma, PTHREAD_PRIO_NONE) != 0) {
+         tmr_fatal("pthread_mutexattr_setprotocol(PTHREAD_PRIO_INHERIT) failed");
+     }
+     (void)pthread_mutex_init(&g.pub_mtx, &ma);

@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_takeover_readback.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the read-back of a take-over (tmr_proxy -k) is byte for byte, length included. A new replica that\n# gives back more bytes than were installed must not be promoted: the take-over must not commit, the\n# service name must not be attached, and the old replicas, which hold the only checked state, must stay.\n# A counter build whose state is longer (the kind S24 part 7 uses) is looked for in this directory and\n# recognised by the ordinary resync: a replica of it never completes a resync from the standard counter.\nTMR_TEST_LIMIT=600\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nif ! policy_in_force; then\n    echo \"== S36: no security policy is in force: tmr_proxy -k does not start here; nothing to check ==\"\n    finish S36\nfi\n\nalive_count() {\n    ac_n=0\n    for ac_p in \"$@\"; do\n        [ \"${ac_p:-0}\" -gt 0 ] && [ -e \"/proc/$ac_p\" ] && ac_n=$((ac_n + 1))\n    done\n    echo $ac_n\n}\n\nCANDS=\"\"\nfor f in ./*counter* ./*long* ./*big*; do\n    case \"$f\" in\n    *.log | *.tmp | *.sh | ./counter_client | ./counter_svc) continue ;;\n    esac\n    [ -f \"$f\" ] && [ -x \"$f\" ] || continue\n    case \" $CANDS \" in *\" $f \"*) continue ;; esac\n    CANDS=\"$CANDS $f\"\ndone\necho \"== S36: candidate programs:${CANDS:- none} ==\"\n\n# Which candidate has a state longer than the standard one? The ordinary resync (not the take-over) tells:\n# a slot given that program never completes a resync.\nLONGBIN=\nN=0\nfor C in $CANDS; do\n    N=$((N + 1))\n    echo \"== S36: is $C a build whose state read-back differs in length? =="
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_takeover_readback"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "4097889236a2af26c293033feb964c4cf118c0224e0d063fec0a89e9d0569ef2"
+ },
+ "_response": "msg_011ChgSMogKpMQBhNG8x7gST",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json",
+ "empty_edits_dropped": 1
+}

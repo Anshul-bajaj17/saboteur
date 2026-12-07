@@ -1,0 +1,6 @@
+{
+ "defect": "AT006",
+ "where": "target",
+ "verdict": "build-failure",
+ "detail": "original"
+}

@@ -1,0 +1,24 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_handover.c",
+   "old": "    CASE(\"thr_o[n - 1][3] NaN with has_o\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->has_o = 1; R->thr_o[49][3] = NAN);",
+   "new": "    CASE(\"thr_o[n - 1][3] NaN with has_o\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->has_o = 1; R->thr_o[49][3] = NAN);\n    CASE(\"thr_o[n - 1][71] NaN with has_o\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->has_o = 1;\n         R->thr_o[49][FS_ZE - 1] = NAN);\n    CASE(\"thr_o[0][71] +inf with has_o\", FS_HO_R_NONFINITE, FIX, R->n = 50; R->has_o = 1;\n         R->thr_o[0][FS_ZE - 1] = INFINITY);"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_handover"
+ ],
+ "command": [
+  "build/host/test_handover",
+  "-n",
+  "1000"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "23edbefee6170409813e2f28383b5157b3c134ff2d8b4040633468a33c7219d9"
+ },
+ "_response": "msg_011Chg9SxBi8ubJWDiQFeLx9",
+ "_model": "claude-sonnet-5-5"
+}

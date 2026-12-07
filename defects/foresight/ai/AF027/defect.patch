@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -111,7 +111,7 @@
+ /* Foresight3._at_log: the log at the tick of time t, or cur */
+ static double at_log(const double *log, int nlog, double t, double cur)
+ {
+-    int k = round_index(t / 0.001);
++    int k = (int)(t / 0.001);
+     return k >= 0 && k < nlog ? log[k] : cur;
+ }
+ 

@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -883,7 +883,7 @@
+     for (int i = 0; i < H0; i++) {
+         double tt = F->t_trig[i];
+         int k = tt - tt == 0.0 && tt <= w_end + 1e-9 &&
+-                (tt >= FS_STEP - 1e-9 || hz->kind[i] == FS_HZ_KNOWN ||
++                (tt >= FS_STEP - 1e-9 && hz->kind[i] == FS_HZ_KNOWN ||
+                  (hz->kind[i] == FS_HZ_OBJECT && hz->t_exist[i] == -INFINITY));
+         if (k) {
+             hz_copy(&F->fut, H, hz, i);

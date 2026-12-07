@@ -1,0 +1,34 @@
+{
+ "title": "Record directory check ignores group-writable",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "(st.st_mode & (S_IWGRP | S_IWOTH)) != 0) {",
+   "new": "(st.st_mode & S_IWOTH) != 0) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "a record that is root's, with mode 0600, in a directory that is root's and"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f014aa5971a817c8c598d079b6f3f06840a2c459eefc5e47062593de37f799bf"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "86998dd0c3bc5bd053823122a07e2c4c01d3c131f8f9aac4de51e3130550a85d"
+ },
+ "id": "AT064",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 3
+ }
+}

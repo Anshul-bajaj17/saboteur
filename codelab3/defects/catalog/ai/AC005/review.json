@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "Before serving any well-formed request, the mutant lowers its own thread to priority 20 with pthread_setschedprio() whenever info.priority is above 20 [reworded]. This breaks the contract that catalogd never sets its own priority and serves each request at the sending client's priority. […]",
+ "how_observable": "On the target, run the client above priority 20, for example `on -p 30 cat_client prio` […], and check that the reply is 30. The original server[…] replies 30. […] s01_basic only does CAT_GET at default priority […] and never exercises CAT_PRIO or a priority above 20, so it cannot see this.",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "The original code never touches its own scheduling parameters. It […] reports sched_curpriority. The inserted line is live code: it runs on every non-pulse, non-connect request of valid length whenever info.priority > 20, and it changes the calling thread's priority before the CAT_PRIO branch reads it. That directly contradicts the README's priority promise, and the CAT_PRIO reply makes it visible. The difference only shows for clients above 20. The existing test runs neither the prio command nor an elevated client, which is why the mutant survived. […]",
+ "_response": "msg_011Chi58tZx1QRs8yDBfjYGe",
+ "_model": "claude-opus-5-5"
+}

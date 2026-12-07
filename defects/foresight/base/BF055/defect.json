@@ -1,0 +1,10 @@
+{
+ "id": "BF055",
+ "kind": "baseline",
+ "matched_to": "AF055",
+ "scope": "function fs_cmd_ok",
+ "file": "src/loop/hold.c",
+ "line": 27,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

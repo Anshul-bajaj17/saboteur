@@ -1,0 +1,39 @@
+--- a/tests/target/s10_reconnect.sh
++++ b/tests/target/s10_reconnect.sh
+@@ -0,0 +1,36 @@
++#!/bin/sh
++# S10: fs_sim's connection to a restarted AI. After each kill fs_sim connects to the restarted AI's channel
++# again (revive_ai) and must close the old connection to the dead one. A connection id takes a slot of the
++# process's descriptor table, so with a low descriptor limit a batch of many kill scenarios completes only if
++# the old connection is closed each time: the original needs a constant number of slots, a leak of four per
++# kill scenario (one per vehicle) exhausts the limit and ends fs_sim with a failure.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-3600}
++. ./lib.sh
++echo "== S10: fs_sim closes the connection to a dead AI =="
++ONE="kill:3050000 kill:3050001 kill:3050002 kill:3050003 kill:3050010 kill:3050013 kill:3050020 kill:3050031"
++SEEDS="$ONE $ONE $ONE $ONE $ONE $ONE"
++NKILL=48
++NRUNS=$((NKILL * 4))
++FDLIM=100
++
++if ulimit -n "$FDLIM"; then
++    ok "descriptor limit set to $FDLIM"
++else
++    bad "could not set the descriptor limit"
++    finish
++fi
++
++STEP_LIMIT=${STEP_LIMIT:-3000}
++step_run_slm s10-out.txt 0123 $SEEDS
++rc=$?
++grep '^#' s10-out.txt | head -n 20
++[ "$rc" -eq 0 ] && ok "fs_sim ended normally over $NKILL kill scenarios with at most $FDLIM descriptors" ||
++    bad "fs_sim ended with status $rc over $NKILL kill scenarios with at most $FDLIM descriptors (connections to dead AIs are not closed)"
++
++runs=0
++while read -r c sd veh rest; do
++    case "$c" in "#"*|"") continue ;; esac
++    runs=$((runs + 1))
++done < s10-out.txt
++[ "$runs" -eq "$NRUNS" ] && ok "$runs of $NRUNS runs reported" || bad "$runs runs reported of $NRUNS"
++finish

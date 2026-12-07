@@ -1,0 +1,268 @@
+{
+ "all": {
+  "confirmed gaps": {
+   "ai": 22,
+   "baseline": 6
+  },
+  "represented by a planted defect": [],
+  "duplicate groups": [
+   [
+    "AT028",
+    "BT026"
+   ],
+   [
+    "AT059",
+    "BT058"
+   ]
+  ],
+  "a: non-duplicate gaps not represented": 26,
+  "b: of them QNX-specific (listed area), test on the QNX target": 13,
+  "b: by area": {
+   "IPC": [
+    "AT001",
+    "AT005",
+    "AT006",
+    "AT059",
+    "BT058"
+   ],
+   "pulses": [],
+   "timers": [
+    "AT024",
+    "AT028",
+    "AT030",
+    "BF058",
+    "BT026"
+   ],
+   "priorities": [
+    "AT040"
+   ],
+   "abilities and policy": [
+    "AF041",
+    "AF042"
+   ],
+   "shared memory": [
+    "BF015",
+    "BF032"
+   ]
+  },
+  "c: AI gaps no confirmed baseline gap found (strict reading)": 20,
+  "c: AI gaps whose own matched baseline mutant is not a confirmed gap (pair reading)": 22,
+  "c: AI gaps a baseline gap also found": [
+   "AT028",
+   "AT059"
+  ],
+  "not counted for b (area none or disputed)": [
+   "AF001",
+   "AF002",
+   "AF004",
+   "AF010",
+   "AF056",
+   "AF062",
+   "AF066",
+   "AF070",
+   "AT051",
+   "AT052",
+   "AT068",
+   "AT074",
+   "BF043"
+  ],
+  "disputed between judges": {
+   "BF043": [
+    "qnx_area"
+   ]
+  },
+  "verdict": {
+   "a (>= 5)": true,
+   "b (>= 3)": true,
+   "c (>= 2)": true
+  },
+  "GO": true
+ },
+ "without the defects in files changed since the pins": {
+  "confirmed gaps": {
+   "ai": 18,
+   "baseline": 4
+  },
+  "represented by a planted defect": [],
+  "duplicate groups": [
+   [
+    "AT028",
+    "BT026"
+   ],
+   [
+    "AT059",
+    "BT058"
+   ]
+  ],
+  "a: non-duplicate gaps not represented": 20,
+  "b: of them QNX-specific (listed area), test on the QNX target": 11,
+  "b: by area": {
+   "IPC": [
+    "AT001",
+    "AT005",
+    "AT006",
+    "AT059",
+    "BT058"
+   ],
+   "pulses": [],
+   "timers": [
+    "AT024",
+    "AT028",
+    "AT030",
+    "BF058",
+    "BT026"
+   ],
+   "priorities": [
+    "AT040"
+   ],
+   "abilities and policy": [
+    "AF041",
+    "AF042"
+   ],
+   "shared memory": []
+  },
+  "c: AI gaps no confirmed baseline gap found (strict reading)": 16,
+  "c: AI gaps whose own matched baseline mutant is not a confirmed gap (pair reading)": 18,
+  "c: AI gaps a baseline gap also found": [
+   "AT028",
+   "AT059"
+  ],
+  "not counted for b (area none or disputed)": [
+   "AF056",
+   "AF062",
+   "AF066",
+   "AF070",
+   "AT051",
+   "AT052",
+   "AT068",
+   "AT074",
+   "BF043"
+  ],
+  "disputed between judges": {
+   "BF043": [
+    "qnx_area"
+   ]
+  },
+  "verdict": {
+   "a (>= 5)": true,
+   "b (>= 3)": true,
+   "c (>= 2)": true
+  },
+  "GO": true
+ },
+ "sensitivity only, not the verdict: all, with every near miss the judges named merged as a duplicate": {
+  "confirmed gaps": {
+   "ai": 22,
+   "baseline": 6
+  },
+  "represented by a planted defect": [],
+  "duplicate groups": [
+   [
+    "AF001",
+    "AF002",
+    "AF004",
+    "AF010",
+    "AF062",
+    "AF066",
+    "AF070"
+   ],
+   [
+    "AF041",
+    "AF042",
+    "BF043"
+   ],
+   [
+    "AF056",
+    "BF032",
+    "BF058"
+   ],
+   [
+    "AT001",
+    "AT006"
+   ],
+   [
+    "AT005",
+    "AT059",
+    "BT058"
+   ],
+   [
+    "AT024",
+    "AT028",
+    "AT030",
+    "BT026"
+   ],
+   [
+    "AT051",
+    "AT052"
+   ]
+  ],
+  "a: non-duplicate gaps not represented": 11,
+  "b: of them QNX-specific (listed area), test on the QNX target": 7,
+  "b: by area": {
+   "IPC": [
+    "AT001",
+    "AT005",
+    "AT006",
+    "AT059",
+    "BT058"
+   ],
+   "pulses": [],
+   "timers": [
+    "AT024",
+    "AT028",
+    "AT030",
+    "BF058",
+    "BT026"
+   ],
+   "priorities": [
+    "AT040"
+   ],
+   "abilities and policy": [
+    "AF041",
+    "AF042"
+   ],
+   "shared memory": [
+    "BF015",
+    "BF032"
+   ]
+  },
+  "c: AI gaps no confirmed baseline gap found (strict reading)": 6,
+  "c: AI gaps whose own matched baseline mutant is not a confirmed gap (pair reading)": 22,
+  "c: AI gaps a baseline gap also found": [
+   "AF041",
+   "AF042",
+   "AF056",
+   "AT005",
+   "AT024",
+   "AT028",
+   "AT030",
+   "AT059"
+  ],
+  "not counted for b (area none or disputed)": [
+   "AF001",
+   "AF002",
+   "AF004",
+   "AF010",
+   "AF056",
+   "AF062",
+   "AF066",
+   "AF070",
+   "AT051",
+   "AT052",
+   "AT068",
+   "AT074",
+   "BF043"
+  ],
+  "disputed between judges": {
+   "BF043": [
+    "qnx_area"
+   ]
+  },
+  "verdict": {
+   "a (>= 5)": true,
+   "b (>= 3)": true,
+   "c (>= 2)": true
+  },
+  "GO (sensitivity only)": true
+ }
+}

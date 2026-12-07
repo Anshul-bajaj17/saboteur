@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -775,7 +775,7 @@
+     if (c->known) {
+         /* the tracked one stays in the observation when it is nearer than this future's hazard */
+         double kdx = (((c->in->s_abs + FS_FRONT) + o0[O_PDX]) + o0[O_PVX] * tau) - fr;
+-        if (h->kind[i] != FS_HZ_KNOWN && kdx < dxh) {
++        if (h->kind[i] != FS_HZ_KNOWN && kdx > dxh) {
+             o[O_PDX] = kdx;
+             o[O_PY] = o0[O_PY] + o0[O_PVY] * tau;
+             o[O_PVX] = o0[O_PVX];

@@ -1,0 +1,34 @@
+{
+ "title": "Running child restarts its speed every step",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/ai/foresee.c",
+   "old": "    if (go && h->v0[i] > 0.0 && !h->started[i]) h->v[i] = h->v0[i];",
+   "new": "    if (go && h->v0[i] > 0.0) h->v[i] = h->v0[i];"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Foresight the AI prepares for it: every 100 ms it imagines what may show up in the next quarter of a"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d65109784214446d27dfd465a2e8f906d954e606f1b25c10cfd031d06806f433"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3348d2c7c83d40c4d8d286964718a51b00055700d4b4c23af2d72970199d4b5e"
+ },
+ "id": "AF075",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 4
+ }
+}

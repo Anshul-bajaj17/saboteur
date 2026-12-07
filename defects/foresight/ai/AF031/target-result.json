@@ -1,0 +1,12 @@
+{
+ "stage": "target",
+ "defect": "AF031",
+ "status": "killed",
+ "killed_by": "boot check",
+ "kind": "failed",
+ "detail": "FAIL on two boots (boot-console.txt, boot-console-2.txt)",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "136a51c5feb22c3072ad2038e92635541ffcbbeb15b1288d7c7254ce9245f019"
+ }
+}

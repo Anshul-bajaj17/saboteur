@@ -1,0 +1,25 @@
+{
+ "where": "host",
+ "edits": [
+  {
+   "file": "tests/host/test_handover.c",
+   "old": "    CASE(\"yhi[0] +inf with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->yhi[0] = INFINITY);",
+   "new": "    CASE(\"yhi[0] +inf with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->yhi[0] = INFINITY);\n    CASE(\"yhi[1] NaN with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->yhi[1] = NAN);\n    CASE(\"yhi[1] -inf with has_model\", FS_HO_R_NONFINITE, FIX, R->has_model = 1; R->yhi[1] = -INFINITY);"
+  }
+ ],
+ "build_targets": [
+  "build/host/test_handover"
+ ],
+ "command": [
+  "build/host/test_handover",
+  "-n",
+  "1000000"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "83dadea533a60c66bc9ee07207e8ea3e25385403231fc0e01bdf862002e3f595"
+ },
+ "_response": "msg_011ChgA2vi73ADiGFPhUAMJQ",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

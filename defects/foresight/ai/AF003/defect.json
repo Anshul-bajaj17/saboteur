@@ -1,0 +1,34 @@
+{
+ "title": "sd table checked only up to the last-but-one entry",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/handover.c",
+   "old": "finite_run(R->sd, FS_NF)",
+   "new": "finite_run(R->sd, FS_NF - 1)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "checksum, magic number, sizes and publication number match, every number it reads is finite, its"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "26cf4a5aa1c2137e107d3a57b0b8d92597c5be8b8452531fb52e86c1396a3f16"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a18c5ae8281793222ef78a182453544a2d1e31769e53a36763c67ef6ba1e4e28"
+ },
+ "id": "AF003",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 2
+ }
+}

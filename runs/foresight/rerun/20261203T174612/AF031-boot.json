@@ -1,0 +1,71 @@
+{
+ "stage": "target-rerun",
+ "subject": "foresight",
+ "defect": "AF031",
+ "test": "boot check",
+ "earlier": {
+  "status": "killed",
+  "killed_by": "boot check",
+  "kind": "failed",
+  "detail": "FAIL on two boots (boot-console.txt, boot-console-2.txt)",
+  "ended": {
+   "withheld": "measured time",
+   "sha256": "136a51c5feb22c3072ad2038e92635541ffcbbeb15b1288d7c7254ce9245f019"
+  }
+ },
+ "boots": [
+  {
+   "kind": "control",
+   "round": 1,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "PASS",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "58e9c56c3c9d7e86dba145f7856b032b6064b2541946cbb347c142184e5b6186"
+   },
+   "console": "AF031-control-1-console.txt"
+  },
+  {
+   "kind": "defect",
+   "round": 1,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "FAIL",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "680703d89e71a6c6e4ffce10449819835c2fa1896cc6ccc110da0a623c5711ab"
+   },
+   "console": "AF031-defect-1-console.txt"
+  },
+  {
+   "kind": "control",
+   "round": 2,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "PASS",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "d2967b88e7990598abafdf0fa2b527a59f7b48dbb1e9f1d97665d49b13b29ffe"
+   },
+   "console": "AF031-control-2-console.txt"
+  },
+  {
+   "kind": "defect",
+   "round": 2,
+   "boot_status": 0,
+   "up": true,
+   "boot_check": "FAIL",
+   "other_vm_running": false,
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "ee4ce09b1760b54e71e426d3c52a87cc569a0329e8c0aa1a0865de81844a6161"
+   },
+   "console": "AF031-defect-2-console.txt"
+  }
+ ],
+ "status": "killed again"
+}

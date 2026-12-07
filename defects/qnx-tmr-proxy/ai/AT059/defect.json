@@ -1,0 +1,34 @@
+{
+ "title": "control messages recognised by type alone, without the magic number",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "ctl = hdr.type == TMR_CTL_TYPE && hdr.magic == TMR_CTL_MAGIC;",
+   "new": "ctl = hdr.type == TMR_CTL_TYPE;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A service whose own messages carry the control type and magic number in the same places"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "8bf870829df9c876a048b687df9a770e9fdb6ec3d7edfbd7be96575326824648"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "0482a0a57dcff1655805c17300802b1fd5940817b803504ef60e7a061a7bc9ce"
+ },
+ "id": "AT059",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 8
+ }
+}

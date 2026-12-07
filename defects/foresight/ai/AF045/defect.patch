@@ -1,0 +1,10 @@
+--- a/image/fs.secpol
++++ b/image/fs.secpol
+@@ -49,6 +49,7 @@
+ allow fs_sim_t fs_ai_t:channel connect;
+ allow fs_sim_t fs_fault_t:channel connect;
+ allow fs_loop_t fs_sim_t:channel connect;
++allow fs_loop_t fs_ai_t:channel connect;
+ # A pulse to a process's own channel: each one's timer in real-time mode (PLAN.md 2.3), fs_fault's timer. The
+ # rule names a type, not a process: our policy does not keep the four loops, or the four AIs, from each other's channels.
+ allow fs_sim_t self:channel connect;

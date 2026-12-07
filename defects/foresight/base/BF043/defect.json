@@ -1,0 +1,10 @@
+{
+ "id": "BF043",
+ "kind": "baseline",
+ "matched_to": "AF043",
+ "scope": "function fs_drop_root",
+ "file": "src/common/privilege.c",
+ "line": 263,
+ "swap": "> -> <",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

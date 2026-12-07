@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -243,7 +243,7 @@
+             armed = 0;
+             me->rt_arm_kill_ns = me->rt_arm_end_ns = FS_ARM_NONE;
+             if (arm(tid, 0) == -1) return die("timer_settime");
+-            if (run->mode != FS_MODE_REALTIME || !run->has_kill) break;
++            if (run->mode == FS_MODE_REALTIME || !run->has_kill) break;
+             armed_run = value;
+             rt_mask = 0;
+             for (int v = 0; v < FS_NV; v++)

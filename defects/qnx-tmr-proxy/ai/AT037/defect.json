@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "8df08572a234669a92bc6880340281423adbc360e57de6289a8e248ef5d1c31d"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "demo/counter/counter_svc.c",
+   "old": "return (uint64_t)sp.sched_curpriority;",
+   "new": "return (uint64_t)sp.sched_priority;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Each worker sends a request to its replica at the priority of the client that sent it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "07abe14e63703607548aab55fe96d4b8fcaa89f0c8c3638c00e96bb943ab7078"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "9e27449d753739976703dc1e7a61aa2776495dc9bb4825c122ff6dd099dd745d"
+ },
+ "id": "AT037",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 6
+ }
+}

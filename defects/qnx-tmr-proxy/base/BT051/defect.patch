@@ -1,0 +1,11 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -286,7 +286,7 @@
+ {
+     struct stat st;
+ 
+-    if (stat(path, &st) == -1) {
++    if (stat(path, &st) != -1) {
+         return errno;
+     }
+     if (!S_ISREG(st.st_mode)) {

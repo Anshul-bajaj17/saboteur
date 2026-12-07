@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s10_nameopen.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S10: fs_name_open's wait. fs_sim, started with the loop and AI of vehicle 0 missing, must wait for their\n# names for the whole of its wait (about wait_ms of real time) before it gives up, not for about half of it.\n# Nothing else is timed here: only that the wait lasted at least 4 s.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-300}\n. ./lib.sh\necho \"== S10: fs_name_open waits for the whole of its timeout ==\"\nkill_leftovers\nt0=$(date +%s)\n./fs_sim -s \"$STEP_SCENARIOS\" -V 0 child:3000161 > s10-out.txt 2> s10-out.txt.err &\nsim=$!\nwait_pid \"$sim\" 400\nrc=$?\nt1=$(date +%s)\nkill_leftovers\ncat s10-out.txt.err\nel=$((t1 - t0))\necho \"  fs_sim alone ended with status $rc after about $el s\"\nif [ \"$rc\" -eq 124 ]; then\n    bad \"fs_sim did not give up waiting for its peers within 40 s\"\nelif [ \"$el\" -ge 4 ]; then\n    ok \"fs_sim waited at least 4 s for names that never came\"\nelse\n    bad \"fs_sim gave up after $el s, before the whole of its wait for names that never came\"\nfi\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s10_nameopen"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "98d7cbcedbc9a37e5b1b5f9b92d60eb4d95618a097f64940eaf06f4b91fa8aeb"
+ },
+ "_response": "msg_011Chg9Swex9Hh7aV6UT9Xnr",
+ "_model": "claude-sonnet-5-5"
+}

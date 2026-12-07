@@ -1,0 +1,34 @@
+{
+ "title": "State of exactly 64 KiB refused in the snapshot",
+ "defect_class": "resource-manager",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "bool a_ok = a >= 0 && a <= (long)TMR_STATE_MAX;\n    bool b_ok = b >= 0 && b <= (long)TMR_STATE_MAX;",
+   "new": "bool a_ok = a >= 0 && a < (long)TMR_STATE_MAX;\n    bool b_ok = b >= 0 && b < (long)TMR_STATE_MAX;"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "**A state of at most 64 KiB**, copied in one message."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "7793d9b74f175e0d043d22f0572df4851c63205f452d67279ad41b7cf6dc3d64"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "409201da1c7986e9ee50db4d3edcb5d8b4764eeb76af316a1ee99408c087abd4"
+ },
+ "id": "AT080",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 9
+ }
+}

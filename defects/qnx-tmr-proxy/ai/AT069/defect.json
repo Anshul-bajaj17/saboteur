@@ -1,0 +1,34 @@
+{
+ "title": "Owner set is rewritten during a take-over",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "if (k.rec.phase != TK_SERVING || k.rec.owners == mask) {",
+   "new": "if (k.rec.owners == mask) {"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "(and why) or ended; which slots hold the state; each slot's"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ae10ac8ef5e99af45ab5e021a85c2b88cc1d5bb6aaed218fd896127cac8b19f2"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "ef9bd62b90b22ce8c39c0863cd386ac03b1abdd0f617ec232bbcfc2e1d3866ab"
+ },
+ "id": "AT069",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 8
+ }
+}

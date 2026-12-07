@@ -1,0 +1,40 @@
+--- a/tests/target/s42_guard_limit_k.sh
++++ b/tests/target/s42_guard_limit_k.sh
+@@ -0,0 +1,37 @@
++#!/bin/sh
++# S42: the intake guard's limit is 2(d+R) plus one second of grace, not d+R plus one second.
++# With -k a worker held after its answer keeps intake closed. With -d 100 -R 1000 the limit is
++# 2200 ms and the guard ends the proxy after 3200 ms of closed intake. A limit of d+R would end it
++# after 2100 ms. The worker is held 2600 ms: the proxy must go on serving and say nothing fatal.
++TMR_TEST_LIMIT=300
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++kill_leftovers
++echo "== S42: intake closed 2600 ms, beyond d+R+1s (2.1 s) and inside 2(d+R)+1s (3.2 s): the proxy must go on serving =="
++S42_REC=/tmp/s42k.$$
++rm -rf "$S42_REC"
++mkdir -p "$S42_REC"
++chmod 755 "$S42_REC"
++TMR_TEST_WORKER_HOLD=100:0:2600
++export TMR_TEST_WORKER_HOLD
++start_proxy s42.proxy.log -d 100 -R 1000 -X -k "$S42_REC/record"
++s42_rc=$?
++unset TMR_TEST_WORKER_HOLD
++[ $s42_rc -eq 0 ] || finish S42
++bounded 900 ./counter_client -u 0:20 $SERVICE 200 >s42.client.log 2>&1
++client_counts s42.client.log
++check "the proxy is still running after intake was closed beyond d+R+1s" running "$PROXY"
++if grep -q 'fatal' "$PLOG"; then
++    bad "the proxy's log has a fatal line: $(grep fatal "$PLOG" | head -1)"
++else
++    ok "no fatal line in the proxy's log"
++fi
++check "the client: every one of its 200 requests answered right ($(grep '^counter_client: requests=' s42.client.log | tail -1))" \
++    grep -q '^counter_client: requests=200 correct=200 wrong=0 errors=0$' s42.client.log
++wait_until 100 dstat_is mode TRIPLEX || bad "the group is not TRIPLEX (mode=$(dstat mode))"
++expect_dstat mode TRIPLEX
++stop_proxy
++rm -rf "$S42_REC"
++kill_leftovers
++finish S42

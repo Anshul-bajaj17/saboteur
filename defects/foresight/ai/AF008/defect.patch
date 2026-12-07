@@ -1,0 +1,11 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -61,7 +61,7 @@
+         int fd = shm_open(name, O_RDONLY, 0);
+         if (fd != -1) {
+             struct stat st;
+-            if (fstat(fd, &st) == 0 && (size_t)st.st_size == size) {
++            if (fstat(fd, &st) == 0 && (size_t)st.st_size >= size) {
+                 void *p = mmap(NULL, size, PROT_READ, MAP_SHARED, fd, 0);
+                 close(fd);
+                 return p == MAP_FAILED ? NULL : p;

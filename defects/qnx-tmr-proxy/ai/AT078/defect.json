@@ -1,0 +1,34 @@
+{
+ "title": "Operator reset leaves the restart attempts counted",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/core/fsm.c",
+   "old": "if (ev == LC_EV_RESET) {\n            lc->attempts = 0;\n",
+   "new": "if (ev == LC_EV_RESET) {\n"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "# a FAILED slot may be started again; in SAFE_STOP: form the group anew"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f8a7c2909a50e983a0aee7116475aca48a96b143dcb052b371dda8e9b8e13ee8"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "d2409366c4d32be9355cf2cb137a9502824ac414a34a9b494be4e2d92d4757bd"
+ },
+ "id": "AT078",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 7
+ }
+}

@@ -1,0 +1,453 @@
+diff --git a/tests/host/test_tick.c b/tests/host/test_tick.c
+index e128911..6303888 100644
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -439,6 +439,66 @@ static int never_commands(const struct fs_scenario *scn, long *bad)
+     return first;
+ }
+ 
++/*
++ * The AI is late (it never commands, so foresight's loop counts it late 150 ms after its first cycle) and each run's
++ * recorded reflexes are valid. A late AI's reflex is not used: the reflex's model (what it says is known) must play no
++ * part, so a hazard in the path gets full braking. Replay the recorded fast signals of a run twice with no command
++ * adopted: once with the reflexes as recorded, once with their model removed (has_model 0). Every tick must give the
++ * same mode and command.
++ */
++static long stall_ticks, stall_brake, stall_diff;
++
++static void stall_replay(int run, int ticks, double (*rows)[COLS], const struct fs_scenario *s)
++{
++    static double sl[2][FS_MAX_TICKS], pl[2][FS_MAX_TICKS];
++    static struct fs_fore Fa, Fb;
++    static struct fs_reflex Ra[2], Rb[2];
++    struct fs_hold ha, hb;
++    int e = 0, n = 0;
++    fs_hold_init(&ha, s);
++    fs_hold_init(&hb, s);
++    fs_fore_init(&Fa, ticks, sl[0], pl[0]);
++    fs_fore_init(&Fb, ticks, sl[1], pl[1]);
++    while (e < nev && evs[e].run != run) e++;
++    for (int k = 0; k < ticks; k++) {
++        const double t = fs_tick_time(k);
++        double ua[2], ub[2];
++        for (; e < nev && evs[e].run == run && evs[e].k == k; e++) {
++            if (evs[e].kind != 1) continue;
++            const struct rx_rec *rr = rec_of[run][evs[e].cyc];
++            if (!rr) continue;
++            rx_to_reflex(rr, &Ra[n & 1]);
++            rx_to_reflex(rr, &Rb[n & 1]);
++            Rb[n & 1].has_model = 0;
++            fs_fore_adopt(&Fa, &Ra[n & 1]);
++            fs_fore_adopt(&Fb, &Rb[n & 1]);
++            n++;
++        }
++        struct fs_fast f;
++        const double *row = rows[k];
++        memset(&f, 0, sizeof f);
++        memcpy(f.zr, row + 4, sizeof f.zr);
++        memcpy(f.zv, row + 4 + FS_ZN, sizeof f.zv);
++        f.vw = row[4 + 2 * FS_ZN];
++        f.r = row[5 + 2 * FS_ZN];
++        f.ay = row[6 + 2 * FS_ZN];
++        f.delta = row[7 + 2 * FS_ZN];
++        int ma = fs_fore_fast(&Fa, &ha, t, &f, ua);
++        int mb = fs_fore_fast(&Fb, &hb, t, &f, ub);
++        int ok = ma == mb && memcmp(ua, ub, sizeof ua) == 0;
++        stall_ticks++;
++        stall_brake += ma == FS_MODE_BRAKE;
++        if (!ok) {
++            if (stall_diff++ < 10)
++                fprintf(stderr, "H9 stalled AI, run %d tick %d: with the reflex's model mode %d u %.17g %.17g, without it mode %d "
++                        "u %.17g %.17g\n", run, k, ma, ua[0], ua[1], mb, ub[0], ub[1]);
++        }
++        snprintf(t_context, sizeof t_context, "stalled AI, run %d tick %d", run, k);
++        T_CHECK(ok);
++    }
++    t_context[0] = '\0';
++}
++
+ int main(int argc, char **argv)
+ {
+     const char *dir = argc > 1 ? argv[1] : "build/data";
+@@ -543,11 +603,15 @@ int main(int argc, char **argv)
+             snprintf(t_context, sizeof t_context, "run %d (%s %ld) tick %d", run, cls, seed, k);
+             T_CHECK(ok);
+         }
++        stall_replay(run, ticks, rows, &scn[run]);
+         T_CHECK(e == nev || evs[e].run != run);       /* every event of the run was applied */
+     }
+     fclose(fr);
+     t_context[0] = '\0';
+     T_CHECK(nruns == RX_RUNS);
++    printf("H9 stalled AI, recorded signals and reflexes: %ld ticks, full braking in %ld, %ld differ with and without the reflex's model\n",
++           stall_ticks, stall_brake, stall_diff);
++    T_CHECK(stall_diff == 0);
+     /* every mode of the loop occurs */
+     T_CHECK(nmode_ref[FS_MODE_AI] > 0 && nmode_ref[FS_MODE_REFLEX] > 0 && nmode_ref[FS_MODE_BRAKE] > 0 &&
+             nmode_ref[FS_MODE_HOLD] > 0 && nmode_ref[FS_MODE_STOP] > 0);
+@@ -591,6 +655,55 @@ int main(int argc, char **argv)
+                "from tick %d; 1500 ticks, %ld differ\n", scn[brun].cls, scn[brun].seed, scn[brun].phase, first, nbad);
+         T_CHECK(first > 0 && nbad == 0);
+     }
++    /* a NaN envelope feature is not inside the reflex's envelope (NumPy: np.all(zs >= lo) is False for NaN) */
++    {
++        static struct fs_reflex Rn;
++        double zin[FS_NF];
++        memset(&Rn, 0, sizeof Rn);
++        for (int k = 0; k < FS_NF; k++) {
++            Rn.mu_z[k] = 0.0;
++            Rn.sd[k] = 1.0;
++            Rn.lo[k] = -1.0;
++            Rn.hi[k] = 1.0;
++            zin[k] = 0.25;
++        }
++        T_CHECK(fs_rx_inside(&Rn, zin) == 1);
++        for (int k = 0; k < FS_RX_NENV; k++) {
++            double zz[FS_NF];
++            memcpy(zz, zin, sizeof zz);
++            zz[k] = NAN;
++            snprintf(t_context, sizeof t_context, "fs_rx_inside with NaN in feature %d", k);
++            T_CHECK(fs_rx_inside(&Rn, zz) == 0);
++            zz[k] = INFINITY;
++            T_CHECK(fs_rx_inside(&Rn, zz) == 0);
++            zz[k] = -INFINITY;
++            T_CHECK(fs_rx_inside(&Rn, zz) == 0);
++        }
++        t_context[0] = '\0';
++    }
++    {
++        /* fs_rx_is_known: the lateral margin KNOWN_GY applies on both sides of [ylo, yhi] (reference Reflex.is_known) */
++        static struct fs_reflex KR;
++        const double ylo = 0.0, yhi = 1.0, x0 = 10.0;
++        memset(&KR, 0, sizeof KR);
++        KR.has_known = 1;
++        KR.n = 1;
++        KR.s_plan[0] = 0.0;
++        KR.known[0][0] = x0;
++        KR.known[0][1] = ylo - FS_KNOWN_GY / 2.0;
++        snprintf(t_context, sizeof t_context, "is_known, ye below ylo within the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 1);
++        KR.known[0][1] = yhi + FS_KNOWN_GY / 2.0;
++        snprintf(t_context, sizeof t_context, "is_known, ye above yhi within the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 1);
++        KR.known[0][1] = ylo - 2.0 * FS_KNOWN_GY;
++        snprintf(t_context, sizeof t_context, "is_known, ye below ylo beyond the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 0);
++        KR.known[0][1] = yhi + 2.0 * FS_KNOWN_GY;
++        snprintf(t_context, sizeof t_context, "is_known, ye above yhi beyond the margin");
++        T_CHECK(fs_rx_is_known(&KR, 0.0, 0.0, x0, ylo, yhi) == 0);
++        t_context[0] = '\0';
++    }
+     free(buf);
+     return t_report("test_tick (H9)");
+ }
+diff --git a/tests/target/fs_slm.sh b/tests/target/fs_slm.sh
+index f6f3e71..a9dfc66 100755
+--- a/tests/target/fs_slm.sh
++++ b/tests/target/fs_slm.sh
+@@ -67,6 +67,7 @@ SLMEOF
+     cat <<SLMEOF
+   <SLM:component name="fault">
+     <SLM:command>$fc_dir/fs_fault</SLM:command>
++    ${FS_FAULT_OPTS:+<SLM:args>$FS_FAULT_OPTS</SLM:args>}
+     <SLM:stdout iomode="a">$fc_log</SLM:stdout>
+     <SLM:stderr iomode="a">$fc_log</SLM:stderr>
+     <SLM:repair>none</SLM:repair>
+diff --git a/tests/target/s09_ids.sh b/tests/target/s09_ids.sh
+index 226c1f1..9506fac 100755
+--- a/tests/target/s09_ids.sh
++++ b/tests/target/s09_ids.sh
+@@ -255,6 +255,35 @@ else
+     echo "-- no security policy is in force: the types are not checked --"
+ fi
+ 
++if [ "$POLICY" = yes ]; then
++    echo "-- a process that starts with another type than the one it asks for must be refused --"
++    ./sec_try -w loop -X fs_loop >s09-typed-ok.txt 2>&1
++    rc_tok=$?
++    sed 's/^/  | /' s09-typed-ok.txt
++    check "control: started with its own type (fs_loop_t), sec_try as the loop gives up root (status $rc_tok)" grep -q '^sec_try: as fs_loop: .* type=fs_loop_t ' s09-typed-ok.txt
++    ./sec_try -w loop -X fs_ai >s09-mistyped.txt 2>&1
++    rc_mis=$?
++    sed 's/^/  | /' s09-mistyped.txt
++    check "started with the type fs_ai_t, the loop (fs_loop_t) is refused: it says which type it has (status $rc_mis)" grep -q 'the process has the type id .*, not fs_loop_t' s09-mistyped.txt
++    if grep -q '^sec_try: as fs_loop: ' s09-mistyped.txt; then
++        bad "started with the type fs_ai_t, the loop went on as fs_loop (status $rc_mis)"
++    else
++        ok "started with the type fs_ai_t, the loop did not give up root and run"
++    fi
++    check "sec_try ended with status 1 (could not give up root) for the mis-typed start (status $rc_mis)" [ "$rc_mis" -eq 1 ]
++fi
++
++# A process started as its own user (not root) with a supplementary group besides its own must be refused by
++# the drop: the group list is checked at its end, and it is the only guard when the start is not as root.
++./sec_try -w ai -G >s09-groups.txt 2>&1
++echo "-- sec_try -G (started as user 983 with two groups) --"
++sed 's/^/  | /' s09-groups.txt
++g_r=$(sed -n 's|^sec_try: extra-groups: ||p' s09-groups.txt | sed -n 1p)
++case "$g_r" in
++refused*"a group other than"*) ok "a drop started as the user with a group besides its own is refused: $g_r" ;;
++*) bad "a drop started as the user with a group besides its own is refused: ${g_r:-sec_try said nothing}" ;;
++esac
++
+ if ! batch_start s09-out.txt 0123 $SEEDS; then
+     bad "the batch did not start (fs_sim, then the AIs, the loops and fs_fault under fs_slm)"
+     finish
+diff --git a/tests/target/s10_stall.sh b/tests/target/s10_stall.sh
+new file mode 100755
+index 0000000..5e5ca67
+--- /dev/null
++++ b/tests/target/s10_stall.sh
+@@ -0,0 +1,23 @@
++#!/bin/sh
++# S10: a stall request of fs_fault (SIGSTOP, later SIGCONT; fs_fault -S, real-time mode) must be carried out and
++# counted in done at once. Only a SIGKILL request waits for the AI to be gone: a stopped AI stays in the process
++# table with its pid in its object, so waiting for it as for a killed one runs out after 5 s, ends fs_fault with
++# status 1 and leaves fs_sim without its answer. The run is a kill scenario of the equivalence set made as a stall.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S10: fs_fault stalls the AIs and does not wait for them to be gone =="
++FS_SEEDS=${S10_SEEDS:-"kill:3050013"}
++FS_FAULT_OPTS="-S"
++export FS_FAULT_OPTS
++rt_run_slm s10-out.txt 0123 $FS_SEEDS
++rc=$?
++unset FS_FAULT_OPTS
++grep '^#' s10-out.txt
++[ "$rc" -eq 0 ] && ok "fs_sim ended normally (every stall request was answered)" || bad "fs_sim ended with status $rc"
++if grep -q 'still there' s10-out.txt.slm.log s10-out.txt 2>/dev/null; then
++    bad "fs_fault waited for a stopped AI to be gone, as for a killed one"
++    grep 'still there' s10-out.txt.slm.log s10-out.txt 2>/dev/null
++else
++    ok "fs_fault did not wait for a stopped AI to be gone"
++fi
++finish
+diff --git a/tests/target/s14_policy_required.sh b/tests/target/s14_policy_required.sh
+new file mode 100755
+index 0000000..2a8e09e
+--- /dev/null
++++ b/tests/target/s14_policy_required.sh
+@@ -0,0 +1,54 @@
++#!/bin/sh
++# S14: an image that carries a security policy (/proc/boot/secpol.bin) must have it in force: fs_not_root() must
++# refuse to run a process untyped when the policy is not in force (privilege.c). The image's policy is in force, so
++# sec_try (tests/target/sec_try.c) answers the process's question "is a policy in force?" with "none" when
++# FS_SECPOL_FAKE_NONE is set; the image still carries secpol.bin. sec_try -w ai gives up root exactly as fs_ai does
++# (fs_not_root()); it must then fail (status 1), say that no security policy is in force, and make no tries.
++# A control run without FS_SECPOL_FAKE_NONE must still start with the policy in force.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-300}
++. ./lib.sh
++echo "== S14: an image that carries a policy needs it in force =="
++
++[ -x ./sec_try ] || { bad "sec_try is not on the target"; finish; }
++
++MADE=
++if [ ! -e /proc/boot/secpol.bin ]; then
++    ln -sP /dev/null /proc/boot/secpol.bin >s14-ln.txt 2>&1
++    MADE=1
++    if [ ! -e /proc/boot/secpol.bin ]; then
++        echo "  the image has no secpol.bin and one could not be made visible: $(cat s14-ln.txt)"
++        ok "no way to present an image that carries a policy: not checked"
++        finish
++    fi
++fi
++
++# control: the policy as it is
++./sec_try -w ai >s14-control.txt 2>&1
++RC0=$?
++echo "-- control: sec_try as the AI, the policy as it is (status $RC0) --"
++sed 's/^/  | /' s14-control.txt
++if [ "$RC0" -eq 0 ] && grep -q '^sec_try: done$' s14-control.txt; then
++    ok "control: sec_try starts as the AI with the image's own policy state"
++else
++    bad "control: sec_try did not start as the AI (status $RC0)"
++fi
++
++# the image carries a policy and the process is told that none is in force
++FS_SECPOL_FAKE_NONE=1 ./sec_try -w ai >s14-none.txt 2>&1
++RC2=$?
++[ -n "$MADE" ] && rm -f /proc/boot/secpol.bin
++echo "-- sec_try as the AI, the image carrying a policy that is not in force (status $RC2) --"
++sed 's/^/  | /' s14-none.txt
++
++if [ "$RC2" -eq 1 ]; then
++    ok "a process that must have the policy does not start without one (status 1)"
++else
++    bad "a process that must have the policy started without it (status $RC2, expected 1)"
++fi
++if grep -q 'no security policy is in force' s14-none.txt && ! grep -q '^sec_try: done$' s14-none.txt \
++    && ! grep -q '^sec_try: as fs_ai: ' s14-none.txt; then
++    ok "it refused because no security policy is in force, and made no tries"
++else
++    bad "it did not refuse because no policy is in force"
++fi
++finish
+diff --git a/tests/target/s20_rt_fault.sh b/tests/target/s20_rt_fault.sh
+new file mode 100755
+index 0000000..feebb59
+--- /dev/null
++++ b/tests/target/s20_rt_fault.sh
+@@ -0,0 +1,29 @@
++#!/bin/sh
++# S20: fs_fault in real-time mode arms its timer for the scenario's kill. A kill scenario is run with fs_sim -R (lib.sh rt_run_slm)
++# under fs_slm; fs_fault must kill the four AIs at the kill time on its own timer, and fs_slm must start each of them again, so that
++# each AI has at least two start lines in the batch's log (the first process and its restart before the batch's end line).
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S20: the real-time kill by fs_fault =="
++SEED=${S20_SEED:-kill:3050013}
++rt_run_slm s20-out.txt 0123 $SEED
++rc=$?
++grep '^#' s20-out.txt 2>/dev/null
++echo "  information: fs_sim -R ended with status $rc"
++for v in 0 1 2 3; do
++    set -- $(awk -v v="$v" '{
++            line = $0
++            while ((i = index(line, "fs_ai " v ": ")) > 0) {
++                line = substr(line, i + length("fs_ai " v ": "))
++                if (index(line, "started (pid ") == 1) { if (ends) after++; else n++ }
++                else if (index(line, "ends: the batch is over") == 1) ends++
++            }
++        } END { print n + 0, ends + 0, after + 0 }' s20-out.txt.slm.log 2>/dev/null)
++    ns=${1:-0}
++    if [ "$ns" -ge 2 ]; then
++        ok "vehicle $v's AI: $ns processes started: killed by fs_fault in real-time mode and started again"
++    else
++        bad "vehicle $v's AI: $ns processes started, the real-time kill never happened (at least 2 expected)"
++    fi
++done
++finish
+diff --git a/tests/target/sec_try.c b/tests/target/sec_try.c
+index ef4a81b..924e363 100644
+--- a/tests/target/sec_try.c
++++ b/tests/target/sec_try.c
+@@ -60,8 +60,10 @@
+ #include <sys/mman.h>
+ #include <sys/neutrino.h>
+ #include <sys/stat.h>
++#include <sys/wait.h>
+ #include <unistd.h>
+ #include <secpol/secpol.h>
++#include <dlfcn.h>
+ 
+ #include "ipc.h"
+ #include "privilege.h"
+@@ -72,6 +74,30 @@
+ #define CODE_TRY 30 /* sec_try's pulse code, on top of _PULSE_CODE_MINAVAIL: none of the programs acts on it */
+ #define MAX_GROUPS 32
+ 
++/*
++ * The policy-in-force query as this program sees it. With FS_SECPOL_FAKE_NONE set in the environment it reports that
++ * no security policy is in force (S14: an image that carries a policy, whose policy is not in force); otherwise it
++ * is the library's own. privilege.c, linked into this program, asks it.
++ */
++int secpol_get_policy_id(uint32_t *policy_id)
++{
++    typedef int (*policy_fn)(uint32_t *);
++    static policy_fn real;
++    if (getenv("FS_SECPOL_FAKE_NONE") != NULL) {
++        *policy_id = (uint32_t)SECPOL_POLICY_ID_NO_POLICY;
++        return 0;
++    }
++    if (real == NULL) {
++        void *p = dlsym(RTLD_NEXT, "secpol_get_policy_id");
++        memcpy(&real, &p, sizeof real);
++    }
++    if (real == NULL) {
++        errno = ENOSYS;
++        return -1;
++    }
++    return real(policy_id);
++}
++
+ static void say(const char *op, const char *fmt, ...)
+ {
+     va_list ap;
+@@ -407,6 +433,51 @@ static void try_root(uid_t other, const gid_t *root_groups, int n_root_groups)
+     back(op, rc, errno);
+ }
+ 
++/* -G: a process started already as its user (not root) but with a supplementary group besides its own: the drop
++   must refuse it (fs_drop_root's check of the group list). Done in a child, so that sec_try itself stays root.
++   The child takes the policy's type while still root (as the type would be there for a process started by slm
++   with a type), then becomes the user with two groups, then drops. */
++static void try_extra_groups(const struct fs_identity *id)
++{
++    const char *op = "extra-groups";
++    char why[256];
++    fflush(stdout);
++    pid_t pid = fork();
++    if (pid == -1) {
++        say(op, "not tried (fork: %s)", strerror(errno));
++        return;
++    }
++    if (pid == 0) {
++        gid_t groups[2];
++        char derive[64];
++        size_t len = strlen(id->type);
++        uint32_t policy = 0;
++        groups[0] = id->gid;
++        groups[1] = (gid_t)(id->gid + 1);
++        why[0] = '\0';
++        if (len >= 3 && len < sizeof derive && secpol_get_policy_id(&policy) == 0 &&
++            policy != SECPOL_POLICY_ID_NO_POLICY && secpol_type_id() == 0) {
++            memcpy(derive, id->type, len - 2);
++            derive[len - 2] = '\0';
++            if (secpol_transition_type(NULL, derive, 0) != 0) {
++                say(op, "not tried (could not take the type %s: %s)", id->type, strerror(errno));
++                _exit(0);
++            }
++        }
++        if (setgroups(2, groups) == -1 || setgid(id->gid) == -1 || setuid(id->uid) == -1) {
++            say(op, "not tried (could not become the user with two groups: %s)", strerror(errno));
++            _exit(0);
++        }
++        unsigned flags = access("/proc/boot/secpol.bin", F_OK) == 0 ? 0u : FS_DROP_POLICY_OPTIONAL;
++        int rc = fs_drop_root(id->type, id->uid, id->gid, id->keep, flags, why, sizeof why);
++        if (rc == 0) say(op, "ALLOWED (given up root with a group besides its own left)");
++        else if (strstr(why, "a group other than") != NULL) say(op, "refused (%s)", why);
++        else say(op, "error (%s)", why);
++        _exit(0);
++    }
++    waitpid(pid, NULL, 0);
++}
++
+ static void usage(void)
+ {
+     fprintf(stderr, "usage: sec_try -w sim|loop|ai|rec|fault [-R OBJ] [-N OBJ] [-O OBJ] [-W OBJ] [-C NAME] [-P PRIO] "
+@@ -437,9 +508,11 @@ int main(int argc, char **argv)
+ {
+     const struct fs_identity *id = NULL;
+     struct list ro = {0}, rn = {0}, rw = {0}, wr = {0}, co = {0}, pr = {0}, ctl = {0}, sg = {0}, de = {0};
+-    int root_back = 0, opt, bad = 0;
+-    while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:U")) != -1) {
++    int root_back = 0, opt, bad = 0, extra = 0;
++    const char *pre_type = NULL;
++    while ((opt = getopt(argc, argv, "w:R:N:O:W:C:P:s:S:D:UX:G")) != -1) {
+         switch (opt) {
++        case 'G': extra = 1; break;
+         case 'w': id = fs_identity_by_name(optarg); break;
+         case 'R': bad |= add(&ro, optarg); break;
+         case 'N': bad |= add(&rn, optarg); break;
+@@ -451,6 +524,7 @@ int main(int argc, char **argv)
+         case 'S': bad |= add(&sg, optarg); break;
+         case 'D': bad |= add(&de, optarg); break;
+         case 'U': root_back = 1; break;
++        case 'X': pre_type = optarg; break;
+         default: bad = 1; break;
+         }
+     }
+@@ -478,6 +552,13 @@ int main(int argc, char **argv)
+     (void)secpol_open(NULL, SECPOL_USE_AS_DEFAULT);
+ 
+     /* exactly as the process gives up root (privilege.h) */
++    /* -X NAME: take the type the policy derives from NAME while still root, before giving up root, so that the
++       process starts with a type that may not be the one it asks for (a mis-typed launch) */
++    if (pre_type != NULL && secpol_transition_type(NULL, pre_type, 0) != 0) {
++        printf("sec_try: could not take the type derived from %s first: %s\n", pre_type, strerror(errno));
++        return 4;
++    }
++    if (extra) try_extra_groups(id);
+     if (fs_not_root((enum fs_who)(id - fs_identities)) != 0) {
+         printf("sec_try: give up root as %s: failed (see above)\n", id->program);
+         return 1;

@@ -1,0 +1,10 @@
+{
+ "id": "BF054",
+ "kind": "baseline",
+ "matched_to": "AF054",
+ "scope": "function fs_hold_late",
+ "file": "src/loop/hold.h",
+ "line": 68,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

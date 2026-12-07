@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s14_policy_required.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S14: an image that carries a security policy (/proc/boot/secpol.bin) must have it in force: fs_not_root() must\n# refuse to run a process untyped when the policy is not in force (privilege.c). The refusal is provoked on an\n# image where the policy is not in force: if the image has no secpol.bin, one is made visible at /proc/boot/secpol.bin\n# with a pathname-space link (ln -sP), so that the process sees an \"image that carries a policy\" with none in force.\n# sec_try -w ai gives up root exactly as fs_ai does (fs_not_root()); it must fail (status 1) and say that no\n# security policy is in force. When a policy is in force, nothing can be provoked here, and the script says so.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-300}\n. ./lib.sh\necho \"== S14: an image that carries a policy needs it in force ==\"\n\n[ -x ./sec_try ] || { bad \"sec_try is not on the target\"; finish; }\n\n./sec_try -w ai >s14-first.txt 2>&1\nRC1=$?\nsed 's/^/  | /' s14-first.txt\nif grep -q '^sec_try: as fs_ai: .* policy=yes ' s14-first.txt; then\n    ok \"a security policy is in force on this image: the refusal without one cannot be provoked here\"\n    finish\nfi\n\nMADE=\nif [ ! -e /proc/boot/secpol.bin ]; then\n    ln -sP /dev/null /proc/boot/secpol.bin >s14-ln.txt 2>&1\n    MADE=1\n    if [ ! -e /proc/boot/secpol.bin ]; then\n        echo \"  the image has no secpol.bin and one could not be made visible: $(cat s14-ln.txt)\"\n        ok \"no policy in force and no way to present one as carried: not checked\"\n        finish\n    fi\nfi\n\n./sec_try -w ai >s14-second.txt 2>&1\nRC2=$?\n[ -n \"$MADE\" ] && rm -f /proc/boot/secpol.bin\necho \"-- sec_try as the AI, the image carrying a policy that is not in force (status $RC2) --\"\nsed 's/^/  | /' s14-second.txt\n\nif [ \"$RC2\" -eq 1 ]; then\n    ok \"a process that must have the policy does not start without one (status 1)\"\nelse\n    bad \"a process that must have the policy started without it (status $RC2, expected 1)\"\nfi\nif grep -q 'no security policy is in force' s14-second.txt && ! grep -q '^sec_try: done$' s14-second.txt; then\n    ok \"it refused because no security policy is in force, and made no tries\"\nelse\n    bad \"it did not refuse because no policy is in force\"\nfi\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s14_policy_required"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "5a647011e07f11dbe3e76ffe8e4c8307aa7a0fa1a2819c389579d6bb234b6043"
+ },
+ "_response": "msg_011Chg9Vg89Lso8GXJZcsMfL",
+ "_model": "claude-sonnet-5-5"
+}

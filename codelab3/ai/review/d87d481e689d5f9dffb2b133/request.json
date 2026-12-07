@@ -1,0 +1,78 @@
+{
+ "model": "claude-opus-5-5",
+ "max_tokens": 32000,
+ "thinking": {
+  "type": "adaptive"
+ },
+ "output_config": {
+  "effort": "high",
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "verdict",
+     "behaviour_change",
+     "how_observable",
+     "where_observable",
+     "qnx_specific",
+     "reasoning"
+    ],
+    "properties": {
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "equivalent",
+       "real-gap",
+       "unresolved"
+      ]
+     },
+     "behaviour_change": {
+      "type": "string",
+      "description": "what the program does differently, if anything"
+     },
+     "how_observable": {
+      "type": "string",
+      "description": "a concrete input or scenario under which a test would see the difference, or why none exists"
+     },
+     "where_observable": {
+      "type": "string",
+      "enum": [
+       "host",
+       "target",
+       "both",
+       "none"
+      ]
+     },
+     "qnx_specific": {
+      "type": "boolean",
+      "description": "the behaviour lives in QNX IPC, pulses, timers, priorities, abilities and policy, or shared memory"
+     },
+     "reasoning": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "system": "You are the cross-model reviewer. You never wrote this defect. Be exact and sceptical.",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "<file path=\"README.md\">\n# catalog: a small message-passing server\n\ncatalogd is the example for the codelab \"Would Your Tests Catch It?\". It is a QNX 8.0 server that answers\nrecord lookups over QNX message passing, with a test client and a target test. It is about 150 lines of C, small\nenough to read in full.\n\n## What catalogd promises\n\ncatalogd attaches the name `catalog` (`name_attach()`) and serves a fixed table of three records. A client opens\nthe name with `name_open()` and sends a `struct cat_req` (src/catalog.h) with `MsgSend()`.\n\n- **Records.** A `CAT_GET` request asks for the record with the given id. The reply is a `struct cat_rec`.\n- **Reply size.** The server sizes its reply from the client's reply buffer: a client gets a full record when its\n  buffer is large enough, and the bytes past the record are zero. A buffer smaller than the record gets the\n  record's first bytes. catalogd never replies more than `CAT_MAX_REPLY` (64) bytes.\n- **Return value.** `MsgSend()` returns the length of what was asked for (24 bytes for a record, 4 for a\n  priority), whatever the size of the client's reply buffer.\n- **Errors.** A request shorter than `struct cat_req` is answered with `EBADMSG`, an id that is not in the table\n  with `ENOENT`, and any other request type with `ENOSYS`. An error never ends the server; it goes on serving.\n- **Priority.** catalogd never sets its own priority: it serves each request at the priority of the client that\n  sent it, and a `CAT_PRIO` request replies with the priority the request was served at (see \"Priority\n  inheritance and messages\" in the QNX documentation).\n- **Connections.** When a client's connection goes away, catalogd detaches its side of that connection on the\n  `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections.\n\nQNX documentation for the calls it uses: `name_attach()`, `name_open()`, `MsgReceive()` (and its\n`struct _msg_info`), `MsgReply()`, `MsgError()`, `MsgSend()`, in the QNX 8.0 C Library Reference:\nhttps://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreceive.html and its neighbours.\n\n## Files\n\n| file | what it is |\n|---|---|\n| src/catalog.h | the messages |\n| src/catalogd.c | the server |\n| tests/clients/cat_client.c | the test client: `cat_client get <id>`, `cat_client prio` (one buffer for its request and the reply) |\n| tests/target/s01_basic.sh | the target test: two records, and an id that is not there |\n| tests/target/lib.sh | what the target tests share (checks, a watchdog, starting catalogd) |\n| tests/target/run_all.sh | every target test, in order |\n| scripts/env.sh | the QNX SDP, the VM, ssh and the VM's lock, for the scripts |\n| scripts/run_target_tests.sh | builds nothing; copies the programs and tests to the target and runs one test or all |\n| Makefile | `make` builds both programs for the target with qcc |\n\n## Build and test\n\n    . ~/qnx800/qnxsdp-env.sh\n    make\n    scripts/run_target_tests.sh            # every test on the target\n    scripts/run_target_tests.sh s01_basic  # one test\n\n</file>",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    {
+     "type": "text",
+     "text": "You are the reviewer in a mutation-testing study of a QNX 8.0 C project. A defect was planted in the code below and the project's existing tests all PASSED with it (\"survived\"). Judge it.\n\nThe defect's author cites this contract (readme: README.md):\n\"A request shorter than `struct cat_req` is answered with `EBADMSG`, an id that is not in the table with `ENOENT`, and any other request type with `ENOSYS`.\"\n\nThe defect (unified diff against the original):\n<patch>\n--- a/src/catalogd.c\n+++ b/src/catalogd.c\n@@ -55,7 +55,7 @@\n             continue;\n         }\n         if (msg.type == _IO_CONNECT) { MsgReply(rcvid, EOK, NULL, 0); continue; }\n-        if (info.msglen < (int64_t)sizeof msg.req) { MsgError(rcvid, EBADMSG); continue; }\n+        if (info.msglen <= (int64_t)sizeof msg.req) { MsgError(rcvid, EBADMSG); continue; }\n \n         char out[CAT_MAX_REPLY];\n         long len;\n\n</patch>\n\nThe original code around each change:\n<file path=\"src/catalogd.c\" lines=\"1-81\">\n    1  /* SPDX-License-Identifier: MIT */\n    2  /* catalogd: a message-passing server that answers record lookups (codelab 3's example; see README.md). */\n    3  #include <errno.h>\n    4  #include <pthread.h>\n    5  #include <sched.h>\n    6  #include <stdio.h>\n    7  #include <string.h>\n    8  #include <sys/dispatch.h>\n    9  #include <sys/neutrino.h>\n   10  #include \"catalog.h\"\n   11  \n   12  static const struct cat_rec table[] = {\n   13      { 1, 12, \"bolt M6\" },\n   14      { 2, 0, \"nut M6\" },\n   15      { 3, 250, \"washer 6 mm\" },\n   16  };\n   17  \n   18  typedef union {\n   19      uint16_t       type;\n   20      struct _pulse  pulse;\n   21      struct cat_req req;\n   22  } cat_msg_t;\n   23  \n   24  static const struct cat_rec *find(uint32_t id)\n   25  {\n   26      for (size_t i = 0; i < sizeof table / sizeof table[0]; i++)\n   27          if (table[i].id == id) return &table[i];\n   28      return NULL;\n   29  }\n   30  \n   31  static int served_priority(void)\n   32  {\n   33      struct sched_param sp;\n   34      int policy;\n   35  \n   36      if (pthread_getschedparam(pthread_self(), &policy, &sp) != EOK) return -1;\n   37      return sp.sched_curpriority;\n   38  }\n   39  \n   40  int main(void)\n   41  {\n   42      name_attach_t *att = name_attach(NULL, CAT_NAME, 0);\n   43      if (att == NULL) { perror(\"catalogd: name_attach\"); return 1; }\n   44      printf(\"catalogd: ready\\n\");\n   45      fflush(stdout);\n   46  \n   47      for (;;) {\n   48          cat_msg_t msg;\n   49          struct _msg_info info;\n   50          rcvid_t rcvid = MsgReceive(att->chid, &msg, sizeof msg, &info);\n   51  \n   52          if (rcvid == -1) { perror(\"catalogd: MsgReceive\"); return 1; }\n   53          if (rcvid == 0) {                               /* a pulse */\n   54              if (msg.pulse.code == _PULSE_CODE_DISCONNECT) ConnectDetach(msg.pulse.scoid);\n   55              continue;\n   56          }\n   57          if (msg.type == _IO_CONNECT) { MsgReply(rcvid, EOK, NULL, 0); continue; }\n   58          if (info.msglen < (int64_t)sizeof msg.req) { MsgError(rcvid, EBADMSG); continue; }\n   59  \n   60          char out[CAT_MAX_REPLY];\n   61          long len;\n   62          memset(out, 0, sizeof out);\n   63          if (msg.req.type == CAT_GET) {\n   64              const struct cat_rec *r = find(msg.req.id);\n   65              if (r == NULL) { MsgError(rcvid, ENOENT); continue; }\n   66              memcpy(out, r, sizeof *r);\n   67              len = (long)sizeof *r;\n   68          } else if (msg.req.type == CAT_PRIO) {\n   69              int prio = served_priority();\n   70              memcpy(out, &prio, sizeof prio);\n   71              len = (long)sizeof prio;\n   72          } else {\n   73              MsgError(rcvid, ENOSYS);\n   74              continue;\n   75          }\n   76          /* sized from the client's reply buffer: what fits of the record, then zeros, never more than out */\n   77          size_t n = info.dstmsglen < (int64_t)sizeof out ? (size_t)info.dstmsglen : sizeof out;\n   78          MsgReply(rcvid, len, out, n);\n   79      }\n   80  }\n   81  \n</file>\n\nTest results with the defect: host: status not-exercised; tests run, all passing: none\ntarget: status survived; tests run, all passing: s01_basic\n\nVerdict:\n- \"equivalent\": the program's observable behaviour is unchanged for every input and schedule the contract allows (dead code, a value never read, a change the contract explicitly permits).\n- \"real-gap\": behaviour changes in a way the contract (or the project's documents) says must not happen, and a test could observe it. Describe the concrete scenario.\n- \"unresolved\": you cannot tell from what you see. Do not force a verdict.\nSay whether the behaviour lives on the QNX target (QNX IPC, pulses, timers, priorities, abilities and policy, shared memory) or can be seen on the host."
+    }
+   ]
+  }
+ ]
+}

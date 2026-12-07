@@ -1,0 +1,51 @@
+--- a/tests/target/s42_replica_base_prio.sh
++++ b/tests/target/s42_replica_base_prio.sh
+@@ -0,0 +1,48 @@
++#!/bin/sh
++# S42: tmr_proxy -b <prio> is the replicas' base priority. A replica must be started at
++# that priority, not at the priority of the worker thread that spawned it. A replica that
++# has already received a message keeps its sender's priority, so the priority is read
++# before any message: the replica is a script that waits (sleep) before it execs the
++# service, and the priority of its waiting child is read with pidin. A child inherits the
++# priority its parent was started at.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++BASE=3
++echo "== S42: a replica is started at the base priority given with -b ($BASE) =="
++kill_leftovers
++
++cat >s42_wrap.sh <<'EOF'
++#!/bin/sh
++sleep 12
++exec ./counter_svc "$1"
++EOF
++chmod 755 s42_wrap.sh
++
++./tmr_proxy -b $BASE -t 60000 $SERVICE ./s42_wrap.sh >s42.proxy.log 2>&1 &
++PROXY=$!
++
++# poll, without a sleep of our own, until the three waiting children exist
++i=0
++FOUND=0
++while [ $i -lt 100 ]; do
++    pidin -F "%a %N %p %J" 2>/dev/null | sed 1d >s42.pidin.log
++    FOUND=$(awk '$2 ~ /(^|\/)sleep$/ { n++ } END { print n + 0 }' s42.pidin.log)
++    [ "$FOUND" -ge 3 ] && break
++    i=$((i + 1))
++done
++
++echo "-- waiting replica children (pid name prio state) --"
++awk '$2 ~ /(^|\/)sleep$/' s42.pidin.log
++WRONG=$(awk -v b=$BASE '$2 ~ /(^|\/)sleep$/ { p = $3; gsub(/[^0-9]/, "", p); if (p + 0 != b) n++ } END { print n + 0 }' s42.pidin.log)
++SLEEPERS=$(awk '$2 ~ /(^|\/)sleep$/ { print $1 }' s42.pidin.log)
++
++kill -TERM $PROXY 2>/dev/null
++wait $PROXY 2>/dev/null
++[ -n "$SLEEPERS" ] && kill $SLEEPERS 2>/dev/null
++kill_leftovers
++rm -f s42_wrap.sh
++
++check "three replicas were found waiting before any message ($FOUND)" [ "$FOUND" -ge 3 ]
++check "every one of them runs at priority $BASE ($WRONG do not)" [ "$WRONG" -eq 0 ]
++finish S42

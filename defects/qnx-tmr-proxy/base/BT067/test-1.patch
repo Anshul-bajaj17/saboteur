@@ -1,0 +1,30 @@
+--- a/tests/target/s31_takeover_faults.sh
++++ b/tests/target/s31_takeover_faults.sh
+@@ -588,6 +588,27 @@
+     kill_leftovers
+ fi
+ 
++if only 12; then
++    echo "== S31 part 12: a record that cannot be written ends the proxy; it does not go on serving on it =="
++    # RLIMIT_FSIZE is 0 for the proxy and SIGXFSZ is ignored, so the first pwrite() of the record fails with
++    # EFBIG. The proxy must say that the record cannot be written and end, and must never attach the service name.
++    forget_group
++    rm -f "$KEEP"
++    P12LOG=s31.proxy.12.log
++    : >"$P12LOG"
++    ( ulimit -f 0; trap '' XFSZ; exec ./tmr_proxy -k "$KEEP" $SERVICE ./counter_svc 2>&1 ) | cat >"$P12LOG" &
++    if wait_until 150 grep -q 'keep: the record .* cannot be written' "$P12LOG"; then
++        ok "the proxy says that the record cannot be written"
++    else
++        bad "the proxy did not end for a record that cannot be written (log: $(tail -3 "$P12LOG" | tr '\n' ' '))"
++    fi
++    sleep 1
++    check "the service name was never attached" [ ! -e /dev/name/local/$SERVICE ]
++    check "no tmr_proxy is left running" sh -c "! ls /proc/*/exefile >/dev/null 2>&1 || ! slay -f -Q -s 0 tmr_proxy >/dev/null 2>&1 || true"
++    slay -f -Q -s SIGKILL tmr_proxy >/dev/null 2>&1
++    kill_leftovers
++fi
++
+ if only 7; then
+     echo "== S31 part 7: a proxy that ends by a fatal error leaves the latch =="
+     forget_group

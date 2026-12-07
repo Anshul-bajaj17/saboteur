@@ -1,0 +1,30 @@
+--- a/tests/target/s21_guard_quiet.sh
++++ b/tests/target/s21_guard_quiet.sh
+@@ -158,4 +158,27 @@
+ expect_stat faults_detected 1
+ expect_stat faults_masked 1
+ expect_stat mode TRIPLEX
++
++echo "== S21 part 7: the second of grace is given once per closed stretch, not once per proxy =="
++# The proxy is stopped (SIGSTOP) for 2 s, longer than the limit of 800 ms, while its intake is closed under
++# load and scrubs. After SIGCONT it sees the limit passed, is given a second of grace, and reopens intake
++# inside it. That is repeated; each later overrun must get a fresh second, so the proxy must never end.
++start_proxy s21.proxy.7.log -d 100 -R 300 -s 1 -- -f .g1:slowget:0:200 || finish S21
++./counter_client -s $SERVICE 0 >s21.client.12.log 2>&1 &
++CLIENT=$!
++sleep 1
++for CYCLE in 1 2 3 4 5 6; do
++    kill -STOP "$PROXY"
++    sleep 2
++    kill -CONT "$PROXY"
++    sleep 2
++    check "part 7: after stall $CYCLE the proxy is still running" running "$PROXY"
++    if grep -q 'fatal' "$PLOG"; then
++        bad "part 7: after stall $CYCLE the proxy's log has a fatal line: $(grep fatal "$PLOG" | head -1)"
++        break
++    fi
++done
++kill -TERM "$CLIENT"
++wait_client "$CLIENT" 100
++stopped_clean
+ finish S21

@@ -1,0 +1,34 @@
+{
+ "title": "Scrub due one request late",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "g.next_seq - rs.scrub_seq >= g.scrub_every",
+   "new": "g.next_seq - rs.scrub_seq > g.scrub_every"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "every n requests it stops taking requests,"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "3ccca4c7a81128f842e74dc2c2b4036d4b037ee63a0817f5a79132d2e4a9a225"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a264814e55984ef3e11b1696645df59c645b069cf6d8780a948d269f3a53613b"
+ },
+ "id": "AT073",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 2
+ }
+}

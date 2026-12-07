@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s24_operator_ctl.sh",
+   "old": "expect_no_op \"a path of 300 characters\" echo \"program 1 /$(printf '%0300d' 0)\"\n",
+   "new": "expect_no_op \"a path of 300 characters\" echo \"program 1 /$(printf '%0300d' 0)\"\nfor PADTOTAL in 270 450; do\n    PADN=$((PADTOTAL - ${#V} - 19))\n    [ \"$PADN\" -lt 1 ] && PADN=1\n    LONGPATH=\"$(printf '%*s' \"$PADN\" '' | tr ' ' '/')$V/v_same/counter_svc\"\n    check \"the over-long path of ${#LONGPATH} characters names a runnable file\" test -x \"$LONGPATH\"\n    expect_no_op \"an existing runnable program under a path of ${#LONGPATH} characters\" echo \"program 1 $LONGPATH\"\ndone\nsleep 0.3\ncheck \"the proxy is still running after the over-long paths\" kill -0 \"$PROXY\"\ncheck \"no over-long path was given to slot 1 or any slot\" [ -z \"$(program_key 0)$(program_key 1)$(program_key 2)\" ]\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s24_operator_ctl"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "39c46fe0ef4b33f5174b1b212b3d80f6eafb5639511687aec11f5f672ddae866"
+ },
+ "_response": "msg_011Chg9BEDRDtBK67pkH7iHH",
+ "_model": "claude-sonnet-5-5"
+}

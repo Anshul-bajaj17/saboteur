@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "On a _PULSE_CODE_DISCONNECT pulse, catalogd no longer calls ConnectDetach(scoid). Every client that connects and goes away leaves its dead connection [reworded] behind […]. The server now acts only on _PULSE_CODE_COIDDEATH[…]. […]",
+ "how_observable": "On the target, start catalogd and run cat_client get 1 in a loop many times (thousands), each client exiting. With the original, catalogd's server-side connections are detached after each disconnect pulse[…]. […] A one-shot functional test like s01_basic cannot see it, because every reply is still correct.",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "[…] The README says this explicitly: catalogd detaches its side on _PULSE_CODE_DISCONNECT so a long-running server does not collect dead connections. The mutant compares against _PULSE_CODE_COIDDEATH instead[…]. So the documented cleanup never happens and dead connections accumulate. This is exactly what the contract forbids. Replies, errors and priority are unchanged, which is why s01_basic survives. A target test that churns clients and checks catalogd's resource use would catch it. […]",
+ "_response": "msg_011Chi58tXiVA41pMTM9Wix6",
+ "_model": "claude-opus-5-5"
+}

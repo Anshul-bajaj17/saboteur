@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -480,7 +480,7 @@
+ {
+     int go = tau >= h->t_start[i];
+     /* first = go & (self.v0 > 0.0) & ~self.started; self.v = np.where(first, self.v0, self.v) */
+-    if (go && h->v0[i] > 0.0 && !h->started[i]) h->v[i] = h->v0[i];
++    if (go && h->v0[i] > 0.0) h->v[i] = h->v0[i];
+     if (go) h->started[i] = 1;
+     double v = h->v[i];
+     /* dec = (tau >= self.t_dec) | (self.left <= self.v ** 2 / 8.0) */

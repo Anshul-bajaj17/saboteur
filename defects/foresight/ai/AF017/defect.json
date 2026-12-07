@@ -1,0 +1,34 @@
+{
+ "title": "Timer's self-connection is no longer a side channel",
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/common/ipc.c",
+   "old": "ConnectAttach(0, 0, s->chid, _NTO_SIDE_CHANNEL, 0)",
+   "new": "ConnectAttach(0, 0, s->chid, 0, 0)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Real-time mode (`fs_sim -R`) is in the code; it is experimental, and its results are not published."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "0cb7a5e2160fa23ca7e8759a4650a0b07c820e422e4d0d7f2e6e2d432fb52ddc"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "04e95ad1b18dd82c20efa235d25c66a2e01a042fce1e4a282a1bd45a1726ca92"
+ },
+ "id": "AF017",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 6
+ }
+}

@@ -1,0 +1,12 @@
+--- a/src/sim/fs_sim.c
++++ b/src/sim/fs_sim.c
+@@ -881,7 +881,8 @@
+         for (int got = 0; got < nactive;) {
+             int code, value;
+             if (fs_server_pulse(&srv, &code, &value) == -1) return die("receive");
+-            if (code == FS_PULSE_READY) got++;
++            (void)code;
++            got++;
+         }
+         guard("the AI to be in the run", -1, -1, run_no);
+         for (int v = 0; v < FS_NV; v++) {

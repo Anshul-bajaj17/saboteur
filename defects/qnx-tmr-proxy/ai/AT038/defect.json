@@ -1,0 +1,34 @@
+{
+ "title": "DONE pulse sent after dropping to the replicas' base priority",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "/* Sent at the client's priority, which this thread has. */\n            pulse_voter(TMR_PULSE_DONE, done);",
+   "new": "(void)pthread_setschedprio(pthread_self(), g.replica_prio);\n            pulse_voter(TMR_PULSE_DONE, done);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Each worker sends a request to its replica at the priority of the client that sent it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "bea971ccbc0de32ddf63cd621aca24765562e2294f87d50ed8e71097cbf99848"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "97a614a81e7a2c0765f6b5900b90d48315623cafdd3735b23ca47bb57a8f3988"
+ },
+ "id": "AT038",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 7
+ }
+}

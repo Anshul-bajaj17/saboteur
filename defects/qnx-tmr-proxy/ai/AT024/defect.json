@@ -1,0 +1,34 @@
+{
+ "title": "Intake guard limit built from the start deadline",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "uint64_t limit = 2u * ((uint64_t)g.deadline_ms + g.resync_ms) * 1000000u;",
+   "new": "uint64_t limit = 2u * ((uint64_t)g.deadline_ms + g.start_ms) * 1000000u;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "request for twice the sum of the request deadline and the resync deadline,"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "c2cfa8d61600f64576d14d8f1f8909b48eff05d44b66b18fcd716dec18ac2136"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "9241d0723580f94253b3f8ab96c4a10aec2c36370a6f74667530008922de7822"
+ },
+ "id": "AT024",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 3
+ }
+}

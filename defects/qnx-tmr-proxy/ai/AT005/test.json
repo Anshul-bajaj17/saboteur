@@ -1,0 +1,32 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "int main(int argc, char **argv)\n{",
+   "new": "/* \"edge_client serve <name>\": a stand-in service without libtmr_replica that answers every message with status 0 and no bytes. */\nstatic int serve(const char *name)\n{\n    name_attach_t *at = name_attach(NULL, name, 0);\n\n    if (at == NULL) {\n        return 1;\n    }\n    for (;;) {\n        char buf[512];\n        long rcvid = (long)MsgReceive(at->chid, buf, sizeof buf, NULL);\n\n        if (rcvid > 0) {\n            (void)MsgReply((rcvid_t)rcvid, 0, NULL, 0);\n        } else if (rcvid == -1 && errno != EINTR) {\n            return 1;\n        }\n    }\n}\n\nint main(int argc, char **argv)\n{"
+  },
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "    if (argc < 3) {",
+   "new": "    if (argc == 3 && strcmp(argv[1], \"serve\") == 0) {\n        return serve(argv[2]);\n    }\n    if (argc < 3) {"
+  },
+  {
+   "file": "tests/target/s36_ping_magic.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the state contract is shown by the PING pong's magic and version, not by a status-0 reply.\n# A service without libtmr_replica that answers every message with status 0 and no bytes\n# (edge_client serve) must be taken as having NO state contract: state_contract=no.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\necho \"== S36: a service that answers PING with an empty status-0 reply has no state contract ==\"\nkill_leftovers\nslay -f -Q -s SIGKILL edge_client >/dev/null 2>&1\nNAME=nocontract\nST=/dev/tmr/$NAME/status\n./tmr_proxy $NAME ./edge_client serve >s36.proxy.log 2>&1 &\nP36=$!\nwait_until 100 grep -q '^mode=TRIPLEX' $ST || bad \"the group did not reach TRIPLEX\"\ncat $ST 2>/dev/null | grep -E '^(mode|state_contract)='\ncheck \"status shows state_contract=no for a reply with no magic\" grep -q '^state_contract=no$' $ST\ncheck \"status does not show state_contract=yes\" sh -c \"! grep -q '^state_contract=yes' $ST\"\nkill -TERM $P36 >/dev/null 2>&1\nwait $P36 >/dev/null 2>&1\nslay -f -Q -s SIGKILL edge_client >/dev/null 2>&1\ncat s36.proxy.log\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_ping_magic"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "3962f904e64bdda2fc3d924c10bd725fe1fdde663b82f55cf7750114eb452b3e"
+ },
+ "_response": "msg_011ChgBBezQaCngi8gjaThrA",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

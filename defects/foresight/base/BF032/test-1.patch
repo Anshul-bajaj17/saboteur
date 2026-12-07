@@ -1,0 +1,34 @@
+--- a/tests/target/s12_rt_frame.sh
++++ b/tests/target/s12_rt_frame.sh
+@@ -0,0 +1,31 @@
++#!/bin/sh
++# S12: real-time mode (fs_sim -R): the loop must accept a consistent frame (seqlock: even and unchanged sequence
++# word). A batch is run in real-time mode; every loop must have run ticks (rt_ticks > 0) and not have turned
++# every pulse away as 'nothing new' (rt_nonew must stay below rt_pulses).
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S12: real-time mode, the loop reads a consistent frame =="
++[ -f scenarios-equiv.txt ] || { bad "scenarios-equiv.txt is not on the target"; finish; }
++FS_SIM_EXTRA=-R
++export FS_SIM_EXTRA
++SEEDS="benign:3060000 benign:3060001 benign:3060002"
++if ! batch_start s12-out.txt 0123 $SEEDS; then
++    bad "the real-time batch did not start"
++    finish
++fi
++n=0
++while running "$BATCH_SIM" && [ "$n" -lt 600 ]; do
++    sleep 1
++    n=$((n + 1))
++done
++batch_stop >s12-batch.txt 2>&1
++sed 's/^/  | /' s12-batch.txt
++sed 's/^/  | /' s12-out.txt
++# every loop's counts, as the programs print them: rt_ticks=N ... rt_pulses=N ... rt_nonew=N
++TICKS=$(cat s12-out.txt s12-batch.txt | sed -n 's/.*rt_ticks[= ]\([0-9][0-9]*\).*/\1/p' | awk '{ s += $1 } END { print s + 0 }')
++PULSES=$(cat s12-out.txt s12-batch.txt | sed -n 's/.*rt_pulses[= ]\([0-9][0-9]*\).*/\1/p' | awk '{ s += $1 } END { print s + 0 }')
++NONEW=$(cat s12-out.txt s12-batch.txt | sed -n 's/.*rt_nonew[= ]\([0-9][0-9]*\).*/\1/p' | awk '{ s += $1 } END { print s + 0 }')
++echo "-- rt_ticks $TICKS, rt_pulses $PULSES, rt_nonew $NONEW --"
++check "the loops ran ticks in real-time mode (rt_ticks > 0)" [ "$TICKS" -gt 0 ]
++check "most pulses found a consistent new frame (rt_nonew * 2 < rt_pulses)" [ "$((NONEW * 2))" -lt "$PULSES" ]
++finish

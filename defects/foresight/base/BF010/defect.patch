@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -176,7 +176,7 @@
+     if (R->has_model) {
+         for (int j = 0; ok && j < FS_RX_NW; j++) ok = finite_run(R->W[j], 2);
+         ok = ok && finite_run(R->mu_z, FS_NF) && finite_run(R->sd, FS_NF) && finite_run(R->lo, FS_NF) &&
+-             finite_run(R->hi, FS_NF) && finite_run(R->ylo, 2) && finite_run(R->yhi, 2);
++             finite_run(R->hi, FS_NF) && finite_run(R->ylo, 2) || finite_run(R->yhi, 2);
+     }
+     return ok;
+ }

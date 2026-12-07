@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -104,7 +104,7 @@
+             return errno != 0 ? errno : EPERM;
+         }
+     }
+-    *typed = secpol_type_id() != 0;
++    *typed = secpol_type_id() == 0;
+     has_type = *typed;
+     return 0;
+ }

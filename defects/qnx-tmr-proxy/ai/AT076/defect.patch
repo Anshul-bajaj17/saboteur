@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -361,7 +361,7 @@
+     /* No two agree. Fewer than two replicas can be trusted, and nothing says which one, if any. */
+     tmr_warn("scrub: seq=%llu no two replicas hold the same state: slot 0 %s, slot 1 %s, slot 2 %s", seq,
+              digest_text(0, ta, sizeof ta), digest_text(1, tb, sizeof tb), digest_text(2, tc, sizeof tc));
+-    for (int i = 0; i < TMR_SLOTS; i++) {
++    for (int i = 0; i < 1; i++) {
+         voter_condemn(i, FAULT_SCRUB, "scrub_no_majority");
+     }
+ }

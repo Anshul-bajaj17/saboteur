@@ -1,0 +1,392 @@
+{
+ "stage": "target",
+ "defect": "AT042",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "b43b568fe486c8cbd9aadcf78749146c7fea2b9fb4bee0410e5195473d62bbdb"
+ },
+ "tests": [
+  {
+   "name": "s27_not_root",
+   "status": 1,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "e0d936105e339c7c2d39707610552b7846e19fb7568d60175541194c05a09fa8"
+   },
+   "rerun_status": 1
+  }
+ ],
+ "order": [
+  "s27_not_root",
+  "s32_takeover_access",
+  "s24_operator_ctl",
+  "s28_policy",
+  "s30_takeover",
+  "s29_proxy_killed",
+  "s06_fault_during_resync",
+  "s07_two_faults",
+  "s22_lander_scenes",
+  "s25_pump_scenes",
+  "s02_kill_one",
+  "s03_freeze",
+  "s04_corrupt_reply",
+  "s05_state_bit_flip",
+  "s11_restart_budget",
+  "s12_faults_under_load",
+  "s13_status_device",
+  "s14_resync_step_faults",
+  "s16_no_state_contract",
+  "s18_random_faults",
+  "s20_stop_in_flight",
+  "s23_state_scrub",
+  "s31_takeover_faults",
+  "s33_random_proxy_kills",
+  "s35_long_names",
+  "s02m_kill_mid_request",
+  "s08_priority",
+  "s15_requests_during_resync",
+  "s17_state_contract",
+  "s19_replica_direct_access",
+  "s34_deadline_without_k",
+  "s26_demo_screens",
+  "s09_client_edges",
+  "s01_no_faults",
+  "s10_multi_priority",
+  "s21_guard_quiet"
+ ],
+ "order_why": {
+  "s01_no_faults": {
+   "words": [
+    "client"
+   ]
+  },
+  "s02_kill_one": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s02m_kill_mid_request": {
+   "programs": [
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s03_freeze": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s04_corrupt_reply": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s05_state_bit_flip": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s06_fault_during_resync": {
+   "programs": [
+    "counter_svc",
+    "guidance_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s07_two_faults": {
+   "programs": [
+    "counter_svc",
+    "guidance_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s08_priority": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s09_client_edges": {
+   "words": [
+    "client"
+   ]
+  },
+  "s10_multi_priority": {
+   "words": [
+    "client"
+   ]
+  },
+  "s11_restart_budget": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s12_faults_under_load": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s13_status_device": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s14_resync_step_faults": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s15_requests_during_resync": {
+   "programs": [
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s16_no_state_contract": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s17_state_contract": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s18_random_faults": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s19_replica_direct_access": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s20_stop_in_flight": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s21_guard_quiet": {
+   "words": [
+    "client"
+   ]
+  },
+  "s22_lander_scenes": {
+   "programs": [
+    "guidance_svc",
+    "lander_sim",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s23_state_scrub": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s24_operator_ctl": {
+   "programs": [
+    "counter_svc",
+    "counter_svc_v_answer",
+    "counter_svc_v_state",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client",
+    "root"
+   ]
+  },
+  "s25_pump_scenes": {
+   "programs": [
+    "dose_svc",
+    "pump_sim",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s26_demo_screens": {
+   "programs": [
+    "dose_svc",
+    "guidance_svc",
+    "lander_sim",
+    "pump_sim",
+    "tmr_proxy"
+   ]
+  },
+  "s27_not_root": {
+   "kills": 2,
+   "programs": [
+    "counter_svc",
+    "dose_svc",
+    "guidance_svc",
+    "lander_sim",
+    "pump_sim",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client",
+    "privilege",
+    "root"
+   ]
+  },
+  "s28_policy": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client",
+    "root"
+   ]
+  },
+  "s29_proxy_killed": {
+   "programs": [
+    "dose_svc",
+    "guidance_svc",
+    "lander_sim",
+    "pump_sim",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s30_takeover": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client",
+    "root"
+   ]
+  },
+  "s31_takeover_faults": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s32_takeover_access": {
+   "programs": [
+    "counter_svc",
+    "dose_svc",
+    "guidance_svc",
+    "lander_sim",
+    "pump_sim",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client",
+    "root"
+   ]
+  },
+  "s33_random_proxy_kills": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s34_deadline_without_k": {
+   "programs": [
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  },
+  "s35_long_names": {
+   "programs": [
+    "counter_svc",
+    "tmr_proxy"
+   ],
+   "words": [
+    "client"
+   ]
+  }
+ },
+ "status": "killed",
+ "killed_by": "s27_not_root",
+ "kind": "failed",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "60526c2af85cf6ef034217378f5c99edee50c1c1f95ce449633b92c62a3c8fc4"
+ }
+}

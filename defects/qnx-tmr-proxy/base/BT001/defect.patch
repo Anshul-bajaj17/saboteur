@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -664,7 +664,7 @@
+         rq->handed |= 1u << i;
+         rq->gen[i] = rp->gen;
+         (void)pthread_mutex_lock(&rp->mtx);
+-        rp->fifo[(rp->head + rp->count) % TMR_WINDOW] = rq;
++        rp->fifo[(rp->head - rp->count) % TMR_WINDOW] = rq;
+         rp->count++;
+         (void)pthread_cond_signal(&rp->cv);
+         (void)pthread_mutex_unlock(&rp->mtx);

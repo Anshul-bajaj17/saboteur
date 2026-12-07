@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -211,7 +211,7 @@
+         return 1;
+     }
+     struct fs_server srv;
+-    if (fs_server_attach(&srv, "fs-fault") == -1) return die("fs-fault");
++    if (fs_server_attach(&srv, "fs-fault") != -1) return die("fs-fault");
+     /* real-time mode: a timer that pulses this process's own channel */
+     int self = ConnectAttach(0, 0, srv.chid, _NTO_SIDE_CHANNEL, 0);
+     if (self == -1) return die("ConnectAttach to its own channel");

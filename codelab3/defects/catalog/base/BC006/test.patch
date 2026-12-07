@@ -1,0 +1,12 @@
+--- a/tests/target/s02_prio.sh
++++ b/tests/target/s02_prio.sh
+@@ -0,0 +1,9 @@
++# SPDX-License-Identifier: MIT
++# s02_prio: catalogd serves a request at the priority of the client that sent it, and CAT_PRIO replies with it.
++cd "$(dirname "$0")" || exit 1
++. ./lib.sh
++start_server
++expect "served at client priority 15" "$(on -p 15 ./cat_client prio)" "served at priority 15"
++expect "served at client priority 25" "$(on -p 25 ./cat_client prio)" "served at priority 25"
++expect "served at client priority 8" "$(on -p 8 ./cat_client prio)" "served at priority 8"
++finish S02

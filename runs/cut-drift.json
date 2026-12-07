@@ -1,0 +1,358 @@
+{
+ "foresight": {
+  "pinned": "509a5be46def13bfe1cb8de5a01a5b535acdca70",
+  "public_cut": "~/foresight-public",
+  "head_now": "f8b8b2cdeeb84ebf8efc1996747ca8ca279c70ad",
+  "cut_has_uncommitted_changes": false,
+  "changed": [
+   "Makefile",
+   "README.md",
+   "src/ai/fs_ai.c",
+   "src/common/handover.c",
+   "src/common/handover.h",
+   "src/common/shm.h",
+   "src/common/truth.h",
+   "src/loop/fs_loop.c",
+   "src/rec/rec_host.c",
+   "src/sim/fs_sim.c",
+   "tests/host/test_handover.c",
+   "tests/mutations/d01-header-before-slot-written.patch",
+   "tests/mutations/d02-no-sequence-check.patch",
+   "tests/mutations/d03-no-checksum-check.patch",
+   "tests/mutations/d04-shared-slot-in-place.patch",
+   "tests/mutations/d05-writes-named-slot.patch",
+   "tests/mutations/d06-reflex-named-early.patch",
+   "tests/mutations/d18-pending-published-after-kill.patch",
+   "tests/mutations/d19-restart-time-not-awaited.patch",
+   "tests/mutations/d30-no-finiteness-check.patch",
+   "tests/mutations/d31-no-size-check.patch",
+   "tests/mutations/d32-no-time-check.patch",
+   "tests/mutations/d33-no-sequence-check-after-copy.patch",
+   "tests/mutations/d34-adopted-before-release.patch",
+   "tests/mutations/d35-no-magic-check.patch",
+   "tests/mutations/d36-no-pubno-check.patch",
+   "tests/mutations/d37-no-header-slot-check.patch",
+   "tests/mutations/d40-loop-stops-answering.patch",
+   "tests/mutations/d41-restarted-ai-ends-before-its-object.patch",
+   "tests/mutations/make-patches.py",
+   "tests/target/ho_test.c",
+   "tools/export_scenarios.py",
+   "viewer/DESIGN.md"
+  ],
+  "added": [
+   "reports/data-test-20261202-4c08041.txt",
+   "reports/e2-20261202-4c08041.txt",
+   "reports/e2-lines-20261202-4c08041.txt",
+   "reports/e3-20261202-4c08041.txt",
+   "reports/e3-lines-20261202-4c08041.txt",
+   "reports/heldout-20261202-a2211c0.txt",
+   "reports/heldout-allrows-lines-20261202-a2211c0.txt",
+   "reports/heldout-default-lines-20261202-a2211c0.txt",
+   "reports/heldout-export-20261202-a2211c0.txt",
+   "reports/host-tests-20261202-4c08041.txt",
+   "reports/killtick-20261202-4c08041.txt",
+   "reports/killtick-20261202-a2211c0.txt",
+   "reports/killtick-diag-20261202-ae7b11e.txt",
+   "reports/mutation-tests-20261202-host-4c08041.txt",
+   "reports/scenes/qnx-20261202-4c08041.jsonl.gz",
+   "reports/scenes/qnx-20261202-4c08041.txt",
+   "reports/scenes/scene-test-20261202-4c08041-qnx.txt",
+   "reports/scenes/viewer-test-20261202-4c08041.txt",
+   "reports/target-tests-20261202-s5s6-4c08041.txt",
+   "reports/tsan-20261202-4c08041.txt",
+   "scripts/heldout.sh",
+   "src/common/seqword.h",
+   "tests/host/test_heldout.sh",
+   "tests/host/test_ho_tsan.c",
+   "tests/host/test_ho_tsan.sh",
+   "tests/host/test_killtick_diag.py",
+   "tools/killtick_diag.py",
+   "viewer/screenshots/qnx-20261202-4c08041-scene1-last.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene1-panel.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene1-running.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene2-last.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene2-panel.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene2-running.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene3-last.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene3-panel.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene3-running.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene4-killed.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene4-last.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene4-panel.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene4-restarting.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene4-running.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene5-last.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene5-panel.png",
+   "viewer/screenshots/qnx-20261202-4c08041-scene5-running.png"
+  ],
+  "removed": [
+   "reports/data-test-20261201-843a53b.txt",
+   "reports/e2-20261201-843a53b.txt",
+   "reports/e2-lines-20261201-843a53b.txt",
+   "reports/e3-20261201-843a53b.txt",
+   "reports/e3-lines-20261201-843a53b.txt",
+   "reports/host-tests-20261201-843a53b.txt",
+   "reports/mutation-tests-20261201-host-843a53b.txt",
+   "reports/scenes/qnx-20261201-843a53b.jsonl.gz",
+   "reports/scenes/qnx-20261201-843a53b.txt",
+   "reports/scenes/scene-test-20261201-843a53b-qnx.txt",
+   "reports/scenes/viewer-test-20261201-843a53b.txt",
+   "reports/target-tests-20261201-s5s6-843a53b.txt",
+   "viewer/screenshots/qnx-20261201-843a53b-scene1-last.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene1-panel.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene1-running.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene2-last.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene2-panel.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene2-running.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene3-last.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene3-panel.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene3-running.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene4-killed.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene4-last.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene4-panel.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene4-restarting.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene4-running.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene5-last.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene5-panel.png",
+   "viewer/screenshots/qnx-20261201-843a53b-scene5-running.png"
+  ],
+  "defects_in_changed_files": [
+   {
+    "defect": "AF001",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "AF002",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "AF003",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "AF004",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "AF010",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "AF015",
+    "files": [
+     "src/sim/fs_sim.c"
+    ]
+   },
+   {
+    "defect": "AF020",
+    "files": [
+     "src/sim/fs_sim.c"
+    ]
+   },
+   {
+    "defect": "AF024",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "AF025",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "AF026",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "AF030",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "AF031",
+    "files": [
+     "src/common/shm.h"
+    ]
+   },
+   {
+    "defect": "AF032",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "AF033",
+    "files": [
+     "src/ai/fs_ai.c"
+    ]
+   },
+   {
+    "defect": "AF036",
+    "files": [
+     "src/ai/fs_ai.c"
+    ]
+   },
+   {
+    "defect": "AF037",
+    "files": [
+     "src/ai/fs_ai.c"
+    ]
+   },
+   {
+    "defect": "AF038",
+    "files": [
+     "src/common/shm.h"
+    ]
+   },
+   {
+    "defect": "AF039",
+    "files": [
+     "src/common/shm.h"
+    ]
+   },
+   {
+    "defect": "BF001",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "BF002",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "BF003",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "BF004",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "BF010",
+    "files": [
+     "src/common/handover.c"
+    ]
+   },
+   {
+    "defect": "BF015",
+    "files": [
+     "src/sim/fs_sim.c"
+    ]
+   },
+   {
+    "defect": "BF020",
+    "files": [
+     "src/sim/fs_sim.c"
+    ]
+   },
+   {
+    "defect": "BF024",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "BF025",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "BF026",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "BF030",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "BF031",
+    "files": [
+     "src/common/shm.h"
+    ]
+   },
+   {
+    "defect": "BF032",
+    "files": [
+     "src/loop/fs_loop.c"
+    ]
+   },
+   {
+    "defect": "BF033",
+    "files": [
+     "src/ai/fs_ai.c"
+    ]
+   },
+   {
+    "defect": "BF036",
+    "files": [
+     "src/ai/fs_ai.c"
+    ]
+   },
+   {
+    "defect": "BF037",
+    "files": [
+     "src/ai/fs_ai.c"
+    ]
+   },
+   {
+    "defect": "BF038",
+    "files": [
+     "src/common/shm.h"
+    ]
+   },
+   {
+    "defect": "BF039",
+    "files": [
+     "src/common/shm.h"
+    ]
+   }
+  ]
+ },
+ "qnx-tmr-proxy": {
+  "pinned": "a1a9bb2873f2e77853ceb176033218105d4453cd",
+  "public_cut": "~/qnx-tmr-proxy-public",
+  "head_now": "1e8e54e316718594e03ed97cca1543cc76d488da",
+  "cut_has_uncommitted_changes": false,
+  "changed": [
+   "DESIGN.md",
+   "Makefile",
+   "scripts/viewer_test.sh",
+   "viewer/index.html"
+  ],
+  "added": [
+   "reports/viewer-test-20261202-6cba516.txt",
+   "tests/host/test_viewer_live.py"
+  ],
+  "removed": [
+   "reports/viewer-test-20261202-7d75675.txt"
+  ],
+  "defects_in_changed_files": []
+ }
+}

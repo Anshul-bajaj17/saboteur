@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -260,7 +260,7 @@
+     {
+         gid_t groups[8];
+         int n = getgroups(8, groups);
+-        if (n < 0 || n > 1 || (n == 1 && groups[0] != gid))
++        if (n < 0 || n < 1 || (n == 1 && groups[0] != gid))
+             return fail(why, why_size, EPERM, "a group other than %d is left", (int)gid);
+     }
+ 

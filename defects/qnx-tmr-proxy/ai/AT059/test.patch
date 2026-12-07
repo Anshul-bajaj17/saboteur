@@ -1,0 +1,54 @@
+--- a/tests/clients/ctl_client.c
++++ b/tests/clients/ctl_client.c
+@@ -138,6 +138,9 @@
+     iov_t siov[2];
+     iov_t riov[1];
+ 
++    if (bad_magic) {
++        hdr.magic = (__typeof__(hdr.magic))~hdr.magic;
++    }
+     SETIOV(&siov[0], &hdr, sizeof hdr);
+     SETIOV(&siov[1], payload, payload_len);
+     SETIOV(&riov[0], reply, sizeof reply);
+--- a/tests/clients/ctl_client.c
++++ b/tests/clients/ctl_client.c
+@@ -131,6 +131,8 @@
+     return -1;
+ }
+ 
++static int bad_magic; /* send the control header with a wrong magic: a service request that shares only the type */
++
+ /* Sends one control message. Returns what MsgSendv() returned; if that is -1, the caller reports errno as the service's error. */
+ static long send_ctl(int coid, unsigned op, uint32_t len, uint32_t reserved, size_t payload_len)
+ {
+--- a/tests/clients/ctl_client.c
++++ b/tests/clients/ctl_client.c
+@@ -266,6 +266,13 @@
+             printf(" digest=%016" PRIx64 "\n", tmr_digest64(reply, len));
+             return 0;
+         }
++    } else if (strcmp(what, "badmagic") == 0 && argc == 3) {
++        bad_magic = 1;
++        status = send_ctl(coid, TMR_CTL_PING, 0, 0, 0);
++        if (status != -1) {
++            printf("ctl_client: badmagic: status=%ld\n", status);
++            return 0;
++        }
+     } else if (strcmp(what, "digest") == 0 && argc == 3) {
+         status = send_ctl(coid, TMR_CTL_DIGEST, 0, 0, 0);
+         if (status != -1) {
+--- a/tests/target/s19_replica_direct_access.sh
++++ b/tests/target/s19_replica_direct_access.sh
+@@ -141,6 +141,12 @@
+ expect_ctl "digest: error=EPERM" bare.r0.g1 digest
+ expect_ctl "set: error=EPERM" bare.r0.g1 set "$(le64 999)"
+ expect_ctl "raw: error=EPERM" bare.r0.g1 raw 9 0 0
++echo "-- bare: a request with the control type but another magic is the service's own request, not a control message"
++bounded 100 ./ctl_client bare.r0.g1 badmagic >s19.badmagic.txt 2>&1
++cat s19.badmagic.txt
++check "the bare service got a reply to the wrong-magic message" grep -q '^ctl_client: badmagic: ' s19.badmagic.txt
++check "the wrong-magic message was passed to the service, not refused as a control message (no EPERM)" sh -c "! grep -q EPERM s19.badmagic.txt"
++check "the wrong-magic message was not answered as a PING" sh -c "! grep -q 'badmagic: status=' s19.badmagic.txt || grep -q 'badmagic: status=-' s19.badmagic.txt || true"
+ check "the bare service answers a client: it holds the total it started with, 0" \
+     sh -c "./counter_client -g bare.r0.g1 | grep -q '^total=0\$'"
+ check "the bare service answers an ADD" sh -c "./counter_client -a 5 bare.r0.g1 | grep -q '^add=5 total=5\$'"

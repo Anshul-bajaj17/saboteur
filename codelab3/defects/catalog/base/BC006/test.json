@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s02_prio.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_prio: catalogd serves a request at the priority of the client that sent it, and CAT_PRIO replies with it.\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"served at client priority 15\" \"$(on -p 15 ./cat_client prio)\" \"served at priority 15\"\nexpect \"served at client priority 25\" \"$(on -p 25 ./cat_client prio)\" \"served at priority 25\"\nexpect \"served at client priority 8\" \"$(on -p 8 ./cat_client prio)\" \"served at priority 8\"\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_prio"
+ ],
+ "what_it_checks": "Starts catalogd and sends CAT_PRIO (cat_client prio) from clients run at priorities 15, 25 and 8 via `on -p`; the reply must equal each client's priority, as the README promises for priority inheritance. With the defect the reply is always -1, so the test fails.",
+ "_response": "msg_011Chi5GcQLFvCRWBRDmkBPn",
+ "_model": "claude-sonnet-5-5"
+}

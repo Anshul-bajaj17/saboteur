@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s12_recack_fail.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S12: fs_sim in step mode makes the truth object and then fs_rec's acknowledgement object. When either cannot be\n# made, fs_sim with -T must end by its own error path (status 1), never by a crash. Each of the two objects is\n# made impossible to create in turn (a directory of its name in /dev/shmem); whichever it is, fs_sim must end\n# with status 1, not with a signal (a NULL acknowledgement object written through).\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-600}\n. ./lib.sh\necho \"== S12: failure to make the truth or acknowledgement object ==\"\n\n# discover the names of the two objects: what fs_sim makes, in step mode, besides /fs-run and the vehicle's objects\nkill_leftovers\n./fs_sim -s scenarios-equiv.txt -V 0 -T child:3000161 > s12-disc.txt 2> s12-disc.err &\ndisc=$!\nsleep 2\nCANDS=$(ls /dev/shmem 2>/dev/null | grep '^fs-' | grep -v -e '^fs-run$' -e '^fs-v[0-9]-')\nkill_leftovers\nwait \"$disc\" 2>/dev/null\necho \"candidate objects: $CANDS\"\nnc=0\nfor x in $CANDS; do nc=$((nc + 1)); done\n[ \"$nc\" -eq 2 ] && ok \"two objects made before the vehicles' objects\" || bad \"$nc candidate objects, not 2\"\n\nfor x in $CANDS; do\n    echo \"-- $x cannot be made\"\n    kill_leftovers\n    if ! mkdir \"/dev/shmem/$x\" 2>/dev/null; then\n        rm -f \"/dev/shmem/$x\"\n        : > \"/dev/shmem/$x\"\n    fi\n    ./fs_sim -s scenarios-equiv.txt -V 0 -T child:3000161 > s12-out.txt 2> s12-out.err &\n    sp=$!\n    wait_pid \"$sp\" 400\n    rc=$?\n    cat s12-out.err\n    rmdir \"/dev/shmem/$x\" 2>/dev/null\n    rm -f \"/dev/shmem/$x\" 2>/dev/null\n    kill_leftovers\n    if [ \"$rc\" -eq 1 ]; then\n        ok \"$x: fs_sim -T ended with status 1\"\n    else\n        bad \"$x: fs_sim -T ended with status $rc, not 1\"\n    fi\ndone\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s12_recack_fail"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "8ddabf108cfe815f97eba858ea82c27b1a883d528e13e3d4a4dae3c8496a5ba7"
+ },
+ "_response": "msg_011Chg9YHNFxZn4A8w5d2vHJ",
+ "_model": "claude-sonnet-5-5"
+}

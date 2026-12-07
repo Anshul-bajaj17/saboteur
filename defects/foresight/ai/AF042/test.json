@@ -1,0 +1,32 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/sec_try.c",
+   "old": "#include <secpol/secpol.h>\n",
+   "new": "#include <secpol/secpol.h>\n#include <dlfcn.h>\n"
+  },
+  {
+   "file": "tests/target/sec_try.c",
+   "old": "#define MAX_GROUPS 32\n",
+   "new": "#define MAX_GROUPS 32\n\n/*\n * The policy-in-force query as this program sees it. With FS_SECPOL_FAKE_NONE set in the environment it reports that\n * no security policy is in force (S14: an image that carries a policy, whose policy is not in force); otherwise it\n * is the library's own. privilege.c, linked into this program, asks it.\n */\nint secpol_get_policy_id(uint32_t *policy_id)\n{\n    typedef int (*policy_fn)(uint32_t *);\n    static policy_fn real;\n    if (getenv(\"FS_SECPOL_FAKE_NONE\") != NULL) {\n        *policy_id = (uint32_t)SECPOL_POLICY_ID_NO_POLICY;\n        return 0;\n    }\n    if (real == NULL) {\n        void *p = dlsym(RTLD_NEXT, \"secpol_get_policy_id\");\n        memcpy(&real, &p, sizeof real);\n    }\n    if (real == NULL) {\n        errno = ENOSYS;\n        return -1;\n    }\n    return real(policy_id);\n}\n"
+  },
+  {
+   "file": "tests/target/s14_policy_required.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S14: an image that carries a security policy (/proc/boot/secpol.bin) must have it in force: fs_not_root() must\n# refuse to run a process untyped when the policy is not in force (privilege.c). The image's policy is in force, so\n# sec_try (tests/target/sec_try.c) answers the process's question \"is a policy in force?\" with \"none\" when\n# FS_SECPOL_FAKE_NONE is set; the image still carries secpol.bin. sec_try -w ai gives up root exactly as fs_ai does\n# (fs_not_root()); it must then fail (status 1), say that no security policy is in force, and make no tries.\n# A control run without FS_SECPOL_FAKE_NONE must still start with the policy in force.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-300}\n. ./lib.sh\necho \"== S14: an image that carries a policy needs it in force ==\"\n\n[ -x ./sec_try ] || { bad \"sec_try is not on the target\"; finish; }\n\nMADE=\nif [ ! -e /proc/boot/secpol.bin ]; then\n    ln -sP /dev/null /proc/boot/secpol.bin >s14-ln.txt 2>&1\n    MADE=1\n    if [ ! -e /proc/boot/secpol.bin ]; then\n        echo \"  the image has no secpol.bin and one could not be made visible: $(cat s14-ln.txt)\"\n        ok \"no way to present an image that carries a policy: not checked\"\n        finish\n    fi\nfi\n\n# control: the policy as it is\n./sec_try -w ai >s14-control.txt 2>&1\nRC0=$?\necho \"-- control: sec_try as the AI, the policy as it is (status $RC0) --\"\nsed 's/^/  | /' s14-control.txt\nif [ \"$RC0\" -eq 0 ] && grep -q '^sec_try: done$' s14-control.txt; then\n    ok \"control: sec_try starts as the AI with the image's own policy state\"\nelse\n    bad \"control: sec_try did not start as the AI (status $RC0)\"\nfi\n\n# the image carries a policy and the process is told that none is in force\nFS_SECPOL_FAKE_NONE=1 ./sec_try -w ai >s14-none.txt 2>&1\nRC2=$?\n[ -n \"$MADE\" ] && rm -f /proc/boot/secpol.bin\necho \"-- sec_try as the AI, the image carrying a policy that is not in force (status $RC2) --\"\nsed 's/^/  | /' s14-none.txt\n\nif [ \"$RC2\" -eq 1 ]; then\n    ok \"a process that must have the policy does not start without one (status 1)\"\nelse\n    bad \"a process that must have the policy started without it (status $RC2, expected 1)\"\nfi\nif grep -q 'no security policy is in force' s14-none.txt && ! grep -q '^sec_try: done$' s14-none.txt \\\n    && ! grep -q '^sec_try: as fs_ai: ' s14-none.txt; then\n    ok \"it refused because no security policy is in force, and made no tries\"\nelse\n    bad \"it did not refuse because no policy is in force\"\nfi\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s14_policy_required"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "005db60392986ab60f327fe4c1c0263afd128dbdf9e8f412f7ac1f6d0013c1c6"
+ },
+ "_response": "msg_011ChgCgFYCcKoQwGNgNEmQ4",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

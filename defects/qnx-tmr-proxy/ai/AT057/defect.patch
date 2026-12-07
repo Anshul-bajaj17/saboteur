@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -38,7 +38,7 @@
+  * message (type_id), and the type the parent had is remembered from the parent's own messages. This code
+  * takes a type of 0 for no type, and then takes nobody for a reader.
+  */
+-static bool keep; /* the parent has sent TMR_CTL_KEEP */
++static bool keep = true; /* the parent has sent TMR_CTL_KEEP */
+ 
+ static int from_whom(rcvid_t rcvid)
+ {

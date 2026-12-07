@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/cat_client.c",
+   "old": "    memset(&m, 0, sizeof m);\n    if (argc == 3 && strcmp(argv[1], \"get\") == 0) {",
+   "new": "    if (argc == 3 && strcmp(argv[1], \"getsep\") == 0) {\n        struct cat_req sreq;\n        struct cat_rec srec;\n        unsigned char buf[CAT_MAX_REPLY];\n\n        memset(&sreq, 0, sizeof sreq);\n        sreq.type = CAT_GET;\n        sreq.id = (uint32_t)strtoul(argv[2], NULL, 10);\n        memset(buf, 0xAA, sizeof buf);\n        int scoid = name_open(CAT_NAME, 0);\n        if (scoid == -1) { perror(\"cat_client: name_open\"); return 2; }\n        long sn = MsgSend(scoid, &sreq, sizeof sreq, buf, sizeof buf);\n        if (sn == -1) { printf(\"error: %s\\n\", strerror(errno)); return 1; }\n        memcpy(&srec, buf, sizeof srec);\n        srec.name[sizeof srec.name - 1] = 0;\n        int tail_zero = 1;\n        for (size_t i = sizeof srec; i < sizeof buf; i++)\n            if (buf[i] != 0) tail_zero = 0;\n        printf(\"record %u: %s, stock %u (%ld bytes), tail zero: %s\\n\", srec.id, srec.name, srec.stock, sn,\n               tail_zero ? \"yes\" : \"no\");\n        name_close(scoid);\n        return 0;\n    }\n    memset(&m, 0, sizeof m);\n    if (argc == 3 && strcmp(argv[1], \"get\") == 0) {"
+  },
+  {
+   "file": "tests/target/s02_reply_size.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_reply_size: the reply is sized from the client's reply buffer, not from its request: a small request with a\n# larger separate reply buffer gets the whole record, then zeros.\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"record 1, separate 64-byte reply buffer\" \"$(./cat_client getsep 1)\" \"record 1: bolt M6, stock 12 (24 bytes), tail zero: yes\"\nexpect \"record 3, separate 64-byte reply buffer\" \"$(./cat_client getsep 3)\" \"record 3: washer 6 mm, stock 250 (24 bytes), tail zero: yes\"\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_reply_size"
+ ],
+ "what_it_checks": "A client sends a request of sizeof(struct cat_req) and supplies a separate, larger 64-byte reply buffer pre-filled with 0xAA. The contract requires the full record followed by zeros. The original server sizes the reply from the reply buffer […], so the test passes. The defect sizes it from info.srcmsglen [reworded] […], so the test fails.",
+ "_response": "msg_011Chi5FY3ryjwRgQfvPDx1z",
+ "_model": "claude-sonnet-5-5"
+}

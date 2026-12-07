@@ -1,0 +1,10 @@
+{
+ "id": "BT030",
+ "kind": "baseline",
+ "matched_to": "AT030",
+ "scope": "file",
+ "file": "src/proxy/proxy.h",
+ "line": 76,
+ "swap": "/ -> *",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

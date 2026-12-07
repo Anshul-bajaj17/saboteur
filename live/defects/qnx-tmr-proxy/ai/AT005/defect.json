@@ -1,0 +1,34 @@
+{
+ "title": "SETUID is denied but no longer locked in the final ability call",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AOP_INHERIT_YES\n                             | PROCMGR_AID_SETUID,",
+   "new": "PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_INHERIT_YES\n                             | PROCMGR_AID_SETUID,"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "started as root, the proxy\nkeeps five process-manager abilities, locks them, and takes a user that is\nnot root for good (`tmr_drop_root()`)"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "64ce33d0d95aec9f6025896c6eec9254a749ed9c2ff96e6e1b3784df412221ca"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "d24dbc94b0ea44d1d17b09c1ef6e34038d4bce2675c850a3f99f4b70a994439b"
+ },
+ "id": "AT005",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chh9o9tiuxcHaYsU6P7kh",
+  "index_in_response": 0
+ }
+}

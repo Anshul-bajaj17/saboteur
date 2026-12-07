@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -163,7 +163,7 @@
+                 me->adopted++;
+                 if (p.release_tick == k) me->cmd_at_release++;
+                 else late(FS_LATE_COMMAND, p.release_tick, k);
+-                if (has_kill && p.release_tick >= k_kill && p.cmd.t_obs < t_restart) me->dead_adopted++;
++                if (has_kill && p.release_tick >= k_kill && p.cmd.t_obs > t_restart) me->dead_adopted++;
+                 adopted |= 1;
+                 if (t_pulse != 0 && p.pub_ns != 0) m2_add(k, fs_now_ns() - p.pub_ns, 'c', p.release_tick == k);
+             }

@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "Refutation fails. […] The contract does not require a client's send size to equal its reply buffer's size [reworded]. It promises that a client whose reply buffer is large enough gets the full 24-byte record with zeros after it, and it says nothing about how big the send part must be. A client calling MsgSend(coid, &req, sizeof req, &rec, sizeof rec) is entirely normal, since sizeof req is smaller than the record. […] The README describes cat_client as using one buffer for its request and its reply. The reviewer reads that as equal send and reply lengths […]. I have not seen cat_client.c, so I cannot rule out that it sends fewer bytes than its reply buffer […]. The 'one buffer' description is the only evidence either way, and it supports the reviewer. The behaviour change is real and breaks the contract, so the verdict stands.",
+ "_response": "msg_011Chi5Bu3ZZJyqTPN2ySVoc",
+ "_model": "claude-opus-5-5"
+}

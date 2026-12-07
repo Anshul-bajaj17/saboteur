@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -218,7 +218,7 @@
+     struct sigevent ev;
+     timer_t tid;
+     /* at FS_PRIO_PULSE, as fs_sim's pulses to it; its thread runs at its own 58, at which fs_slm is configured to start it (above) */
+-    SIGEV_PULSE_INIT(&ev, self, FS_PRIO_PULSE, _PULSE_CODE_MINAVAIL + FAULT_PULSE_TIMER, 0);
++    SIGEV_PULSE_INIT(&ev, self, FS_PRIO_FAULT, _PULSE_CODE_MINAVAIL + FAULT_PULSE_TIMER, 0);
+     if (timer_create(CLOCK_MONOTONIC, &ev, &tid) == -1) return die("timer_create");
+ 
+     /* the armed real-time fault: at when_ns, for run armed_run; phase 0 the kill (or stop), 1 the stall's end;

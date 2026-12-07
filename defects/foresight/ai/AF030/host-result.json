@@ -1,0 +1,15 @@
+{
+ "stage": "host",
+ "defect": "AF030",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "a3b5387d1b7f6bae32b3e41829d8a45c9bbe6c41816f695bc4d29f58eef9b849"
+ },
+ "tests": [],
+ "status": "not-exercised",
+ "detail": "no host target depends on the changed files",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "f9d1edcbea762d903d6a72cafe30c0488cb3314db55b823a1c66ede614e72905"
+ }
+}

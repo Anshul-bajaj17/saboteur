@@ -1,0 +1,10 @@
+{
+ "id": "BF001",
+ "kind": "baseline",
+ "matched_to": "AF001",
+ "scope": "function finite_ok",
+ "file": "src/common/handover.c",
+ "line": 167,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

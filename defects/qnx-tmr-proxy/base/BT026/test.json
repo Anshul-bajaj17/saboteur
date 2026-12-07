@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_guard_grace.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the intake guard's second of grace (intake_guard() in src/proxy/voter.c).\n#\n# The proxy ends itself when it has taken no request for twice the sum of the request deadline and the\n# resync deadline, and one second more. The second is there for a machine that stood still: when it runs\n# again every deadline has passed at once, and that must not be taken for a stall of the proxy.\n#\n# Here the whole proxy is stopped with SIGSTOP for longer than the limit while one request is undecided\n# (the workers of slots 0 and 1 are held by the test hook after their answers, before their DONE pulses).\n# While it is stopped, the replica in slot 0 is killed, so that the first pulse the voter takes after\n# SIGCONT is a death notice that does not decide the request. The guard then sees the limit passed and\n# must allow the second of grace and not end the proxy.\n# Passes when the proxy is still running some seconds after it continued, with no fatal line in its log.\nTMR_TEST_LIMIT=300\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\necho \"== S36: the proxy stood still for longer than the guard's limit while a request was undecided ==\"\nTMR_TEST_WORKER_HOLD=100:01:700\nexport TMR_TEST_WORKER_HOLD\nstart_proxy s36.proxy.log -d 1000 -R 100 -X\nSTART_RC=$?\nunset TMR_TEST_WORKER_HOLD\n[ $START_RC -eq 0 ] || finish S36\n\nR0=$(dstat replica.0.pid)\n./counter_client -s $SERVICE 0 >s36.client.log 2>&1 &\nCLIENT=$!\nwait_until 100 grep -q 'is held 700 ms after the answer' \"$PLOG\" || bad \"no worker was held by the hook\"\nkill -STOP \"$PROXY\"\nkill -KILL \"$R0\"\nsleep 3\nkill -CONT \"$PROXY\"\nsleep 2\ncheck \"the proxy is still running after it stood still for longer than the limit\" running \"$PROXY\"\nif grep -q 'fatal' \"$PLOG\"; then\n    bad \"the proxy's log has a fatal line: $(grep fatal \"$PLOG\" | head -1)\"\nelse\n    ok \"no fatal line in the proxy's log\"\nfi\nkill -TERM \"$CLIENT\" 2>/dev/null\nwait \"$CLIENT\" 2>/dev/null\nstop_proxy\ncheck \"the proxy stopped with exit status 0 (it was $PROXY_RC)\" [ \"$PROXY_RC\" -eq 0 ]\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_guard_grace"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "c0097deb989ff0f4e90c7caf130d8844b7f61512b8585fcd6ab6a870c9486e56"
+ },
+ "_response": "msg_011Chg9GCeJ3p3mz2WxpLpgx",
+ "_model": "claude-sonnet-5-5"
+}

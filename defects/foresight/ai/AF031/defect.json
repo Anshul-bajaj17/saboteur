@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "aee90db4623f42de16e1978f32741835618a5e33a5904c669770c9d330fb07ce"
+ },
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/common/shm.h",
+   "old": "#define FS_PRIO_UNPRIV_MAX 20",
+   "new": "#define FS_PRIO_UNPRIV_MAX 21"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Our image asks procnto, with `-P 21`, to end the priority range of a process without the PRIORITY ability at 20."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "07acc6871537262e47ebed118bcddc544a46bf403cb5fe620753acc28139c3f2"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a9d0be85547759f701d6dd667895230d40796b510281f8d0d8485d835175c5ff"
+ },
+ "id": "AF031",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 0
+ }
+}

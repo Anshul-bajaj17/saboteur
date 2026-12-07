@@ -1,0 +1,44 @@
+--- a/tests/clients/edge_client.c
++++ b/tests/clients/edge_client.c
+@@ -191,6 +191,20 @@
+         printf("edge_client: %s: sent_bytes=%zu status=%ld result=\"%s\"", what, len, status, result_text(status, err));
+         status = get_total(coid, &total);
+         printf(" then status=%ld total=%llu\n", status, (unsigned long long)total);
++    } else if (strcmp(what, "wide") == 0) {
++        uint8_t buf[64];
++        counter_req_t greq = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_GET };
++        unsigned tail_zero = 1;
++
++        memset(buf, 0xFF, sizeof buf);
++        status = MsgSend(coid, &greq, sizeof greq, buf, sizeof buf);
++        err = errno;
++        for (size_t i = sizeof(counter_rep_t); i < sizeof buf; i++) {
++            if (buf[i] != 0) {
++                tail_zero = 0;
++            }
++        }
++        printf("edge_client: wide: status=%ld result=\"%s\" tail_zero=%u\n", status, result_text(status, err), tail_zero);
+     } else {
+         fprintf(stderr, "edge_client: unknown case %s\n", what);
+         return 2;
+--- a/tests/target/s09_client_edges.sh
++++ b/tests/target/s09_client_edges.sh
+@@ -20,6 +20,7 @@
+ ./edge_client $SERVICE signal 2000 >>s09.edge.log 2>&1
+ ./edge_client $SERVICE die 4000 >>s09.edge.log 2>&1
+ ./edge_client $SERVICE pulse >>s09.edge.log 2>&1
++./edge_client $SERVICE wide >>s09.edge.log 2>&1
+ ./counter_client $SERVICE 200 >s09.client.log 2>&1
+ CLIENT_RC=$?
+ stop_proxy
+--- a/tests/target/s09_client_edges.sh
++++ b/tests/target/s09_client_edges.sh
+@@ -36,6 +36,8 @@
+     grep -q '^edge_client: die: child_ended_by_signal=9 status=0 .* total=7000$' s09.edge.log
+ check "pulse from a client: sent, and the next request still works, total 7000" \
+     grep -q '^edge_client: pulse: sent=yes status=0 .* total=7000$' s09.edge.log
++check "reply sized from the client's reply buffer: bytes of a 64-byte buffer beyond the reply are zeroed" \
++    grep -q '^edge_client: wide: status=0 .* tail_zero=1$' s09.edge.log
+ check "next client exit status 0" [ "$CLIENT_RC" -eq 0 ]
+ expect_client s09.client.log 200
+ check "the next client started from total 7000" grep -q ' first_total=7000 ' s09.client.log

@@ -1,0 +1,19 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": {
+  "withheld": "model-written text",
+  "sha256": "3d472922c42892b999405a5c8741da467b2fc6efdc06833709cca1fd603a02db"
+ },
+ "how_observable": {
+  "withheld": "model-written text",
+  "sha256": "d1cb398b8f85811a43287451829b4b83fc68f8808a3166d71fdd205242dc4e37"
+ },
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": {
+  "withheld": "model-written text",
+  "sha256": "6712ab9224befbd0f964ad0cfde347da209a06504339a5570415b67803ea61c7"
+ },
+ "_response": "msg_011Chg7sk9cuWo5NpBexyxZb",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "BT037",
+ "kind": "baseline",
+ "matched_to": "AT037",
+ "scope": "file",
+ "file": "demo/counter/counter_svc.c",
+ "line": 603,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

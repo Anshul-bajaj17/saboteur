@@ -1,0 +1,35 @@
+--- a/tests/target/s02_kill_one.sh
++++ b/tests/target/s02_kill_one.sh
+@@ -77,6 +77,32 @@
+ expect_stat detect_crash 1
+ expect_stat restarts 0
+ 
++echo "== S2: SIGKILL of an idle replica while CPU-bound processes run above the replicas' priority and below the supervisor's =="
++start_proxy s02.proxy.load.log -r off || finish S2
++BUSYSTOP=/tmp/s02.busystop
++rm -f "$BUSYSTOP"
++BUSY=""
++BI=0
++while [ $BI -lt 16 ]; do
++    on -p8 sh -c "while [ ! -e $BUSYSTOP ]; do :; done" &
++    BUSY="$BUSY $!"
++    BI=$((BI + 1))
++done
++sleep 1
++VICTIM=$(replica_pid 1)
++kill -KILL "$VICTIM"
++if wait_until 50 dstat_is faults_detected 1; then DETECTED=yes; else DETECTED=no; fi
++touch "$BUSYSTOP"
++sleep 1
++kill $BUSY 2>/dev/null
++wait $BUSY 2>/dev/null
++rm -f "$BUSYSTOP"
++wait_until 50 dstat_is replica.1.state DOWN
++stop_proxy
++proxy_events
++check "the proxy noticed the idle death at its supervisor priority, while processes at priority 8 kept every CPU busy" [ "$DETECTED" = yes ]
++expect_states HEALTHY DOWN HEALTHY
++
+ AFTER=300
+ 
+ # comes_back <tag> <slot> <client option or ""> <resyncs expected> [proxy options...]

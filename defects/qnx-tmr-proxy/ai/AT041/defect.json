@@ -1,0 +1,34 @@
+{
+ "title": "Services and other non-proxy roles take the proxy's security type",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "secpol_type_id() == 0 && role == TMR_ROLE_PROXY",
+   "new": "secpol_type_id() == 0 && role != TMR_ROLE_CLIENT"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Every other process, the demos' restart-only services among them, has no type of this policy."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9048b0b1f6c41879e2aaaf1c44f5dae0f25a3801844531c4626b184888bc5162"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "647db9c3046f2dcdd8d662773395313e28acf192b85a0f33e72c0f65b880b12d"
+ },
+ "id": "AT041",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 0
+ }
+}

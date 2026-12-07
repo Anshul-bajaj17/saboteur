@@ -1,0 +1,23 @@
+--- a/tests/target/s08_priority.sh
++++ b/tests/target/s08_priority.sh
+@@ -12,6 +12,9 @@
+ start_proxy s08.proxy.log || finish S8
+ echo "-- replicas before any request (pid name prio state): base priority --"
+ pidin -P counter_svc -F "%a %N %p %J" | sed 1d
++BASE_LINES=$(pidin -P counter_svc -F "%a %N %p %J" | sed 1d)
++BASE_N=$(printf '%s\n' "$BASE_LINES" | grep -c .)
++BASE_BAD=$(printf '%s\n' "$BASE_LINES" | awk 'NF{p=$3; gsub(/[^0-9]/,"",p); if (p!="5") n++} END{print n+0}')
+ ./prio_check $SERVICE $PRIOS >s08.client.log 2>&1
+ CLIENT_RC=$?
+ stop_proxy
+--- a/tests/target/s08_priority.sh
++++ b/tests/target/s08_priority.sh
+@@ -22,6 +22,8 @@
+ proxy_events
+ 
+ check "prio_check exit status 0" [ "$CLIENT_RC" -eq 0 ]
++check "three replica processes were seen ($BASE_N)" [ "$BASE_N" -eq 3 ]
++check "every replica started at the default base priority 5 ($BASE_BAD at another priority)" [ "$BASE_BAD" -eq 0 ]
+ for P in $PRIOS; do
+     check "client priority $P: the service reported priority $P" \
+         grep -q "^prio_check: client priority $P: the service ran the request at $P: ok\$" s08.client.log

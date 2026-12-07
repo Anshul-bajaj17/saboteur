@@ -1,0 +1,10 @@
+{
+ "id": "BT028",
+ "kind": "baseline",
+ "matched_to": "AT028",
+ "scope": "file",
+ "file": "src/proxy/voter.c",
+ "line": 631,
+ "swap": "< -> <=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

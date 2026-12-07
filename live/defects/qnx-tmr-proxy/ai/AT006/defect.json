@@ -1,0 +1,34 @@
+{
+ "title": "Replica gives its state to processes of the proxy's security type even without -k",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/libreplica/tmr_replica.c",
+   "old": "    return keep && proxy_type != 0 && info.type_id == proxy_type ? FROM_READER : FROM_NOBODY;",
+   "new": "    return proxy_type != 0 && info.type_id == proxy_type ? FROM_READER : FROM_NOBODY;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Without `-k` only the replica's own proxy may ask for it."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "87003dc504afd6ace859d4a10250f236dbe028379da52df76a96b9b2a9c90898"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "ec4aff8191de38d1a01ad2bb8bd087030f79f8536038a04c7ad8c7de1a9faec5"
+ },
+ "id": "AT006",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chh9qtv9pL97Hri6uw4mY",
+  "index_in_response": 0
+ }
+}

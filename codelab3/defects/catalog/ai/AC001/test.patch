@@ -1,0 +1,94 @@
+--- a/tests/clients/cat_client.c
++++ b/tests/clients/cat_client.c
+@@ -7,6 +7,8 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <unistd.h>
++#include <sys/wait.h>
+ #include <sys/dispatch.h>
+ #include <sys/neutrino.h>
+ #include "../../src/catalog.h"
+--- a/tests/clients/cat_client.c
++++ b/tests/clients/cat_client.c
+@@ -12,6 +12,56 @@
+ #include <sys/dispatch.h>
+ #include <sys/neutrino.h>
+ #include "../../src/catalog.h"
++
++static int reap_one(void)
++{
++    int st;
++
++    if (wait(&st) <= 0) return -1;
++    return (WIFEXITED(st) && WEXITSTATUS(st) == 0) ? 0 : 1;
++}
++
++/* churn <n>: n short-lived client processes, each connects, asks for record 1 and exits (16 at a time) */
++static int churn(long n)
++{
++    int running = 0;
++    long started = 0, bad = 0;
++
++    while (started < n && bad == 0) {
++        pid_t p = fork();
++        if (p == -1) {
++            if (running == 0) { bad++; break; }
++            if (reap_one() != 0) bad++;
++            running--;
++            continue;
++        }
++        if (p == 0) {
++            struct cat_req r;
++            struct cat_rec rec;
++            memset(&r, 0, sizeof r);
++            r.type = CAT_GET;
++            r.id = 1;
++            int c = name_open(CAT_NAME, 0);
++            if (c == -1) _exit(1);
++            long k = MsgSend(c, &r, sizeof r, &rec, sizeof rec);
++            name_close(c);
++            _exit(k == -1 ? 1 : 0);
++        }
++        started++;
++        running++;
++        if (running >= 16) {
++            if (reap_one() != 0) bad++;
++            running--;
++        }
++    }
++    while (running > 0) {
++        if (reap_one() != 0) bad++;
++        running--;
++    }
++    if (bad == 0) printf("churn: %ld clients served\n", n);
++    else printf("churn: clients failed after %ld started\n", started);
++    return bad == 0 ? 0 : 1;
++}
+ 
+ int main(int argc, char **argv)
+ {
+--- a/tests/clients/cat_client.c
++++ b/tests/clients/cat_client.c
+@@ -71,6 +71,7 @@
+         int            prio;
+     } m;
+ 
++    if (argc == 3 && strcmp(argv[1], "churn") == 0) return churn(strtol(argv[2], NULL, 10));
+     memset(&m, 0, sizeof m);
+     if (argc == 3 && strcmp(argv[1], "get") == 0) {
+         m.req.type = CAT_GET;
+--- a/tests/target/s02_churn.sh
++++ b/tests/target/s02_churn.sh
+@@ -0,0 +1,11 @@
++# SPDX-License-Identifier: MIT
++# s02_churn: catalogd detaches the connection of every client that goes away, so a long run of short-lived
++# clients (each a process of its own) never exhausts its server connections.
++TEST_LIMIT=600
++cd "$(dirname "$0")" || exit 1
++. ./lib.sh
++start_server
++expect "record 1 before" "$(./cat_client get 1)" "record 1: bolt M6, stock 12 (24 bytes)"
++expect "many short-lived clients" "$(./cat_client churn 70000)" "churn: 70000 clients served"
++expect "record 3 after" "$(./cat_client get 3)" "record 3: washer 6 mm, stock 250 (24 bytes)"
++finish S02

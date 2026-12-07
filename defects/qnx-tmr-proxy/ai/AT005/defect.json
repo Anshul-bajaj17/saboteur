@@ -1,0 +1,34 @@
+{
+ "title": "PING accepted as the state contract on status 0 alone",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "rc == 0 && pong.magic == TMR_CTL_MAGIC && pong.version == TMR_CTL_VERSION ?",
+   "new": "rc == 0 ?"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "A replica that was taken out comes back with the state of the two others (`-r resync`, the default), and only if the service has shown by a `PING` that it can give and take its state"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "7fc31e9f6f5f6eb99596968e8ac5440c9c925666324ea507f88acba43a39fa12"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "7f6808410ec2b719a480bb6eae77635eff2067a3edcce60f4437214000a8f882"
+ },
+ "id": "AT005",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 4
+ }
+}

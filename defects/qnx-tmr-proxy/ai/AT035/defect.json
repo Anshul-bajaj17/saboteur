@@ -1,0 +1,34 @@
+{
+ "title": "Replica priority limit no longer checked",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/main.c",
+   "old": "    if (g.supervisor_prio > TMR_MAX_PRIO || g.replica_prio > TMR_MAX_PRIO) {",
+   "new": "    if (g.supervisor_prio > TMR_MAX_PRIO) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "supervisor or replica priority above 63 (`-P`, `-b`)"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "841eb2528c43db7ef6e4bd80f1db76e5f5d012a322e402fbbeb8fe00e14ecbe5"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "825781bdc3fadd342946d240b6194227c819568b544d1fc10af41cfea651715b"
+ },
+ "id": "AT035",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVscHPo9wZ3Wy9JQDki",
+  "index_in_response": 4
+ }
+}

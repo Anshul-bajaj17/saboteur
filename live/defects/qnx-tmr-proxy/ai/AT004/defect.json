@@ -1,0 +1,34 @@
+{
+ "title": "Replica spawn no longer applies the base priority (-b)",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "(void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSCHEDPARAM);",
+   "new": "(void)posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Base priority of the replicas; the worker sends a request at its client's priority. Default 5"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "556d1abc6b08e248c242947f366dcd329fdbaf7f6264a823e27d7239056780bc"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "b9f9f84590e95e31d8c587e0ba750610519f0095b7994d0d2e0ac795aef2bff6"
+ },
+ "id": "AT004",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chh9mtzVaD6549WTePxhZ",
+  "index_in_response": 0
+ }
+}

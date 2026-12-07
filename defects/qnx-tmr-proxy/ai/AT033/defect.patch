@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -409,7 +409,7 @@
+              * them. Afterwards the thread is back at the priority it had.
+              */
+             (void)pthread_getschedparam(pthread_self(), &policy, &before);
+-            (void)pthread_setschedprio(pthread_self(), g.supervisor_prio);
++            (void)pthread_setschedprio(pthread_self(), g.replica_prio);
+             if (coid != -1 && !finished) {
+                 iov_t siov[2];
+                 iov_t riov[1];

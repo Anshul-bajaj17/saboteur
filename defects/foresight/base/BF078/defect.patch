@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -699,7 +699,7 @@
+     F->u[i][0] = F->nu[j][0];
+     F->u[i][1] = F->nu[j][1];
+     /* idx: every future with a tracked object in view, else those whose hazard shows from one step before */
+-    if (!(c->dev_o || tau >= F->t_trig[i] - FS_STEP - 1e-9)) return;
++    if (!(c->dev_o || tau > F->t_trig[i] - FS_STEP - 1e-9)) return;
+     double c2 = fs_cos(Xa[X_EPSI]), s2 = fs_sin(Xa[X_EPSI]);
+     /* sxh, syh, psh = sensor_pose(s_abs + Xa[:, 0], Xa[:, 1], Xa[:, 2]) */
+     double sxh = (c->in->s_abs + Xa[X_S]) + FS_FRONT * c2, syh = Xa[X_EY] + FS_FRONT * s2, psh = Xa[X_EPSI];

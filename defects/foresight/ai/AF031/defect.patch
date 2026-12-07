@@ -1,0 +1,11 @@
+--- a/src/common/shm.h
++++ b/src/common/shm.h
+@@ -73,7 +73,7 @@
+ /* The top of the priority range our image asks for a process without the PRIORITY ability (scripts/image.sh: procnto
+    -P 21; PLAN.md 5.1, decision 32). Above it: fs_sim's 55 and the loops' 60, each kept as PRIORITY for that
+    priority alone (privilege.h), and fs_fault's 58, which our fs_slm configuration asks for (it never sets a priority). */
+-#define FS_PRIO_UNPRIV_MAX 20
++#define FS_PRIO_UNPRIV_MAX 21
+ /* The priority of every pulse one of our processes sends to another's channel, and of fs_fault's timer's: in that
+    range, so that, as our design expects, no pulse of ours rests on a PRIORITY ability, of its sender or of its receiver. The design does not
+    use a pulse's priority to set its receiver's: every channel of ours is made with _NTO_CHF_FIXED_PRIORITY (ipc.c),

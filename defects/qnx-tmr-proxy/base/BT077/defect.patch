@@ -1,0 +1,11 @@
+--- a/src/core/fsm.c
++++ b/src/core/fsm.c
+@@ -62,7 +62,7 @@
+         if (ev == LC_EV_SUSPECT) {
+             return go(lc, LC_SUSPECT, 0);
+         }
+-        if (ev == LC_EV_FAULT) {
++        if (ev != LC_EV_FAULT) {
+             return go(lc, LC_FAULTY, LC_ACT_KILL | LC_ACT_LEFT);
+         }
+         break;

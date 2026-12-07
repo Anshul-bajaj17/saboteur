@@ -1,0 +1,10 @@
+{
+ "id": "BT079",
+ "kind": "baseline",
+ "matched_to": "AT079",
+ "scope": "function settle",
+ "file": "src/core/vote.c",
+ "line": 64,
+ "swap": ">= -> <=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

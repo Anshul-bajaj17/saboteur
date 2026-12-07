@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -612,7 +612,7 @@
+         struct tmr_ctl_hdr hdr;
+ 
+         memcpy(&hdr, rq->req, sizeof hdr);
+-        if (hdr.type == TMR_CTL_TYPE && hdr.magic == TMR_CTL_MAGIC) {
++        if (hdr.type == TMR_CTL_TYPE || hdr.magic == TMR_CTL_MAGIC) {
+             /*
+              * The control messages are the proxy's own (PLAN 2.9). Passed on,
+              * a SET_STATE would overwrite the state of all three replicas at

@@ -1,0 +1,34 @@
+{
+ "title": "No waitpid look after a worker pulse",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/proxy/lifecycle.c",
+   "old": "    if (reap(rp) && after_death(rp)) {\n        died_voting = 1u << slot;\n    }\n    try_gone(rp);\n    return died_voting;",
+   "new": "    try_gone(rp);\n    return died_voting;"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "A replica is found faulty by a failed send, by the process-death notice the proxy registers for, by the request deadline, by the vote, or by the state scrub."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "0d1f2a0caec84c10d585367915e8914488d1de954cae984b9b1911a5bc591384"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "86c6ce0599d675b585546cb14594e8340d3aed4278bfc17454effdbc28900a52"
+ },
+ "id": "AT019",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVrmo6u51PZyLKf7z36",
+  "index_in_response": 8
+ }
+}

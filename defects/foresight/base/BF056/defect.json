@@ -1,0 +1,10 @@
+{
+ "id": "BF056",
+ "kind": "baseline",
+ "matched_to": "AF056",
+ "scope": "function request",
+ "file": "src/fault/fs_fault.c",
+ "line": 133,
+ "swap": "< -> <=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

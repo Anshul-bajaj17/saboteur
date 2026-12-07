@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -99,7 +99,7 @@
+     its.it_value.tv_nsec = (long)(when_ns % 1000000000);
+     its.it_interval.tv_sec = (time_t)(period_ns / 1000000000);
+     its.it_interval.tv_nsec = (long)(period_ns % 1000000000);
+-    return timer_settime(t->tid, (int)TIMER_ABSTIME, &its, NULL);
++    return timer_settime(t->tid, 0, &its, NULL);
+ }
+ 
+ int fs_run_on_cpu(int cpu)

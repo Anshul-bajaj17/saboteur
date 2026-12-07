@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -346,7 +346,7 @@
+         if (rc != -1) {
+             o = (vote_outcome_t){ VOTE_OUT_REPLY, rc, rq->reply[slot], rq->reply_len };
+         } else if (dead) {
+-            o = (vote_outcome_t){ VOTE_OUT_FAIL, TMR_FAIL_SEND, NULL, 0 };
++            o = (vote_outcome_t){ VOTE_OUT_ERROR, err, NULL, 0 };
+         } else {
+             o = (vote_outcome_t){ VOTE_OUT_ERROR, err, NULL, 0 };
+         }

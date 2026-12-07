@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -132,7 +132,7 @@
+     }
+     memset(keep, 0, sizeof keep);
+     for (size_t i = 0; i < KEPT; i++) {
+-        keep[kept[i].id] = role == TMR_ROLE_PROXY ? kept[i].proxy : role == TMR_ROLE_SERVICE ? kept[i].service : KEEP_NO;
++        keep[kept[i].id] = role == TMR_ROLE_PROXY ? kept[i].proxy : kept[i].service;
+         if (without != NULL && strcmp(without, kept[i].name) == 0) {
+             keep[kept[i].id] = KEEP_NO;
+         }

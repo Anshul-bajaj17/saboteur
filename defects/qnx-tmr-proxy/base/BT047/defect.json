@@ -1,0 +1,10 @@
+{
+ "id": "BT047",
+ "kind": "baseline",
+ "matched_to": "AT047",
+ "scope": "function take_type",
+ "file": "src/common/privilege.c",
+ "line": 98,
+ "swap": "|| -> &&",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

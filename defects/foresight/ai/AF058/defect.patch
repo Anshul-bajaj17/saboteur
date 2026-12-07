@@ -1,0 +1,11 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -250,7 +250,7 @@
+                 if (run->active[v]) rt_mask |= 1u << v;
+             if (rt_mask == 0) break;
+             phase = 0;
+-            when_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), -100000);
++            when_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), 100000);
+             slot_ns = tick_ns(run->epoch_ns, fs_first_tick_at(run->t_kill), 0);
+             me->rt_arm_kill_ns = when_ns - slot_ns;
+             if (run->epoch_ns <= 0 || arm(tid, when_ns) == -1) return die("timer_settime");

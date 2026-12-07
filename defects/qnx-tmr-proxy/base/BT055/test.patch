@@ -1,0 +1,54 @@
+--- a/tests/target/s24_operator_ctl.sh
++++ b/tests/target/s24_operator_ctl.sh
+@@ -199,6 +199,51 @@
+ expect_dstat group_resets 0
+ expect_dstat operator_restarts 0
+ expect_dstat reset_in_progress 0
++# The size limit of one write: a valid command padded with blanks and a newline must be accepted up to the
++# full size of the handler's command buffer (CTL_TEXT_MAX), and refused above it. Find the largest accepted
++# write by doubling and then bisection. The buffer size is even (a power of two in practice), so the largest
++# accepted write is even; with a limit one byte lower it is odd.
++pad_write() {
++    pw_n=$1
++    { printf 'reset'; dd if=/dev/zero bs=$((pw_n - 6)) count=1 2>/dev/null | tr '\000' ' '; printf '\n'; } >s24.ctl.pad
++    dd if=s24.ctl.pad bs="$pw_n" count=1 2>/dev/null >"$CTL"
++}
++LO=8
++if pad_write $LO; then
++    ok "ctl: a padded 'reset' of $LO bytes is accepted"
++else
++    bad "ctl: a padded 'reset' of $LO bytes was refused"
++fi
++HI=16
++while [ $HI -le 65536 ] && pad_write $HI; do
++    LO=$HI
++    HI=$((HI * 2))
++done
++if [ $HI -gt 65536 ]; then
++    bad "ctl: no write size up to 65536 bytes was refused"
++else
++    while [ $((HI - LO)) -gt 1 ]; do
++        MID=$(((LO + HI) / 2))
++        if pad_write $MID; then
++            LO=$MID
++        else
++            HI=$MID
++        fi
++    done
++    echo "-- the largest accepted write to the ctl file is $LO bytes"
++    if [ $((LO % 2)) -eq 0 ]; then
++        ok "ctl: the largest accepted write ($LO bytes) is the full size of the command buffer"
++    else
++        bad "ctl: the largest accepted write ($LO bytes) is one byte less than the command buffer"
++    fi
++    if pad_write $HI; then
++        bad "ctl: a write of $HI bytes was accepted"
++    else
++        ok "ctl: a write of $HI bytes is refused"
++    fi
++fi
++expect_dstat mode TRIPLEX
++expect_dstat group_resets 0
+ stop_proxy
+ proxy_events
+ expect_end

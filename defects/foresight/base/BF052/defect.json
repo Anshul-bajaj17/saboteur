@@ -1,0 +1,10 @@
+{
+ "id": "BF052",
+ "kind": "baseline",
+ "matched_to": "AF052",
+ "scope": "function fs_run_observe",
+ "file": "src/sim/run.c",
+ "line": 166,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

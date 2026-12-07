@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -136,7 +136,7 @@
+         if (without != NULL && strcmp(without, kept[i].name) == 0) {
+             keep[kept[i].id] = KEEP_NO;
+         }
+-        if (typed && (kept[i].id == PROCMGR_AID_PROT_EXEC || kept[i].id == PROCMGR_AID_MAP_FIXED)) {
++        if (typed || (kept[i].id == PROCMGR_AID_PROT_EXEC || kept[i].id == PROCMGR_AID_MAP_FIXED)) {
+             /* Not kept by a process with a type: our policy gives the replicas' type what a replica is to
+              * have (image/tmr.secpol; S27 part 5). */
+             keep[kept[i].id] = KEEP_NO;

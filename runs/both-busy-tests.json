@@ -1,0 +1,642 @@
+[
+ {
+  "subject": "foresight",
+  "defect": "BF015",
+  "file": "defects/foresight/base/BF015/test-check-1.json",
+  "started_about": 1796363010.0,
+  "ended": 1796363214.7811527,
+  "both_busy": true,
+  "overlap_s": 205,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF019",
+  "file": "defects/foresight/ai/AF019/test-check-1.json",
+  "started_about": 1796363214.7811527,
+  "ended": 1796363295.5328,
+  "both_busy": true,
+  "overlap_s": 81,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF020",
+  "file": "defects/foresight/ai/AF020/test-check-1.json",
+  "started_about": 1796363295.5328,
+  "ended": 1796363426.404303,
+  "both_busy": true,
+  "overlap_s": 131,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF022",
+  "file": "defects/foresight/base/BF022/test-check-1.json",
+  "started_about": 1796363426.404303,
+  "ended": 1796363469.212197,
+  "both_busy": true,
+  "overlap_s": 43,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF032",
+  "file": "defects/foresight/base/BF032/test-check-1.json",
+  "started_about": 1796363469.212197,
+  "ended": 1796363543.8122847,
+  "both_busy": true,
+  "overlap_s": 75,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF036",
+  "file": "defects/foresight/ai/AF036/test-check-1.json",
+  "started_about": 1796363543.8122847,
+  "ended": 1796363651.4381845,
+  "both_busy": true,
+  "overlap_s": 108,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF041",
+  "file": "defects/foresight/ai/AF041/test-check.json",
+  "started_about": 1796363651.4381845,
+  "ended": 1796363790.5367606,
+  "both_busy": true,
+  "overlap_s": 139,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF042",
+  "file": "defects/foresight/ai/AF042/test-check-1.json",
+  "started_about": 1796363790.5367606,
+  "ended": 1796363802.2271495,
+  "both_busy": true,
+  "overlap_s": 12,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF043",
+  "file": "defects/foresight/base/BF043/test-check-1.json",
+  "started_about": 1796363802.2271495,
+  "ended": 1796363939.4401884,
+  "both_busy": true,
+  "overlap_s": 137,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF058",
+  "file": "defects/foresight/base/BF058/test-check.json",
+  "started_about": 1796363939.4401884,
+  "ended": 1796364011.1761987,
+  "both_busy": true,
+  "overlap_s": 72,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF056",
+  "file": "defects/foresight/ai/AF056/test-check-1.json",
+  "started_about": 1796364011.1761987,
+  "ended": 1796365223.6327333,
+  "both_busy": true,
+  "overlap_s": 1212,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF015",
+  "file": "defects/foresight/base/BF015/test-check.json",
+  "started_about": 1796365564.0,
+  "ended": 1796366506.744374,
+  "both_busy": true,
+  "overlap_s": 943,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF019",
+  "file": "defects/foresight/ai/AF019/test-check.json",
+  "started_about": 1796366506.744374,
+  "ended": 1796366586.6307838,
+  "both_busy": true,
+  "overlap_s": 80,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF020",
+  "file": "defects/foresight/ai/AF020/test-check.json",
+  "started_about": 1796366586.6307838,
+  "ended": 1796366700.4948254,
+  "both_busy": true,
+  "overlap_s": 114,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF022",
+  "file": "defects/foresight/base/BF022/test-check.json",
+  "started_about": 1796366700.4948254,
+  "ended": 1796366764.4313302,
+  "both_busy": true,
+  "overlap_s": 64,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF032",
+  "file": "defects/foresight/base/BF032/test-check.json",
+  "started_about": 1796366764.4313302,
+  "ended": 1796366863.6365259,
+  "both_busy": true,
+  "overlap_s": 99,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF036",
+  "file": "defects/foresight/ai/AF036/test-check.json",
+  "started_about": 1796366863.6365259,
+  "ended": 1796366999.543351,
+  "both_busy": true,
+  "overlap_s": 136,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF042",
+  "file": "defects/foresight/ai/AF042/test-check.json",
+  "started_about": 1796366999.543351,
+  "ended": 1796367011.3990777,
+  "both_busy": true,
+  "overlap_s": 12,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "BF043",
+  "file": "defects/foresight/base/BF043/test-check.json",
+  "started_about": 1796367011.3990777,
+  "ended": 1796367134.8953562,
+  "both_busy": true,
+  "overlap_s": 123,
+  "share": 1.0
+ },
+ {
+  "subject": "foresight",
+  "defect": "AF056",
+  "file": "defects/foresight/ai/AF056/test-check.json",
+  "started_about": 1796367134.8953562,
+  "ended": 1796367203.8328998,
+  "both_busy": true,
+  "overlap_s": 69,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT001",
+  "file": "defects/qnx-tmr-proxy/ai/AT001/test-check.json",
+  "started_about": 1796363984.0,
+  "ended": 1796363999.149848,
+  "both_busy": true,
+  "overlap_s": 15,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT005",
+  "file": "defects/qnx-tmr-proxy/ai/AT005/test-check-1.json",
+  "started_about": 1796363999.149848,
+  "ended": 1796363999.3027923,
+  "both_busy": true,
+  "overlap_s": 0,
+  "share": 0.15
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT006",
+  "file": "defects/qnx-tmr-proxy/ai/AT006/test-check-1.json",
+  "started_about": 1796363999.3027923,
+  "ended": 1796363999.423393,
+  "both_busy": true,
+  "overlap_s": 0,
+  "share": 0.12
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT014",
+  "file": "defects/qnx-tmr-proxy/ai/AT014/test-check-1.json",
+  "started_about": 1796363999.423393,
+  "ended": 1796364067.2544956,
+  "both_busy": true,
+  "overlap_s": 68,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT031",
+  "file": "defects/qnx-tmr-proxy/ai/AT031/test-check-1.json",
+  "started_about": 1796364067.2544956,
+  "ended": 1796364082.0728917,
+  "both_busy": true,
+  "overlap_s": 15,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT032",
+  "file": "defects/qnx-tmr-proxy/ai/AT032/test-check-1.json",
+  "started_about": 1796364082.0728917,
+  "ended": 1796364097.5073845,
+  "both_busy": true,
+  "overlap_s": 15,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT035",
+  "file": "defects/qnx-tmr-proxy/ai/AT035/test-check.json",
+  "started_about": 1796364097.5073845,
+  "ended": 1796364128.2342927,
+  "both_busy": true,
+  "overlap_s": 31,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT036",
+  "file": "defects/qnx-tmr-proxy/ai/AT036/test-check-1.json",
+  "started_about": 1796364128.2342927,
+  "ended": 1796366614.3469493,
+  "both_busy": true,
+  "overlap_s": 2262,
+  "share": 0.91
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT040",
+  "file": "defects/qnx-tmr-proxy/ai/AT040/test-check.json",
+  "started_about": 1796366614.3469493,
+  "ended": 1796366639.835301,
+  "both_busy": true,
+  "overlap_s": 25,
+  "share": 1.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT051",
+  "file": "defects/qnx-tmr-proxy/ai/AT051/test-check.json",
+  "started_about": 1796366639.835301,
+  "ended": 1796367443.1151907,
+  "both_busy": true,
+  "overlap_s": 569,
+  "share": 0.71
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT052",
+  "file": "defects/qnx-tmr-proxy/ai/AT052/test-check.json",
+  "started_about": 1796367443.1151907,
+  "ended": 1796367700.5075736,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT053",
+  "file": "defects/qnx-tmr-proxy/ai/AT053/test-check.json",
+  "started_about": 1796367700.5075736,
+  "ended": 1796367949.604646,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT055",
+  "file": "defects/qnx-tmr-proxy/base/BT055/test-check-1.json",
+  "started_about": 1796367949.604646,
+  "ended": 1796368202.8940215,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT058",
+  "file": "defects/qnx-tmr-proxy/base/BT058/test-check.json",
+  "started_about": 1796368202.8940215,
+  "ended": 1796368244.9467068,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT059",
+  "file": "defects/qnx-tmr-proxy/ai/AT059/test-check.json",
+  "started_about": 1796368244.9467068,
+  "ended": 1796368286.8822489,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT022",
+  "file": "defects/qnx-tmr-proxy/base/BT022/test-check-1.json",
+  "started_about": 1796368286.8822489,
+  "ended": 1796368301.1726534,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT024",
+  "file": "defects/qnx-tmr-proxy/ai/AT024/test-check.json",
+  "started_about": 1796368301.1726534,
+  "ended": 1796368393.1029456,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT026",
+  "file": "defects/qnx-tmr-proxy/ai/AT026/test-check-1.json",
+  "started_about": 1796368393.1029456,
+  "ended": 1796368686.7080638,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT026",
+  "file": "defects/qnx-tmr-proxy/base/BT026/test-check.json",
+  "started_about": 1796368686.7080638,
+  "ended": 1796368721.5001216,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT027",
+  "file": "defects/qnx-tmr-proxy/ai/AT027/test-check-1.json",
+  "started_about": 1796368721.5001216,
+  "ended": 1796368758.7135768,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT028",
+  "file": "defects/qnx-tmr-proxy/ai/AT028/test-check.json",
+  "started_about": 1796368758.7135768,
+  "ended": 1796368814.4632845,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT030",
+  "file": "defects/qnx-tmr-proxy/ai/AT030/test-check.json",
+  "started_about": 1796368814.4632845,
+  "ended": 1796368857.1845393,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT068",
+  "file": "defects/qnx-tmr-proxy/ai/AT068/test-check-1.json",
+  "started_about": 1796368857.1845393,
+  "ended": 1796368870.5316422,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT069",
+  "file": "defects/qnx-tmr-proxy/ai/AT069/test-check-1.json",
+  "started_about": 1796368870.5316422,
+  "ended": 1796372538.7756019,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT069",
+  "file": "defects/qnx-tmr-proxy/base/BT069/test-check-1.json",
+  "started_about": 1796372538.7756019,
+  "ended": 1796372744.5514026,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT065",
+  "file": "defects/qnx-tmr-proxy/ai/AT065/test-check-1.json",
+  "started_about": 1796372744.5514026,
+  "ended": 1796372755.3723667,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT067",
+  "file": "defects/qnx-tmr-proxy/base/BT067/test-check-1.json",
+  "started_about": 1796372755.3723667,
+  "ended": 1796373039.0366871,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT074",
+  "file": "defects/qnx-tmr-proxy/ai/AT074/test-check.json",
+  "started_about": 1796373039.0366871,
+  "ended": 1796373058.1354506,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT074",
+  "file": "defects/qnx-tmr-proxy/ai/AT074/test-check.json",
+  "started_about": 1796373058.0,
+  "ended": 1796373058.1354506,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT005",
+  "file": "defects/qnx-tmr-proxy/ai/AT005/test-check.json",
+  "started_about": 1796373058.1354506,
+  "ended": 1796373069.623961,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT006",
+  "file": "defects/qnx-tmr-proxy/ai/AT006/test-check.json",
+  "started_about": 1796373069.623961,
+  "ended": 1796373084.512605,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT014",
+  "file": "defects/qnx-tmr-proxy/ai/AT014/test-check.json",
+  "started_about": 1796373084.512605,
+  "ended": 1796373291.810677,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT031",
+  "file": "defects/qnx-tmr-proxy/ai/AT031/test-check.json",
+  "started_about": 1796373291.810677,
+  "ended": 1796373302.8224757,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT032",
+  "file": "defects/qnx-tmr-proxy/ai/AT032/test-check.json",
+  "started_about": 1796373302.8224757,
+  "ended": 1796375751.2707045,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT036",
+  "file": "defects/qnx-tmr-proxy/ai/AT036/test-check.json",
+  "started_about": 1796375751.2707045,
+  "ended": 1796375821.0619047,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT055",
+  "file": "defects/qnx-tmr-proxy/base/BT055/test-check.json",
+  "started_about": 1796377317.0,
+  "ended": 1796377533.229467,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT022",
+  "file": "defects/qnx-tmr-proxy/base/BT022/test-check.json",
+  "started_about": 1796377533.229467,
+  "ended": 1796377533.293512,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT026",
+  "file": "defects/qnx-tmr-proxy/ai/AT026/test-check.json",
+  "started_about": 1796377533.293512,
+  "ended": 1796377813.4195433,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT027",
+  "file": "defects/qnx-tmr-proxy/ai/AT027/test-check.json",
+  "started_about": 1796377813.4195433,
+  "ended": 1796377868.9904127,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT068",
+  "file": "defects/qnx-tmr-proxy/ai/AT068/test-check.json",
+  "started_about": 1796377868.9904127,
+  "ended": 1796377898.645981,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT069",
+  "file": "defects/qnx-tmr-proxy/ai/AT069/test-check.json",
+  "started_about": 1796377898.645981,
+  "ended": 1796378120.1272867,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT069",
+  "file": "defects/qnx-tmr-proxy/base/BT069/test-check.json",
+  "started_about": 1796378120.1272867,
+  "ended": 1796378337.4218318,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "AT065",
+  "file": "defects/qnx-tmr-proxy/ai/AT065/test-check.json",
+  "started_about": 1796378337.4218318,
+  "ended": 1796378348.1618867,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ },
+ {
+  "subject": "qnx-tmr-proxy",
+  "defect": "BT067",
+  "file": "defects/qnx-tmr-proxy/base/BT067/test-check.json",
+  "started_about": 1796378348.1618867,
+  "ended": 1796378632.377041,
+  "both_busy": false,
+  "overlap_s": 0,
+  "share": 0.0
+ }
+]

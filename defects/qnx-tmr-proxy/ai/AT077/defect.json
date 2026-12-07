@@ -1,0 +1,34 @@
+{
+ "title": "Restart budget refilled by a promotion",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/core/fsm.c",
+   "old": "return go(lc, LC_HEALTHY, LC_ACT_JOINED);",
+   "new": "lc->attempts = 0;\n            return go(lc, LC_HEALTHY, LC_ACT_JOINED);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "It is given back only by a right answer to a request."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "627444577e923d2ae3ddd13f6e693df6ca01a6759f696eb8dde4e57459cd23eb"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "a947cdbe8e2c048d6c8f4da17ff8774eebad860be8226e35218d1080e812bbbe"
+ },
+ "id": "AT077",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 6
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "AF001": {
+  "decision": "the owner, 4 December",
+  "why": "the owner asked for Foresight's confirmed gaps in files unchanged since the pin (509a5be) only; this gap's file changed since the pin (runs/cut-drift.json), so its test was not exported"
+ },
+ "AF002": {
+  "decision": "the owner, 4 December",
+  "why": "the owner asked for Foresight's confirmed gaps in files unchanged since the pin (509a5be) only; this gap's file changed since the pin (runs/cut-drift.json), so its test was not exported"
+ },
+ "AF004": {
+  "decision": "the owner, 4 December",
+  "why": "the owner asked for Foresight's confirmed gaps in files unchanged since the pin (509a5be) only; this gap's file changed since the pin (runs/cut-drift.json), so its test was not exported"
+ },
+ "AF010": {
+  "decision": "the owner, 4 December",
+  "why": "the owner asked for Foresight's confirmed gaps in files unchanged since the pin (509a5be) only; this gap's file changed since the pin (runs/cut-drift.json), so its test was not exported"
+ },
+ "BF015": {
+  "decision": "the owner, 4 December",
+  "why": "the owner asked for Foresight's confirmed gaps in files unchanged since the pin (509a5be) only; this gap's file changed since the pin (runs/cut-drift.json), so its test was not exported"
+ },
+ "BF032": {
+  "decision": "the owner, 4 December",
+  "why": "the owner asked for Foresight's confirmed gaps in files unchanged since the pin (509a5be) only; this gap's file changed since the pin (runs/cut-drift.json), so its test was not exported"
+ }
+}

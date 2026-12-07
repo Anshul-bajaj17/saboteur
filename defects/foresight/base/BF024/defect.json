@@ -1,0 +1,10 @@
+{
+ "id": "BF024",
+ "kind": "baseline",
+ "matched_to": "AF024",
+ "scope": "function tick",
+ "file": "src/loop/fs_loop.c",
+ "line": 258,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

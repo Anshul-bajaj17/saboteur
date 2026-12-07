@@ -1,0 +1,21 @@
+--- a/src/fault/fs_fault.c
++++ b/src/fault/fs_fault.c
+@@ -182,8 +182,7 @@
+         stall = 1;
+     }
+     /* the object first, while still root: its owner is root, so the AIs (fs_fault's user) cannot write it */
+-    me = fs_shm_create("/fs-fault", sizeof *me);
+-    if (!me) return die("/fs-fault");
++
+     /* its priority: fs_slm is configured to start it at 58 FIFO (<SLM:priority>, tests/target/fs_slm.sh), above the range our image asks
+        for a process without the PRIORITY ability (shm.h, FS_PRIO_UNPRIV_MAX; PLAN.md 5.1, decision 32); the
+        policy allows that for its type as root only (image/fs.secpol). fs_fault never sets a priority itself:
+@@ -200,6 +199,8 @@
+         }
+     }
+     if (fs_not_root(FS_WHO_FAULT) != 0) return 1;
++    me = fs_shm_create("/fs-fault", sizeof *me);
++    if (!me) return die("/fs-fault");
+     me->magic = FS_FAULT_MAGIC;
+     me->version = FS_OBJ_VERSION;
+     atomic_store_explicit(&me->done, 0u, memory_order_release);

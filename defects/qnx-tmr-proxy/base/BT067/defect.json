@@ -1,0 +1,10 @@
+{
+ "id": "BT067",
+ "kind": "baseline",
+ "matched_to": "AT067",
+ "scope": "function put",
+ "file": "src/proxy/keep.c",
+ "line": 182,
+ "swap": "|| -> &&",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

@@ -1,0 +1,34 @@
+{
+ "title": "Intake guard also runs while the group is still forming",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "if (!g.serving || rq != NULL) {",
+   "new": "if (rq != NULL) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`SAFE_STOP` and a group waiting for a replica to start are never ended"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "939c53c8600a07ac68e1fc0dc1588c22930f45ff36249edd35e7fe7553b5211f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "dd0f4ebf49558ce72c98184758b303ad04e0e168658a337a1c9a96814b78e6d4"
+ },
+ "id": "AT025",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViQ3C5paMvnWijT6Us",
+  "index_in_response": 4
+ }
+}

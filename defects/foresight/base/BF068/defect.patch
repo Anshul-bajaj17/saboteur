@@ -1,0 +1,11 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -262,7 +262,7 @@
+     segtrack_update(&r->trk, t, f->zr, psi, ey);
+     fs_hold_road(h, &kappa, &mu);
+     int hit = fs_ttc_trigger(&r->trk, t, f, mu, psi, r->predict);
+-    r->cnt = hit ? r->cnt + 1 : 0;
++    r->cnt = hit ? r->cnt - 1 : 0;
+     int trig = r->cnt >= FS_N_TICKS;
+     if (trig) r->t_last = t;
+     if (trig && !r->has_trig && t >= r->disarm) {

@@ -1,0 +1,25 @@
+(Published with its measured times and timestamps removed, and unprintable bytes shown as "?". Our example's test output, run on QNX 8.0 under QEMU.)
+$ scripts/run_target_tests.sh s01_basic
+$ sh /tmp/catalog/run_all.sh s01_basic
+== s01_basic ==
+  FAIL: record 1: got 'record 512: , stock 1 (0 bytes)', wanted 'record 1: bolt M6, stock 12 (24 bytes)'
+  FAIL: record 3: got 'record 512: , stock 3 (0 bytes)', wanted 'record 3: washer 6 mm, stock 250 (24 bytes)'
+  FAIL: an id that is not there: got 'record 512: , stock 9 (0 bytes)', wanted 'error: No such file or directory'
+S01 FAIL
+  FAIL  s01_basic
+SOME FAILED
+exit status on target: 1
+== result: FAIL ==
+== status 1
+$ scripts/run_target_tests.sh s01_basic
+$ sh /tmp/catalog/run_all.sh s01_basic
+== s01_basic ==
+  FAIL: record 1: got 'record 512: , stock 1 (0 bytes)', wanted 'record 1: bolt M6, stock 12 (24 bytes)'
+  FAIL: record 3: got 'record 512: , stock 3 (0 bytes)', wanted 'record 3: washer 6 mm, stock 250 (24 bytes)'
+  FAIL: an id that is not there: got 'record 512: , stock 9 (0 bytes)', wanted 'error: No such file or directory'
+S01 FAIL
+  FAIL  s01_basic
+SOME FAILED
+exit status on target: 1
+== result: FAIL ==
+== status 1

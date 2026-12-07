@@ -1,0 +1,34 @@
+{
+ "title": "Scrub with no two agreeing digests condemns only slot 0",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/resync.c",
+   "old": "for (int i = 0; i < TMR_SLOTS; i++) {\n        voter_condemn(i, FAULT_SCRUB, \"scrub_no_majority\");",
+   "new": "for (int i = 0; i < 1; i++) {\n        voter_condemn(i, FAULT_SCRUB, \"scrub_no_majority\");"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "If no two digests agree, the proxy does not guess:"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "a9685744b277661d69051e2346b44ebd1458d9978a7a3f612be76179a33f4ac9"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "ccb53304b8ec046ed33e7f18a4370c776508626e952d4f3fe8ad336fbc2eedf7"
+ },
+ "id": "AT076",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "vote, resync and lifecycle logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVub5XFMY1j5KBjLcVf",
+  "index_in_response": 5
+ }
+}

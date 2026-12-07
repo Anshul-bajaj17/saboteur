@@ -1,0 +1,37 @@
+{
+ "stage": "target",
+ "defect": "BC004",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "d61d070a4bd65e3b07cbd3457ea9f41a5daf8e3e684b180e808cd48a113bbbd6"
+ },
+ "tests": [
+  {
+   "name": "s01_basic",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "3b647d96b22cf20b41b8478fe385b19b4bf99e18f1ff6f29c35e55d6d500c55c"
+   }
+  }
+ ],
+ "order": [
+  "s01_basic"
+ ],
+ "order_why": {
+  "s01_basic": {
+   "kills": 1,
+   "programs": [
+    "catalogd"
+   ],
+   "words": [
+    "catalogd"
+   ]
+  }
+ },
+ "status": "survived",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "f39a5e7b32d532a9c8c2163c0898560b5c01af1816de5eb3188e8fe3a42842b8"
+ }
+}

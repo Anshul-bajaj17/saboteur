@@ -1,0 +1,34 @@
+{
+ "title": "Read-back after install accepts a longer state",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "(size_t)rc != k.len",
+   "new": "(size_t)rc < k.len"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "starts three new replicas, gives each that state, and reads it back from"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "5982f13a19946004cb62c41d364ab1205c45527c1b69435cadf94f6ccb4821b1"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "f51f4979e7b40da9107292084c4995278b8f36b2c80df13ad7b784b2acf9461c"
+ },
+ "id": "AT065",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 4
+ }
+}

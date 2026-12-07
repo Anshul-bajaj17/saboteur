@@ -1,0 +1,10 @@
+{
+ "id": "BT038",
+ "kind": "baseline",
+ "matched_to": "AT038",
+ "scope": "function worker_main",
+ "file": "src/proxy/worker.c",
+ "line": 413,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

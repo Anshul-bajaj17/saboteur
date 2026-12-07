@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -169,7 +169,7 @@
+ 
+ bool resync_busy(void)
+ {
+-    return rs.step != RESYNC_IDLE || ctl_outstanding();
++    return rs.step != RESYNC_IDLE;
+ }
+ 
+ /* Hands one control message to the replica's worker. The answer comes as a CTL_DONE pulse. */

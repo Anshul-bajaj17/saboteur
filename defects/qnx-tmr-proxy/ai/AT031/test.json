@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_base_priority.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the replicas are started at the base priority given with -b. The proxy is started by hand\n# with -b 3, a value that is neither the default nor the priority of the shell or of the proxy's\n# own threads. Each replica's priority is read with pidin before any request is made. A replica\n# started without POSIX_SPAWN_SETSCHEDPARAM would inherit the spawning thread's priority instead.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nBASE=3\necho \"== S36: replicas start at the base priority given with -b ($BASE) ==\"\nkill_leftovers\n./tmr_proxy -b $BASE $SERVICE ./counter_svc >s36.proxy.log 2>&1 &\nPROXY_PID=$!\n# prio_check waits for the service name (the group is formed), then sends one request per priority.\n./prio_check $SERVICE 10 >s36.client.log 2>&1\nCLIENT_RC=$?\nLINES=$(pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d)\necho \"-- replicas (pid name prio state) --\"\necho \"$LINES\"\nN=$(printf '%s\\n' \"$LINES\" | grep -c .)\nBAD=$(printf '%s\\n' \"$LINES\" | awk -v b=$BASE 'NF{p=$3; gsub(/[^0-9]/,\"\",p); if (p!=b) n++} END{print n+0}')\nkill -TERM $PROXY_PID 2>/dev/null\nwait $PROXY_PID 2>/dev/null\nkill_leftovers\ncat s36.client.log\n\ncheck \"the group was formed (prio_check exit status 0)\" [ \"$CLIENT_RC\" -eq 0 ]\ncheck \"three replica threads were seen ($N)\" [ \"$N\" -eq 3 ]\ncheck \"every replica runs at the base priority $BASE ($BAD at another priority)\" [ \"$BAD\" -eq 0 ]\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_base_priority"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "7d647a750a23836c60476bd6220dd68c3e7d4a196c1575d5d5e575b257b2e704"
+ },
+ "_response": "msg_011ChgEN8K6qGXccKrcK1bPs",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

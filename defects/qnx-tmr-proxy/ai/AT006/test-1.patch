@@ -1,0 +1,120 @@
+--- a/tests/clients/edge_client.c
++++ b/tests/clients/edge_client.c
+@@ -73,6 +73,45 @@
+     return status;
+ }
+ 
++/* edge_client <name>, with no other argument: a replica for the "tail" case. It has no state contract and no library. A request's delta says how many bytes it replies with, each 0x5A. */
++static int serve(const char *name)
++{
++    name_attach_t *att = name_attach(NULL, name, 0);
++
++    if (att == NULL) {
++        fprintf(stderr, "edge_client: name_attach(%s): %s\n", name, strerror(errno));
++        return 1;
++    }
++    for (;;) {
++        counter_req_t msg;
++        uint8_t out[256];
++        size_t n;
++        int rcvid;
++
++        memset(&msg, 0, sizeof msg);
++        rcvid = (int)MsgReceive(att->chid, &msg, sizeof msg, NULL);
++        if (rcvid == -1) {
++            if (errno == EINTR) {
++                continue;
++            }
++            return 1;
++        }
++        if (rcvid == 0) {
++            continue;
++        }
++        if (msg.type != COUNTER_MSG_TYPE) {
++            (void)MsgError(rcvid, EINVAL);
++            continue;
++        }
++        n = (size_t)msg.delta;
++        if (n > sizeof out) {
++            n = sizeof out;
++        }
++        memset(out, 0x5A, sizeof out);
++        (void)MsgReply(rcvid, 0, out, n);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     counter_req_t req = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_ADD };
+--- a/tests/clients/edge_client.c
++++ b/tests/clients/edge_client.c
+@@ -122,6 +122,9 @@
+     int coid = -1;
+     int err;
+ 
++    if (argc == 2) {
++        return serve(argv[1]);
++    }
+     if (argc < 3) {
+         fprintf(stderr, "usage: edge_client <name> timeout|signal|die <delta>\n       edge_client <name> pulse|io|big\n");
+         return 2;
+--- a/tests/clients/edge_client.c
++++ b/tests/clients/edge_client.c
+@@ -233,6 +233,37 @@
+         printf("edge_client: %s: sent_bytes=%zu status=%ld result=\"%s\"", what, len, status, result_text(status, err));
+         status = get_total(coid, &total);
+         printf(" then status=%ld total=%llu\n", status, (unsigned long long)total);
++    } else if (strcmp(what, "tail") == 0) {
++        unsigned bad_replies = 0;
++        unsigned total_requests = 60;
++
++        for (unsigned i = 0; i < total_requests; i++) {
++            counter_req_t treq = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_ADD };
++            uint8_t rbuf[64];
++            size_t want = (i % 3u == 0u) ? 64u : 4u;
++            bool_t_dummy_unused;
++            (void)0;
++            treq.delta = want;
++            memset(rbuf, 0xEE, sizeof rbuf);
++            status = MsgSend(coid, &treq, sizeof treq, rbuf, sizeof rbuf);
++            err = errno;
++            if (status != 0) {
++                bad_replies++;
++                printf("edge_client: tail: request %u: status=%ld result=\"%s\"\n", i, status, result_text(status, err));
++                continue;
++            }
++            for (size_t j = 0; j < sizeof rbuf; j++) {
++                uint8_t expect = (j < want) ? 0x5A : 0x00;
++
++                if (rbuf[j] != expect) {
++                    bad_replies++;
++                    printf("edge_client: tail: request %u (reply of %zu bytes): byte %zu is 0x%02x, expected 0x%02x\n", i,
++                           want, j, (unsigned)rbuf[j], (unsigned)expect);
++                    break;
++                }
++            }
++        }
++        printf("edge_client: tail: requests=%u bad=%u\n", total_requests, bad_replies);
+     } else {
+         fprintf(stderr, "edge_client: unknown case %s\n", what);
+         return 2;
+--- a/tests/target/s09_client_edges.sh
++++ b/tests/target/s09_client_edges.sh
+@@ -44,4 +44,17 @@
+ expect_stat faults_detected 0
+ expect_stat no_majority 0
+ expect_states HEALTHY HEALTHY HEALTHY
++
++echo "== S9 part 2: a reply shorter than the client's buffer is zero-filled to the end of the buffer =="
++kill_leftovers
++./tmr_proxy -r off tail ./edge_client >s09.tail.proxy.log 2>&1 &
++TAIL_PROXY=$!
++wait_until 100 test -e /dev/name/local/tail || bad "the proxy did not attach the name tail"
++./edge_client tail tail >s09.tail.log 2>&1
++cat s09.tail.log
++kill -TERM "$TAIL_PROXY" >/dev/null 2>&1
++sleep 1
++slay -f -Q -s SIGKILL tmr_proxy edge_client >/dev/null 2>&1
++check "60 requests with replies of 64 and 4 bytes into a 64-byte buffer: the bytes after each reply are zero" \
++    grep -q '^edge_client: tail: requests=60 bad=0$' s09.tail.log
+ finish S9

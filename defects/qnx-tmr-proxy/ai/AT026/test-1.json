@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s21_guard_quiet.sh",
+   "old": "expect_stat faults_masked 1\nexpect_stat mode TRIPLEX\nfinish S21",
+   "new": "expect_stat faults_masked 1\nexpect_stat mode TRIPLEX\n\necho \"== S21 part 7: the second of grace is given once per closed stretch, not once per proxy ==\"\n# The proxy is stopped (SIGSTOP) for 2 s, longer than the limit of 800 ms, while its intake is closed under\n# load and scrubs. After SIGCONT it sees the limit passed, is given a second of grace, and reopens intake\n# inside it. That is repeated; each later overrun must get a fresh second, so the proxy must never end.\nstart_proxy s21.proxy.7.log -d 100 -R 300 -s 1 -- -f .g1:slowget:0:200 || finish S21\n./counter_client -s $SERVICE 0 >s21.client.12.log 2>&1 &\nCLIENT=$!\nsleep 1\nfor CYCLE in 1 2 3 4 5 6; do\n    kill -STOP \"$PROXY\"\n    sleep 2\n    kill -CONT \"$PROXY\"\n    sleep 2\n    check \"part 7: after stall $CYCLE the proxy is still running\" running \"$PROXY\"\n    if grep -q 'fatal' \"$PLOG\"; then\n        bad \"part 7: after stall $CYCLE the proxy's log has a fatal line: $(grep fatal \"$PLOG\" | head -1)\"\n        break\n    fi\ndone\nkill -TERM \"$CLIENT\"\nwait_client \"$CLIENT\" 100\nstopped_clean\nfinish S21"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s21_guard_quiet"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "3303cd7ef61987798442dbcb132b6e553b12483bf68cee4a2bab7b504db3d60c"
+ },
+ "_response": "msg_011Chg93PQqdtLXjG3pgbmRX",
+ "_model": "claude-sonnet-5-5"
+}

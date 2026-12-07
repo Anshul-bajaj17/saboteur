@@ -1,0 +1,11 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -67,7 +67,7 @@
+     if (MsgRegisterEvent(&ev, SYSMGR_COID) == -1) {
+         tmr_fatal("MsgRegisterEvent for the process-death pulse: %s", strerror(errno));
+     }
+-    if (procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH, &ev) == -1) {
++    if (procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH, &ev) != -1) {
+         tmr_fatal("procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH): %s", strerror(errno));
+     }
+ }

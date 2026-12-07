@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -830,7 +830,7 @@
+                 memcpy(&pulse, rq->req, sizeof pulse);
+             }
+         } else {
+-            rcvid = MsgReceivePulse(g.chid, &pulse, sizeof pulse, NULL) == -1 ? -1 : 0;
++            rcvid = MsgReceivePulse(g.chid, &pulse, sizeof pulse, NULL) != -1 ? -1 : 0;
+         }
+         if (rcvid == -1) {
+             if (errno == EINTR) {

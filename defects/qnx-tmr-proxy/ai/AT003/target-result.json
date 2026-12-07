@@ -1,0 +1,612 @@
+{
+ "stage": "target",
+ "defect": "AT003",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "1e4fe537d25439e490c00be1c9646ee215b1e11279c371d08b60918d2fe58dbf"
+ },
+ "tests": [
+  {
+   "name": "s19_replica_direct_access",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8719c8b9d63c644df3a5b778698dbdaa3c3f1b746f3cbb41b28a5f79a8989229"
+   }
+  },
+  {
+   "name": "s24_operator_ctl",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "670446b601734c0d266fe543e2f67ea4cd86e59334bcf470bd83baeef40c25b3"
+   }
+  },
+  {
+   "name": "s27_not_root",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a4e9fe51e0357c83272b5407b13c67da40e1772eda503c9f704198791d21bed1"
+   }
+  },
+  {
+   "name": "s32_takeover_access",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "c2068c8abdd8d15e7c7e5f4b4d103c162fbe4fd0b578c1742d129b2a5565bcd3"
+   }
+  },
+  {
+   "name": "s06_fault_during_resync",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "b836434a71278918ed521f3ae59d02c7acc9fdd90ac46c9356366ef8fc94c949"
+   }
+  },
+  {
+   "name": "s07_two_faults",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "070773670e8054e4bba940b4f8969eb3c7b2156204d08ca48318ee61d61a2ceb"
+   }
+  },
+  {
+   "name": "s26_demo_screens",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "6e960221dab9d17d28ff16020417e3522bcd16f9ba72cfa2508ac5d029af4597"
+   }
+  },
+  {
+   "name": "s29_proxy_killed",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "e0d936105e339c7c2d39707610552b7846e19fb7568d60175541194c05a09fa8"
+   }
+  },
+  {
+   "name": "s02_kill_one",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "4c09917e21bbf2657501e729ebefa6718d8d843976b5c317eabb7874c219a760"
+   }
+  },
+  {
+   "name": "s03_freeze",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "71ce5c56deca6606d29d56e96891f2875f5ba327b4de7a44e0197dbfb9de578c"
+   }
+  },
+  {
+   "name": "s04_corrupt_reply",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a22eea496bce0154f2e2dc5e652100cd8a0f9571b95ed89dd48599e76d339657"
+   }
+  },
+  {
+   "name": "s05_state_bit_flip",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "a20fa123d4d8977782c80981ddbe6177a8d5ba294eaffd08a88669e246c37110"
+   }
+  },
+  {
+   "name": "s08_priority",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "0814305f8cfb2f14744b7c7ce9da6768802df7bdd801d62be3e0d7caa0d84c81"
+   }
+  },
+  {
+   "name": "s11_restart_budget",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "b05c4ba90fb96daeaf04e3959729a27e0c1eff7fe8ad5b665ea65d5b1c4c19d9"
+   }
+  },
+  {
+   "name": "s12_faults_under_load",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "de13561a65c3a5f3feae1be1408f19e0e2c638830793575255397bee27bde505"
+   }
+  },
+  {
+   "name": "s13_status_device",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "2f53107f20d56ea8f7792db1c0bddbf5a53a5b7522ce744d06e7ad4bc54768f7"
+   }
+  },
+  {
+   "name": "s14_resync_step_faults",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "4c09917e21bbf2657501e729ebefa6718d8d843976b5c317eabb7874c219a760"
+   }
+  },
+  {
+   "name": "s16_no_state_contract",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "3a7b0af33dffdc9b2d17ffeb70904e3ec17ead9cba20d206f88d0498932d4759"
+   }
+  },
+  {
+   "name": "s17_state_contract",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "7b1bd53949b752d143d871408483b5382371b5bc48d195d0c040ec93cfa2748b"
+   }
+  },
+  {
+   "name": "s18_random_faults",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "04c0e2971caba7ad616cbb074265271f097fcba969dfd0d265a96184a505cdc2"
+   }
+  },
+  {
+   "name": "s20_stop_in_flight",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "b05c4ba90fb96daeaf04e3959729a27e0c1eff7fe8ad5b665ea65d5b1c4c19d9"
+   }
+  },
+  {
+   "name": "s22_lander_scenes",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "83bcafb1853ce1c148c88f4655b887d96b778fa1ddb18ef9a8164bba03c6859d"
+   }
+  },
+  {
+   "name": "s23_state_scrub",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "7b713affffacc53f6dbd3a5fd52117bc3eb5f3881789d2eb26b5f636daa066df"
+   }
+  },
+  {
+   "name": "s25_pump_scenes",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "3883138a87732955cea4ec542b22ef82c5342262ca1dab6dbbbd0ebba20b017f"
+   }
+  },
+  {
+   "name": "s28_policy",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "01a6025a620037fbbf1db59ef84258dc8028e5d50a40444a1801a53bbd6b33bc"
+   }
+  },
+  {
+   "name": "s30_takeover",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "1b131164c370b029466f556f440c1824fe393002d055f158147dc2d2b3133256"
+   }
+  },
+  {
+   "name": "s31_takeover_faults",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "48819f048d6273521e86bc37e56d0a918bd6afce06397b032499315e695e5180"
+   }
+  },
+  {
+   "name": "s33_random_proxy_kills",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "fcaf34996de17f736ab21635b6dcf19344e10f68853fa814fab3f40975e0a375"
+   }
+  },
+  {
+   "name": "s35_long_names",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "94d362738276c994337f42f6438216b264d4dc30c9856a443f128cf8a4b5fb3e"
+   }
+  },
+  {
+   "name": "s02m_kill_mid_request",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8a199b120cf400d69c300e1dd6eacdc8b0002353e3044bbab21e0125b32c9fd6"
+   }
+  },
+  {
+   "name": "s09_client_edges",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "b8736b999909049671d0ea075a42b308a5fbe2df1854899123fe09eb0ee9de61"
+   }
+  },
+  {
+   "name": "s15_requests_during_resync",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "c6893771323e13ada0a002f7d6917d0ee0a458a22644e7d742555f291366d609"
+   }
+  },
+  {
+   "name": "s21_guard_quiet",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "6a2f106787d10feaaacf4865c457f58d1c8cd58ea96d68f8de4bfbb7b56218f2"
+   }
+  },
+  {
+   "name": "s34_deadline_without_k",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "e979952da01e58fd4bfe9684a16ab22397e28f92ceed1c6bb16f93520a3e2134"
+   }
+  },
+  {
+   "name": "s01_no_faults",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "94d362738276c994337f42f6438216b264d4dc30c9856a443f128cf8a4b5fb3e"
+   }
+  },
+  {
+   "name": "s10_multi_priority",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "94d362738276c994337f42f6438216b264d4dc30c9856a443f128cf8a4b5fb3e"
+   }
+  }
+ ],
+ "order": [
+  "s19_replica_direct_access",
+  "s24_operator_ctl",
+  "s27_not_root",
+  "s32_takeover_access",
+  "s06_fault_during_resync",
+  "s07_two_faults",
+  "s26_demo_screens",
+  "s29_proxy_killed",
+  "s02_kill_one",
+  "s03_freeze",
+  "s04_corrupt_reply",
+  "s05_state_bit_flip",
+  "s08_priority",
+  "s11_restart_budget",
+  "s12_faults_under_load",
+  "s13_status_device",
+  "s14_resync_step_faults",
+  "s16_no_state_contract",
+  "s17_state_contract",
+  "s18_random_faults",
+  "s20_stop_in_flight",
+  "s22_lander_scenes",
+  "s23_state_scrub",
+  "s25_pump_scenes",
+  "s28_policy",
+  "s30_takeover",
+  "s31_takeover_faults",
+  "s33_random_proxy_kills",
+  "s35_long_names",
+  "s02m_kill_mid_request",
+  "s09_client_edges",
+  "s15_requests_during_resync",
+  "s21_guard_quiet",
+  "s34_deadline_without_k",
+  "s01_no_faults",
+  "s10_multi_priority"
+ ],
+ "order_why": {
+  "s01_no_faults": {},
+  "s02_kill_one": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s02m_kill_mid_request": {
+   "words": [
+    "replica"
+   ]
+  },
+  "s03_freeze": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s04_corrupt_reply": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s05_state_bit_flip": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s06_fault_during_resync": {
+   "programs": [
+    "counter_svc",
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s07_two_faults": {
+   "programs": [
+    "counter_svc",
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s08_priority": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s09_client_edges": {
+   "words": [
+    "replica"
+   ]
+  },
+  "s10_multi_priority": {},
+  "s11_restart_budget": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s12_faults_under_load": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s13_status_device": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s14_resync_step_faults": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s15_requests_during_resync": {
+   "words": [
+    "replica"
+   ]
+  },
+  "s16_no_state_contract": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s17_state_contract": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s18_random_faults": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s19_replica_direct_access": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s20_stop_in_flight": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s21_guard_quiet": {
+   "words": [
+    "replica"
+   ]
+  },
+  "s22_lander_scenes": {
+   "programs": [
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s23_state_scrub": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s24_operator_ctl": {
+   "programs": [
+    "counter_svc",
+    "counter_svc_v_answer",
+    "counter_svc_v_state"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s25_pump_scenes": {
+   "programs": [
+    "dose_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s26_demo_screens": {
+   "programs": [
+    "dose_svc",
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s27_not_root": {
+   "programs": [
+    "counter_svc",
+    "dose_svc",
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s28_policy": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s29_proxy_killed": {
+   "programs": [
+    "dose_svc",
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s30_takeover": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s31_takeover_faults": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s32_takeover_access": {
+   "programs": [
+    "counter_svc",
+    "dose_svc",
+    "guidance_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s33_random_proxy_kills": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  },
+  "s34_deadline_without_k": {
+   "words": [
+    "replica"
+   ]
+  },
+  "s35_long_names": {
+   "programs": [
+    "counter_svc"
+   ],
+   "words": [
+    "replica"
+   ]
+  }
+ },
+ "status": "survived",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "d8f8e3d27993ff4501bf72400dc0cb1ea50fbbab03ad4dd962a48075969294d0"
+ }
+}

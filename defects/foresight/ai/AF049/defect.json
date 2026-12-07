@@ -1,0 +1,37 @@
+{
+ "title": "Off-by-one in the subrange count limit",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "if (*nsub >= FS_MAX_SUBRANGES)",
+   "new": "if (*nsub > FS_MAX_SUBRANGES)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "gives up root when it starts and asks to keep only the abilities it uses"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "02bf56f209633bbc646c384851e6f3bf99f30447beb56b379f9edb5a5f7ccbd2"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "5684595d4da2f0b9263b9fe6ab2d8b679aeaf889e524c6bb1729735f37ffb1ac"
+ },
+ "id": "AF049",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ8xDg1iwDzSnpKw7Lk",
+  "index_in_response": 8
+ },
+ "same_change_as": [
+  "BF044"
+ ]
+}

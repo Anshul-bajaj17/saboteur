@@ -1,0 +1,34 @@
+{
+ "title": "Oncoming car's radial speed has the wrong sign",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/sim/world.c",
+   "old": "vxw, vyw, -w->onc_v, 0.0);",
+   "new": "vxw, vyw, w->onc_v, 0.0);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "runs the QNX build matches the host build bit for bit and the Python reference in outcome"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "be416bba3cc97f90e9449b67554a09720b0960a1b2ab09bf34b498a343c46bb0"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "bbc6c9d3b7605c768a34f180fa7b9f1ac3c26a02acaee583e1adde64c392c4fb"
+ },
+ "id": "AF079",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 8
+ }
+}

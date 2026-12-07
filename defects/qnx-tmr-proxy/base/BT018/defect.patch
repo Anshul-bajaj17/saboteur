@@ -1,0 +1,11 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -353,7 +353,7 @@
+     replica_t *rp;
+     unsigned died_voting = 0;
+ 
+-    if (slot < 0 || slot >= TMR_SLOTS || tmr_pack_gen(value) != (g.replica[slot].gen & 0xFFFFu)) {
++    if (slot < 0 || slot >= TMR_SLOTS || tmr_pack_gen(value) == (g.replica[slot].gen & 0xFFFFu)) {
+         tmr_log("ignored a worker pulse for a generation that is not current (slot=%d gen=%u)", slot,
+                 (unsigned)tmr_pack_gen(value));
+         return 0;

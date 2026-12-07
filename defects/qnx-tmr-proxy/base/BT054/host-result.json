@@ -1,0 +1,15 @@
+{
+ "stage": "host",
+ "defect": "BT054",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "75c6de66cb3f522a3f048fdd59a6e63d53e96b4fde782e6be0d72be0c9ab4418"
+ },
+ "tests": [],
+ "status": "not-exercised",
+ "detail": "no host target depends on the changed files",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "75c6de66cb3f522a3f048fdd59a6e63d53e96b4fde782e6be0d72be0c9ab4418"
+ }
+}

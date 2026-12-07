@@ -1,0 +1,10 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -43,7 +43,6 @@
+                 ConnectDetach(msg.pulse.scoid);
+                 continue;
+             }
+-            if (msg.pulse.code < _PULSE_CODE_MINAVAIL) continue;
+             *code = msg.pulse.code - _PULSE_CODE_MINAVAIL;
+             *value = msg.pulse.value.sival_int;
+             return 0;

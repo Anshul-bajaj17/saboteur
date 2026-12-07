@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "be72b5ece8f47c6f1d6b8b85495ca640bbbfb583d27db1d21e73073a120a5404"
+ },
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "if (!k.on || (err != ENXIO && err != ESRCH && err != EBADF)) {",
+   "new": "if (!k.on || (err != ENXIO && err != EBADF)) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "fails with `ENXIO`, `ESRCH` or `EBADF` ends as a killed proxy does: it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "038334281735613703ebff25134dd9b69d1fbe78e1da2683f4a710cece805391"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "59b5d3b2560a3852d6cd0a742413e1aaee7c312325c0e7e6cb7f8d7b08682b63"
+ },
+ "id": "AT066",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 5
+ }
+}

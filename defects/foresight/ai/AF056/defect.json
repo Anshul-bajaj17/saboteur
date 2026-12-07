@@ -1,0 +1,34 @@
+{
+ "title": "fs_fault no longer waits for SIGKILLed AIs to be gone",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/fault/fs_fault.c",
+   "old": "    if (sig == SIGKILL)\n        for (int v = 0; v < FS_NV; v++)\n            if ((mask & (1u << v)) && wait_gone(v, pid[v]) != 0) return -1;",
+   "new": "    if (sig == SIGSTOP)\n        for (int v = 0; v < FS_NV; v++)\n            if ((mask & (1u << v)) && wait_gone(v, pid[v]) != 0) return -1;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "S6 checks one restart per kill, nothing published while an AI is dead, and"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "f8c2035e3f4d4feb03f6b0a4c2ecdaafabab962454c24cefceb6a527e04ecb13"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "ea1daec4484d193bfd062efec5b85507759ebfd25e7649ba738911aae7fcde1e"
+ },
+ "id": "AF056",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI's death and restart",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQKX9qenSSjk2R1crhA",
+  "index_in_response": 5
+ }
+}

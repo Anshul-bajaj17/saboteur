@@ -1,0 +1,11 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -216,7 +216,7 @@
+                 got = 1;
+             }
+             if (has && vl != 0.0) {                 /* if vl: */
+-                double y1 = y + vl * py_max(ttc - FS_WIN, 0.0), y2 = y + vl * (ttc + FS_WIN);
++                double y1 = y + vl * (ttc - FS_WIN), y2 = y + vl * (ttc + FS_WIN);
+                 if (py_min(y1, y2) <= FS_RULE_W_PATH && py_max(y1, y2) >= -FS_RULE_W_PATH) return 1;
+             }
+         }

@@ -1,0 +1,34 @@
+{
+ "title": "Record is rewritten and fsync'ed after every decided request",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "    if (k.rec.starts == 0 || k.rec.phase != TK_SERVING) {",
+   "new": "    if (k.rec.phase != TK_SERVING) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "when a replica is started, leaves the vote or joins it, and once after each start of the proxy; not for a request."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "2b8d7c70aad4e281badbbcacc25c3b3f8dd6e88958a610b660ab03f2ad981564"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "239ad4d3cb5846f8d0bbb44c231d8b8e0a82a18e254ca89534e1e057c08e6c40"
+ },
+ "id": "AT062",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 1
+ }
+}

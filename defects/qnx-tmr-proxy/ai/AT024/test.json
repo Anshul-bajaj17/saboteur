@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_guard_limit.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the intake guard's limit is twice the sum of the request deadline and the RESYNC deadline,\n# and one second of grace (README: what this does not do; intake_guard() in src/proxy/voter.c).\n# A state scrub closes intake while the digests are fetched, which the design bounds by -R.\n# Here -d 100, -t 400, -R 4000, and every first-generation replica takes 2600 ms over a DIGEST,\n# so intake is closed about 2.6 s: inside the resync deadline and far inside 2(d+R)+1s = 9.2 s,\n# but beyond 2(d+t)+1s = 2.0 s, which is what the limit would be if it were built from the start\n# deadline. The proxy must not end itself, and the scrub must complete.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\necho \"== S36: a closed intake longer than 2(d+t)+1s but inside 2(d+R)+1s must not end the proxy ==\"\nstart_proxy s36.proxy.log -d 100 -t 400 -R 4000 -s 10 -- -f .g1:slowget:0:2600 || finish S36\n./counter_client $SERVICE 30 >s36.client.log 2>&1\nCLIENT_RC=$?\ncheck \"client exit status 0\" [ \"$CLIENT_RC\" -eq 0 ]\nexpect_client s36.client.log 30\nwait_until 150 sh -c '[ \"$(cat '\"$STATUS\"' 2>/dev/null | sed -n \"s/^scrubs_completed=//p\")\" -ge 1 ] 2>/dev/null' \\\n    || echo \"-- scrubs_completed not seen to rise (scrubs_completed=$(dstat scrubs_completed)) --\"\nsleep 4\ncheck \"the proxy is still running\" running \"$PROXY\"\nif grep -q 'fatal' \"$PLOG\"; then\n    bad \"the proxy's log has a fatal line: $(grep fatal \"$PLOG\" | head -1)\"\nelse\n    ok \"no fatal line in the proxy's log\"\nfi\ncheck \"at least one scrub was completed (scrubs_completed=$(dstat scrubs_completed))\" \\\n    [ \"$(dstat scrubs_completed)\" -ge 1 ]\nexpect_dstat mode TRIPLEX\nstop_proxy\ncheck \"the proxy stopped with exit status 0 (it was $PROXY_RC)\" [ \"$PROXY_RC\" -eq 0 ]\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_guard_limit"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "730c8bcd59685c4f087eddc9b91b963dc5d17649e3594d44300cbd79503e2de2"
+ },
+ "_response": "msg_011Chg91BC54TnBoxnZB1yKA",
+ "_model": "claude-sonnet-5-5"
+}

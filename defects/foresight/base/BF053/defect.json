@@ -1,0 +1,10 @@
+{
+ "id": "BF053",
+ "kind": "baseline",
+ "matched_to": "AF053",
+ "scope": "function fs_cstop_law",
+ "file": "src/loop/hold.c",
+ "line": 58,
+ "swap": "> -> <",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

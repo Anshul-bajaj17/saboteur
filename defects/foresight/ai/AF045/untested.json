@@ -1,0 +1,3 @@
+{
+ "reason": "a defect in the image: the harness cannot run a regression test with that image booted, so no test is written (no deciding evidence)"
+}

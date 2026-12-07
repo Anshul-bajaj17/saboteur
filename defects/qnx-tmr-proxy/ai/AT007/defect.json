@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "d59e3703164d710c149fc0c534dce1314a9810e4adf1bea097807f963d53aca1"
+ },
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/proxy/voter.c",
+   "old": "o = (vote_outcome_t){ VOTE_OUT_FAIL, TMR_FAIL_SEND, NULL, 0 };",
+   "new": "o = (vote_outcome_t){ VOTE_OUT_ERROR, err, NULL, 0 };"
+  }
+ ],
+ "contract": {
+  "kind": "design",
+  "source": "DESIGN.md",
+  "quote": "A later outcome differs, is a failure, or is missing at the deadline | That replica is faulty: one fault masked. It is killed, restarted and resynced"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "3b25ff8d2bd580b071e20bbfd47f12c91f858a426a79fc0f1dc3dc88766aa468"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "08fe4d8570197fee451045a9e96313f8416b7e642f4b7704a5e94236b2b74cc2"
+ },
+ "id": "AT007",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 6
+ }
+}

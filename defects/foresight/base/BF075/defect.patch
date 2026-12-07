@@ -1,0 +1,11 @@
+--- a/src/ai/foresee.c
++++ b/src/ai/foresee.c
+@@ -491,7 +491,7 @@
+     double mv = go ? h->v[i] * dt : 0.0;
+     h->x[i] = h->x[i] + mv * h->ux[i];
+     h->y[i] = h->y[i] + mv * h->uy[i];
+-    h->left[i] = h->left[i] - mv;
++    h->left[i] = h->left[i] + mv;
+ }
+ 
+ /* _unknown_children: a child stepping out of each gap of the parked row ahead */

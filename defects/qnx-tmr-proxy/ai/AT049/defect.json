@@ -1,0 +1,34 @@
+{
+ "title": "Abilities kept by the role are no longer locked",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "PROCMGR_ADN_NONROOT | (root && !typed ? PROCMGR_AOP_ALLOW : 0u) | PROCMGR_AOP_LOCK | pass_on | id,",
+   "new": "PROCMGR_ADN_NONROOT | (root && !typed ? PROCMGR_AOP_ALLOW : 0u) | pass_on | id,"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "locks them all so that none can be had back"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "e54a7fc4165a08246c9f167cc67887192fb1509e95c114b65350810d954ba9c0"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "121cd01b58c83ca7d3fb453de448afff4f275156dc2854ef33359ee8ef8bd083"
+ },
+ "id": "AT049",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 8
+ }
+}

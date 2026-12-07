@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_prio_inheritance.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: priority inheritance on the proxy's shared mutexes (published status, job queues).\n# Low-priority readers of the status file (the status thread then runs at their priority and holds the\n# published-status mutex while the voter at priority 50 wants it) and CPU hogs at a middle priority run\n# beside a client above the hogs. With priority-inheriting mutexes the holder is raised to the voter's\n# priority and never starved by the hogs: every batch of requests finishes promptly, with no error and no\n# fault detected. Without inheritance a holder starved by the hogs stalls the voter until the hogs end.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nDUR=15\necho \"== S36: low-priority status readers and middle-priority hogs against a client at priority 40 ==\"\nkill_leftovers\nstart_proxy s36.proxy.log || finish S36\nEND=$(( $(date +%s) + DUR ))\nexport END SERVICE\nBGPIDS=\nfor H in 1 2 3 4 5 6 7 8; do\n    on -p 30 sh -c 'j=0; while [ $(date +%s) -lt $END ]; do j=0; while [ $j -lt 20000 ]; do j=$((j+1)); done; done' >/dev/null 2>&1 &\n    BGPIDS=\"$BGPIDS $!\"\ndone\nfor R in 1 2 3 4; do\n    on -p 8 sh -c 'while [ $(date +%s) -lt $END ]; do cat /dev/tmr/$SERVICE/status >/dev/null 2>&1; done' >/dev/null 2>&1 &\n    BGPIDS=\"$BGPIDS $!\"\ndone\nLOOP='MAXD=0; B=0; BAD=0; while [ $(date +%s) -lt $END ]; do T0=$(date +%s); ./counter_client -s -p 40 $SERVICE 300 >s36.batch.log 2>&1 || BAD=$((BAD+1)); D=$(( $(date +%s) - T0 )); if [ $D -gt $MAXD ]; then MAXD=$D; fi; B=$((B+1)); done; echo \"batches=$B bad=$BAD maxdur=$MAXD\"'\non -p 45 sh -c \"$LOOP\" >s36.loop.log 2>&1\nfor PID in $BGPIDS; do\n    wait $PID\ndone\nstop_proxy\ncat s36.loop.log\nproxy_events\n\nBATCHES=$(sed -n 's/^batches=\\([0-9]*\\) .*/\\1/p' s36.loop.log)\nBAD=$(sed -n 's/.* bad=\\([0-9]*\\) .*/\\1/p' s36.loop.log)\nMAXD=$(sed -n 's/.* maxdur=\\([0-9]*\\)$/\\1/p' s36.loop.log)\ncheck \"at least 3 batches of requests ran beside the hogs (${BATCHES:-none})\" [ \"${BATCHES:-0}\" -ge 3 ]\ncheck \"no batch of requests ended with an error (${BAD:-?})\" [ \"${BAD:-1}\" -eq 0 ]\ncheck \"no batch of 300 requests took more than 3 s: the voter was not held up (longest ${MAXD:-?} s)\" [ \"${MAXD:-99}\" -le 3 ]\nexpect_stat faults_detected 0\nexpect_stat no_majority 0\nexpect_stat refused 0\nexpect_states HEALTHY HEALTHY HEALTHY\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_prio_inheritance"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "b7f8d951af67118d1ae63a60bc9213ba8406e2fcadfa40707b3750547ba0c49b"
+ },
+ "_response": "msg_011ChgFCZ7BqiGNxHASUVwmr",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

@@ -1,0 +1,34 @@
+{
+ "title": "Old replicas are stopped before the take-over is committed to the record",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "    k.rec.digest = 0;\n    written();\n    if (!k.pending) {\n        return;\n    }",
+   "new": "    k.rec.digest = 0;\n    if (k.pending) {\n        (void)pthread_mutex_unlock(&k.mtx);\n        stop_listed(true, true);\n        (void)pthread_mutex_lock(&k.mtx);\n    }\n    written();\n    if (!k.pending) {\n        return;\n    }"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "writes to the record that the new three are the group, and only then"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "827cba1ca22e970775a638b57d73be80124f1184631af7e3ba9085ac5d29468e"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "c705ddd3dba5426edad06a2a9d1a77f504a05063c127543af33a24268e709716"
+ },
+ "id": "AT063",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 2
+ }
+}

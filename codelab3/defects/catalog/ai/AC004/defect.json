@@ -1,0 +1,28 @@
+{
+ "title": "Report sched_priority [reworded] instead of sched_curpriority [reworded]",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/catalogd.c",
+   "old": "return sp.sched_curpriority;",
+   "new": "return sp.sched_priority;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "catalogd never sets its own priority: it serves each request at the priority of the client that sent it, and a `CAT_PRIO` request replies with the priority the request was served at"
+ },
+ "plausible_mistake": "[…]",
+ "expected_effect": "[…] The existing s01 test only does CAT_GET, so it still passes.",
+ "id": "AC004",
+ "kind": "ai",
+ "subject": "catalog",
+ "area": "priorities",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chi3W9Fbdr33z4bzZMUhK",
+  "index_in_response": 0
+ }
+}

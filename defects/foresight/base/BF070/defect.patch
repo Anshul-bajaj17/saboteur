@@ -1,0 +1,11 @@
+--- a/src/common/reflex.c
++++ b/src/common/reflex.c
+@@ -104,7 +104,7 @@
+     /* j = min(int(round(tau / STEP)), len(self.known) - 1) (a negative index counts from the end) */
+     int j = round_index(tau / FS_STEP);
+     if (j > R->n - 1) j = R->n - 1;
+-    if (j < 0) j += R->n;
++    if (j <= 0) j += R->n;
+     if (j < 0) j = 0;
+     /* xe = self.known[j, 0] + (self.s_plan[j] - s); ye = self.known[j, 1] */
+     double xe = R->known[j][0] + (R->s_plan[j] - s), ye = R->known[j][1];

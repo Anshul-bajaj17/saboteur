@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -52,7 +52,7 @@
+             MsgReply(rcvid, EOK, NULL, 0);
+             continue;
+         }
+-        MsgError(rcvid, ENOSYS);
++        MsgReply(rcvid, EOK, NULL, 0);
+     }
+ }
+ 

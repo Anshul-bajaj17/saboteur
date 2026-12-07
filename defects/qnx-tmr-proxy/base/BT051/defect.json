@@ -1,0 +1,10 @@
+{
+ "id": "BT051",
+ "kind": "baseline",
+ "matched_to": "AT051",
+ "scope": "function leave_program",
+ "file": "src/proxy/statusdev.c",
+ "line": 289,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

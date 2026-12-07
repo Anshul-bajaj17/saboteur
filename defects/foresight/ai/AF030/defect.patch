@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -480,7 +480,7 @@
+                     pinned = run->rt_cpu;
+                 }
+                 if (fs_rt_timer_new(&tm, &srv, FS_PRIO_LOOP, run_no) == -1) return die("timer_create");
+-                int64_t first_ns = run->epoch_ns + LOOP_SLOT_NS, period_ns = 1000000;
++                int64_t first_ns = run->epoch_ns, period_ns = 1000000;
+                 me->rt_arm_first_ns = first_ns - run->epoch_ns;
+                 me->rt_arm_period_ns = period_ns;
+                 if (fs_rt_timer_arm(&tm, first_ns, period_ns) == -1) return die("timer_settime");

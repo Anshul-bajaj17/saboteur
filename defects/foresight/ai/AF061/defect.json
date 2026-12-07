@@ -1,0 +1,35 @@
+{
+ "title": "Reflex keeps steering and braking the AI's command while the AI is late",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "int ins = !stall && R->has_model && fs_rx_inside(R, z);",
+   "new": "int ins = R->has_model && fs_rx_inside(R, z);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "When the AI dies or stalls: 150 ms after the AI's last command, the loop starts a controlled stop and"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "7608a8c623fd068cc1fc71d17499b7d33cd0f266d0b128d861894b4119b53452"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "538372d916c6348826904193c845e98ec2ec8c741992d326391356ea59206709"
+ },
+ "id": "AF061",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 0
+ },
+ "duplicate_of": "AF029"
+}

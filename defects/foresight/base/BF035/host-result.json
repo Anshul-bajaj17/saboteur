@@ -1,0 +1,15 @@
+{
+ "stage": "host",
+ "defect": "BF035",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "f064bdaaa83cdda94a82e5c6864672c6ce35eab02de7771fa623101d5314e62a"
+ },
+ "tests": [],
+ "status": "not-exercised",
+ "detail": "no host target depends on the changed files",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "f064bdaaa83cdda94a82e5c6864672c6ce35eab02de7771fa623101d5314e62a"
+ }
+}

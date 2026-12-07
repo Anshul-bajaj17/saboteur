@@ -1,0 +1,15 @@
+{
+ "stage": "host",
+ "defect": "BF010",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "2d4b9a20531e795a7a5451fcdd261d7a25350a400b46fcafe3efd13fd18dae4c"
+ },
+ "tests": [],
+ "build_seconds": 0.6,
+ "status": "build-failure",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "0a076c6423c89e1f19b910ccb092004003fe84d8496ddafc32ee004fcb6fac31"
+ }
+}

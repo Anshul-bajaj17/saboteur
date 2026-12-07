@@ -1,0 +1,10 @@
+--- a/src/core/fsm.c
++++ b/src/core/fsm.c
+@@ -81,7 +81,6 @@
+         break;
+     case LC_FAILED:
+         if (ev == LC_EV_RESET) {
+-            lc->attempts = 0;
+             return go(lc, LC_DOWN, 0);
+         }
+         break;

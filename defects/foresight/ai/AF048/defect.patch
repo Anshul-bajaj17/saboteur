@@ -1,0 +1,12 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -275,8 +275,7 @@
+         rc = procmgr_ability(0, PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK |
+                                     PROCMGR_AOP_INHERIT_YES | PROCMGR_AID_EOL);
+     if (rc != EOK) return fail(why, why_size, rc, "procmgr_ability() for the abilities that are left");
+-    if (setuid(0) == 0 || seteuid(0) == 0) return fail(why, why_size, EPERM, "root could be taken back");
+-    if (setgid(0) == 0 || setegid(0) == 0) return fail(why, why_size, EPERM, "root's group could be taken back");
++    /* root cannot be taken back: SETUID and SETGID were denied and locked above */
+     return 0;
+ }
+ 

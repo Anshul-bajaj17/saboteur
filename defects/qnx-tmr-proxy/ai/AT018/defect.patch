@@ -1,0 +1,13 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -407,10 +407,6 @@
+         break;
+     }
+ 
+-    if (rp->lc.state == LC_FAULTY && rp->pid > 0 && !rp->reaped) {
+-        /* Condemned before its pid was known: the kill could not be sent then. */
+-        (void)kill(rp->pid, SIGKILL);
+-    }
+     /*
+      * A process that died before its pid was known got no look when its
+      * death pulse came, so look now. It may even have connected first and be

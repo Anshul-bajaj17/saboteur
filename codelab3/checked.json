@@ -1,0 +1,370 @@
+{
+ "edits": [
+  {
+   "record": "defects/catalog/ai/AC001/defect.json",
+   "field": "plausible_mistake",
+   "was_sha256": "fd39a6de4b84e63358a84dd24ec41f10db3162085c6165f80d43cb4287c4071c",
+   "text": "_PULSE_CODE_COIDDEATH sounds like the pulse for a connection that died […], so a developer could pick it by mistake. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC002/defect.json",
+   "field": "title",
+   "was_sha256": "0fde7bfca2513ef990f4cbf2cfcce806b71ea52c0dbd6b2c8b724d2228e99de0",
+   "text": "Reply length taken from info.srcmsglen [reworded] instead of info.dstmsglen [reworded]"
+  },
+  {
+   "record": "defects/catalog/ai/AC002/defect.json",
+   "field": "plausible_mistake",
+   "was_sha256": "0fa5f516e13ce536b6639c9fe7b2725c5c7de6cf08cadc74f6a8e8a7cee5e04b",
+   "text": "srcmsglen and dstmsglen […] are easy to confuse. The bundled client uses one buffer for send and reply […]."
+  },
+  {
+   "record": "defects/catalog/ai/AC002/defect.json",
+   "field": "expected_effect",
+   "was_sha256": "65ec09b9ce8e6faca5bfb664fbd02cd9c082beef2419c46b2fe0a5c328b3e4ce",
+   "text": "[…] The bundled client sends and receives 24 bytes each way, so the existing tests still pass."
+  },
+  {
+   "record": "defects/catalog/ai/AC004/defect.json",
+   "field": "title",
+   "was_sha256": "e33d23df02972d92ae3de8fb76ff92c41c866367da380c815b19c752b1eb4a2a",
+   "text": "Report sched_priority [reworded] instead of sched_curpriority [reworded]"
+  },
+  {
+   "record": "defects/catalog/ai/AC004/defect.json",
+   "field": "plausible_mistake",
+   "was_sha256": "aa09796d937565095fd4cc07b3b4ff4252535e6d3795b838207ea53d3d781808",
+   "text": "[…]"
+  },
+  {
+   "record": "defects/catalog/ai/AC004/defect.json",
+   "field": "expected_effect",
+   "was_sha256": "a2417d0678fabea6a3c50bc8894a9667ae1740d1fa7a6a90822b503761a8331f",
+   "text": "[…] The existing s01 test only does CAT_GET, so it still passes."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/defect.json",
+   "field": "plausible_mistake",
+   "was_sha256": "2d71719dcfd92019d4b0324ea0bf10b261946b9b453c7993a05b4234353805b4",
+   "text": "A developer wants to stop a very high-priority client from making the server run at an excessive priority. The cap looks like a harmless safety measure, but it makes the server set its own priority […]."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/defect.json",
+   "field": "expected_effect",
+   "was_sha256": "35da4b1d8b6bbf2e4dc4a7963f729df0055795c839a1baa63accca241888d559",
+   "text": "[…] Clients at or below 20 and the s01 tests are unaffected."
+  },
+  {
+   "record": "defects/catalog/ai/AC006/defect.json",
+   "field": "plausible_mistake",
+   "was_sha256": "9f26c9ebbe30acffa3ee473f65f3ed9d7f034ee5afc486e390f56d0af6ba80b4",
+   "text": "Querying the priority on every request looks wasteful, so a developer caches it, forgetting that the server's priority changes with every sender […]."
+  },
+  {
+   "record": "defects/catalog/ai/AC001/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "b77bb26f2b279a751453826f99f188cedaf11257ec32b6686cf545908978d999",
+   "text": "On a _PULSE_CODE_DISCONNECT pulse, catalogd no longer calls ConnectDetach(scoid). Every client that connects and goes away leaves its dead connection [reworded] behind […]. The server now acts only on _PULSE_CODE_COIDDEATH[…]. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC001/review.json",
+   "field": "how_observable",
+   "was_sha256": "59cb4d95fd9879ead8167c5ab605065c2f29f250eaca8e8f1ffe66a197063fb3",
+   "text": "On the target, start catalogd and run cat_client get 1 in a loop many times (thousands), each client exiting. With the original, catalogd's server-side connections are detached after each disconnect pulse[…]. […] A one-shot functional test like s01_basic cannot see it, because every reply is still correct."
+  },
+  {
+   "record": "defects/catalog/ai/AC001/review.json",
+   "field": "reasoning",
+   "was_sha256": "fbaf3e88a14221ff04d8e7c54dcc64392f1d7d2a93a4d238c348a4d659ae79d9",
+   "text": "[…] The README says this explicitly: catalogd detaches its side on _PULSE_CODE_DISCONNECT so a long-running server does not collect dead connections. The mutant compares against _PULSE_CODE_COIDDEATH instead[…]. So the documented cleanup never happens and dead connections accumulate. This is exactly what the contract forbids. Replies, errors and priority are unchanged, which is why s01_basic survives. A target test that churns clients and checks catalogd's resource use would catch it. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC002/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "f2b33fc369424caf9aad4e480ac28ffaea0bc076f4e8003ff0581b41630d91a5",
+   "text": "The reply length is now capped by info.srcmsglen […] instead of info.dstmsglen […]. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC002/review.json",
+   "field": "how_observable",
+   "was_sha256": "17245fe87b0151e5f5f329c3e8ba0d188c40b6df26aa421275f73da9f44eded0",
+   "text": "On the target, write a client that uses separate buffers. Call MsgSend(coid, &req, sizeof req, &rec, sizeof rec) for CAT_GET id 1, with req sized as struct cat_req (about 8 bytes) and rec a struct cat_rec pre-filled with 0xAA. The original server fills the whole record (id 1, qty 12, name \"bolt M6\"). […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC002/review.json",
+   "field": "reasoning",
+   "was_sha256": "b768419a7d376a44935c67a10e515dbcd47779a609ec59df8d8982c2f827acea",
+   "text": "The README says the reply is sized from the client's reply buffer: a full record when the buffer is large enough, zeros past it. […] The only test client sends and receives through a single buffer […]. That is why the mutant survived, not because it is equivalent. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC003/review.json",
+   "field": "how_observable",
+   "was_sha256": "f3a26b07742587b6d44be655a052e906dc1eadf732038f1ba4b90fcf0fa3961a",
+   "text": "A client sends a request with separate send and reply buffers, for example MsgSend(coid, &req, sizeof req, &rec, sizeof rec) with type CAT_GET and id 1. The original server returns 24 and replies with record 1. The mutant fails the call with errno EBADMSG. A CAT_PRIO request of exactly sizeof req behaves the same way. s01_basic does not catch this because cat_client uses one buffer for both request and reply. That buffer is large enough for a 24-byte record, so it sends more bytes than sizeof(struct cat_req). […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC003/review.json",
+   "field": "reasoning",
+   "was_sha256": "26f9088623fb434c2b3fb8ca8a2c5d40240f5f3f97c235dd5df2e3674032b735",
+   "text": "The README says only a request shorter than struct cat_req gets EBADMSG. A request of exactly that length is valid and must be served. Changing < to <= rejects the exact-length case, so every minimal well-formed client is refused. The surviving test only sends oversized requests from a shared request/reply buffer, so it never hits the boundary. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC004/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "9cebd092a8e38f5097797b663a43fcb10a2d903daf28477c13476ac0c2d85df2",
+   "text": "A CAT_PRIO reply now carries […] `sched_priority`, instead of `sched_curpriority`. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC004/review.json",
+   "field": "how_observable",
+   "was_sha256": "2f5c30082ca70380518a67b42c6eb9384757b5d692024d200b973afef00b82d8",
+   "text": "On the target, start catalogd[…]. Run the client at a different priority, e.g. `on -p 30 cat_client prio` (or `on -p 5 ...`). The original replies 30 (the priority the request was served at). […] s01_basic only does CAT_GET lookups and never sends CAT_PRIO, which is why the mutant survived."
+  },
+  {
+   "record": "defects/catalog/ai/AC004/review.json",
+   "field": "reasoning",
+   "was_sha256": "c8b3e69c5eb3139899a50f44d00a6b540ac3809922a9dccc6dffc7db7fa7b1a7",
+   "text": "The README promises that a CAT_PRIO request replies with the priority the request was served at, which is the client's priority […]. […] The behaviour exists only on a QNX target […], not on the host."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "49307fad420aa05c9c81837917ea639dee849ded9855b598a441e182b6b5e5df",
+   "text": "Before serving any well-formed request, the mutant lowers its own thread to priority 20 with pthread_setschedprio() whenever info.priority is above 20 [reworded]. This breaks the contract that catalogd never sets its own priority and serves each request at the sending client's priority. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC005/review.json",
+   "field": "how_observable",
+   "was_sha256": "ddf98ceabff5ae17ed5b7fc97b1be7be80a80dac2b35de6fa14d1b370e65c5fa",
+   "text": "On the target, run the client above priority 20, for example `on -p 30 cat_client prio` […], and check that the reply is 30. The original server[…] replies 30. […] s01_basic only does CAT_GET at default priority […] and never exercises CAT_PRIO or a priority above 20, so it cannot see this."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/review.json",
+   "field": "reasoning",
+   "was_sha256": "07407ca8fc7724389ec08a8fc244ac6a12c5966f48444ab43807484bc25f4260",
+   "text": "The original code never touches its own scheduling parameters. It […] reports sched_curpriority. The inserted line is live code: it runs on every non-pulse, non-connect request of valid length whenever info.priority > 20, and it changes the calling thread's priority before the CAT_PRIO branch reads it. That directly contradicts the README's priority promise, and the CAT_PRIO reply makes it visible. The difference only shows for clients above 20. The existing test runs neither the prio command nor an elevated client, which is why the mutant survived. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC006/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "8c5fe3d9c40ffd39e1e08816970e89312d4ec34f83137c7936dda8093042189d",
+   "text": "served_priority() caches the priority it reads on the first CAT_PRIO request and returns that value on every later CAT_PRIO request. […] later clients at different priorities get the first client's priority back instead of the priority their own request was served at."
+  },
+  {
+   "record": "defects/catalog/ai/AC006/review.json",
+   "field": "reasoning",
+   "was_sha256": "f0eac188100af31add436e8d483a8db33f4d212debde3fe2b3bc4bd4ca01dee3",
+   "text": "The README requires the CAT_PRIO reply to be the priority that particular request was served at, and […] that is the sending client's priority. The original queries sched_curpriority on each request[…]. The mutant freezes the first value it read, so every CAT_PRIO request after the first is answered with a stale priority whenever clients run at different priorities. Every CAT_PRIO request after the first is answered from the cache, so this is not limited to an edge case. The only test, s01_basic, exercises CAT_GET alone, which is why the defect survived. […]"
+  },
+  {
+   "record": "defects/catalog/base/BC001/review.json",
+   "field": "how_observable",
+   "was_sha256": "f46381a8f3378c270f56ac3d37fa5c764f157636aca8f14ac2d276d1d3c381e5",
+   "text": "No input can show a difference. […]"
+  },
+  {
+   "record": "defects/catalog/base/BC002/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "4015fcc19951300833125c1c30316b3d36c99f98a456b41df5cc0c2914c88f92",
+   "text": "catalogd no longer detaches the server side of a connection when it receives a _PULSE_CODE_DISCONNECT pulse. Each closed client connection leaves a dead scoid behind for as long as the server runs. Separately, any other pulse that reaches the channel now causes ConnectDetach() on that pulse's scoid. […]"
+  },
+  {
+   "record": "defects/catalog/base/BC002/review.json",
+   "field": "how_observable",
+   "was_sha256": "d5c70bc168fe6c8e5697246ed220fdba25d36c64524a3280af28674628269bfb",
+   "text": "On the target, start catalogd and run cat_client get 1 (name_open/MsgSend/name_close) N times, say 1000. Then inspect catalogd's server connections […]. […] s01_basic only sends three requests and never counts connections or runs long enough, so the mutant survives."
+  },
+  {
+   "record": "defects/catalog/base/BC002/review.json",
+   "field": "reasoning",
+   "was_sha256": "d4b776ff0dc88330c9b615e2cdf93db555efd1c35e8ad86ff539efb7c87bfee2",
+   "text": "The README states as a contract that catalogd detaches its side of the connection on the _PULSE_CODE_DISCONNECT pulse, so a long-running server does not collect dead connections. The mutation inverts that condition: disconnect pulses are ignored, and the leak of server connection ids is exactly what the README says must not happen. […] No host test exists. The existing target test exercises only request/reply results, which are unaffected for a handful of clients."
+  },
+  {
+   "record": "defects/catalog/base/BC004/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "11d53267387261b8a339a8f7b0720ef9a6778e1a3456488559c814e892a7c7ea",
+   "text": "Only if pthread_getschedparam() fails for the calling thread would a CAT_PRIO reply carry +1 instead of -1. […] On a successful call nothing changes."
+  },
+  {
+   "record": "defects/catalog/base/BC004/review.json",
+   "field": "how_observable",
+   "was_sha256": "2225bdfcb36a5b1d31cdc7c495a761ea7798e36a4ba1f55a30dbb548e1165aa2",
+   "text": "No test or client input can reach this. […]"
+  },
+  {
+   "record": "defects/catalog/base/BC004/review.json",
+   "field": "reasoning",
+   "was_sha256": "3eea73478c721ce315ab0d548ca2a4a4e6f0ce5cad45300f61f1e190e20adcc5",
+   "text": "The mutation is confined to the error branch of served_priority(). That branch runs only when pthread_getschedparam(pthread_self(), &policy, &sp) returns something other than EOK. […] The normal path still returns sp.sched_curpriority, so the CAT_PRIO reply […] and the MsgSend() return of 4 bytes are unchanged. CAT_GET, the error replies and disconnect handling never call this function. The README promises nothing about a failure sentinel; it only says CAT_PRIO replies with the served priority, which the mutant still does. The swap would matter only as a matter of defensive design […]. It survived s01_basic because that test does not even send CAT_PRIO. […]"
+  },
+  {
+   "record": "defects/catalog/base/BC006/review.json",
+   "field": "behaviour_change",
+   "was_sha256": "3d7578063a02f935902861978303eca314df0e2a631834a7520a145cd20904bc",
+   "text": "served_priority() now returns -1 whenever pthread_getschedparam succeeds[…]. A CAT_PRIO request therefore replies with the 4-byte int -1 instead of the priority the request was served at[…]."
+  },
+  {
+   "record": "defects/catalog/base/BC006/review.json",
+   "field": "how_observable",
+   "was_sha256": "9b39355bd7eb82380817ac38a6c9fb720206603349ae6a3ffb7c7afbd6e5a211",
+   "text": "On the target, run catalogd and `cat_client prio` (e.g. […] `on -p 15 cat_client prio`) and check that the reply equals the client's priority, such as […] 15. With the defect the reply is -1. s01_basic only exercises CAT_GET, so the defect survives."
+  },
+  {
+   "record": "defects/catalog/base/BC006/review.json",
+   "field": "reasoning",
+   "was_sha256": "8ef3ba9ebdf938fdfb3ea926080dd0023b107f2ca9597350fcd000c70d9b921c",
+   "text": "The README promises that a CAT_PRIO request replies with the priority the request was served at, which is the client's priority […]. […] Inverting the check makes the success path return -1 and never read sp.sched_curpriority. […] The CAT_PRIO reply value is therefore always wrong. No test sends CAT_PRIO: s01_basic covers two records and a missing id. […]"
+  },
+  {
+   "record": "defects/catalog/ai/AC001/refute.json",
+   "field": "argument",
+   "was_sha256": "90473efd5ddbd3674787eb3419e472d9c96b95564804d712c5e4286d2ffd1fe8",
+   "text": "The verdict holds. I could not refute it.\n\n1. […]\n\n2. **The mutant never handles _PULSE_CODE_DISCONNECT [reworded].** It tests for `_PULSE_CODE_COIDDEATH` instead. […] Every disconnect pulse is ignored and `continue`d past, and each client that exits leaves a dead scoid behind.\n\n3. **The change is not equivalent.** […]\n\n4. **The contract forbids it.** The README promises: \"When a client's connection goes away, catalogd detaches its side of that connection on the `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections.\"\n\n5. **No existing test sees it.** The only target test is s01_basic. It checks two lookups and an `ENOENT`, all of which stay correct under the mutant, and it never measures connection state over many client lifetimes.\n\nThe scenario is reachable: clients open, send and exit. The difference is real and observable, the contract explicitly covers it, and the tests miss it."
+  },
+  {
+   "record": "defects/catalog/ai/AC002/refute.json",
+   "field": "argument",
+   "was_sha256": "f9be9daae2926f95c9e291dea8b3301bfaea96cd51350ed87805d8414138ef1f",
+   "text": "Refutation fails. […] The contract does not require a client's send size to equal its reply buffer's size [reworded]. It promises that a client whose reply buffer is large enough gets the full 24-byte record with zeros after it, and it says nothing about how big the send part must be. A client calling MsgSend(coid, &req, sizeof req, &rec, sizeof rec) is entirely normal, since sizeof req is smaller than the record. […] The README describes cat_client as using one buffer for its request and its reply. The reviewer reads that as equal send and reply lengths […]. I have not seen cat_client.c, so I cannot rule out that it sends fewer bytes than its reply buffer […]. The 'one buffer' description is the only evidence either way, and it supports the reviewer. The behaviour change is real and breaks the contract, so the verdict stands."
+  },
+  {
+   "record": "defects/catalog/ai/AC003/refute.json",
+   "field": "argument",
+   "was_sha256": "d9a64592e402f6f56a88a12a9b20176b599342f72fd0b4f2e77339dd1272f096",
+   "text": "I could not refute the verdict; it holds. The README says only a request *shorter* than struct cat_req gets EBADMSG. A request of exactly sizeof(struct cat_req) is the canonical well-formed request, so the contract requires it to be served. With the mutant (<=), that request gets EBADMSG instead of a record or priority. Any client doing MsgSend(coid, &req, sizeof req, &rec, sizeof rec) sees this as a different return value and errno, so the change is not equivalent. The scenario is also reachable[…]. Why the existing test misses it: - cat_client sends from one buffer that must hold a 24-byte cat_rec. […] - Both s01_basic lookups and the ENOENT case therefore pass the <= check and behave exactly as before. […] No test sends an exact-size request, so the gap is real."
+  },
+  {
+   "record": "defects/catalog/ai/AC004/refute.json",
+   "field": "argument",
+   "was_sha256": "0e2fddf1db535e8524c1be12f7d610c9ef92643b9e6cf5e62408079dd6dddee0",
+   "text": "[…] The reviewer gives no target evidence that the two fields actually differ inside a MsgReceive-driven handler on QNX 8.0. With the scenario unestablished and the instructions saying to refute when unsure, I refute."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/refute.json",
+   "field": "argument",
+   "was_sha256": "c3a9d2cfd66889d8144fb747cedd7cd0f4b84a203d5222bfeace57a482e23e36",
+   "text": "I could not refute the reviewer's verdict.\n\n**The contract forbids this.** The README says catalogd \"never sets its own priority\", serves each request at the client's priority, and that CAT_PRIO replies with the priority the request was served at. The mutant calls `pthread_setschedprio(pthread_self(), 20)` on its own thread.\n\n**The line runs[…].** It executes for every valid-length request whose `info.priority` is above 20. […]\n\n**This is the step I could not check against documentation.** […]\n\n**The scenario is reachable.** A client above priority 20 is easy to run on the target, for example `on -p 30 cat_client prio` […].\n\n**The existing test misses it.** s01_basic only sends CAT_GET at default priority […] and never sends `prio`. The changed path never runs under that test.\n\nThe change is not equivalent, the contract forbids it, and the gap is real."
+  },
+  {
+   "record": "defects/catalog/ai/AC006/refute.json",
+   "field": "argument",
+   "was_sha256": "eef44c6b534a40eb43b97ed8d37d699c59978ee5a0e55fe1690cd5d8b22a99e1",
+   "text": "The reviewer's claim holds, so it is not refuted.\n\n1. **The contract forbids the new behaviour.** The README says catalogd \"serves each request at the priority of the client that sent it, and a CAT_PRIO request replies with the priority the request was served at.\"\n\n2. **The scenario can happen.** […] The original code reads `sched_curpriority` on every CAT_PRIO request[…].\n\n3. **The mutant freezes the value.** It caches the first successful value (any priority >= 0[…]). Every later CAT_PRIO request returns that first value, so a second client at a different priority gets the wrong answer. For example, `on -p 10 cat_client prio` then `on -p 20 cat_client prio` returns 10 twice instead of 10 then 20. […]\n\n4. **No existing test sees it.** The only target test, s01_basic, checks two records and a missing id with CAT_GET alone. It never sends CAT_PRIO, let alone from clients at different priorities, so nothing observes the change.\n\nThe change is observable, contract-violating and untested, so it is a real gap."
+  },
+  {
+   "record": "defects/catalog/base/BC002/refute.json",
+   "field": "argument",
+   "was_sha256": "3bf1ba9f04e194ebe529b1991721a688e6e417d1e51fd26060797bbbaed6cdbf",
+   "text": "The verdict holds. The README states it as a contract: on the _PULSE_CODE_DISCONNECT pulse catalogd detaches its side of the connection, so that a long-running server does not collect dead connections.\n\nThe patch inverts that test. Disconnect pulses no longer reach ConnectDetach(scoid), and every other pulse does.\n\n[…]\n\nThe change is therefore not equivalent. The contract explicitly forbids the new behaviour, and the scenario the reviewer describes can happen.\n\ns01_basic sends only three requests and checks only the reply values. Those values are unaffected[…]. Nothing in the test counts connections or cycles clients, so the mutant survives. It is a real gap that can only be seen on the target."
+  },
+  {
+   "record": "defects/catalog/base/BC006/refute.json",
+   "field": "argument",
+   "was_sha256": "e219a1e0daa5475d8ed0be9307dfa7e241e2e1bf182744e7b313007528fb0d6b",
+   "text": "The reviewer's claim holds. […] Every CAT_PRIO reply therefore carries -1 instead of the priority the request was served at. That priority is the client's[…]. The README explicitly promises that a CAT_PRIO request replies with the priority the request was served at, so the contract forbids the new behaviour. The scenario is easy to reach: `cat_client prio` exists and sends CAT_PRIO. The README lists s01_basic as the only target test (two records and a missing id), and run_all.sh runs that one test. Nothing sends CAT_PRIO or checks its reply, so the defect goes undetected. It is a real gap, observable only on the target."
+  },
+  {
+   "record": "defects/catalog/ai/AC001/test.json",
+   "field": "what_it_checks",
+   "was_sha256": "dc8708808c6582c4608ea57dd5d22eecc1da24f2f2da487d5f7b0b69e1d640f8",
+   "text": "Runs 70000 short-lived client processes against catalogd. With the disconnect cleanup (ConnectDetach on _PULSE_CODE_DISCONNECT) the server connections are released and every client is served; without it […], so the churn check and later lookups fail."
+  },
+  {
+   "record": "defects/catalog/ai/AC002/test.json",
+   "field": "what_it_checks",
+   "was_sha256": "83c5df2663fc25b746f7243e79164ceba8cfd0023c85a2fc3b654ffde7b1afd5",
+   "text": "A client sends a request of sizeof(struct cat_req) and supplies a separate, larger 64-byte reply buffer pre-filled with 0xAA. The contract requires the full record followed by zeros. The original server sizes the reply from the reply buffer […], so the test passes. The defect sizes it from info.srcmsglen [reworded] […], so the test fails."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/test.json",
+   "field": "what_it_checks",
+   "was_sha256": "889013931d92ce1cbac01344026228b1cb2b9817c93d5ad5f1cb803125bb16dc",
+   "text": "A CAT_PRIO request sent from a client running at priority 30 or 40 must be reported as served at that same priority (README: catalogd never sets its own priority and serves each request at the client's priority). The defect lowers the server thread to 20 for clients above 20[…]. Clients at 10 and a repeat at 30 confirm the priority follows each client and is not stuck."
+  },
+  {
+   "record": "defects/catalog/base/BC002/test.json",
+   "field": "what_it_checks",
+   "was_sha256": "ec9c9f1eef17f08df2cb29f13a4468ec1c6ce95f143ae954189801d9f3a2878b",
+   "text": "Runs cat_client 20 times in sequence, each printing the scoid [reworded] it got via ConnectServerInfo. […] With the defect, disconnect pulses are ignored[…] and the test fails."
+  },
+  {
+   "record": "defects/catalog/ai/AC001/final.json",
+   "field": "concerns",
+   "was_sha256": "c8c4f5ed46a1993ebdfe5c5e8526434ff0d5b21260b7621188964867df73da32",
+   "text": "[…] Forking and reaping 70000 processes inside a 600 s watchdog costs real time; both original runs passed, but a slow or loaded target could time out. A fork failure with no children left is counted as a client failure, so tight process limits on the target could cause a false failure that has nothing to do with catalogd."
+  },
+  {
+   "record": "defects/catalog/ai/AC001/final.json",
+   "field": "reasoning",
+   "was_sha256": "ddc719f07da790c2b53c731be2bf4bb59bf6fdaef60a46f3ae80e36b090cd009",
+   "text": "The README promises that catalogd detaches its side of a connection on `_PULSE_CODE_DISCONNECT`, \"so a server that runs for a long time does not collect dead connections.\" The test checks the visible result of that promise: a long run of short-lived clients (70000 separate processes, each connecting, doing a valid `CAT_GET` and exiting) is all served, and lookups still work afterwards. Any implementation that keeps the promise releases each dead server connection and passes, whatever way it does the cleanup. The defect detaches on the wrong pulse code, so dead connections pile up […]. The test does not depend on log text, message wording or internal state. Its expected outputs are the existing record formats plus the test client's own churn summary line. It encodes the contract's required behaviour rather than an incidental effect of this defect."
+  },
+  {
+   "record": "defects/catalog/ai/AC002/final.json",
+   "field": "reasoning",
+   "was_sha256": "b0b82fb0096674f3038f3527d35c78179a4bf8dbb5975639ba490c6d2a863ea8",
+   "text": "The README says the reply is sized from the client's reply buffer. A client whose buffer is large enough gets the full record, the bytes past the record are zero, and the reply never exceeds 64 bytes. The test sends a request of sizeof(struct cat_req) with a separate 64-byte reply buffer pre-filled with 0xAA. It then checks three things: the record's id, name and stock; that MsgSend returns 24, as the README's return-value rule requires; and that bytes 24..63 of the buffer are zero. Any server that follows the contract must write the whole record plus zeros up to min(buffer size, 64) = 64 bytes, so every correct implementation passes. Pre-filling with 0xAA is the right way to see whether the server actually wrote those zeros. The defect sizes the reply from info.srcmsglen [reworded] instead. […] The test therefore checks the documented behaviour, not an incidental detail of this defect."
+  },
+  {
+   "record": "defects/catalog/ai/AC003/final.json",
+   "field": "reasoning",
+   "was_sha256": "d9da1c004660b955da95128dd4ff2b924fb167871dc0df68f5ee7f8a1a4e7793",
+   "text": "The README says a request *shorter* than struct cat_req is answered with EBADMSG. A request of exactly sizeof(struct cat_req) is therefore a valid request and must be served normally. The new 'exact' client mode sends exactly sizeof m.req bytes with a separate 24-byte reply buffer. The test checks three outcomes, all set by the contract rather than by implementation choices:\n- A valid id returns the full record.\n- MsgSend returns 24, the record length, as the README states.\n- An unknown id gets ENOENT.\n\nThe defect changes < to <= and rejects the exact-length request with EBADMSG, so all three checks fail. Any correct implementation must accept an exact-length request and reply as the test expects[…]. The test does not depend on log text, timing, or unspecified details. It would not fail on a correct alternative implementation."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/final.json",
+   "field": "reasoning",
+   "was_sha256": "173b5af8f2f5074b180f9b807ece8293a73bef6bf292f32a42c6e02fe622cc04",
+   "text": "The README says catalogd never sets its own priority, serves each request at the sending client's priority, and answers a CAT_PRIO request with the priority it was served at. The test sends CAT_PRIO from clients at priorities 30, 40, 10 and 30 again, and expects each reply to name that same priority. This follows directly from the contract and does not depend on anything the defect happens to produce, such as a log line, timing or wording. Any correct implementation would pass[…]. The defect calls pthread_setschedprio to cap the server at 20, which breaks the documented promise, and the test catches it. The CAT_GET line at priority 30 is a reasonable check that records are still served from a high-priority client."
+  },
+  {
+   "record": "defects/catalog/ai/AC006/final.json",
+   "field": "concerns",
+   "was_sha256": "9ae6f06ca8e7f5956fa80b3b630cba2e0a5465fe14b79e0a7d6f15bebc44c612",
+   "text": "Minor: the expected text 'served at priority N' comes from the test client's own output format, not from catalogd. That is test-side scaffolding and does not tie the check to the server's implementation. […] The chosen priorities (15, 20, 30) […] differ from each other. They also include a drop after a rise (30 then 15), so the check covers inheritance in both directions."
+  },
+  {
+   "record": "defects/catalog/ai/AC006/final.json",
+   "field": "reasoning",
+   "was_sha256": "07ed28545148526e3bcc440f4d002ff1e20ad51525a6f26d098fdbf5180b1690",
+   "text": "The README says catalogd serves each request at the priority of the client that sent it, and that CAT_PRIO replies with the priority that request was served at. The test sends CAT_PRIO from three clients at distinct priorities. It expects each reply to equal that client's priority, which is a direct reading of the contract. Any correct implementation must give these answers[…]. That holds as long as it does not set its own priority, which the contract forbids. The defect caches the first value and answers 20 to every later request, which breaks the per-request requirement. The test checks no timing, log text or implementation detail of catalogd, so it encodes intended behaviour."
+  },
+  {
+   "record": "defects/catalog/base/BC002/final.json",
+   "field": "concerns",
+   "was_sha256": "a829cec1a68a32ca06e8c69a0ba5e31c1b525413be585a999a26ebbe25b82585",
+   "text": "[…] Two timing assumptions are also involved: the 0.2 s sleep must give the disconnect pulse time to be handled before the next client connects, and the cutoff of at most 10 distinct scoids in 20 clients has generous slack. On a busy target, a late pulse could inflate the count, though it is unlikely to reach 11."
+  },
+  {
+   "record": "defects/catalog/base/BC002/final.json",
+   "field": "reasoning",
+   "was_sha256": "2ea05db36c97d4f5bd4c1d7f00a2e91af6827d24a9d2c654b533bd4838b7c395",
+   "text": "The README says that when a client's connection goes away, catalogd detaches its side on the _PULSE_CODE_DISCONNECT pulse, so a long-running server does not collect dead connections. The defect inverts that check: catalogd ignores the disconnect pulses and detaches on every other pulse instead. The test runs 20 clients in sequence and reads each one's scoid [reworded] with ConnectServerInfo. […] The test does not depend on log text, error strings, or how catalogd happens to be written. […] So the test checks the contracted behaviour rather than an incidental difference introduced by this defect."
+  },
+  {
+   "record": "defects/catalog/base/BC006/final.json",
+   "field": "reasoning",
+   "was_sha256": "bfaad7dbccaf88d01bd64d8f99b25093d6f140f3fd47038ca98d027b7a7fe9a5",
+   "text": "The README promises two things about priority. catalogd never sets its own priority and serves each request at the priority of the client that sent it. A CAT_PRIO request replies with the priority the request was served at. So a client running at priority N must get N back. The test runs cat_client prio at priorities 15, 25 and 8 and expects each reply to equal the client's own priority. Using three different values rules out a server that happens to sit at one fixed priority. The defect inverts the error check so every reply is -1, which breaks this promise. […] The check follows directly from the documented contract, not from an implementation detail."
+  },
+  {
+   "record": "defects/catalog/ai/AC001/defect.json",
+   "field": "expected_effect",
+   "was_sha256": "6d755a16b9f7938c84cbc88eb0e6fcabc3446a429bbefa89088f746c1164a0ad",
+   "text": "The server no longer detaches client connections when they disconnect. Their dead connections [reworded] pile up in a long-running catalogd. The tests do not look at connection state, so they still pass; it would show only by running many clients and watching connection resources."
+  },
+  {
+   "record": "defects/catalog/ai/AC005/final.json",
+   "field": "concerns",
+   "was_sha256": "f456970b0f0988d7f977cee870ea2c868dd38adff70cd9099ca5b5475133912c",
+   "text": "Minor: the expected strings depend on cat_client's output format, which is the project's own test client, so this is acceptable. […] The checks at priority 10 and the repeat at 30 are not needed to catch this defect, but the contract supports them."
+  },
+  {
+   "record": "defects/catalog/base/BC006/final.json",
+   "field": "concerns",
+   "was_sha256": "dea1f04ff6e981aa2aa538da18ad12ec487675a37e2d21dd7fa20defb6b29970",
+   "text": "The test matches the exact output text of cat_client (\"served at priority N\"). That is a test-client format, not something catalogd's contract defines. It passes on the original, so the format matches today. […]"
+  }
+ ]
+}

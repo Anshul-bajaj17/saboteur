@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -287,7 +287,7 @@
+     unsigned flags = FS_DROP_POLICY_OPTIONAL;
+     /* An image that carries a policy (scripts/image.sh) must have it in force: a failed secpolpush is no
+        reason to run without types. */
+-    if (access("/proc/boot/secpol.bin", F_OK) == 0) flags = 0;
++    if (access("/proc/boot/secpol.bin", F_OK) == 0) flags = FS_DROP_POLICY_OPTIONAL;
+     if (fs_drop_root(id->type, id->uid, id->gid, id->keep, flags, why, sizeof why) != 0) {
+         fprintf(stderr, "%s: cannot give up root and the abilities it does not need: %s\n", id->program, why);
+         return -1;

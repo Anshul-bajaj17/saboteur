@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -169,7 +169,7 @@
+         /* ... or a return that moves on its own, not where the oncoming car is expected */
+         double rho_z = f->zv[z] + f->vw * FS_COS_C[z];
+         int jump = fs_abs(f->zr[z] - F->zr_prev[z]) > 0.5;
+-        F->rho_ema[z] = jump ? rho_z : F->rho_ema[z] + FS_MOV_K * (rho_z - F->rho_ema[z]);
++        F->rho_ema[z] = jump ? rho_z : F->rho_ema[z] - FS_MOV_K * (rho_z - F->rho_ema[z]);
+         F->zr_prev[z] = f->zr[z];
+         int mnow = fs_abs(F->rho_ema[z]) > FS_MOV_THR && f->zr[z] < FS_DEV_RMAX;
+         if (R->has_ov) mnow = mnow && F->rho_ema[z] > -FS_MOV_ONC * R->ov;

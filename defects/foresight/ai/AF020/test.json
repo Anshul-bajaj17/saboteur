@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s10_reconnect.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S10: fs_sim's connection to a restarted AI. After each kill fs_sim connects to the restarted AI's channel\n# again (revive_ai) and must close the old connection to the dead one. A connection id takes a slot of the\n# process's descriptor table, so with a low descriptor limit a batch of many kill scenarios completes only if\n# the old connection is closed each time: the original needs a constant number of slots, a leak of four per\n# kill scenario (one per vehicle) exhausts the limit and ends fs_sim with a failure.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-3600}\n. ./lib.sh\necho \"== S10: fs_sim closes the connection to a dead AI ==\"\nONE=\"kill:3050000 kill:3050001 kill:3050002 kill:3050003 kill:3050010 kill:3050013 kill:3050020 kill:3050031\"\nSEEDS=\"$ONE $ONE $ONE $ONE $ONE $ONE\"\nNKILL=48\nNRUNS=$((NKILL * 4))\nFDLIM=100\n\nif ulimit -n \"$FDLIM\"; then\n    ok \"descriptor limit set to $FDLIM\"\nelse\n    bad \"could not set the descriptor limit\"\n    finish\nfi\n\nSTEP_LIMIT=${STEP_LIMIT:-3000}\nstep_run_slm s10-out.txt 0123 $SEEDS\nrc=$?\ngrep '^#' s10-out.txt | head -n 20\n[ \"$rc\" -eq 0 ] && ok \"fs_sim ended normally over $NKILL kill scenarios with at most $FDLIM descriptors\" ||\n    bad \"fs_sim ended with status $rc over $NKILL kill scenarios with at most $FDLIM descriptors (connections to dead AIs are not closed)\"\n\nruns=0\nwhile read -r c sd veh rest; do\n    case \"$c\" in \"#\"*|\"\") continue ;; esac\n    runs=$((runs + 1))\ndone < s10-out.txt\n[ \"$runs\" -eq \"$NRUNS\" ] && ok \"$runs of $NRUNS runs reported\" || bad \"$runs runs reported of $NRUNS\"\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s10_reconnect"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "c0ffb89e996ee028038110725c16945d6f9f447462842a0518cb19f4845a263e"
+ },
+ "_response": "msg_011ChgCgFVE1TjiEzXGE1ZLh",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

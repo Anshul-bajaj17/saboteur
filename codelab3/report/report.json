@@ -1,0 +1,1240 @@
+{
+ "budget": {
+  "by_role": {
+   "final": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 7,
+    "spent_usd": 0.239415
+   },
+   "generate": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 2,
+    "spent_usd": 0.084384
+   },
+   "refute": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 8,
+    "spent_usd": 0.330584
+   },
+   "review": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 10,
+    "spent_usd": 0.335423
+   },
+   "writetest": {
+    "held_usd": 0.0,
+    "refused": 0,
+    "requests": 7,
+    "spent_usd": 0.218917
+   }
+  },
+  "cap_usd": 2,
+  "held_usd": 0.0,
+  "in_no_tree": {
+   "held_usd": 0.0,
+   "spent_usd": 4e-06
+  },
+  "ledger": {
+   "held_usd": 2.6492,
+   "spent_usd": 36.367585
+  },
+  "other_trees": [
+   {
+    "held_usd": 2.6492,
+    "kind": "evidence",
+    "path": "..",
+    "spent_usd": 31.106347,
+    "title": "Saboteur feasibility study"
+   },
+   {
+    "held_usd": 0.0,
+    "kind": "demonstration",
+    "path": "../live",
+    "spent_usd": 4.052511,
+    "title": "Saboteur live run on Trimaran's newest public cut"
+   }
+  ],
+  "outside_this_tree": {
+   "held_usd": 2.6492,
+   "spent_usd": 35.158862
+  },
+  "refused_outside_this_tree": 0,
+  "spent_usd": 1.208723
+ },
+ "cant_fail": {
+  "if_not_confirmed": null,
+  "precheck_rejected": [],
+  "scan": null
+ },
+ "criteria": {
+  "confirmed gaps": {
+   "ai": 5,
+   "baseline": 2
+  },
+  "judged": false,
+  "why": "this tree has no judging records (runs/judging/), so no go/no-go verdict is given"
+ },
+ "gaps": [
+  {
+   "area": "message passing",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "When a client's connection goes away, catalogd detaches its side of that connection on the `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections.",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "message-passing",
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "ai",
+   "id": "AC001",
+   "matched_to": null,
+   "plausible_mistake": "_PULSE_CODE_COIDDEATH sounds like the pulse for a connection that died […], so a developer could pick it by mistake. […]",
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "On a _PULSE_CODE_DISCONNECT pulse, catalogd no longer calls ConnectDetach(scoid). Every client that connects and goes away leaves its dead connection [reworded] behind […]. The server now acts only on _PULSE_CODE_COIDDEATH[…]. […]",
+     "how_observable": "On the target, start catalogd and run cat_client get 1 in a loop many times (thousands), each client exiting. With the original, catalogd's server-side connections are detached after each disconnect pulse[…]. […] A one-shot functional test like s01_basic cannot see it, because every reply is still correct.",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "The verdict holds. I could not refute it.\n\n1. […]\n\n2. **The mutant never handles _PULSE_CODE_DISCONNECT [reworded].** It tests for `_PULSE_CODE_COIDDEATH` instead. […] Every disconnect pulse is ignored and `continue`d past, and each client that exits leaves a dead scoid behind.\n\n3. **The change is not equivalent.** […]\n\n4. **The contract forbids it.** The README promises: \"When a client's connection goes away, catalogd detaches its side of that connection on the `_PULSE_CODE_DISCONNECT` pulse, so a server that runs for a long time does not collect dead connections.\"\n\n5. **No existing test sees it.** The only target test is s01_basic. It checks two lookups and an `ENOENT`, all of which stay correct under the mutant, and it never measures connection state over many client lifetimes.\n\nThe scenario is reachable: clients open, send and exit. The difference is real and observable, the contract explicitly covers it, and the tests miss it.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_churn"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "Runs 70000 short-lived client processes against catalogd. With the disconnect cleanup (ConnectDetach on _PULSE_CODE_DISCONNECT) the server connections are released and every client is served; without it […], so the churn check and later lookups fail.",
+     "where": "target"
+    },
+    {
+     "concerns": "[…] Forking and reaping 70000 processes inside a 600 s watchdog costs real time; both original runs passed, but a slow or loaded target could time out. A fork failure with no children left is counted as a client failure, so tight process limits on the target could cause a false failure that has nothing to do with catalogd.",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "Disconnect pulse matched against the wrong pulse code"
+  },
+  {
+   "area": "message passing",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "The server sizes its reply from the client's reply buffer: a client gets a full record when its buffer is large enough, and the bytes past the record are zero.",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "message-passing",
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "ai",
+   "id": "AC002",
+   "matched_to": null,
+   "plausible_mistake": "srcmsglen and dstmsglen […] are easy to confuse. The bundled client uses one buffer for send and reply […].",
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "The reply length is now capped by info.srcmsglen […] instead of info.dstmsglen […]. […]",
+     "how_observable": "On the target, write a client that uses separate buffers. Call MsgSend(coid, &req, sizeof req, &rec, sizeof rec) for CAT_GET id 1, with req sized as struct cat_req (about 8 bytes) and rec a struct cat_rec pre-filled with 0xAA. The original server fills the whole record (id 1, qty 12, name \"bolt M6\"). […]",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "Refutation fails. […] The contract does not require a client's send size to equal its reply buffer's size [reworded]. It promises that a client whose reply buffer is large enough gets the full 24-byte record with zeros after it, and it says nothing about how big the send part must be. A client calling MsgSend(coid, &req, sizeof req, &rec, sizeof rec) is entirely normal, since sizeof req is smaller than the record. […] The README describes cat_client as using one buffer for its request and its reply. The reviewer reads that as equal send and reply lengths […]. I have not seen cat_client.c, so I cannot rule out that it sends fewer bytes than its reply buffer […]. The 'one buffer' description is the only evidence either way, and it supports the reviewer. The behaviour change is real and breaks the contract, so the verdict stands.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_reply_size"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "A client sends a request of sizeof(struct cat_req) and supplies a separate, larger 64-byte reply buffer pre-filled with 0xAA. The contract requires the full record followed by zeros. The original server sizes the reply from the reply buffer […], so the test passes. The defect sizes it from info.srcmsglen [reworded] […], so the test fails.",
+     "where": "target"
+    },
+    {
+     "concerns": "Minor only. The test adds a new `getsep` mode to the client rather than reusing the shared-buffer path. That is a deliberate choice: it separates the request size from the reply-buffer size so the two can be told apart. The 64-byte buffer equals CAT_MAX_REPLY, so even a server that caps at 64 must zero the whole tail. Expecting a return value of 24 matches the README's return-value clause. The output format is produced by the test's own client, so the expected strings are not tied to anything the server is free to change.",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "Reply length taken from info.srcmsglen [reworded] instead of info.dstmsglen [reworded]"
+  },
+  {
+   "area": "message passing",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "A request shorter than `struct cat_req` is answered with `EBADMSG`, an id that is not in the table with `ENOENT`, and any other request type with `ENOSYS`.",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "message-passing",
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "ai",
+   "id": "AC003",
+   "matched_to": null,
+   "plausible_mistake": "The developer treats the check as 'needs more than the header' and writes <= instead of <. The error looks like an ordinary boundary slip.",
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "A request of exactly sizeof(struct cat_req) bytes, which is the normal well-formed request, is now answered with EBADMSG instead of a record or priority. Only requests strictly longer than struct cat_req are served.",
+     "how_observable": "A client sends a request with separate send and reply buffers, for example MsgSend(coid, &req, sizeof req, &rec, sizeof rec) with type CAT_GET and id 1. The original server returns 24 and replies with record 1. The mutant fails the call with errno EBADMSG. A CAT_PRIO request of exactly sizeof req behaves the same way. s01_basic does not catch this because cat_client uses one buffer for both request and reply. That buffer is large enough for a 24-byte record, so it sends more bytes than sizeof(struct cat_req). […]",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "I could not refute the verdict; it holds. The README says only a request *shorter* than struct cat_req gets EBADMSG. A request of exactly sizeof(struct cat_req) is the canonical well-formed request, so the contract requires it to be served. With the mutant (<=), that request gets EBADMSG instead of a record or priority. Any client doing MsgSend(coid, &req, sizeof req, &rec, sizeof rec) sees this as a different return value and errno, so the change is not equivalent. The scenario is also reachable[…]. Why the existing test misses it: - cat_client sends from one buffer that must hold a 24-byte cat_rec. […] - Both s01_basic lookups and the ENOENT case therefore pass the <= check and behave exactly as before. […] No test sends an exact-size request, so the gap is real.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_exact_request"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "A CAT_GET request sent with exactly sizeof(struct cat_req) bytes and a separate record-sized reply buffer must be answered with the record (24 bytes), and an unknown id with ENOENT. The defect rejects the exact-length request with EBADMSG.",
+     "where": "target"
+    },
+    {
+     "concerns": "Minor: the expected strings depend on cat_client's own output format ('record N: name, stock S (24 bytes)'). That format is test-side code shared with s01, not server behaviour, so it does not tie the test to the implementation. The test assumes the request is exactly sizeof(struct cat_req), which holds because it sends &m.req with sizeof m.req.",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "Minimum request length check made off by one"
+  },
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "catalogd never sets its own priority: it serves each request at the priority of the client that sent it, and a `CAT_PRIO` request replies with the priority the request was served at",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "priorities",
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "ai",
+   "id": "AC005",
+   "matched_to": null,
+   "plausible_mistake": "A developer wants to stop a very high-priority client from making the server run at an excessive priority. The cap looks like a harmless safety measure, but it makes the server set its own priority […].",
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "Before serving any well-formed request, the mutant lowers its own thread to priority 20 with pthread_setschedprio() whenever info.priority is above 20 [reworded]. This breaks the contract that catalogd never sets its own priority and serves each request at the sending client's priority. […]",
+     "how_observable": "On the target, run the client above priority 20, for example `on -p 30 cat_client prio` […], and check that the reply is 30. The original server[…] replies 30. […] s01_basic only does CAT_GET at default priority […] and never exercises CAT_PRIO or a priority above 20, so it cannot see this.",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "I could not refute the reviewer's verdict.\n\n**The contract forbids this.** The README says catalogd \"never sets its own priority\", serves each request at the client's priority, and that CAT_PRIO replies with the priority the request was served at. The mutant calls `pthread_setschedprio(pthread_self(), 20)` on its own thread.\n\n**The line runs[…].** It executes for every valid-length request whose `info.priority` is above 20. […]\n\n**This is the step I could not check against documentation.** […]\n\n**The scenario is reachable.** A client above priority 20 is easy to run on the target, for example `on -p 30 cat_client prio` […].\n\n**The existing test misses it.** s01_basic only sends CAT_GET at default priority […] and never sends `prio`. The changed path never runs under that test.\n\nThe change is not equivalent, the contract forbids it, and the gap is real.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_prio"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "A CAT_PRIO request sent from a client running at priority 30 or 40 must be reported as served at that same priority (README: catalogd never sets its own priority and serves each request at the client's priority). The defect lowers the server thread to 20 for clients above 20[…]. Clients at 10 and a repeat at 30 confirm the priority follows each client and is not stuck.",
+     "where": "target"
+    },
+    {
+     "concerns": "Minor: the expected strings depend on cat_client's output format, which is the project's own test client, so this is acceptable. […] The checks at priority 10 and the repeat at 30 are not needed to catch this defect, but the contract supports them.",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "Cap the serving priority at 20 for high-priority clients"
+  },
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "catalogd never sets its own priority: it serves each request at the priority of the client that sent it, and a `CAT_PRIO` request replies with the priority the request was served at",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "priorities",
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "ai",
+   "id": "AC006",
+   "matched_to": null,
+   "plausible_mistake": "Querying the priority on every request looks wasteful, so a developer caches it, forgetting that the server's priority changes with every sender […].",
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "served_priority() caches the priority it reads on the first CAT_PRIO request and returns that value on every later CAT_PRIO request. […] later clients at different priorities get the first client's priority back instead of the priority their own request was served at.",
+     "how_observable": "On the target, run `cat_client prio` at priority 10, for example with `on -p 10 cat_client prio`, and it replies 10. Then run it again at priority 20 with `on -p 20 cat_client prio`. The original replies 20; the mutant replies 10. The s01_basic test only does CAT_GET lookups, so it never sends CAT_PRIO and cannot see this.",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "The reviewer's claim holds, so it is not refuted.\n\n1. **The contract forbids the new behaviour.** The README says catalogd \"serves each request at the priority of the client that sent it, and a CAT_PRIO request replies with the priority the request was served at.\"\n\n2. **The scenario can happen.** […] The original code reads `sched_curpriority` on every CAT_PRIO request[…].\n\n3. **The mutant freezes the value.** It caches the first successful value (any priority >= 0[…]). Every later CAT_PRIO request returns that first value, so a second client at a different priority gets the wrong answer. For example, `on -p 10 cat_client prio` then `on -p 20 cat_client prio` returns 10 twice instead of 10 then 20. […]\n\n4. **No existing test sees it.** The only target test, s01_basic, checks two records and a missing id with CAT_GET alone. It never sends CAT_PRIO, let alone from clients at different priorities, so nothing observes the change.\n\nThe change is observable, contract-violating and untested, so it is a real gap.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_prio"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "Starts catalogd and sends CAT_PRIO from clients at different priorities (20, 30, 15) with `on -p`. Each reply must be the priority of that client, since the server serves each request at the client's priority. The original passes; the defect caches the first priority (20) and answers 20 to the later requests, so it fails.",
+     "where": "target"
+    },
+    {
+     "concerns": "Minor: the expected text 'served at priority N' comes from the test client's own output format, not from catalogd. That is test-side scaffolding and does not tie the check to the server's implementation. […] The chosen priorities (15, 20, 30) […] differ from each other. They also include a drop after a rise (30 then 15), so the check covers inheritance in both directions.",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "Cache the first measured serving priority"
+  },
+  {
+   "area": "message passing",
+   "both_busy": null,
+   "contract": null,
+   "deciding_test_both_busy": null,
+   "defect_class": null,
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "base",
+   "id": "BC002",
+   "matched_to": "AC002",
+   "plausible_mistake": null,
+   "steps": [
+    {
+     "detail": "== -> !=",
+     "result": "baseline mutant",
+     "rule": "plain operator swap (tools/cscan.py SWAPS)",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "catalogd no longer detaches the server side of a connection when it receives a _PULSE_CODE_DISCONNECT pulse. Each closed client connection leaves a dead scoid behind for as long as the server runs. Separately, any other pulse that reaches the channel now causes ConnectDetach() on that pulse's scoid. […]",
+     "how_observable": "On the target, start catalogd and run cat_client get 1 (name_open/MsgSend/name_close) N times, say 1000. Then inspect catalogd's server connections […]. […] s01_basic only sends three requests and never counts connections or runs long enough, so the mutant survives.",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "The verdict holds. The README states it as a contract: on the _PULSE_CODE_DISCONNECT pulse catalogd detaches its side of the connection, so that a long-running server does not collect dead connections.\n\nThe patch inverts that test. Disconnect pulses no longer reach ConnectDetach(scoid), and every other pulse does.\n\n[…]\n\nThe change is therefore not equivalent. The contract explicitly forbids the new behaviour, and the scenario the reviewer describes can happen.\n\ns01_basic sends only three requests and checks only the reply values. Those values are unaffected[…]. Nothing in the test counts connections or cycles clients, so the mutant survives. It is a real gap that can only be seen on the target.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_scoid"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "Runs cat_client 20 times in sequence, each printing the scoid [reworded] it got via ConnectServerInfo. […] With the defect, disconnect pulses are ignored[…] and the test fails.",
+     "where": "target"
+    },
+    {
+     "concerns": "[…] Two timing assumptions are also involved: the 0.2 s sleep must give the disconnect pulse time to be handled before the next client connects, and the cutoff of at most 10 distinct scoids in 20 clients has generous slack. On a busy target, a late pulse could inflate the count, though it is unlikely to reach 11.",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "== -> != in function main (line 54)"
+  },
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": null,
+   "deciding_test_both_busy": null,
+   "defect_class": null,
+   "drifted": false,
+   "export": {
+    "exported": null,
+    "why": "no export record in this tree"
+   },
+   "file": "src/catalogd.c",
+   "group": "base",
+   "id": "BC006",
+   "matched_to": "AC006",
+   "plausible_mistake": null,
+   "steps": [
+    {
+     "detail": "!= -> ==",
+     "result": "baseline mutant",
+     "rule": "plain operator swap (tools/cscan.py SWAPS)",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "served_priority() now returns -1 whenever pthread_getschedparam succeeds[…]. A CAT_PRIO request therefore replies with the 4-byte int -1 instead of the priority the request was served at[…].",
+     "how_observable": "On the target, run catalogd and `cat_client prio` (e.g. […] `on -p 15 cat_client prio`) and check that the reply equals the client's priority, such as […] 15. With the defect the reply is -1. s01_basic only exercises CAT_GET, so the defect survives.",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "The reviewer's claim holds. […] Every CAT_PRIO reply therefore carries -1 instead of the priority the request was served at. That priority is the client's[…]. The README explicitly promises that a CAT_PRIO request replies with the priority the request was served at, so the contract forbids the new behaviour. The scenario is easy to reach: `cat_client prio` exists and sends CAT_PRIO. The README lists s01_basic as the only target test (two records and a missing id), and run_all.sh runs that one test. Nothing sends CAT_PRIO or checks its reply, so the defect goes undetected. It is a real gap, observable only on the target.",
+     "model": "claude-opus-5-5",
+     "result": "stands",
+     "stage": "refute"
+    },
+    {
+     "attempt": 1,
+     "both_busy": null,
+     "command": [
+      "scripts/run_target_tests.sh",
+      "s02_prio"
+     ],
+     "model": "claude-sonnet-5-5",
+     "precheck": {
+      "ok": true,
+      "problems": []
+     },
+     "result": "confirmed",
+     "runs": {
+      "defect": [
+       1,
+       1
+      ],
+      "original": [
+       0,
+       0
+      ]
+     },
+     "stage": "test",
+     "what_it_checks": "Starts catalogd and sends CAT_PRIO (cat_client prio) from clients run at priorities 15, 25 and 8 via `on -p`; the reply must equal each client's priority, as the README promises for priority inheritance. With the defect the reply is always -1, so the test fails.",
+     "where": "target"
+    },
+    {
+     "concerns": "The test matches the exact output text of cat_client (\"served at priority N\"). That is a test-client format, not something catalogd's contract defines. It passes on the original, so the format matches today. […]",
+     "model": "claude-opus-5-5",
+     "result": "pass",
+     "stage": "final"
+    }
+   ],
+   "subject": "catalog",
+   "title": "!= -> == in function served_priority (line 36)"
+  }
+ ],
+ "investigations": [],
+ "overlap": {
+  "recorded": false
+ },
+ "pins": [
+  {
+   "cut": "~/saboteur-codelab/example",
+   "revision": "d60a936c7dd922ce8178b00d8aad4d12a650cded",
+   "subject": "catalog"
+  }
+ ],
+ "run": {
+  "budget_cap_usd": 2,
+  "kind": "demonstration",
+  "label": "A demonstration for codelab 3, not evidence: generated exactly once and shown in full",
+  "title": "Saboteur's one run on codelab 3's example (catalog)"
+ },
+ "subjects": {
+  "catalog": {
+   "counts": {
+    "all": {
+     "ai": {
+      "built": 6,
+      "counted": 6,
+      "final pass": 5,
+      "generated": 6,
+      "killed": 0,
+      "refute refuted": 1,
+      "refute stands": 5,
+      "review real-gap": 6,
+      "survived": 6,
+      "test confirmed": 5
+     },
+     "base": {
+      "built": 6,
+      "counted": 6,
+      "final pass": 2,
+      "generated": 6,
+      "killed": 2,
+      "killed-target": 2,
+      "refute stands": 2,
+      "review equivalent": 2,
+      "review real-gap": 2,
+      "survived": 4,
+      "test confirmed": 2
+     }
+    }
+   },
+   "defects": [
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AC001",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "Disconnect pulse matched against the wrong pulse code",
+     "untested": false
+    },
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AC002",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "Reply length taken from info.srcmsglen [reworded] instead of info.dstmsglen [reworded]",
+     "untested": false
+    },
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AC003",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "Minimum request length check made off by one",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": null,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AC004",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "refuted",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": null,
+     "test_where": null,
+     "title": "Report sched_priority [reworded] instead of sched_curpriority [reworded]",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AC005",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "Cap the serving priority at 20 for high-priority clients",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "ai",
+     "host": "not-exercised",
+     "id": "AC006",
+     "matched_to": null,
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "Cache the first measured serving priority",
+     "untested": false
+    },
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BC001",
+     "matched_to": "AC001",
+     "outcome": "survived",
+     "qnx_specific_review": false,
+     "refute": null,
+     "repaired": false,
+     "review": "equivalent",
+     "subject": "catalog",
+     "target": "survived",
+     "test": null,
+     "test_where": null,
+     "title": "< -> <= in function main (line 77)",
+     "untested": false
+    },
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BC002",
+     "matched_to": "AC002",
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "== -> != in function main (line 54)",
+     "untested": false
+    },
+    {
+     "area": "message passing",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BC003",
+     "matched_to": "AC003",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "catalog",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "== -> != in function main (line 53)",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BC004",
+     "matched_to": "AC004",
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": null,
+     "repaired": false,
+     "review": "equivalent",
+     "subject": "catalog",
+     "target": "survived",
+     "test": null,
+     "test_where": null,
+     "title": "- -> + in function served_priority (line 36)",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": false,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": null,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BC005",
+     "matched_to": "AC005",
+     "outcome": "killed-target",
+     "qnx_specific_review": null,
+     "refute": null,
+     "repaired": false,
+     "review": null,
+     "subject": "catalog",
+     "target": "killed",
+     "test": null,
+     "test_where": null,
+     "title": "== -> != in function main (line 57)",
+     "untested": false
+    },
+    {
+     "area": "priorities",
+     "both_busy": null,
+     "confirmed_gap": true,
+     "counted": true,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "final": true,
+     "group": "base",
+     "host": "not-exercised",
+     "id": "BC006",
+     "matched_to": "AC006",
+     "outcome": "survived",
+     "qnx_specific_review": true,
+     "refute": "stands",
+     "repaired": false,
+     "review": "real-gap",
+     "subject": "catalog",
+     "target": "survived",
+     "test": "confirmed",
+     "test_where": "target",
+     "title": "!= -> == in function served_priority (line 36)",
+     "untested": false
+    }
+   ],
+   "drift": null,
+   "drifted": [],
+   "per_file": [
+    {
+     "build-failure": 0,
+     "confirmed gap": 5,
+     "counted": 6,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "group": "ai",
+     "killed": 0,
+     "real gap": 6,
+     "stands": 5,
+     "survived": 6,
+     "unresolved": 0
+    },
+    {
+     "build-failure": 0,
+     "confirmed gap": 2,
+     "counted": 6,
+     "drifted": false,
+     "file": "src/catalogd.c",
+     "group": "base",
+     "killed": 2,
+     "real gap": 2,
+     "stands": 2,
+     "survived": 4,
+     "unresolved": 0
+    }
+   ]
+  }
+ },
+ "survivors_not_confirmed": [
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": {
+    "kind": "readme",
+    "quote": "catalogd never sets its own priority: it serves each request at the priority of the client that sent it, and a `CAT_PRIO` request replies with the priority the request was served at",
+    "source": "README.md"
+   },
+   "deciding_test_both_busy": null,
+   "defect_class": "priorities",
+   "drifted": false,
+   "file": "src/catalogd.c",
+   "group": "ai",
+   "id": "AC004",
+   "matched_to": null,
+   "plausible_mistake": "[…]",
+   "steps": [
+    {
+     "detail": "quote found",
+     "model": "claude-sonnet-5-5",
+     "result": "citation passed",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "A CAT_PRIO reply now carries […] `sched_priority`, instead of `sched_curpriority`. […]",
+     "how_observable": "On the target, start catalogd[…]. Run the client at a different priority, e.g. `on -p 30 cat_client prio` (or `on -p 5 ...`). The original replies 30 (the priority the request was served at). […] s01_basic only does CAT_GET lookups and never sends CAT_PRIO, which is why the mutant survived.",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "real-gap",
+     "stage": "review"
+    },
+    {
+     "argument": "[…] The reviewer gives no target evidence that the two fields actually differ inside a MsgReceive-driven handler on QNX 8.0. With the scenario unestablished and the instructions saying to refute when unsure, I refute.",
+     "model": "claude-opus-5-5",
+     "result": "refuted",
+     "stage": "refute"
+    }
+   ],
+   "stopped": "refute: refuted",
+   "subject": "catalog",
+   "title": "Report sched_priority [reworded] instead of sched_curpriority [reworded]"
+  },
+  {
+   "area": "message passing",
+   "both_busy": null,
+   "contract": null,
+   "deciding_test_both_busy": null,
+   "defect_class": null,
+   "drifted": false,
+   "file": "src/catalogd.c",
+   "group": "base",
+   "id": "BC001",
+   "matched_to": "AC001",
+   "plausible_mistake": null,
+   "steps": [
+    {
+     "detail": "< -> <=",
+     "result": "baseline mutant",
+     "rule": "plain operator swap (tools/cscan.py SWAPS)",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "None. The two comparisons disagree only when info.dstmsglen equals sizeof out (64). There the original takes the else branch and yields sizeof out (64), and the mutant takes the then branch and yields (size_t)info.dstmsglen, which is also 64. n is identical for every dstmsglen.",
+     "how_observable": "No input can show a difference. […]",
+     "model": "claude-opus-5-5",
+     "qnx_specific": false,
+     "result": "equivalent",
+     "stage": "review"
+    }
+   ],
+   "stopped": "review: equivalent",
+   "subject": "catalog",
+   "title": "< -> <= in function main (line 77)"
+  },
+  {
+   "area": "priorities",
+   "both_busy": null,
+   "contract": null,
+   "deciding_test_both_busy": null,
+   "defect_class": null,
+   "drifted": false,
+   "file": "src/catalogd.c",
+   "group": "base",
+   "id": "BC004",
+   "matched_to": "AC004",
+   "plausible_mistake": null,
+   "steps": [
+    {
+     "detail": "- -> +",
+     "result": "baseline mutant",
+     "rule": "plain operator swap (tools/cscan.py SWAPS)",
+     "stage": "generate"
+    },
+    {
+     "detail": "the subject has no host tests",
+     "failed": [],
+     "result": "not-exercised",
+     "stage": "host",
+     "tests_run": 0
+    },
+    {
+     "detail": null,
+     "failed": [],
+     "result": "survived",
+     "stage": "target",
+     "tests_run": 1
+    },
+    {
+     "behaviour_change": "Only if pthread_getschedparam() fails for the calling thread would a CAT_PRIO reply carry +1 instead of -1. […] On a successful call nothing changes.",
+     "how_observable": "No test or client input can reach this. […]",
+     "model": "claude-opus-5-5",
+     "qnx_specific": true,
+     "result": "equivalent",
+     "stage": "review"
+    }
+   ],
+   "stopped": "review: equivalent",
+   "subject": "catalog",
+   "title": "- -> + in function served_priority (line 36)"
+  }
+ ],
+ "written_by": "python -m saboteur report, from this tree's records only"
+}

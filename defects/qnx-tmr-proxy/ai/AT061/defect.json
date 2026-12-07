@@ -1,0 +1,37 @@
+{
+ "title": {
+  "withheld": "model-written text",
+  "sha256": "088cbb63c7c37f3dbb8913202a28c125dcb8553b52d03f7c8ecfeb5b7afb8b79"
+ },
+ "defect_class": "timers",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "(void)TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, NULL, &ns, NULL);",
+   "new": "(void)TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND, NULL, &ns, NULL);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "With `-k`: a survivor that does not answer the new proxy's question does not hold it"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "8b21eaa8ff4a587cedc20d2499b9029dabbb9596cc4ed66137cfedf7f5e09123"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "3537d1cea306c01f8add1b621797f4795cd9dcbdcf2be1451eb897e21f1b3a28"
+ },
+ "id": "AT061",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 0
+ }
+}

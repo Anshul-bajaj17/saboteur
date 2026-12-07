@@ -1,0 +1,34 @@
+{
+ "title": "Lateral extent of the hazard is projected from the sensor, not from the bumper",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "double yl = yc_lo + (FS_FRONT + x) * psi_l, yh = yc_hi + (FS_FRONT + x) * psi_l;",
+   "new": "double yl = yc_lo + x * psi_l, yh = yc_hi + x * psi_l;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "hazard in the path gets full braking. slm is configured to restart the AI when it ends."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "7605acb42d5521678d6268c521a2a91b7d483021cbad9950782124fbc3044c43"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "2b1647dba71aba72b22496843f0a33801717b90c4c701526c0b215ab3c20f7b8"
+ },
+ "id": "AF064",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 3
+ }
+}

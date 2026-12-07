@@ -1,0 +1,11 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -270,7 +270,7 @@
+         return tmr_op(TMR_OP_RESTART, word[8] - '0');
+     }
+     if (strncmp(word, "program ", 8) == 0 && word[8] >= '0' && word[8] < '0' + TMR_SLOTS && word[9] == ' '
+-        && word[10] == '/' && strlen(word + 10) < TMR_PROGRAM_MAX) {
++        && word[10] == '/') {
+         memcpy(path, word + 10, strlen(word + 10) + 1u);
+         return tmr_op(TMR_OP_PROGRAM, word[8] - '0');
+     }

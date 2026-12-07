@@ -1,0 +1,27 @@
+(Published with its measured times and timestamps removed, and unprintable bytes shown as "?". Our example's test output, run on QNX 8.0 under QEMU.)
+$ scripts/run_target_tests.sh s01_basic
+$ sh /tmp/catalog/run_all.sh s01_basic
+== s01_basic ==
+  FAIL: time limit (60 s)
+TEST FAIL
+  FAIL: record 1: got 'error: No such process', wanted 'record 1: bolt M6, stock 12 (24 bytes)'
+  FAIL  s01_basic
+SOME FAILED
+Killed 
+cat_client: name_open: No such file or directory
+exit status on target: 1
+== result: FAIL ==
+== status 1
+$ scripts/run_target_tests.sh s01_basic
+$ sh /tmp/catalog/run_all.sh s01_basic
+== s01_basic ==
+  FAIL: time limit (60 s)
+TEST FAIL
+  FAIL: record 1: got 'error: No such process', wanted 'record 1: bolt M6, stock 12 (24 bytes)'
+Killed 
+  FAIL  s01_basic
+SOME FAILED
+cat_client: name_open: No such file or directory
+exit status on target: 1
+== result: FAIL ==
+== status 1

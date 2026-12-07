@@ -1,0 +1,44 @@
+--- a/tests/target/s36_takeover_readback.sh
++++ b/tests/target/s36_takeover_readback.sh
+@@ -0,0 +1,41 @@
++#!/bin/sh
++# S36: the read-back of a take-over (tmr_proxy -k) is byte for byte, length included. A new replica that
++# gives back more bytes than were installed must not be promoted: the take-over must not commit, the
++# service name must not be attached, and the old replicas, which hold the only checked state, must stay.
++# A counter build whose state is longer (the kind S24 part 7 uses) is looked for in this directory and
++# recognised by the ordinary resync: a replica of it never completes a resync from the standard counter.
++TMR_TEST_LIMIT=600
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++if ! policy_in_force; then
++    echo "== S36: no security policy is in force: tmr_proxy -k does not start here; nothing to check =="
++    finish S36
++fi
++
++alive_count() {
++    ac_n=0
++    for ac_p in "$@"; do
++        [ "${ac_p:-0}" -gt 0 ] && [ -e "/proc/$ac_p" ] && ac_n=$((ac_n + 1))
++    done
++    echo $ac_n
++}
++
++CANDS=""
++for f in ./*counter* ./*long* ./*big*; do
++    case "$f" in
++    *.log | *.tmp | *.sh | ./counter_client | ./counter_svc) continue ;;
++    esac
++    [ -f "$f" ] && [ -x "$f" ] || continue
++    case " $CANDS " in *" $f "*) continue ;; esac
++    CANDS="$CANDS $f"
++done
++echo "== S36: candidate programs:${CANDS:- none} =="
++
++# Which candidate has a state longer than the standard one? The ordinary resync (not the take-over) tells:
++# a slot given that program never completes a resync.
++LONGBIN=
++N=0
++for C in $CANDS; do
++    N=$((N + 1))
++    echo "== S36: is $C a build whose state read-back differs in length? ==

@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s02_prio.sh",
+   "old": "",
+   "new": "# SPDX-License-Identifier: MIT\n# s02_prio: a CAT_PRIO reply is the priority that particular request was served at (the client's priority).\ncd \"$(dirname \"$0\")\" || exit 1\n. ./lib.sh\nstart_server\nexpect \"prio of a client at 20\" \"$(on -p 20 ./cat_client prio)\" \"served at priority 20\"\nexpect \"prio of a client at 30\" \"$(on -p 30 ./cat_client prio)\" \"served at priority 30\"\nexpect \"prio of a client at 15\" \"$(on -p 15 ./cat_client prio)\" \"served at priority 15\"\nfinish S02\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_prio"
+ ],
+ "what_it_checks": "Starts catalogd and sends CAT_PRIO from clients at different priorities (20, 30, 15) with `on -p`. Each reply must be the priority of that client, since the server serves each request at the client's priority. The original passes; the defect caches the first priority (20) and answers 20 to the later requests, so it fails.",
+ "_response": "msg_011Chi5G7ntRWGdyKmzf6TTn",
+ "_model": "claude-sonnet-5-5"
+}

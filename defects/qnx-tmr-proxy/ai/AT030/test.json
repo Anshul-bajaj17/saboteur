@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_resync_default.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the default resync deadline (-R not given) is 1000 ms. A state copy whose\n# source replicas take 700 ms to give their state must complete under the default\n# and not be given up. The first generations are slow over their state; the\n# replacement (generation 2) is not.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nkill_leftovers\necho \"== S36: a resync whose state is given after 700 ms completes under the default -R ==\"\nstart_proxy s36.proxy.log -- -f .g1:slowget:0:700 || finish S36\n./counter_client $SERVICE 20 >s36.client.1.log 2>&1\nexpect_client s36.client.1.log 20\nkill -KILL \"$(dstat replica.2.pid)\"\nwait_until 100 dstat_is resyncs_completed 1 || bad \"slot 2 was not resynced (mode=$(dstat mode) completed=$(dstat resyncs_completed) aborted=$(dstat resyncs_aborted))\"\nexpect_dstat resyncs_completed 1\nexpect_dstat resyncs_aborted 0\nexpect_dstat mode TRIPLEX\n./counter_client -s $SERVICE 20 >s36.client.2.log 2>&1\nexpect_client s36.client.2.log 20\nstop_proxy\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_resync_default"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "82aca4674fc6f64ae3de0585e466fd25ae3cbd02ca3943fa775e3517d962d7e8"
+ },
+ "_response": "msg_011Chg97nL6CG5YyunD7e7ya",
+ "_model": "claude-sonnet-5-5"
+}

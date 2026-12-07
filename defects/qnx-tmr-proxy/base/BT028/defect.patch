@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -628,7 +628,7 @@
+         g.stats.rejected++;
+         return;
+     }
+-    if (g.safe_stop || (int)(set & 1u) + (int)((set >> 1) & 1u) + (int)((set >> 2) & 1u) < 2) {
++    if (g.safe_stop || (int)(set & 1u) + (int)((set >> 1) & 1u) + (int)((set >> 2) & 1u) <= 2) {
+         /* SAFE_STOP: with fewer than two replicas no answer can be voted, so none is given. */
+         (void)MsgError(rcvid, EIO);
+         g.stats.refused++;

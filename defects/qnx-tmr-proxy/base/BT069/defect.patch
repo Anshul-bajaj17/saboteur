@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -854,7 +854,7 @@
+         mask |= lc_votes(g.replica[i].lc.state) ? 1u << i : 0u;
+     }
+     (void)pthread_mutex_lock(&k.mtx);
+-    if (k.rec.phase != TK_SERVING || k.rec.owners == mask) {
++    if (k.rec.phase != TK_SERVING && k.rec.owners == mask) {
+         (void)pthread_mutex_unlock(&k.mtx);
+         return;
+     }

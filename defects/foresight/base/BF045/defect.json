@@ -1,0 +1,10 @@
+{
+ "id": "BF045",
+ "kind": "baseline",
+ "matched_to": "AF045",
+ "scope": "product sources",
+ "file": "src/common/fs_weights.c",
+ "line": 1912,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

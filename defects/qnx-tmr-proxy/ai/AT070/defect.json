@@ -1,0 +1,34 @@
+{
+ "title": "Unverified processes are stopped anyway",
+ "defect_class": "process-lifecycle",
+ "edits": [
+  {
+   "file": "src/proxy/keep.c",
+   "old": "        if (!p->verified) {",
+   "new": "        if (!p->verified && p->pid <= 0) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "behind the replica's name must have the pid in the record."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9a097d6a64d13b7f50931048ed6ebe885e1fd9d7603d99e98e876b973bb80a6b"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "18ba6dac682823651e7b82cdd4baa0037394d35d41652795bf7373f0939cfa6c"
+ },
+ "id": "AT070",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "take-over with -k",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViR1V5nZQDEK7pzqXZ",
+  "index_in_response": 9
+ }
+}

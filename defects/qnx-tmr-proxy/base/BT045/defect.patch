@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -208,7 +208,7 @@
+     if (rc != EOK) {
+         return fail(why, why_size, rc, "procmgr_ability() for the abilities that are left");
+     }
+-    if (setuid(0) == 0 || seteuid(0) == 0) {
++    if (setuid(0) == 0 || seteuid(0) != 0) {
+         return fail(why, why_size, EPERM, "root could be taken back");
+     }
+     return 0;

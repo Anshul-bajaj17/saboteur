@@ -1,0 +1,34 @@
+{
+ "title": "An error on PING from a live replica is taken as a dead connection",
+ "defect_class": "message-passing",
+ "edits": [
+  {
+   "file": "src/proxy/worker.c",
+   "old": "return connection_dead(coid) ? -1 : TMR_PING_NO_CONTRACT;",
+   "new": "return -1;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A worker accepts a replica's name only if the process behind it is the one it spawned; and it tells a dead connection from an error answer"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ea9cd5fd910cd00eb95ca84d0dce79547b29de1a1861ed135e270a6cb97c30db"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "f3cc62dbd9e961ce21412cf24ddf39cc2f5f366010687f0411895218568255f2"
+ },
+ "id": "AT010",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "message passing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP5dozNgMuKpGTf8v",
+  "index_in_response": 9
+ }
+}

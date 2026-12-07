@@ -1,0 +1,34 @@
+{
+ "title": "fs_sim counts any pulse as a loop's ready pulse",
+ "defect_class": "pulses",
+ "edits": [
+  {
+   "file": "src/sim/fs_sim.c",
+   "old": "if (code == FS_PULSE_READY) got++;",
+   "new": "(void)code;\n            got++;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "in step mode it pulses each loop for each tick and each AI at its cycles, and waits for each"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "84f81034d931f05a55f45e7865d003f0ebc2d5104fff7f34f9bcad389b63099e"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "7a3cfa064d5ac9026e36c5e5d81197f2eedb63326adee8c6c83c6c4c889746bb"
+ },
+ "id": "AF015",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "message passing and pulses",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPgD86rQmsSieqGcqDH",
+  "index_in_response": 4
+ }
+}

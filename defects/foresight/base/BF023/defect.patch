@@ -1,0 +1,11 @@
+--- a/src/common/ipc.c
++++ b/src/common/ipc.c
+@@ -84,7 +84,7 @@
+         timer_delete(t->tid);
+         t->has = 0;
+     }
+-    if (t->self == -1 && (t->self = ConnectAttach(0, 0, s->chid, _NTO_SIDE_CHANNEL, 0)) == -1) return -1;
++    if (t->self == -1 || (t->self = ConnectAttach(0, 0, s->chid, _NTO_SIDE_CHANNEL, 0)) == -1) return -1;
+     SIGEV_PULSE_INT_INIT(&ev, t->self, prio, (short)(_PULSE_CODE_MINAVAIL + FS_PULSE_TIMER), value);
+     if (timer_create(CLOCK_MONOTONIC, &ev, &t->tid) == -1) return -1;
+     t->has = 1;

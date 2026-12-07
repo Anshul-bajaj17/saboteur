@@ -1,0 +1,11 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -277,7 +277,7 @@
+         /* both rules hand over: braking ends when the AI's first command made after the trigger arrives */
+         if (h->cmd_obs_t >= r->t_trig) {
+             r->has_trig = 0;
+-            r->disarm = t + 1.0;
++            r->disarm = t + 0.5;
+         } else {
+             u[1] = -10.0;
+         }

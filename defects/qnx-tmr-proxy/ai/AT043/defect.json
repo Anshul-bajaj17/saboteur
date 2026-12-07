@@ -1,0 +1,34 @@
+{
+ "title": "Service role keeps the SPAWN ability",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/common/privilege.c",
+   "old": "{ PROCMGR_AID_SPAWN, \"spawn\", KEEP_SELF, KEEP_NO },",
+   "new": "{ PROCMGR_AID_SPAWN, \"spawn\", KEEP_SELF, KEEP_SELF },"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "| A replica that links the library | `PUBLIC_CHANNEL` | `PUBLIC_CHANNEL` |"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "a8d31e4809aeb21ed6841718e2c9c2b181a3882ac3fd38900b3eb2ab6a21577a"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "66f12458d2b04f1b8c59667423851d553e73a9d6efb5b7c60b98c6a80adf5536"
+ },
+ "id": "AT043",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "abilities and security policy",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcViP1gUcsb4Ma47pLQ5",
+  "index_in_response": 2
+ }
+}

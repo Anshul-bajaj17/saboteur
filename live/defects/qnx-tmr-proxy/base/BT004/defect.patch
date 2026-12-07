@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -186,7 +186,7 @@
+     if (argv == NULL) {
+         tmr_fatal("out of memory");
+     }
+-    for (int i = 0; i < g.svc_argc; i++) {
++    for (int i = 0; i <= g.svc_argc; i++) {
+         argv[i] = g.svc_argv[i];
+     }
+     if (program[0] != '\0') {

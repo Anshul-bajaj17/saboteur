@@ -1,0 +1,5 @@
+{
+ "key": "93048acdbe9e8cee63141f6c",
+ "request_sha256": "8bcf8c2e28212f7d77bae3a4af6b3cc54d0d85e41ad2f5a01a310b0e540858d7",
+ "why": "the request embeds earlier records that the sentence-by-sentence check edited (checked.json); request.json is rebuilt from the checked records, and this is the key the request was sent under"
+}

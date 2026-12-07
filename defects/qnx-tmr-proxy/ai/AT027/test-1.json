@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_late_answer_deadline.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: with -k, an answer that came after the request deadline is late, even if the voter reads the\n# worker's note only after the deadline pulse has come in. take_answers_in_time() takes only answers noted at\n# or before rq->deadline_ns; a replica whose answer was stamped later is faulty (a lag bound, DESIGN.md).\n#\n# Setup, per trial, with -k, -P 6 and -d 100: the replica of slot 1 is frozen, one request is sent, and\n# once it is in flight the whole proxy is frozen with SIGSTOP. The replica of slot 1 is then thawed and\n# answers while the proxy is frozen. The proxy is thawed after the deadline: slot 1's answer is stamped\n# after the deadline, and the deadline pulse is already waiting for the voter. The hold hook keeps the\n# DONE pulses back, so that only the stamp tells the voter that the answer is late.\n# Passes when slot 1 is taken out as a timeout (faults_detected 1, detect_timeout 1), in every trial.\nTMR_TEST_LIMIT=400\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\nHELD='^tmr_proxy: test: the worker of slot [01] is held 600 ms after the answer of its replica to seq 1, before its DONE pulse$'\nRECDIR=/var/tmr/s36\n\nfor TRIAL in 1 2 3; do\n    echo \"== S36 trial $TRIAL: slot 1 answers after the deadline while the proxy is frozen =\"\n    kill_leftovers\n    mkdir -p \"$RECDIR\"\n    rm -f \"$RECDIR/record\"\n    TMR_TEST_WORKER_HOLD=1:01:600\n    export TMR_TEST_WORKER_HOLD\n    start_proxy s36.proxy.$TRIAL.log -X -k \"$RECDIR/record\" -d 100 -P 6\n    RC=$?\n    unset TMR_TEST_WORKER_HOLD\n    [ $RC -eq 0 ] || finish S36\n    VICTIM=$(replica_pid 1)\n    kill -STOP \"$VICTIM\"\n    ./counter_client $SERVICE 1 >s36.client.$TRIAL.log 2>&1 &\n    CLIENT=$!\n    i=0\n    while [ $i -lt 3000 ] && ! grep -q \"$HELD\" \"$PLOG\"; do\n        i=$((i + 1))\n    done\n    kill -STOP \"$PROXY\"\n    kill -CONT \"$VICTIM\"\n    sleep 1\n    kill -CONT \"$PROXY\"\n    wait_until 100 dstat_is faults_detected 1 || bad \"trial $TRIAL: no fault was detected (the late replica was taken as in time)\"\n    wait_until 100 dstat_is mode TRIPLEX\n    expect_dstat faults_detected 1\n    expect_dstat detect_timeout 1\n    grep -E '^tmr_proxy: (fault|test): ' \"$PLOG\" | sed 's/^/  | /'\n    kill \"$CLIENT\" 2>/dev/null\n    wait \"$CLIENT\" 2>/dev/null\n    stop_proxy\ndone\nkill_leftovers\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_late_answer_deadline"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "b96480b8b7bd7ff6717049a1d528be47a2ecc26d441b78af70395b26070b9ae5"
+ },
+ "_response": "msg_011Chg93VLXHgizv8CpLkTQp",
+ "_model": "claude-sonnet-5-5"
+}

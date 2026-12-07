@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s12_rt_frame.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S12: real-time mode (fs_sim -R): the loop must accept a consistent frame (seqlock: sequence word even and unchanged).\n# fs_sim is started in real-time mode and each loop with -M DIR, through wrappers put in the place of ./fs_sim and\n# ./fs_loop for this test (restored at the end), so that lib.sh starts the batch as it always does. In real-time mode\n# each loop writes its raw samples to DIR/m4-v<K>.txt when it ends: one M1 line (a number, or a number and a digit)\n# for each tick it ran. A loop that turns away consistent frames runs almost no tick and writes almost no M1 line.\nFS_TEST_LIMIT=${FS_TEST_LIMIT:-900}\n. ./lib.sh\necho \"== S12: real-time mode, the loop reads a consistent frame ==\"\n[ -f scenarios-equiv.txt ] || { bad \"scenarios-equiv.txt is not on the target\"; finish; }\n[ -x ./fs_sim ] && [ -x ./fs_loop ] || { bad \"./fs_sim or ./fs_loop is not on the target\"; finish; }\nRT=/tmp/fsrt\nM=$RT/m4\nrestore() {\n    for p in fs_sim fs_loop; do\n        if [ -f ./$p.s12orig ]; then\n            cp -p ./$p.s12orig ./$p\n            rm -f ./$p.s12orig\n        fi\n    done\n}\ntrap restore EXIT\nrm -rf $RT\nmkdir -p $M\nchmod 777 $RT $M\ncp -p ./fs_sim $RT/fs_sim\ncp -p ./fs_loop $RT/fs_loop\nchmod 755 $RT/fs_sim $RT/fs_loop\ncp -p ./fs_sim ./fs_sim.s12orig\ncp -p ./fs_loop ./fs_loop.s12orig\nprintf '#!/bin/sh\\nexec %s/fs_sim -R \"$@\"\\n' $RT >./fs_sim\nprintf '#!/bin/sh\\nexec %s/fs_loop -M %s \"$@\"\\n' $RT $M >./fs_loop\nchmod 755 ./fs_sim ./fs_loop\nSEEDS=\"benign:3060000 benign:3060001 benign:3060002\"\nif ! batch_start s12-out.txt 0123 $SEEDS; then\n    restore\n    bad \"the real-time batch did not start\"\n    finish\nfi\nn=0\nwhile running \"$BATCH_SIM\" && [ \"$n\" -lt 600 ]; do\n    sleep 1\n    n=$((n + 1))\ndone\nn=0\nwhile [ \"$n\" -lt 15 ]; do\n    c=0\n    for v in 0 1 2 3; do\n        [ -f $M/m4-v$v.txt ] && c=$((c + 1))\n    done\n    [ \"$c\" -eq 4 ] && break\n    sleep 1\n    n=$((n + 1))\ndone\nbatch_stop >s12-batch.txt 2>&1\nrestore\nsed 's/^/  | /' s12-batch.txt\nsed 's/^/  | /' s12-out.txt\nls -l $M\nfor v in 0 1 2 3; do\n    f=$M/m4-v$v.txt\n    if [ -f \"$f\" ]; then\n        t=$(grep -c -E '^[0-9]+( [0-9])?$' \"$f\")\n        [ -n \"$t\" ] || t=0\n    else\n        t=0\n    fi\n    echo \"-- loop $v: $t M1 lines (ticks run in real-time mode) --\"\n    check \"loop $v wrote its samples file\" [ -f \"$f\" ]\n    check \"loop $v ran ticks in real-time mode (at least 100 M1 lines)\" [ \"$t\" -ge 100 ]\ndone\nfinish\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s12_rt_frame"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "6f0fcdd9b3d4bacfb1c2c8ac60f0312f1db9097d2676da8ea2c15b8b4fc2fdce"
+ },
+ "_response": "msg_011ChgCkb25ioUiTiwg5Dkmh",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

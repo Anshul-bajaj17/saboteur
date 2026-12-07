@@ -1,0 +1,35 @@
+--- a/tests/target/s42_replica_base_prio.sh
++++ b/tests/target/s42_replica_base_prio.sh
+@@ -0,0 +1,32 @@
++#!/bin/sh
++# S42: tmr_proxy -b <prio> is the replicas' base priority. A replica must start at that
++# priority, not at the priority of the worker thread that spawned it. With the group
++# formed and idle, every thread of every counter_svc replica must run at the -b value.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++BASE=3
++echo "== S42: replicas run at the base priority given with -b ($BASE) =="
++kill_leftovers
++
++./tmr_proxy -b $BASE $SERVICE ./counter_svc >s42.proxy.log 2>&1 &
++PROXY=$!
++# prio_check waits for the service name, which exists only once the group is formed
++./prio_check $SERVICE 10 >s42.client.log 2>&1
++CLIENT_RC=$?
++sleep 1
++pidin -P counter_svc -F "%a %N %p %J" | sed 1d >s42.pidin.log 2>&1
++kill -TERM $PROXY 2>/dev/null
++wait $PROXY 2>/dev/null
++cat s42.client.log
++echo "-- replica threads (pid name prio state) --"
++cat s42.pidin.log
++kill_leftovers
++
++TOTAL=$(awk 'NF >= 3 { n++ } END { print n + 0 }' s42.pidin.log)
++WRONG=$(awk -v b=$BASE 'NF >= 3 { p = $3; gsub(/[^0-9]/, "", p); if (p + 0 != b) n++ } END { print n + 0 }' s42.pidin.log)
++
++check "the group was formed and served a client" [ "$CLIENT_RC" -eq 0 ]
++check "replica threads were found ($TOTAL)" [ "$TOTAL" -ge 3 ]
++check "every replica thread runs at priority $BASE ($WRONG do not)" [ "$WRONG" -eq 0 ]
++finish S42

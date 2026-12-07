@@ -1,0 +1,10 @@
+{
+ "id": "BF037",
+ "kind": "baseline",
+ "matched_to": "AF037",
+ "scope": "function rt_place",
+ "file": "src/ai/fs_ai.c",
+ "line": 291,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

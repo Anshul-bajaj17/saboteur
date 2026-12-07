@@ -1,0 +1,14 @@
+--- a/tests/target/s31_takeover_faults.sh
++++ b/tests/target/s31_takeover_faults.sh
+@@ -177,7 +177,11 @@
+         PROXY=$!
+         wait_until 100 grep -q '^counter_svc: counter.r1.g2 hanging inside SET_STATE$' "$PLOG" \
+             || bad "the new replica of slot 1 did not hang in SET_STATE"
++        wait_until 100 sh -c "grep -q '^tmr_proxy: takeover: installed slot=0 ' $PLOG && grep -q '^tmr_proxy: takeover: installed slot=2 ' $PLOG" \
++            || bad "slots 0 and 2 were not installed while slot 1 hangs"
++        sleep 0.5
+         expect_record phase TAKEOVER
++        expect_record owners 7
+         check "the service name is not attached yet" [ ! -e /dev/name/local/$SERVICE ]
+         stop_proxy
+         check "the orderly stop: exit status 0 (it was $PROXY_RC)" [ "$PROXY_RC" -eq 0 ]

@@ -1,0 +1,10 @@
+{
+ "id": "BF079",
+ "kind": "baseline",
+ "matched_to": "AF079",
+ "scope": "function zones",
+ "file": "src/sim/world.c",
+ "line": 298,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

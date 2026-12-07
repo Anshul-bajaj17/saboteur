@@ -1,0 +1,72 @@
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -439,6 +439,53 @@
+     return first;
+ }
+ 
++/*
++ * While the AI is late (no command ever, counted late 150 ms after its first cycle) and the reflex is still valid,
++ * the reflex is not used: a hazard in the path must get full braking (or, before it deviates, the controlled stop),
++ * never the AI's held command (mode 3), whatever the reflex's model says is known. A still object in the path
++ * zones 28 to 31 at a sweep of ranges.
++ */
++static void stall_in_path(const struct fs_scenario *scn, const struct rx_rec *rr, long *nbrake, long *nhold)
++{
++    static double slog[1100], plog[1100];
++    static struct fs_reflex R;
++    static struct fs_fore F;
++    for (int i = 0; i < 80; i++) {
++        const double range = 0.5 + 0.25 * i;
++        struct fs_fast f;
++        struct fs_hold hold;
++        long bad = 0;
++        memset(&f, 0, sizeof f);
++        f.vw = 8.0;
++        f.r = 0.02;
++        for (int z = 0; z < FS_ZN; z++) {
++            int obj = z >= 28 && z <= 31;
++            f.zr[z] = obj ? range : FS_RMAX;
++            f.zv[z] = obj ? -f.vw * FS_COS_C[z] : 0.0;
++        }
++        rx_to_reflex(rr, &R);
++        R.t_obs = fs_tick_time(100);
++        fs_hold_init(&hold, scn);
++        fs_fore_init(&F, 1100, slog, plog);
++        fs_fore_adopt(&F, &R);
++        for (int k = 0; k < 1100; k++) {
++            const double t = fs_tick_time(k);
++            double u[2];
++            int m = fs_fore_fast(&F, &hold, t, &f, u);
++            if (k < 100 || t > R.t_obs + FS_T_VALID) continue;
++            if (!(t - scn->phase > FS_P + 0.05)) continue;
++            if (m == FS_MODE_BRAKE) (*nbrake)++;
++            if (m == FS_MODE_HOLD) {
++                (*nhold)++;
++                bad++;
++            }
++        }
++        snprintf(t_context, sizeof t_context, "stalled AI, object in the path at %.2f m", range);
++        T_CHECK(bad == 0);
++    }
++    t_context[0] = '\0';
++}
++
+ int main(int argc, char **argv)
+ {
+     const char *dir = argc > 1 ? argv[1] : "build/data";
+--- a/tests/host/test_tick.c
++++ b/tests/host/test_tick.c
+@@ -616,6 +616,13 @@
+         T_CHECK(bc.sharp_late > 0 && bc.sharp_wd0 > 0 && bc.sharp_wd > 0 && bc.sharp_exp > 0);
+         /* some first commands come after foresight's loop counted the AI late (decision 62) */
+         T_CHECK(bc.late0_cases > 0);
++        {
++            long nbrake = 0, nhold = 0;
++            stall_in_path(&scn[brun], rec_of[brun][5], &nbrake, &nhold);
++            T_CHECK(nbrake > 0);
++            printf("H9 stalled AI with a hazard in the path: full braking in %ld ticks, the held command in %ld\n", nbrake,
++                   nhold);
++        }
+         printf("H9 boundaries: the AI's first command at each tick from %d to %d (%s %ld, a reflex of cycle 5), %ld ticks; "
+                "ticks exactly on a boundary: late %ld, watchdog before the first command %ld, after it %ld, expiry %ld; "
+                "first commands after foresight's loop counted the AI late (decision 62): %ld; "

@@ -1,0 +1,11 @@
+--- a/src/sim/run.c
++++ b/src/sim/run.c
+@@ -111,7 +111,7 @@
+     double *logs = malloc(sizeof(double) * 4 * (size_t)n_ticks);
+     double (*u_all)[2] = us ? us : malloc(sizeof(double) * 2 * (size_t)n_ticks);
+     int rc = 0;
+-    if (!w || !rule || !logs || !u_all || (fore && (!loop || !rx))) {
++    if (!w && !rule || !logs || !u_all || (fore && (!loop || !rx))) {
+         rc = -1;
+         goto done;
+     }

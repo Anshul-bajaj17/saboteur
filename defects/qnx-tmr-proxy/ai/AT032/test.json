@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s08_priority.sh",
+   "old": "pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d\n",
+   "new": "BASE=$(pidin -P counter_svc -F \"%a %N %p %J\" | sed 1d)\necho \"$BASE\"\nPROXY=$(pidin -P tmr_proxy -F \"%a %N %p %J\" | sed 1d)\necho \"-- proxy threads (pid name prio state) --\"\necho \"$PROXY\"\nNREP=$(echo \"$BASE\" | awk 'NF>=3 {n++} END{print n+0}')\nRMAX=$(echo \"$BASE\" | awk 'NF>=3 {p=$3; sub(/[^0-9].*/,\"\",p); if (p+0>m) m=p+0} END{print m+0}')\nSMAX=$(echo \"$PROXY\" | awk 'NF>=3 {p=$3; sub(/[^0-9].*/,\"\",p); if (p+0>m) m=p+0} END{print m+0}')\ncheck \"three replica threads are listed ($NREP)\" [ \"$NREP\" -ge 3 ]\ncheck \"the proxy's supervisor priority is visible ($SMAX)\" [ \"$SMAX\" -gt 0 ]\ncheck \"replicas run below the proxy's supervisor priority before any request (replica max $RMAX, proxy max $SMAX)\" [ \"$RMAX\" -lt \"$SMAX\" ]\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s08_priority"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "46fdb2b8c619d336ee42beabfc72b48c37d0cfe62e9358fe8e028b3e6b389021"
+ },
+ "_response": "msg_011ChgEN9pPVH9FJirZcE3J1",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

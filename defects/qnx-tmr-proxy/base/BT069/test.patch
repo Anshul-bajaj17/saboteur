@@ -1,0 +1,54 @@
+--- a/tests/target/s31_takeover_faults.sh
++++ b/tests/target/s31_takeover_faults.sh
+@@ -336,6 +336,51 @@
+             expect_log "the proxy after it begins in SAFE_STOP" '^tmr_proxy: keep: start=safe_stop$'
+             expect_latched no_majority
+         fi
++    fi
++    kill_leftovers
++fi
++
++if only 12; then
++    echo "== S31 part 12: in SAFE_STOP the record's owners are not rewritten when a replica dies =="
++    if group s31.proxy.12a.log 50; then
++        inject flip 0
++        inject flip 1
++        sleep 0.3
++        OUT=$(bounded 50 ./counter_client -a 1 $SERVICE 2>&1 | head -1)
++        expect_dstat mode SAFE_STOP
++        expect_record phase SAFE_STOP
++        OWN_BEFORE=$(record_value owners)
++        kill -KILL "$OLD2"
++        wait_until 50 test ! -e "/proc/$OLD2"
++        sleep 1
++        OUT=$(bounded 50 ./counter_client -a 1 $SERVICE 2>&1 | head -1)
++        sleep 0.5
++        expect_record phase SAFE_STOP
++        check "the record's owners are unchanged by a replica's death in SAFE_STOP (was $OWN_BEFORE, now $(record_value owners))" \
++            [ "$(record_value owners)" = "$OWN_BEFORE" ]
++        check "the record's owners are still the three replicas that held the state ($(record_value owners))" [ "$(record_value owners)" = 7 ]
++    fi
++    kill_leftovers
++    echo "== S31 part 12: during a take-over the record's owners stay the old replicas' when a new one is lost =="
++    if group s31.proxy.12b.log 50; then
++        kill_proxy
++        PLOG=s31.proxy.12c.log
++        ./tmr_proxy -k "$KEEP" -R 20000 $SERVICE ./counter_svc -f ".r1.g2:hangset:1" >"$PLOG" 2>&1 &
++        PROXY=$!
++        wait_until 100 grep -q '^counter_svc: counter.r1.g2 hanging inside SET_STATE$' "$PLOG" \
++            || bad "the new replica of slot 1 did not hang in SET_STATE"
++        wait_until 100 grep -q '^tmr_proxy: takeover: installed slot=0 gen=2 ' "$PLOG" \
++            || bad "slot 0 was not installed while slot 1 hangs"
++        NEW0=$(sed -n 's/^tmr_proxy: takeover: installed slot=0 gen=2 pid=\([0-9]*\) .*/\1/p' "$PLOG" | head -1)
++        if [ -n "$NEW0" ]; then
++            kill -KILL "$NEW0" 2>/dev/null
++        fi
++        wait_until 100 grep -q '^tmr_proxy: takeover: installed slot=0 gen=3 ' "$PLOG"
++        sleep 0.5
++        expect_record phase TAKEOVER
++        check "the record's owners still name the three old replicas ($(record_value owners))" [ "$(record_value owners)" = 7 ]
++        stop_proxy
++        wait_until 50 proxy_gone
+     fi
+     kill_leftovers
+ fi

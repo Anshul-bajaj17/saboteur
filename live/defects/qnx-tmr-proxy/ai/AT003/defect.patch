@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -763,7 +763,7 @@
+ {
+     static uint64_t closed_since;  /* 0: intake was open at the last look */
+     static uint64_t overdue_since; /* 0, or when the limit was first seen to have passed */
+-    uint64_t limit = 2u * ((uint64_t)g.deadline_ms + g.resync_ms) * 1000000u;
++    uint64_t limit = ((uint64_t)g.deadline_ms + g.resync_ms) * 1000000u;
+     uint64_t now;
+     unsigned open_requests = 0;
+     unsigned ctl_out = 0;

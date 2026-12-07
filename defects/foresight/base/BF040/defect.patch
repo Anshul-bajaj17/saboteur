@@ -1,0 +1,11 @@
+--- a/src/math/musl/atan.c
++++ b/src/math/musl/atan.c
+@@ -42,7 +42,7 @@
+ static const double atanlo[] = {
+   2.26987774529616870924e-17, /* atan(0.5)lo 0x3C7A2B7F, 0x222F65E2 */
+   3.06161699786838301793e-17, /* atan(1.0)lo 0x3C81A626, 0x33145C07 */
+-  1.39033110312309984516e-17, /* atan(1.5)lo 0x3C700788, 0x7AF0CBBD */
++  1.39033110312309984516e+17, /* atan(1.5)lo 0x3C700788, 0x7AF0CBBD */
+   6.12323399573676603587e-17, /* atan(inf)lo 0x3C91A626, 0x33145C07 */
+ };
+ 

@@ -1,0 +1,11 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -277,7 +277,7 @@
+     if (fore && !fit_made) {
+         pthread_attr_t at;
+         int rc = pthread_attr_init(&at);
+-        if (rc == 0) rc = pthread_attr_setinheritsched(&at, PTHREAD_INHERIT_SCHED);
++        if (rc == 0) rc = pthread_attr_setinheritsched(&at, PTHREAD_EXPLICIT_SCHED);
+         if (rc == 0) rc = pthread_create(&fit_th, &at, fit_main, NULL);
+         if (rc != 0) {
+             fprintf(stderr, "fs_ai %d: the fit thread: %s\n", v, strerror(rc));

@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -398,7 +398,7 @@
+     }
+     /* A scrub is due every scrub_every requests, and is made when all three replicas are healthy. */
+     if (rs.step == RESYNC_IDLE && !ctl_outstanding() && g.scrub_every > 0 && g.contract == CONTRACT_YES
+-        && g.next_seq - rs.scrub_seq >= g.scrub_every && all_healthy()) {
++        && g.next_seq - rs.scrub_seq >= g.scrub_every && lifecycle_voting() >= 2) {
+         scrub_begin();
+     }
+     /* R4: the drain is over when no request is open. Often that is at once. */

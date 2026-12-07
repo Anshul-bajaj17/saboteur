@@ -1,0 +1,53 @@
+{
+ "subject": "foresight",
+ "patch": "export/foresight-tests.patch",
+ "log": "build/verify-export-foresight.log",
+ "host_gaps": {
+  "AF062": {
+   "command": [
+    "build/host/test_tick",
+    "build/data"
+   ],
+   "original": [
+    0,
+    0
+   ],
+   "defect": [
+    1,
+    1
+   ],
+   "verdict": "confirmed"
+  },
+  "AF066": {
+   "command": [
+    "build/host/test_tick",
+    "build/data"
+   ],
+   "original": [
+    0,
+    0
+   ],
+   "defect": [
+    1,
+    1
+   ],
+   "verdict": "confirmed"
+  },
+  "AF070": {
+   "command": [
+    "build/host/test_tick",
+    "build/data"
+   ],
+   "original": [
+    0,
+    0
+   ],
+   "defect": [
+    1,
+    1
+   ],
+   "verdict": "confirmed"
+  }
+ },
+ "target_build_with_patch": "ok"
+}

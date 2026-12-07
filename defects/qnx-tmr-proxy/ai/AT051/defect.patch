@@ -1,0 +1,11 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -292,7 +292,7 @@
+     if (!S_ISREG(st.st_mode)) {
+         return EACCES;
+     }
+-    if (access(path, X_OK) == -1) {
++    if (access(path, R_OK) == -1) {
+         return errno;
+     }
+     (void)pthread_mutex_lock(&g.pub_mtx);

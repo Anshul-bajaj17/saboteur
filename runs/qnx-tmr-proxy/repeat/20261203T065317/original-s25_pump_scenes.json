@@ -1,0 +1,73 @@
+{
+ "stage": "target-repeat",
+ "subject": "qnx-tmr-proxy",
+ "target": "original",
+ "test": "s25_pump_scenes",
+ "n": 5,
+ "started": {
+  "withheld": "measured time",
+  "sha256": "c744f65dce0a1eff8259c46a936c7826330b53c01bc7e778d9acf2b3fea3780b"
+ },
+ "runs": [
+  {
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "cffa11e23fb3fb626980281d9940c89b06ff30b7580f664d49145df92691865f"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "9d44b18f4d5bd27ca9335026f37ab84e7f24257259326b46a9c00ed9c3ea47ee"
+   }
+  },
+  {
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "d207c9db40853047ca24818810e50c05a3f7f6c17623e3a410cf39be7d21346e"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "ef6e30205ea210ae33dd945ab399957886a57dd7d09c651c15535771759d36fb"
+   }
+  },
+  {
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "cffa11e23fb3fb626980281d9940c89b06ff30b7580f664d49145df92691865f"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "230911dafb43719a2167daa51ce96938dfb997bbe2b05135e62253ade09e2e5b"
+   }
+  },
+  {
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "1b131164c370b029466f556f440c1824fe393002d055f158147dc2d2b3133256"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "28981077e3db4b41d18528259f8290c64b6e41927302bb53e397d276f700da4a"
+   }
+  },
+  {
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "1b131164c370b029466f556f440c1824fe393002d055f158147dc2d2b3133256"
+   },
+   "ended": {
+    "withheld": "measured time",
+    "sha256": "42794e92e72ceff895c1bdbe307324647b1eecbfc2ef2680e4977195837190a2"
+   }
+  }
+ ],
+ "status": "0 of 5 failed",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "42794e92e72ceff895c1bdbe307324647b1eecbfc2ef2680e4977195837190a2"
+ }
+}

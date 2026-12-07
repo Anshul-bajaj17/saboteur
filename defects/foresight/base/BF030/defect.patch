@@ -1,0 +1,11 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -326,7 +326,7 @@
+         if (opt == 'v') v = atoi(optarg);
+         if (opt == 'M') mdir = optarg;
+     }
+-    if (v < 0 || v >= FS_NV) {
++    if (v > 0 || v >= FS_NV) {
+         fprintf(stderr, "usage: fs_loop -v K (0 to %d) [-M DIR]\n", FS_NV - 1);
+         return 2;
+     }

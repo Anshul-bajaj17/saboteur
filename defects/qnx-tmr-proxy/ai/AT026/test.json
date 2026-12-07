@@ -1,0 +1,22 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s21_guard_quiet.sh",
+   "old": "expect_stat faults_masked 1\nexpect_stat mode TRIPLEX\nfinish S21",
+   "new": "expect_stat faults_masked 1\nexpect_stat mode TRIPLEX\n\necho \"== S21 part 7: the second of grace is given once per closed stretch, not once per proxy ==\"\n# -d 1500 -R 200 makes the limit 3400 ms. One replica is frozen, so the window of open requests fills\n# and intake closes with no request undecided. The proxy is then stopped (SIGSTOP) for 4 s, longer than\n# the limit. After SIGCONT the voter handles the passed request deadline, kills the frozen replica,\n# and its guard sees the limit passed while the worker's DONE pulse is still to come. It grants the\n# second of grace, and the DONE pulse reopens intake inside it. This is done three times, in each slot.\n# Each overrun must get a fresh second of grace, so the proxy must never end.\nstart_proxy s21.proxy.7.log -d 1500 -R 200 || finish S21\nfor SLOT in 0 1 2; do\n    ./counter_client -s $SERVICE 0 >s21.client.7.$SLOT.log 2>&1 &\n    CLIENT=$!\n    sleep 1\n    VICTIM=$(dstat replica.$SLOT.pid)\n    kill -STOP \"$VICTIM\"\n    sleep 1\n    kill -STOP \"$PROXY\"\n    sleep 4\n    kill -CONT \"$PROXY\"\n    sleep 2\n    check \"part 7: after the stall in slot $SLOT the proxy is still running\" running \"$PROXY\"\n    if grep -q 'fatal' \"$PLOG\"; then\n        bad \"part 7: after the stall in slot $SLOT the proxy's log has a fatal line: $(grep fatal \"$PLOG\" | head -1)\"\n        kill -TERM \"$CLIENT\" 2>/dev/null\n        wait_client \"$CLIENT\" 100\n        break\n    fi\n    wait_until 150 dstat_is mode TRIPLEX || bad \"part 7: slot $SLOT was not replaced (mode=$(dstat mode))\"\n    kill -TERM \"$CLIENT\"\n    wait_client \"$CLIENT\" 100\ndone\ncheck \"part 7: the proxy is still running after three stalls\" running \"$PROXY\"\n./counter_client -s $SERVICE 20 >s21.client.7.final.log 2>&1\nexpect_client s21.client.7.final.log 20\nexpect_dstat mode TRIPLEX\nstopped_clean\nfinish S21"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s21_guard_quiet"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "ac084746396319e7d7143cc3df099a33690b5ed93a2ff6b5a00fa5c57f931280"
+ },
+ "_response": "msg_011ChgSA6jADQ68qerpCzRAB",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

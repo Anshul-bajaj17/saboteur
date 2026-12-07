@@ -1,0 +1,10 @@
+{
+ "id": "BT077",
+ "kind": "baseline",
+ "matched_to": "AT077",
+ "scope": "function lc_step",
+ "file": "src/core/fsm.c",
+ "line": 65,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

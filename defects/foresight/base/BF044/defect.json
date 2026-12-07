@@ -1,0 +1,13 @@
+{
+ "id": "BF044",
+ "kind": "baseline",
+ "matched_to": "AF044",
+ "scope": "function parse_keep",
+ "file": "src/common/privilege.c",
+ "line": 134,
+ "swap": ">= -> >",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)",
+ "same_change_as": [
+  "AF049"
+ ]
+}

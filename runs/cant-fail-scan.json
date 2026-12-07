@@ -1,0 +1,102 @@
+{
+ "rule": "tools/cant_fail.py (owner, 4 Dec 2026)",
+ "scanned": [
+  "defects/foresight/ai/AF001/test-1.json",
+  "defects/foresight/ai/AF001/test.json",
+  "defects/foresight/ai/AF002/test-1.json",
+  "defects/foresight/ai/AF002/test.json",
+  "defects/foresight/ai/AF004/test.json",
+  "defects/foresight/ai/AF010/test-1.json",
+  "defects/foresight/ai/AF010/test.json",
+  "defects/foresight/ai/AF019/test-1.json",
+  "defects/foresight/ai/AF019/test.json",
+  "defects/foresight/ai/AF020/test-1.json",
+  "defects/foresight/ai/AF020/test.json",
+  "defects/foresight/ai/AF036/test-1.json",
+  "defects/foresight/ai/AF036/test.json",
+  "defects/foresight/ai/AF041/test.json",
+  "defects/foresight/ai/AF042/test-1.json",
+  "defects/foresight/ai/AF042/test.json",
+  "defects/foresight/ai/AF056/test-1.json",
+  "defects/foresight/ai/AF056/test.json",
+  "defects/foresight/ai/AF062/test-1.json",
+  "defects/foresight/ai/AF062/test.json",
+  "defects/foresight/ai/AF066/test.json",
+  "defects/foresight/ai/AF070/test.json",
+  "defects/foresight/base/BF015/test-1.json",
+  "defects/foresight/base/BF015/test.json",
+  "defects/foresight/base/BF022/test-1.json",
+  "defects/foresight/base/BF022/test.json",
+  "defects/foresight/base/BF032/test-1.json",
+  "defects/foresight/base/BF032/test.json",
+  "defects/foresight/base/BF043/test-1.json",
+  "defects/foresight/base/BF043/test.json",
+  "defects/foresight/base/BF058/test.json",
+  "defects/qnx-tmr-proxy/ai/AT001/test.json",
+  "defects/qnx-tmr-proxy/ai/AT005/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT005/test.json",
+  "defects/qnx-tmr-proxy/ai/AT006/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT006/test.json",
+  "defects/qnx-tmr-proxy/ai/AT014/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT014/test.json",
+  "defects/qnx-tmr-proxy/ai/AT024/test.json",
+  "defects/qnx-tmr-proxy/ai/AT026/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT026/test.json",
+  "defects/qnx-tmr-proxy/ai/AT027/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT027/test.json",
+  "defects/qnx-tmr-proxy/ai/AT028/test.json",
+  "defects/qnx-tmr-proxy/ai/AT030/test.json",
+  "defects/qnx-tmr-proxy/ai/AT031/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT031/test.json",
+  "defects/qnx-tmr-proxy/ai/AT032/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT032/test.json",
+  "defects/qnx-tmr-proxy/ai/AT035/test.json",
+  "defects/qnx-tmr-proxy/ai/AT036/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT036/test.json",
+  "defects/qnx-tmr-proxy/ai/AT040/test.json",
+  "defects/qnx-tmr-proxy/ai/AT051/test.json",
+  "defects/qnx-tmr-proxy/ai/AT052/test.json",
+  "defects/qnx-tmr-proxy/ai/AT053/test.json",
+  "defects/qnx-tmr-proxy/ai/AT059/test.json",
+  "defects/qnx-tmr-proxy/ai/AT065/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT065/test.json",
+  "defects/qnx-tmr-proxy/ai/AT068/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT068/test.json",
+  "defects/qnx-tmr-proxy/ai/AT069/test-1.json",
+  "defects/qnx-tmr-proxy/ai/AT069/test.json",
+  "defects/qnx-tmr-proxy/ai/AT074/test.json",
+  "defects/qnx-tmr-proxy/base/BT022/test-1.json",
+  "defects/qnx-tmr-proxy/base/BT022/test.json",
+  "defects/qnx-tmr-proxy/base/BT026/test.json",
+  "defects/qnx-tmr-proxy/base/BT055/test-1.json",
+  "defects/qnx-tmr-proxy/base/BT055/test.json",
+  "defects/qnx-tmr-proxy/base/BT058/test.json",
+  "defects/qnx-tmr-proxy/base/BT067/test-1.json",
+  "defects/qnx-tmr-proxy/base/BT067/test.json",
+  "defects/qnx-tmr-proxy/base/BT069/test-1.json",
+  "defects/qnx-tmr-proxy/base/BT069/test.json"
+ ],
+ "rejected": [
+  {
+   "test": "defects/qnx-tmr-proxy/ai/AT059/test.json",
+   "harness_verdict": "confirmed",
+   "problems": [
+    "tests/target/s19_replica_direct_access.sh: a check that cannot fail: \"the wrong-magic message was not answered as a PING\" (its command always passes: sh -c \"! grep -q 'badmagic: status=' s19.badmagic.txt || grep -q 'badmagic: status=-' s19.badmagic.txt || true\")"
+   ]
+  },
+  {
+   "test": "defects/qnx-tmr-proxy/base/BT055/test-1.json",
+   "harness_verdict": "fails-on-original",
+   "problems": [
+    "tests/target/s24_operator_ctl.sh: a check that cannot fail: \"ctl: a write one byte over it ($HI bytes) is refused\" (its command always passes: sh -c \"! pad_write $HI\")"
+   ]
+  },
+  {
+   "test": "defects/qnx-tmr-proxy/base/BT067/test-1.json",
+   "harness_verdict": "fails-on-original",
+   "problems": [
+    "tests/target/s31_takeover_faults.sh: a check that cannot fail: \"no tmr_proxy is left running\" (its command always passes: sh -c \"! ls /proc/*/exefile >/dev/null 2>&1 || ! slay -f -Q -s 0 tmr_proxy >/dev/null 2>&1 || true\")"
+   ]
+  }
+ ]
+}

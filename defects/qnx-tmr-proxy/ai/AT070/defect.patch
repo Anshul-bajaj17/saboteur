@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -446,7 +446,7 @@
+         if (p->stopped || !(p->holder ? holders : others) || p->pid <= 0 || !exists(p->pid)) {
+             continue;
+         }
+-        if (!p->verified) {
++        if (!p->verified && p->pid <= 0) {
+             const char *kind = looks[i] != NULL && looks[i]->kind != NULL ? looks[i]->kind : "no_answer";
+ 
+             tmr_warn("takeover: slot=%d gen=%u pid=%d cannot be checked (%s); left alone", p->slot, (unsigned)p->gen,

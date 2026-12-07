@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "Minor only. The test adds a new `getsep` mode to the client rather than reusing the shared-buffer path. That is a deliberate choice: it separates the request size from the reply-buffer size so the two can be told apart. The 64-byte buffer equals CAT_MAX_REPLY, so even a server that caps at 64 must zero the whole tail. Expecting a return value of 24 matches the README's return-value clause. The output format is produced by the test's own client, so the expected strings are not tied to anything the server is free to change.",
+ "reasoning": "The README says the reply is sized from the client's reply buffer. A client whose buffer is large enough gets the full record, the bytes past the record are zero, and the reply never exceeds 64 bytes. The test sends a request of sizeof(struct cat_req) with a separate 64-byte reply buffer pre-filled with 0xAA. It then checks three things: the record's id, name and stock; that MsgSend returns 24, as the README's return-value rule requires; and that bytes 24..63 of the buffer are zero. Any server that follows the contract must write the whole record plus zeros up to min(buffer size, 64) = 64 bytes, so every correct implementation passes. Pre-filling with 0xAA is the right way to see whether the server actually wrote those zeros. The defect sizes the reply from info.srcmsglen [reworded] instead. […] The test therefore checks the documented behaviour, not an incidental detail of this defect.",
+ "_response": "msg_011ChiAMKt8UvWMPtaMKDeFz",
+ "_model": "claude-opus-5-5"
+}

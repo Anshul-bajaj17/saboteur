@@ -1,0 +1,17 @@
+--- a/tests/target/s36_ctl_half_match.sh
++++ b/tests/target/s36_ctl_half_match.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++# S36: only a message that carries BOTH the control type and the control magic is the proxy's own.
++# A client message that matches just one of the two header fields is an ordinary request: it must be
++# forwarded and voted on, not refused with EPERM. (on_request() in src/proxy/voter.c)
++# NOTE: it relies on edge_client sending a header with only the type (-T) or only the magic (-M) set
++# to the control value, followed by a counter request body.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++kill_leftovers
++start_proxy s36.proxy.log || finish S36
++
++for HALF in T M; do
++    echo "== S36: a message whose header matches the control $HALF only ==

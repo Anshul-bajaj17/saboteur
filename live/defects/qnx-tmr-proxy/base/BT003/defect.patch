@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -777,7 +777,7 @@
+     if (closed_since == 0) {
+         closed_since = now;
+     }
+-    if (now - closed_since < limit) {
++    if (now - closed_since > limit) {
+         return closed_since + limit;
+     }
+     if (overdue_since == 0) {

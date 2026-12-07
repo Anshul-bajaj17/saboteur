@@ -1,0 +1,34 @@
+{
+ "title": "fs_sim's step-mode priority raised to 20",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/common/shm.h",
+   "old": "#define FS_PRIO_SIM_STEP 10",
+   "new": "#define FS_PRIO_SIM_STEP 20"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "`fs_sim` | 981, `fs_sim_t` | 10 RR in step mode | the four worlds and the time master"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "783983cf4fea7fa1c212c7345027df26dc3dc7a7436d2e9e88277586b51ceb7b"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "e32deb0c5956b90a4f974637be6e41bdfb517b349ca6476a1abbc0f0bb658933"
+ },
+ "id": "AF038",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 7
+ }
+}

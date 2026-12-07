@@ -1,0 +1,11 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -208,7 +208,7 @@
+             if (f->zr[i] * fs_cos(th) <= 0.0) continue;
+             double ttc = f->zr[i] / close;
+             if (ttc > t_stop) continue;
+-            double y = yf + f->zr[i] * fs_sin(th);
++            double y = yf + f->zr[i] / fs_sin(th);
+             if (fabs(y) <= FS_RULE_W_PATH) return 1;
+             if (!predict) continue;
+             if (!got) {

@@ -1,0 +1,10 @@
+{
+ "id": "BT053",
+ "kind": "baseline",
+ "matched_to": "AT053",
+ "scope": "function parse_command",
+ "file": "src/proxy/statusdev.c",
+ "line": 275,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

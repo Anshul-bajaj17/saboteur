@@ -1,0 +1,21 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/target/s36_replica_prio_limit.sh",
+   "old": "",
+   "new": "#!/bin/sh\n# S36: the proxy refuses a replica priority above 63 (-b), as it refuses a supervisor\n# priority above 63 (-P): it keeps no PRIORITY ability. It must end at once with\n# status 2 and say why, before it creates anything.\ncd \"$(dirname \"$0\")\" || exit 2\n. ./lib.sh\n\necho \"== S36: tmr_proxy -b 64 and -P 64 are refused at start ==\"\nkill_leftovers\nfor OPT in b P; do\n    LOG=s36.$OPT.log\n    ./tmr_proxy -$OPT 64 s36prio ./counter_svc >$LOG 2>&1 &\n    PID=$!\n    sleep 2\n    if kill -0 $PID 2>/dev/null; then\n        ALIVE=1\n        kill -9 $PID 2>/dev/null\n        wait $PID 2>/dev/null\n        RC=-1\n    else\n        ALIVE=0\n        wait $PID\n        RC=$?\n    fi\n    kill_leftovers\n    cat $LOG\n    check \"-$OPT 64: the proxy did not go on running\" [ \"$ALIVE\" -eq 0 ]\n    check \"-$OPT 64: exit status 2\" [ \"$RC\" -eq 2 ]\n    check \"-$OPT 64: the message names the PRIORITY ability\" grep -q 'needs the ability PRIORITY' $LOG\ndone\nfinish S36\n"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s36_replica_prio_limit"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "6868d83797eda09f1bc5ac2fc8b5996bfad13f4f9b2208b00765af8079a8ec87"
+ },
+ "_response": "msg_011Chg996Q4qvXe2FXb1S4Fe",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,15 @@
+{
+ "stage": "target",
+ "defect": "BF033",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "95a6473608e9d02affa9d6dcf55cf7e861ef8b651b0bc0be5d76e07e6e3651d6"
+ },
+ "tests": [],
+ "equiv_host": "the unchanged copy's (runs/foresight/original/host-2/_original/equiv-host.txt; the host build is the same)",
+ "status": "build-failure",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "95a6473608e9d02affa9d6dcf55cf7e861ef8b651b0bc0be5d76e07e6e3651d6"
+ }
+}

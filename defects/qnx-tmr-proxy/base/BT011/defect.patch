@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -417,7 +417,7 @@
+         request_t *rq = &g.request[i];
+ 
+         rq->req = malloc(TMR_MAX_REQUEST);
+-        for (int s = 0; s < TMR_SLOTS; s++) {
++        for (int s = 0; s <= TMR_SLOTS; s++) {
+             rq->reply[s] = malloc(TMR_MAX_REPLY);
+             if (rq->reply[s] == NULL) {
+                 tmr_fatal("out of memory");

@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "Minor: the expected strings depend on cat_client's own output format ('record N: name, stock S (24 bytes)'). That format is test-side code shared with s01, not server behaviour, so it does not tie the test to the implementation. The test assumes the request is exactly sizeof(struct cat_req), which holds because it sends &m.req with sizeof m.req.",
+ "reasoning": "The README says a request *shorter* than struct cat_req is answered with EBADMSG. A request of exactly sizeof(struct cat_req) is therefore a valid request and must be served normally. The new 'exact' client mode sends exactly sizeof m.req bytes with a separate 24-byte reply buffer. The test checks three outcomes, all set by the contract rather than by implementation choices:\n- A valid id returns the full record.\n- MsgSend returns 24, the record length, as the README states.\n- An unknown id gets ENOENT.\n\nThe defect changes < to <= and rejects the exact-length request with EBADMSG, so all three checks fail. Any correct implementation must accept an exact-length request and reply as the test expects[…]. The test does not depend on log text, timing, or unspecified details. It would not fail on a correct alternative implementation.",
+ "_response": "msg_011ChiAMKqebV1RSohdYmxrt",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,34 @@
+{
+ "title": "Foresight's fit thread given explicit scheduling instead of inheriting",
+ "defect_class": "priorities",
+ "edits": [
+  {
+   "file": "src/ai/fs_ai.c",
+   "old": "pthread_attr_setinheritsched(&at, PTHREAD_INHERIT_SCHED)",
+   "new": "pthread_attr_setinheritsched(&at, PTHREAD_EXPLICIT_SCHED)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "AIs keep none and run at 20; `fs_fault` is started at 58 by `fs_slm` and gives PRIORITY up with root."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1b9a0a0f1005506e2bb476c15cf911cb31e8604585420c2f33ffc4bd9342d07d"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "2a0c2e0672e74623e9ea2fe86f9b5b7decd005a2c3b7b2ef636e7f87d99a0997"
+ },
+ "id": "AF037",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "priorities and CPU placement",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQ2uxaCuVbuqFWv8cRM",
+  "index_in_response": 6
+ }
+}

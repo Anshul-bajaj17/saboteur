@@ -1,0 +1,76 @@
+--- a/tests/target/s12_recack_fail.sh
++++ b/tests/target/s12_recack_fail.sh
+@@ -0,0 +1,73 @@
++#!/bin/sh
++# S12: fs_sim in step mode makes the truth object and then fs_rec's acknowledgement object. When the first is
++# made and the second cannot be, fs_sim with -T must end by its own error path (status 1, naming the object), never by
++# a crash (a NULL acknowledgement object written through). The failure is provoked with a limit on the process's
++# address space (ulimit -v): the limit is searched (binary search, 1 KB steps) for the smallest one at which both
++# objects are made; one KB below it the truth object is mapped and the acknowledgement object cannot be.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-900}
++. ./lib.sh
++echo "== S12: the acknowledgement object cannot be made, the truth object can =="
++
++# probe <limit in KB>: fs_sim -T under that address-space limit; PRC is its status, s12-err.txt its messages
++probe() {
++    kill_leftovers
++    ( ulimit -v "$1" 2>/dev/null || exit 99
++      exec ./fs_sim -s scenarios-equiv.txt -V 0 -T child:3000161 ) > s12-out.txt 2> s12-err.txt &
++    pp=$!
++    wait_pid "$pp" 300
++    PRC=$?
++}
++
++# both_made: fs_sim got past both objects (it said something of its own that names neither)
++both_made() {
++    [ "$PRC" -ne 99 ] && [ "$PRC" -lt 128 ] && grep -q '^fs_sim:' s12-err.txt &&
++        ! grep -q 'fs-truth' s12-err.txt && ! grep -q 'fs-rec' s12-err.txt
++}
++
++hi=
++for h in 2097152 16777216; do
++    probe "$h"
++    if [ "$PRC" -eq 99 ]; then
++        bad "ulimit -v is not available in the target's shell"
++        kill_leftovers
++        finish
++    fi
++    if both_made; then
++        hi=$h
++        break
++    fi
++done
++if [ -z "$hi" ]; then
++    cat s12-err.txt
++    bad "no address-space limit found at which fs_sim makes both objects"
++    kill_leftovers
++    finish
++fi
++lo=1024
++while [ $((hi - lo)) -gt 1 ]; do
++    mid=$(((lo + hi) / 2))
++    probe "$mid"
++    if both_made; then hi=$mid; else lo=$mid; fi
++done
++echo "smallest limit at which both objects are made: $hi KB"
++
++# one KB below it: the truth object is made, the acknowledgement object is not
++probe $((hi - 1))
++cat s12-err.txt
++echo "status at $((hi - 1)) KB: $PRC"
++if [ "$PRC" -lt 128 ] && [ "$PRC" -eq 1 ] && grep -q 'fs-rec' s12-err.txt; then
++    ok "acknowledgement object not made: fs_sim -T ended with status 1 naming it"
++else
++    bad "acknowledgement object not made: fs_sim -T ended with status $PRC and did not name it by its error path"
++fi
++# a little further down: never a crash
++for d in 2 3 4; do
++    probe $((hi - d))
++    if [ "$PRC" -ge 128 ]; then
++        bad "at $((hi - d)) KB fs_sim ended by a signal (status $PRC)"
++    else
++        ok "at $((hi - d)) KB fs_sim ended with status $PRC, not by a signal"
++    fi
++done
++kill_leftovers
++finish

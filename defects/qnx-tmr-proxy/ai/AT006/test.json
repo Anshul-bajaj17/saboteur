@@ -1,0 +1,37 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "int main(int argc, char **argv)",
+   "new": "/* edge_client <name>, with no other argument: a replica for the \"tail\" case. It has no state contract and no library. A request's delta says how many bytes it replies with, each 0x5A. */\nstatic int serve(const char *name)\n{\n    name_attach_t *att = name_attach(NULL, name, 0);\n\n    if (att == NULL) {\n        fprintf(stderr, \"edge_client: name_attach(%s): %s\\n\", name, strerror(errno));\n        return 1;\n    }\n    for (;;) {\n        counter_req_t msg;\n        uint8_t out[256];\n        size_t n;\n        int rcvid;\n\n        memset(&msg, 0, sizeof msg);\n        rcvid = (int)MsgReceive(att->chid, &msg, sizeof msg, NULL);\n        if (rcvid == -1) {\n            if (errno == EINTR) {\n                continue;\n            }\n            return 1;\n        }\n        if (rcvid == 0) {\n            continue;\n        }\n        if (msg.type != COUNTER_MSG_TYPE) {\n            (void)MsgError(rcvid, EINVAL);\n            continue;\n        }\n        n = (size_t)msg.delta;\n        if (n > sizeof out) {\n            n = sizeof out;\n        }\n        memset(out, 0x5A, sizeof out);\n        (void)MsgReply(rcvid, 0, out, n);\n    }\n}\n\nint main(int argc, char **argv)"
+  },
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "    if (argc < 3) {",
+   "new": "    if (argc == 2) {\n        return serve(argv[1]);\n    }\n    if (argc < 3) {"
+  },
+  {
+   "file": "tests/clients/edge_client.c",
+   "old": "    } else {\n        fprintf(stderr, \"edge_client: unknown case %s\\n\", what);",
+   "new": "    } else if (strcmp(what, \"tail\") == 0) {\n        unsigned bad_replies = 0;\n        unsigned total_requests = 60;\n\n        for (unsigned i = 0; i < total_requests; i++) {\n            counter_req_t treq = { .type = COUNTER_MSG_TYPE, .op = COUNTER_OP_ADD };\n            uint8_t rbuf[64];\n            size_t want = (i % 3u == 0u) ? 64u : 4u;\n\n            treq.delta = want;\n            memset(rbuf, 0xEE, sizeof rbuf);\n            status = MsgSend(coid, &treq, sizeof treq, rbuf, sizeof rbuf);\n            err = errno;\n            if (status != 0) {\n                bad_replies++;\n                printf(\"edge_client: tail: request %u: status=%ld result=\\\"%s\\\"\\n\", i, status, result_text(status, err));\n                continue;\n            }\n            for (size_t j = 0; j < sizeof rbuf; j++) {\n                unsigned expect = (j < want) ? 0x5Au : 0x00u;\n\n                if ((unsigned)rbuf[j] != expect) {\n                    bad_replies++;\n                    printf(\"edge_client: tail: request %u (reply of %zu bytes): byte %zu is 0x%02x, expected 0x%02x\\n\", i,\n                           want, j, (unsigned)rbuf[j], expect);\n                    break;\n                }\n            }\n        }\n        printf(\"edge_client: tail: requests=%u bad=%u\\n\", total_requests, bad_replies);\n    } else {\n        fprintf(stderr, \"edge_client: unknown case %s\\n\", what);"
+  },
+  {
+   "file": "tests/target/s09_client_edges.sh",
+   "old": "expect_states HEALTHY HEALTHY HEALTHY\nfinish S9",
+   "new": "expect_states HEALTHY HEALTHY HEALTHY\n\necho \"== S9 part 2: a reply shorter than the client's buffer is zero-filled to the end of the buffer ==\"\nkill_leftovers\n./tmr_proxy -r off tail ./edge_client >s09.tail.proxy.log 2>&1 &\nTAIL_PROXY=$!\nwait_until 100 test -e /dev/name/local/tail || bad \"the proxy did not attach the name tail\"\n./edge_client tail tail >s09.tail.log 2>&1\ncat s09.tail.log\nkill -TERM \"$TAIL_PROXY\" >/dev/null 2>&1\nsleep 1\nslay -f -Q -s SIGKILL tmr_proxy edge_client >/dev/null 2>&1\ncheck \"60 requests with replies of 64 and 4 bytes into a 64-byte buffer: the bytes after each reply are zero\" \\\n    grep -q '^edge_client: tail: requests=60 bad=0$' s09.tail.log\nfinish S9"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s09_client_edges"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "52e28eb138be50255eca0a8537549a31c98953614d950ccf9a23e43a15fac312"
+ },
+ "_response": "msg_011ChgBBevwhhxEjdsCES1D9",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

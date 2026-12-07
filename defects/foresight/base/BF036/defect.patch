@@ -1,0 +1,11 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -348,7 +348,7 @@
+     epoch_ns = run->epoch_ns;
+     cyc_wait = 0;
+     rx_wait = 0;
+-    if (rt_place() != 0) return -1;
++    if (rt_place() != 0) return +1;
+     if (fs_rt_timer_new(&tm, &srv, FS_PRIO_AI, run_no) == -1) return -1;
+     return rt_arm(next_work_tick());
+ }

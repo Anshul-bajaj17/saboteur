@@ -1,0 +1,9 @@
+{
+ "refuted": true,
+ "argument": {
+  "withheld": "model-written text",
+  "sha256": "fc1361cb43b9ad2cf7ef8aa2de54de1fda9a892a3881e35ef9c2733e6564f62e"
+ },
+ "_response": "msg_011Chg8hV1dAR4Ea9Q2e6fD7",
+ "_model": "claude-opus-5-5"
+}

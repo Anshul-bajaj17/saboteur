@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -994,7 +994,7 @@
+     (void)pthread_mutex_lock(&k.mtx);
+     k.rec.phase = TK_SERVING;
+     k.rec.reason[0] = '\0';
+-    k.rec.owners = (1u << TMR_SLOTS) - 1u;
++    k.rec.owners = (1u << TMR_SLOTS) + 1u;
+     k.rec.digest = 0;
+     written();
+     if (!k.pending) {

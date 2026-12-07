@@ -1,0 +1,11 @@
+--- a/src/common/shm.h
++++ b/src/common/shm.h
+@@ -67,7 +67,7 @@
+ /* priorities (PLAN.md 2.1); in step mode fs_sim runs below every process it waits for */
+ #define FS_PRIO_LOOP 60
+ #define FS_PRIO_SIM 55
+-#define FS_PRIO_AI 20
++#define FS_PRIO_AI 19
+ #define FS_PRIO_SIM_STEP 10
+ #define FS_PRIO_FAULT 58
+ /* The top of the priority range our image asks for a process without the PRIORITY ability (scripts/image.sh: procnto

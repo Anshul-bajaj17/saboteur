@@ -1,0 +1,34 @@
+{
+ "title": "Finiteness check skips yhi[1]",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/handover.c",
+   "old": "finite_run(R->yhi, 2)",
+   "new": "finite_run(R->yhi, 1)"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "checksum, magic number, sizes and publication number match, every number it reads is finite, its"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "a48c1147a76757ad4fb3de437a7e9eeffc01da06992d5da2e8edb135f358eb56"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "f560e2948ddd9566aa9b283c2af4575ddb357d07c411f5ab1aca501c86bea0be"
+ },
+ "id": "AF001",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 0
+ }
+}

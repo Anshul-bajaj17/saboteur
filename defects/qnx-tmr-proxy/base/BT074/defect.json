@@ -1,0 +1,10 @@
+{
+ "id": "BT074",
+ "kind": "baseline",
+ "matched_to": "AT074",
+ "scope": "function resync_maintain",
+ "file": "src/proxy/resync.c",
+ "line": 401,
+ "swap": ">= -> <=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

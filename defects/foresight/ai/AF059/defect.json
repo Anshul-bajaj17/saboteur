@@ -1,0 +1,34 @@
+{
+ "title": "Real-time kill armed for runs that have no kill",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/fault/fs_fault.c",
+   "old": "if (run->mode != FS_MODE_REALTIME || !run->has_kill) break;",
+   "new": "if (run->mode != FS_MODE_REALTIME) break;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "kills the four AIs with SIGKILL at the scenario's kill time"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "ec8a603cc4c028ffb707effa4c3eac39cb07b60d66e2ea2c13eed9c03176ea9f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "80f221618cc1c85ae7a594c8aefc180c75a439409d3114493da53fd58f62a25b"
+ },
+ "id": "AF059",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI's death and restart",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQKX9qenSSjk2R1crhA",
+  "index_in_response": 8
+ }
+}

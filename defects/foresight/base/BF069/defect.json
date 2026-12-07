@@ -1,0 +1,10 @@
+{
+ "id": "BF069",
+ "kind": "baseline",
+ "matched_to": "AF069",
+ "scope": "function fs_track_vlat",
+ "file": "src/loop/rules.c",
+ "line": 78,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

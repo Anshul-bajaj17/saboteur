@@ -1,0 +1,34 @@
+{
+ "title": "Zone deviation counter accumulates non-consecutive ticks below the threshold",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "        if (!below && dc < FS_DEV_N) dc = 0;\n",
+   "new": ""
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "who stays out of the path was not significantly more frequent than the best brake rule's, and"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "1f53d2e7efa59d1deca7cb2cf8a68c0f65ead42e4acacf007f0429b90651b865"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "2357ac523c70431254bef1fe4bff3ffeeeb5c2fc900c92b98fdee8b52ba79e0f"
+ },
+ "id": "AF065",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 4
+ }
+}

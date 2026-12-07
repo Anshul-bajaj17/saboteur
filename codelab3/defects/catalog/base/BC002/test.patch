@@ -1,0 +1,70 @@
+--- a/tests/clients/cat_client.c
++++ b/tests/clients/cat_client.c
+@@ -18,6 +18,8 @@
+         struct cat_rec rec;
+         int            prio;
+     } m;
++
++    int want_scoid = 0;
+ 
+     memset(&m, 0, sizeof m);
+     if (argc == 3 && strcmp(argv[1], "get") == 0) {
+--- a/tests/clients/cat_client.c
++++ b/tests/clients/cat_client.c
+@@ -27,6 +27,10 @@
+         m.req.id = (uint32_t)strtoul(argv[2], NULL, 10);
+     } else if (argc == 2 && strcmp(argv[1], "prio") == 0) {
+         m.req.type = CAT_PRIO;
++    } else if (argc == 2 && strcmp(argv[1], "scoid") == 0) {
++        m.req.type = CAT_GET;
++        m.req.id = 1;
++        want_scoid = 1;
+     } else {
+         fprintf(stderr, "usage: cat_client get <id> | prio\n");
+         return 2;
+--- a/tests/clients/cat_client.c
++++ b/tests/clients/cat_client.c
+@@ -41,6 +41,13 @@
+     int get = m.req.type == CAT_GET;
+     long n = MsgSend(coid, &m, sizeof m, &m, sizeof m);
+     if (n == -1) { printf("error: %s\n", strerror(errno)); return 1; }
++    if (want_scoid) {
++        struct _server_info si;
++        if (ConnectServerInfo(0, coid, &si) == -1) { perror("cat_client: ConnectServerInfo"); return 2; }
++        printf("scoid %d\n", si.scoid);
++        name_close(coid);
++        return 0;
++    }
+     if (get) printf("record %u: %s, stock %u (%ld bytes)\n", m.rec.id, m.rec.name, m.rec.stock, n);
+     else printf("served at priority %d\n", m.prio);
+     name_close(coid);
+--- a/tests/target/s02_scoid.sh
++++ b/tests/target/s02_scoid.sh
+@@ -0,0 +1,27 @@
++# SPDX-License-Identifier: MIT
++# s02_scoid: catalogd detaches its side of a connection when the client goes away, so the server-side
++# connection ids (scoids) are reused instead of growing by one per client.
++cd "$(dirname "$0")" || exit 1
++. ./lib.sh
++start_server
++runs=20
++all=""
++i=0
++while [ $i -lt $runs ]; do
++    out="$(./cat_client scoid)"
++    case "$out" in
++        scoid\ *) all="$all$out
++" ;;
++        *) bad "client $i: got '$out'" ;;
++    esac
++    i=$((i + 1))
++    sleep 0.2
++done
++distinct=$(( $(printf '%s' "$all" | sort -u | grep -c scoid) ))
++echo "  scoids seen: $(printf '%s' "$all" | sort -u | tr '\n' ' ')"
++if [ "$distinct" -ge 1 ] && [ "$distinct" -le 10 ]; then
++    ok "scoids are reused: $distinct distinct in $runs clients"
++else
++    bad "scoids are not reused: $distinct distinct in $runs clients (dead connections pile up)"
++fi
++finish S02

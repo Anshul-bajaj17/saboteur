@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "[…] Forking and reaping 70000 processes inside a 600 s watchdog costs real time; both original runs passed, but a slow or loaded target could time out. A fork failure with no children left is counted as a client failure, so tight process limits on the target could cause a false failure that has nothing to do with catalogd.",
+ "reasoning": "The README promises that catalogd detaches its side of a connection on `_PULSE_CODE_DISCONNECT`, \"so a server that runs for a long time does not collect dead connections.\" The test checks the visible result of that promise: a long run of short-lived clients (70000 separate processes, each connecting, doing a valid `CAT_GET` and exiting) is all served, and lookups still work afterwards. Any implementation that keeps the promise releases each dead server connection and passes, whatever way it does the cleanup. The defect detaches on the wrong pulse code, so dead connections pile up […]. The test does not depend on log text, message wording or internal state. Its expected outputs are the existing record formats plus the test client's own churn summary line. It encodes the contract's required behaviour rather than an incidental effect of this defect.",
+ "_response": "msg_011ChiAMKw6zk8JKmq7kuboQ",
+ "_model": "claude-opus-5-5"
+}

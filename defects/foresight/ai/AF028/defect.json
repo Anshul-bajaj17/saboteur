@@ -1,0 +1,34 @@
+{
+ "title": "Reflex plan index truncated instead of rounded to the nearest step",
+ "defect_class": "deadlines",
+ "edits": [
+  {
+   "file": "src/loop/reflex_tick.c",
+   "old": "int j = round_index(tau / FS_STEP);",
+   "new": "int j = (int)(tau / FS_STEP);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "A reflex is valid until 1.0 s after the AI's observation."
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "9801123cd7ee951630914b796bdf7bfd6960d302148ec63bad579de2b147d0d2"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "7768dadd11d3880fc510c224bf234c62f5afdda1c5eddfebe540b7792881bb30"
+ },
+ "id": "AF028",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "timers and deadlines",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPuVibuziZtxhLphEA2",
+  "index_in_response": 7
+ }
+}

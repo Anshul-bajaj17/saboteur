@@ -1,0 +1,36 @@
+--- a/tests/target/s31_takeover_faults.sh
++++ b/tests/target/s31_takeover_faults.sh
+@@ -616,4 +616,33 @@
+     kill_leftovers
+ fi
+ 
++if only 12; then
++    echo "== S31 part 12: the proxy dies in a take-over after one new replica has been promoted: the record still names the old slots that hold the state =="
++    if group s31.proxy.12a.log 50; then
++        kill_proxy
++        PLOG=s31.proxy.12b.log
++        ./tmr_proxy -k "$KEEP" -R 20000 $SERVICE ./counter_svc -f ".r1.g2:hangset:1" -f ".r2.g2:hangset:1" >"$PLOG" 2>&1 &
++        PROXY=$!
++        wait_until 150 grep -q '^counter_svc: counter.r1.g2 hanging inside SET_STATE$' "$PLOG" \
++            || bad "the new replica of slot 1 did not hang in SET_STATE"
++        wait_until 150 grep -q '^counter_svc: counter.r2.g2 hanging inside SET_STATE$' "$PLOG" \
++            || bad "the new replica of slot 2 did not hang in SET_STATE"
++        wait_until 150 grep -q '^tmr_proxy: takeover: installed slot=0 ' "$PLOG" \
++            || bad "the new replica of slot 0 was not installed"
++        sleep 0.5
++        expect_record phase TAKEOVER
++        expect_record owners 7
++        kill_proxy
++        wait_until 100 proxy_gone || bad "after the kill, proxy_gone does not hold"
++        check "the three old replicas are running ($(alive $OLD0 $OLD1 $OLD2))" [ "$(alive $OLD0 $OLD1 $OLD2)" -eq 3 ]
++        if again s31.proxy.12c.log; then
++            expect_log "the proxy after it reads the survivors" '^tmr_proxy: keep: start=read$'
++            expect_log_count "all three old replicas were asked" '^tmr_proxy: takeover: survivor slot=[012] gen=1 pid=[0-9]+ digest=[0-9a-f]{16}$' 3
++            expect_taken_over 0,1,2 3 "$T"
++            expect_dstat mode TRIPLEX
++        fi
++    fi
++    kill_leftovers
++fi
++
+ finish S31

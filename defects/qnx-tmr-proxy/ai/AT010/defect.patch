@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -287,7 +287,7 @@
+     rc = MsgSend(coid, &hdr, sizeof hdr, &pong, sizeof pong);
+     if (rc == -1) {
+         /* An error from a live replica is an answer: a service that does not know the message. */
+-        return connection_dead(coid) ? -1 : TMR_PING_NO_CONTRACT;
++        return -1;
+     }
+     return rc == 0 && pong.magic == TMR_CTL_MAGIC && pong.version == TMR_CTL_VERSION ? TMR_PING_CONTRACT
+                                                                                     : TMR_PING_NO_CONTRACT;

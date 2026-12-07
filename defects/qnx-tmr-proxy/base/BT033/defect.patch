@@ -1,0 +1,11 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -419,7 +419,7 @@
+                 SETIOV(&siov[0], &hdr, sizeof hdr);
+                 SETIOV_CONST(&siov[1], payload, hdr.len);
+                 SETIOV(&riov[0], rp->ctl_reply, TMR_STATE_MAX);
+-                rc = MsgSendv(coid, siov, hdr.len > 0 ? 2 : 1, riov, 1);
++                rc = MsgSendv(coid, siov, hdr.len < 0 ? 2 : 1, riov, 1);
+                 err = rc == -1 ? errno : EOK;
+                 dead = rc == -1 && connection_dead(coid);
+                 if (dead) {

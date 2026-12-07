@@ -1,0 +1,34 @@
+{
+ "title": "Tracked object kept in the network's input when it is farther",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/ai/foresee.c",
+   "old": "        if (h->kind[i] != FS_HZ_KNOWN && kdx < dxh) {",
+   "new": "        if (h->kind[i] != FS_HZ_KNOWN && kdx > dxh) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Foresight the AI prepares for it: every 100 ms it imagines what may show up in the next quarter of a"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "7c9d7934b74bedcd542b7d5c08abe146236122e2ae6723205d95001b0c1024a7"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "fb283349677d43d6d198913da92ed7bf28b3ce8040101b16d8f46f681218af8c"
+ },
+ "id": "AF078",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the AI and simulation logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQZmUTeD9SNtAVRi757",
+  "index_in_response": 7
+ }
+}

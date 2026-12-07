@@ -1,0 +1,23 @@
+{
+ "stage": "target",
+ "defect": "_original",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "f89afb008405a6d168a973b541768aa8159af4c4a1308165e94ad81ca75aeaa9"
+ },
+ "tests": [
+  {
+   "name": "s01_basic",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "3b647d96b22cf20b41b8478fe385b19b4bf99e18f1ff6f29c35e55d6d500c55c"
+   }
+  }
+ ],
+ "status": "original-passes",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "18b2f16d68b7a438c5cf60a2e3bec3cf0b918559efacd602cc5977e99431c6f8"
+ }
+}

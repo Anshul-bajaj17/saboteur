@@ -1,0 +1,13 @@
+--- a/tests/host/test_handover.c
++++ b/tests/host/test_handover.c
+@@ -610,6 +610,10 @@
+     CASE("psi_plan[0] +inf", FS_HO_R_NONFINITE, FIX, R->n = 50; R->psi_plan[0] = INFINITY);
+     CASE("v_plan[n - 1] -inf", FS_HO_R_NONFINITE, FIX, R->n = 50; R->v_plan[49] = -INFINITY);
+     CASE("epsi_plan[25] NaN", FS_HO_R_NONFINITE, FIX, R->n = 50; R->epsi_plan[25] = NAN);
++    CASE("epsi_plan[n - 1] NaN", FS_HO_R_NONFINITE, FIX, R->n = 50; R->epsi_plan[49] = NAN);
++    CASE("epsi_plan[0] +inf with n = 1", FS_HO_R_NONFINITE, FIX, R->n = 1; R->epsi_plan[0] = INFINITY);
++    CASE("epsi_plan[119] -inf with n = FS_RX_MAXN", FS_HO_R_NONFINITE, FIX, R->n = FS_RX_MAXN;
++         R->epsi_plan[FS_RX_MAXN - 1] = -INFINITY);
+     CASE("thr_s[n - 1][71] NaN", FS_HO_R_NONFINITE, FIX, R->n = 50; R->thr_s[49][FS_ZE - 1] = NAN);
+     CASE("thr_s[0][0] +inf", FS_HO_R_NONFINITE, FIX, R->n = 50; R->thr_s[0][0] = INFINITY);
+     CASE("thr_s[119][36] NaN with n = 120", FS_HO_R_NONFINITE, FIX, R->n = FS_RX_MAXN; R->thr_s[119][36] = NAN);

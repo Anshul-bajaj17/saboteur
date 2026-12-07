@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "served_priority() caches the priority it reads on the first CAT_PRIO request and returns that value on every later CAT_PRIO request. […] later clients at different priorities get the first client's priority back instead of the priority their own request was served at.",
+ "how_observable": "On the target, run `cat_client prio` at priority 10, for example with `on -p 10 cat_client prio`, and it replies 10. Then run it again at priority 20 with `on -p 20 cat_client prio`. The original replies 20; the mutant replies 10. The s01_basic test only does CAT_GET lookups, so it never sends CAT_PRIO and cannot see this.",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "The README requires the CAT_PRIO reply to be the priority that particular request was served at, and […] that is the sending client's priority. The original queries sched_curpriority on each request[…]. The mutant freezes the first value it read, so every CAT_PRIO request after the first is answered with a stale priority whenever clients run at different priorities. Every CAT_PRIO request after the first is answered from the cache, so this is not limited to an edge case. The only test, s01_basic, exercises CAT_GET alone, which is why the defect survived. […]",
+ "_response": "msg_011Chi59q4dssCG8hgJWZTwt",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,34 @@
+{
+ "title": "Known-track match loses the lower lateral margin",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/common/reflex.c",
+   "old": "ylo - FS_KNOWN_GY <= ye",
+   "new": "ylo <= ye"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "reflex's envelope and that the AI does not track, it brakes fully. A reflex is valid until 1.0 s after"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "82a983f0ff10d86e6b27a4c7f698dcffe8c7c0a2bdfac2438b6c9430930fe853"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "9fc1dad657bc99114f7568db918caaa5a2ffaf574ee2046715caf93304357873"
+ },
+ "id": "AF070",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "the reflex loop logic",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcQPbmHCZpejLwMdNFV3",
+  "index_in_response": 9
+ }
+}

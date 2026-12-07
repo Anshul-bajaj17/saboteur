@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -70,7 +70,7 @@
+ 
+     if (len >= sizeof hdr) {
+         memcpy(&hdr, msg, sizeof hdr);
+-        ctl = hdr.type == TMR_CTL_TYPE && hdr.magic == TMR_CTL_MAGIC;
++        ctl = hdr.type == TMR_CTL_TYPE;
+     }
+     /*
+      * Before anything else, and for every message: a replica answers its proxy and nobody else.

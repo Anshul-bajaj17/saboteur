@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -400,7 +400,7 @@
+         tmr_fatal("ChannelCreate: %s", strerror(errno));
+     }
+     g.self_coid = ConnectAttach(0, 0, g.chid, _NTO_SIDE_CHANNEL, 0);
+-    if (g.self_coid == -1) {
++    if (g.self_coid != -1) {
+         tmr_fatal("ConnectAttach to own channel: %s", strerror(errno));
+     }
+     /* Learn how the proxy's own connection is identified in a pulse, to tell its pulses from a client's. */

@@ -1,0 +1,10 @@
+{
+ "id": "BF078",
+ "kind": "baseline",
+ "matched_to": "AF078",
+ "scope": "function future_sense",
+ "file": "src/ai/foresee.c",
+ "line": 702,
+ "swap": ">= -> >",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

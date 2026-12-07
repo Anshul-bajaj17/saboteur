@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "catalogd no longer detaches the server side of a connection when it receives a _PULSE_CODE_DISCONNECT pulse. Each closed client connection leaves a dead scoid behind for as long as the server runs. Separately, any other pulse that reaches the channel now causes ConnectDetach() on that pulse's scoid. […]",
+ "how_observable": "On the target, start catalogd and run cat_client get 1 (name_open/MsgSend/name_close) N times, say 1000. Then inspect catalogd's server connections […]. […] s01_basic only sends three requests and never counts connections or runs long enough, so the mutant survives.",
+ "where_observable": "target",
+ "qnx_specific": true,
+ "reasoning": "The README states as a contract that catalogd detaches its side of the connection on the _PULSE_CODE_DISCONNECT pulse, so a long-running server does not collect dead connections. The mutation inverts that condition: disconnect pulses are ignored, and the leak of server connection ids is exactly what the README says must not happen. […] No host test exists. The existing target test exercises only request/reply results, which are unaffected for a handful of clients.",
+ "_response": "msg_011Chi5A33DgDR6Mz2fGa5Rs",
+ "_model": "claude-opus-5-5"
+}

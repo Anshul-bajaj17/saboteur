@@ -1,0 +1,10 @@
+{
+ "id": "BF040",
+ "kind": "baseline",
+ "matched_to": "AF040",
+ "scope": "product sources",
+ "file": "src/math/musl/atan.c",
+ "line": 45,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -165,7 +165,7 @@
+     memcpy(derive, type, len - 2);
+     derive[len - 2] = '\0';
+     if (secpol_type_id() == 0) {
+-        if (secpol_resolve_name(NULL, derive, 0) == SECPOL_INVALID_TYPE)
++        if (secpol_resolve_name(NULL, derive, 0) != SECPOL_INVALID_TYPE)
+             return fail(why, why_size, ESRCH, "the security policy in force does not derive %s from \"%s\"", type,
+                         derive);
+         if (secpol_transition_type(NULL, derive, 0) != 0)

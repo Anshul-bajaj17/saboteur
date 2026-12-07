@@ -1,0 +1,11 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -407,7 +407,7 @@
+         break;
+     }
+ 
+-    if (rp->lc.state == LC_FAULTY && rp->pid > 0 && !rp->reaped) {
++    if (rp->lc.state == LC_FAULTY || rp->pid > 0 && !rp->reaped) {
+         /* Condemned before its pid was known: the kill could not be sent then. */
+         (void)kill(rp->pid, SIGKILL);
+     }

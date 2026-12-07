@@ -1,0 +1,10 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -575,7 +575,6 @@
+             /* R7. The next request is sent to all three. All three states have just been compared: the
+              * next scrub is counted from here. */
+             enter(RESYNC_IDLE);
+-            rs.scrub_seq = g.next_seq;
+             g.stats.resyncs_completed++;
+             lifecycle_promote(slot);
+             tmr_log("resync completed: slot=%d gen=%u bytes=%zu digest=%016llx state=HEALTHY mode=%s", slot,

@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -186,7 +186,7 @@
+         if (setuid(uid) == -1) {
+             return fail(why, why_size, errno, "setuid()");
+         }
+-        if (getuid() != uid || geteuid() != uid || getgid() != gid || getegid() != gid) {
++        if (getuid() != uid || geteuid() != uid || getgid() != gid && getegid() != gid) {
+             return fail(why, why_size, EPERM, "the user or the group is not the one that was asked for");
+         }
+     }

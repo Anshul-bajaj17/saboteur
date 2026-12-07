@@ -1,0 +1,11 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -596,7 +596,7 @@
+     say_line(name);
+     /* the AI's priority, set while it is still root and never raised after it (decision 32) */
+     struct sched_param sp = {.sched_priority = FS_PRIO_AI};
+-    if (pthread_setschedparam(pthread_self(), SCHED_RR, &sp) != 0) return die("priority");
++    if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp) != 0) return die("priority");
+     /* not root from here on (PLAN.md 5.1; privilege.h) */
+     if (fs_not_root(FS_WHO_AI) != 0) return 1;
+     fore = v == 3;

@@ -1,0 +1,34 @@
+{
+ "title": "ctl file owner set to the running user instead of root",
+ "defect_class": "abilities-and-policy",
+ "edits": [
+  {
+   "file": "src/proxy/statusdev.c",
+   "old": "ctl_attr.uid = 0;",
+   "new": "ctl_attr.uid = getuid();"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "The `ctl` file belongs to root**, mode 0200, not to the proxy's user,"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "d90a74185f6f72bad2bdaef1f89865d2be170812059f444adc66d549b43b734a"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "48feb7f65b4d2ca138dabf0d94d9c08dbb68f0b890824c369c70ccf29a5cab4c"
+ },
+ "id": "AT054",
+ "kind": "ai",
+ "subject": "qnx-tmr-proxy",
+ "area": "resource manager and sender rules",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcVsVTNxp6rnv2uRNN7H",
+  "index_in_response": 3
+ }
+}

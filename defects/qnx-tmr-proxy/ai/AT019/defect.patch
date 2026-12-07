@@ -1,0 +1,12 @@
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -416,9 +416,6 @@
+      * death pulse came, so look now. It may even have connected first and be
+      * in the voting set already; then the voter must be told.
+      */
+-    if (reap(rp) && after_death(rp)) {
+-        died_voting = 1u << slot;
+-    }
+     try_gone(rp);
+     return died_voting;
+ }

@@ -1,0 +1,11 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -329,7 +329,7 @@
+         _IO_SET_WRITE_NBYTES(ctp, 0);
+         return _RESMGR_NPARTS(0);
+     }
+-    if (nbytes > sizeof text) {
++    if (nbytes >= sizeof text) {
+         return EINVAL; /* no command is that long */
+     }
+     if (resmgr_msgget(ctp, text, nbytes, sizeof msg->i) != (ssize_t)nbytes) {

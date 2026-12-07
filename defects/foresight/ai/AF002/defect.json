@@ -1,0 +1,34 @@
+{
+ "title": "thr_o rows checked one entry short",
+ "defect_class": "shared-memory",
+ "edits": [
+  {
+   "file": "src/common/handover.c",
+   "old": "ok = finite_run(R->thr_o[j], FS_ZE);",
+   "new": "ok = finite_run(R->thr_o[j], FS_ZE - 1);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "checksum, magic number, sizes and publication number match, every number it reads is finite, its"
+ },
+ "plausible_mistake": {
+  "withheld": "model-written text",
+  "sha256": "6c8b8cda90d9f07951d2405942bd7ab37ec808fe734910080425a6e81645ee0f"
+ },
+ "expected_effect": {
+  "withheld": "model-written text",
+  "sha256": "edd5bcbc0cdf2a989709af8450c903b23438bb76821f66917cc822853202a542"
+ },
+ "id": "AF002",
+ "kind": "ai",
+ "subject": "foresight",
+ "area": "shared-memory handover",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChcPUuwgvubUrdicVVkRD",
+  "index_in_response": 1
+ }
+}

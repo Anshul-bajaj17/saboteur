@@ -1,0 +1,73 @@
+--- a/tests/target/s17_rt_ai.sh
++++ b/tests/target/s17_rt_ai.sh
+@@ -0,0 +1,70 @@
++#!/bin/sh
++# S17: the AIs in real-time mode (fs_sim -R). The AI's cycle timer must be created with the AI's own priority
++# (FS_PRIO_AI, 20), not the loops' (60). While a real-time batch runs, the four AIs must stay up (none ended and
++# restarted by fs_slm because its timer could not be made) and each of their threads must run at 20 RR, as in
++# PLAN.md 5.1's table, which does not depend on the mode.
++FS_TEST_LIMIT=${FS_TEST_LIMIT:-600}
++. ./lib.sh
++echo "== S17: the AIs' priority in real-time mode =="
++
++SEEDS=
++i=0
++while [ "$i" -lt 6 ]; do
++    SEEDS="$SEEDS benign:$((3060000 + i))"
++    i=$((i + 1))
++done
++[ -f scenarios-equiv.txt ] || { bad "scenarios-equiv.txt is not on the target"; finish; }
++[ -x ./fs_sim ] || { bad "fs_sim is not on the target"; finish; }
++
++# fs_sim runs in real-time mode: the batch's fs_sim is a wrapper that adds -R
++mv ./fs_sim ./fs_sim.real
++printf '#!/bin/sh\nexec ./fs_sim.real -R "$@"\n' >./fs_sim
++chmod +x ./fs_sim
++
++restore_sim() {
++    rm -f ./fs_sim
++    mv ./fs_sim.real ./fs_sim
++}
++
++if ! batch_start s17-out.txt 0123 $SEEDS; then
++    bad "the real-time batch did not start"
++    restore_sim
++    finish
++fi
++AIS=$(pids_of fs_ai | tr '\n' ' ')
++set -- $AIS
++N_AIS=$#
++if [ "$N_AIS" -eq 4 ]; then
++    ok "four AIs are running (pids $AIS)"
++else
++    bad "four AIs are running: $N_AIS (pids $AIS)"
++fi
++
++BADP=
++n=0
++while [ "$n" -lt 8 ]; do
++    sleep 1
++    for p in $AIS; do
++        if ! running "$p"; then
++            BADP="$BADP; AI $p is gone (sample $n)"
++            continue
++        fi
++        pidin -p "$p" -F '%b %p' 2>/dev/null | sed 1d | awk 'NF >= 2 { print $2 }' >s17.prio.tmp
++        pr=$(sort -u s17.prio.tmp | tr '\n' ' ' | sed 's/ $//')
++        [ "$pr" = 20r ] || BADP="$BADP; AI $p runs at '$pr' (sample $n)"
++    done
++    n=$((n + 1))
++done
++if [ -z "$BADP" ]; then
++    ok "in real-time mode every AI stayed up and all its threads ran at 20 RR in 8 samples"
++else
++    bad "in real-time mode:${BADP#;}"
++fi
++NOW=$(pids_of fs_ai | tr '\n' ' ')
++check "the AIs are the same processes as at the start (none ended and restarted): '$AIS' and '$NOW'" [ "$AIS" = "$NOW" ]
++check "fs_sim (pid $BATCH_SIM) is still running" running "$BATCH_SIM"
++batch_stop >s17-batch.txt 2>&1
++sed 's/^/  | /' s17-batch.txt
++rm -f s17.prio.tmp
++restore_sim
++finish

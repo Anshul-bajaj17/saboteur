@@ -1,0 +1,32 @@
+--- a/tests/target/s42_death_priority.sh
++++ b/tests/target/s42_death_priority.sh
+@@ -0,0 +1,29 @@
++#!/bin/sh
++# S42: a replica's death is handled at the proxy's supervisor priority (-P, 50), above the clients'.
++#
++# The proxy runs with its defaults (-b 5, -P 50), -r off, and no request is
++# sent. CPU hogs run at priority 8, above the replicas' base priority (5) and
++# below this script's. One replica is killed while no request is in flight, so
++# only the process-death pulse can tell the proxy. That pulse must carry the
++# supervisor priority: the voter then preempts the hogs and takes the replica
++# out of the vote. If it carried the replica base priority, the voter would
++# be starved by the hogs and the status would stay HEALTHY for as long as
++# they run.
++cd "$(dirname "$0")" || exit 2
++. ./lib.sh
++
++HOGS=""
++stop_hogs() {
++    for H in $HOGS; do
++        kill -KILL "$H" >/dev/null 2>&1
++    done
++    HOGS=""
++}
++
++not_healthy() {
++    NH=$(dstat replica.1.state)
++    [ -n "$NH" ] && [ "$NH" != HEALTHY ]
++}
++
++kill_leftovers
++echo "== S42: SIGKILL of an idle replica while CPU hogs run above the replicas' base priority ==

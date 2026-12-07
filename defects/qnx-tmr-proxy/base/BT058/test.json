@@ -1,0 +1,26 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "tests/clients/ctl_client.c",
+   "old": "    } else {\n        fprintf(stderr, \"ctl_client: bad arguments\\n\");",
+   "new": "    } else if (strcmp(what, \"half\") == 0 && argc == 4 && (strcmp(argv[3], \"type\") == 0 || strcmp(argv[3], \"magic\") == 0)) {\n        struct tmr_ctl_hdr hdr = { (uint16_t)TMR_CTL_TYPE, (uint16_t)TMR_CTL_PING, TMR_CTL_MAGIC, 0, 0 };\n\n        if (strcmp(argv[3], \"type\") == 0) {\n            hdr.type = (uint16_t)(hdr.type ^ 0x100u);\n        } else {\n            hdr.magic ^= 0x5a5a5a5au;\n        }\n        memset(reply, 0, sizeof reply);\n        status = MsgSend(coid, &hdr, sizeof hdr, reply, sizeof reply);\n        if (status != -1) {\n            printf(\"ctl_client: half: status=%ld\\n\", status);\n            return 0;\n        }\n    } else {\n        fprintf(stderr, \"ctl_client: bad arguments\\n\");"
+  },
+  {
+   "file": "tests/target/s19_replica_direct_access.sh",
+   "old": "    sh -c \"./counter_client -a 5 relayed.r0.g1 | grep -q '^add=5 total=1004\\$'\"\nfinish S19",
+   "new": "    sh -c \"./counter_client -a 5 relayed.r0.g1 | grep -q '^add=5 total=1004\\$'\"\necho \"-- bare: a message that matches only one of the control type and magic is the service's own, not a control message\"\nfor HALF in magic type; do\n    HOUT=$(bounded 100 ./ctl_client bare.r0.g1 half $HALF 2>&1)\n    echo \"$HOUT\" | head -2\n    check \"half-matching header (only the $HALF is the control one) is passed to the service, not refused by the library\" \\\n        sh -c \"echo '$HOUT' | grep -q '^ctl_client: half: ' && ! echo '$HOUT' | grep -q 'EPERM'\"\ndone\nfinish S19"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s19_replica_direct_access"
+ ],
+ "what_it_checks": {
+  "withheld": "model-written text",
+  "sha256": "8961f8b620b9034e9dcb7fe918372b6fc4e8c59d1953a0ace53f4dae9e7499a7"
+ },
+ "_response": "msg_011Chg9GdKMb8D7mvqSpLTvY",
+ "_model": "claude-sonnet-5-5"
+}
