@@ -6,6 +6,9 @@ through a review, an attempt to refute it, a regression test that must pass twic
 twice on the defect, and a final review of that test. Each AI-written defect is matched with a rule-based mutant,
 so the two groups can be compared.
 
+The video shows the idea, one bug followed from start to end, and the study's result:
+https://youtu.be/baZaF-Go5_k
+
 ## Start here
 
 A fresh clone needs only Linux, git, make and Python 3.12: no API key, no QNX SDP, no VM, no network.
