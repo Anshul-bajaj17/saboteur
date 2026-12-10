@@ -172,7 +172,7 @@ class RealTrees(unittest.TestCase):
             if os.path.islink(src) or not os.path.isfile(src): continue
             os.makedirs(os.path.dirname(os.path.join(cls.tmp, f)), exist_ok=True)
             shutil.copy2(src, os.path.join(cls.tmp, f))
-        for tree in ('live', 'codelab3'):
+        for tree in ('live', 'codelab3', 'mavlink'):
             for name in ('saboteur', 'tools', 'budget'):
                 if os.path.islink(os.path.join(REPO, tree, name)):
                     os.symlink(os.path.join('..', name), os.path.join(cls.tmp, tree, name))
@@ -196,7 +196,7 @@ class RealTrees(unittest.TestCase):
 
     def test_every_saved_response_outside_codelab3_is_withheld(self):
         for d, _, fs in os.walk(self.tmp):
-            if '/codelab3/' in d + '/': continue
+            if '/codelab3/' in d + '/' or '/mavlink/' in d + '/': continue     # D36: mavlink/ ships like codelab3/
             for f in fs:
                 if f.startswith('response') and f.endswith('.json') and '/ai/' in d:
                     self.assertEqual(r(os.path.join(d, f))['withheld'], 'model response', os.path.join(d, f))

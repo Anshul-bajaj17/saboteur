@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chsk9fMKFTWnJWM9dAtGA",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSzAkKEAgUGAI4AUIIdGhpbmtpbmcSDNMLM6yRXX4aMtasFhoM9ozWBe1IrTtwfSvMIjAb92/y8YI2I66lrYeLFLt+6C0dboPvAK7JmKnKYd8uY81gtXGblJ6VWltzEYAtx8oq6QjEw2UB3whJE52Fxl2mmLBecTA1eMeH0tTQbahJ0M05KqivSbkU8dBSY5ShpEp+Lmum4APt+lH7L/tA3YppYzeWMGgto2GPlKVkO5WMOng3cO9E3SXzFeX0DRl9hDENAhRM+6CvcXDX/qj/hUl6wIn1dkCFmSv7ci0/2Y4vs89Ojvzaxo+0GhFwRCCuSqIVnTEidQPbeNWqwtjF2Ukrt/TsR/C7AafB6eM1e1ZbijkNR+Ugbvk9qUtMol+7ZBJc8I+YZ3eT4YUHXy6mXTmch562e/jsN7lTMhTCmQiLgniYglOaRcPFLw6ZBoC15aR+IDGNF8E22KxoZDJmFYOtqAsXjPt+NQAoKYGAm43fZMZbKDDCKVQemLakNlq2iTkI1ewgDSLN+eIPI2SeBRhiK8invxgUhqmVDfKwJC9vuXJ2b55cN+Jim2jIHvvP1sU+Qv5/zZLFSkyYDee+nU6d6hNlbKiNFblvfU9MIzLduV9CTRfUt9sxbDobd6d+cACGGUiCbTlYcielAXL3QNRzZ5ZeflHfHsy+21DlGbbtvvo4FJaUSmLOkhkvMjjBWAmKfnHR6Ko+My1wqCQQUopW3H2HperOQ2TG5uBTnFlcz+Hah5V33/rvzFFvdXypKask4L0UiJR7hMt5Opbrfo0dtTd+CGnx3NW5/tISSiI1JBD6zfnuz6hV7LTefATK7whOeI8f5aEanhr1rH8UDNCYn9agmzZe9aaJefCe+OZZBeGiFL/AirZ01l0ZY38UkVmiy6uYy1bd2hp7jrOVWn9zsApa0WvtB/4CluzZ06d2N8yTLZVSmJVlu74IE74R5BB6MNpSq7CteABQ/SXvVTJOlZBid7g9LrCwAfQfoD86Rhc3q0HLCHVVwh25ffCnC2paoHgFONtIRWRPNJgYFbApY0oh/vzb9grgTgC7+lHLJ8ZDBMGBPYPgeypwHAZfazRCOuhyC2XTVrBmE00gdjc47t0f5akCLShXUvoyZuWFHdhZljyVOrSIIOd1gXQpYfCi2AOCyiKPZyeypmVWkBhcZyL+jbsn3qs9a7s4JHI/nYgDxknh8twvlI960hkcPee+ugaEnmSrF8cHmy1AiJRKKynTp9LdotapMR99e0D4tlKeqAdtKPiM1E37OmjhFSZUT37Q4RDTIbqKTCUBBSQzN1H5aJU7rVNdXf377a0AU/2m5afrRaXjmKO79WdqaHdbt26ycEVzsFd+ckB+tjjg04Ju4p1sJpsAHKlrA1sBJ/elGY6WGRlZg4NbTlBMz0Exj9fX6yx5Tdatq9ENJY4tlVre/4JuzzMCNC2Tp44vaJuS3eVIkEuYeYJDN92pSSG5MDfDUM5ADUop6ADDfE8Rd8BefL+KTaLTB37k5P0Z2nlxYp+4KljegoWCMyu8N0lYTeKWix/f7o7balroE8bhfN4KYkJQOZv0Ga9g4WtTOe1DqmLzhoZV5OWZi2dxwZEAmiflDtjSEXlj9oO7EeWXNBx9ln3yvk9d7ctfGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"The condition is inverted. With a non-zero SnifferSysid configured, Endpoint::sniffer_sysid is never set, so it keeps its default (presumably 0) and the documented sniffer feature is silently disabled. With SnifferSysid unset or 0, the code assigns 0, which changes nothing functionally, but it wrongly logs 'An endpoint with sysid 0 on it will sniff all messages'.\", \"how_observable\": \"Configure [General] SnifferSysid=254. Set up three UDP endpoints. Endpoint A has seen system 1. Endpoint B has seen system 254 (send it a heartbeat from sysid 254). Then inject on endpoint C a message targeted at system 1 (e.g. a PARAM_REQUEST_READ with target_system=1). In the original, B also receives the message because it is the sniffer endpoint. With the defect, B does not receive it, because normal routing rule 3 rejects it on B. The bogus log line in the default configuration is a second, smaller difference.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"README and config.sample both document that setting SnifferSysid forwards all traffic to endpoints on which that system ID is connected. The mutant means a non-zero configured value is never propagated to Endpoint::sniffer_sysid. That breaks a documented feature for every non-zero configuration. The existing mainloop/endpoints tests evidently never exercise a configured sniffer through add_endpoints, so the mutant survived. The logic is platform-independent configuration handling […].\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 4870,
+  "output_tokens": 803,
+  "output_tokens_details": {
+   "thinking_tokens": 249
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "7759f94c149fcf23ab85fcfa460f3681525f458ba02bd5266e5cca038368d7cc"
+  },
+  "counted_input_tokens": 13710,
+  "checked": {
+   "text_sha256_as_answered": "efebd0e298403a8b3644b50eba4022e4be66ded7e8a6c1915bbf8394a3fa9247",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

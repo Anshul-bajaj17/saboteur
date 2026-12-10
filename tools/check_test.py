@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from run_host import sh, copy_base, ROOT, wait_for_main_vm
 from subjects import SUBJECTS
 
-def apply_edits(tree, edits):
+def apply_edits(tree, edits, subject=None):
     # decision 10, item 2: a regression test lives in ~/saboteur only (test.json, test.patch in the defect's folder);
     # its edits go into scratch copies under ~/saboteur/scratch, never into a subject's repository or public cut
     scr = os.path.join(os.path.realpath(ROOT), 'scratch') + os.sep
@@ -24,7 +24,11 @@ def apply_edits(tree, edits):
     out = ''
     for e in edits:
         rel = os.path.normpath(e['file'])
-        if not rel.startswith('tests/') or rel.startswith('..'):
+        allowed = SUBJECTS.get(subject, {}).get('test_files')
+        if allowed is not None:                  # D36: only the subject's own test programs, and no new file
+            if rel not in allowed: return None, f'edit outside the test programs {", ".join(allowed)}: {rel}'
+            if e['old'] == '': return None, f'a new file is not allowed: {rel}'
+        elif not rel.startswith('tests/') or rel.startswith('..'):
             return None, f'edit outside tests/: {rel}'
         p = os.path.join(tree, rel)
         if e['old'] == '':
@@ -51,15 +55,34 @@ def verdict(o, f):
     if all(x == 0 for x in f): return 'passes-on-defect'
     return 'flaky'
 
+def host_command(subject, command):
+    """D36: for a subject checked on the host before QNX (host_then_target), the host program a target test runs
+    (["scripts/run_target_tests.sh", "s02_endpoints_test"] runs build/host/src/endpoints_test); None otherwise."""
+    s = SUBJECTS.get(subject, {})
+    if not s.get('host_then_target') or len(command or []) != 2 or command[0] != 'scripts/run_target_tests.sh': return None
+    prog = s['target_tests'].get(command[1])
+    return [f'build/host/src/{prog}'] if prog else None
+
+def clear_host_verdict(d):
+    """U21: a test-check.json that an earlier host run wrote (stage "host") goes before the host runs again, so that
+    a confirmed re-run is not shadowed by it; the night's (QNX) verdict stays."""
+    p = os.path.join(d, 'test-check.json')
+    try:
+        if json.loads(pathlib.Path(p).read_text()).get('stage') == 'host': os.remove(p)
+    except (FileNotFoundError, ValueError):
+        pass
+
 def main():
     subject, d = sys.argv[1], sys.argv[2]
     did = os.path.basename(os.path.normpath(d))
     t = json.loads(pathlib.Path(os.path.join(d, 'test.json')).read_text())
-    if t['where'] == 'target':
+    hc = host_command(subject, t.get('command')) if t['where'] == 'target' else None
+    if t['where'] == 'target' and hc is None:
         print(f'{did}: a target test: run at night by tools/run_target.py --test (nothing written here)'); return
     log = os.path.join(d, 'test-check.txt')
     if os.path.exists(log): os.remove(log)
     res = {'defect': did, 'where': t['where']}
+    if hc: res['stage'] = 'host'; res['host_command'] = hc; clear_host_verdict(d)
     import precheck_tests                                           # D17/D18: no test the pre-check rejects is run
     pc = precheck_tests.gate(subject, d)
     if not pc['ok']:
@@ -76,7 +99,7 @@ def main():
                 p = subprocess.run(['git', 'apply', '--whitespace=nowarn', os.path.abspath(os.path.join(d, 'defect.patch'))],
                                    cwd=tree, capture_output=True, text=True)
                 if p.returncode: res['verdict'] = 'bad-edits'; res['detail'] = 'defect does not apply'; return res
-            patch, err = apply_edits(tree, t['edits'])
+            patch, err = apply_edits(tree, t['edits'], subject)
             if err: res['verdict'] = 'bad-edits'; res['detail'] = err; return res
             if kind == 'original': pathlib.Path(os.path.join(d, 'test.patch')).write_text(patch)
             # every host target is rebuilt in both trees (the base copy's are the original's), with the test's own
@@ -86,13 +109,20 @@ def main():
         runs = {}
         env = dict(os.environ, **SUBJECTS[subject]['env'])
         for kind in ('original', 'defect'):
-            runs[kind] = [sh(t['command'], trees[kind], log, 1800, env)[0] for _ in range(2)]
+            runs[kind] = [sh(hc or t['command'], trees[kind], log, 1800, env)[0] for _ in range(2)]
         res['runs'] = runs
         res['verdict'] = verdict(runs['original'], runs['defect'])
         if res['verdict'] == 'unresolved': res['detail'] = 'a run ended without a test verdict'
         return res
     finally:
-        pathlib.Path(os.path.join(d, 'test-check.json')).write_text(json.dumps(res, indent=1))
+        if hc:
+            # D36: the host half of a host-then-QNX test. Confirmed: test-check-host.json, and the night runs it on QNX
+            # (run_order.py tests mode). Anything else is the test's verdict (test-check.json), and its one repair follows.
+            pathlib.Path(os.path.join(d, 'test-check-host.json')).write_text(json.dumps(res, indent=1))
+            if res.get('verdict') != 'confirmed':
+                pathlib.Path(os.path.join(d, 'test-check.json')).write_text(json.dumps(res, indent=1))
+        else:
+            pathlib.Path(os.path.join(d, 'test-check.json')).write_text(json.dumps(res, indent=1))
         for tree in trees.values(): shutil.rmtree(tree, ignore_errors=True)
         print(f'{did}: {res.get("verdict")} {res.get("detail", "")}')
 

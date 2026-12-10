@@ -21,6 +21,9 @@ cd codelab3                                  # codelab 3's run, complete
 python3 -B -m saboteur replay-check catalog  # every request rebuilt and answered from its saved answer
 python3 -B -m saboteur report                # its report again
 git diff --stat report/                      # no change
+cd ../mavlink                                # the run on mavlink-router, complete
+python3 -B -m saboteur replay-check mavlink-router
+python3 -B -m saboteur report && git diff --stat report/
 ```
 
 Then follow one gap from end to end in `codelab3/defects/catalog/ai/AC002/`: the defect (`defect.json`,
@@ -38,12 +41,17 @@ the final review. `codelab3/report/REPORT.md` tells the same chain for every def
 - `live/`: the live demonstration run on `qnx-tmr-proxy`; `live/report/REPORT.md`.
 - `codelab3/`: the one run on codelab 3's example (subject `catalog`, a small message-passing server),
   complete, with a copy of the example, so that it replays from a clean clone.
+- `mavlink/`: the run on code we did not write: mavlink-router (Apache-2.0), upstream at 5e38c7a with the 13
+  patches of our QNX port, judged by upstream's own two test programs on the host and on QNX 8.0. It is complete
+  like `codelab3/`, with the subject's copy the run saw (`mavlink/subjects/visible/mavlink-router`, its LICENSE
+  inside; without the generated MAVLink headers in `modules/`), and Saboteur's harness for it
+  (`mavlink/subjects/harness/`, not upstream's). `mavlink/README.md` and `mavlink/report/REPORT.md`.
 - `budget/ledger.jsonl`: every API request, what was reserved for it and what it cost.
 - `notes/prior-art.md`: the prior work we read, and what Saboteur does and does not claim.
 
 ## What is withheld
 
-Outside `codelab3/`, model-written free text is withheld: each such field is a marker
+Outside `codelab3/` and `mavlink/`, model-written free text is withheld: each such field is a marker
 `{"withheld": "model-written text", "sha256": "<hash of the original>"}`, and the reports show it as
 "(withheld: model-written text)". The saved model answers, the judges' reasons and the defect titles that failed
 our title check are withheld the same way. So is every saved request of the study and the live run: each is a
@@ -60,6 +68,10 @@ every edit with the hash of the text it replaced. For how QNX behaves, read the 
 (`build-target.log`: the host's cross-build of our example with qcc for QNX 8.0) and our example's test output on
 QNX 8.0 under QEMU (`target-tests.txt`, `test-check-target*.txt` and `codelab3/runs/catalog/original/`). The first
 line of each says which it is. AC001's and BC002's are withheld, as the notes beside them withhold what they show.
+
+`mavlink/`'s model text is published and checked the same way (`mavlink/checked.json`). All of `mavlink/`'s
+transcripts and logs are withheld, on the host and on QNX alike: they hold the router's own log output and the
+test programs' timings. Its measured times are withheld as everywhere else.
 
 ## Build and run
 

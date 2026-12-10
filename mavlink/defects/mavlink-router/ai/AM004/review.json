@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "After binding an IPv4 UDP server endpoint, the stored peer address keeps the bind address and port instead of having its port cleared to 0. In write_msg the check `sockaddr.sin_port != 0` therefore treats the socket as already connected before any datagram has arrived. It calls sendto() to the bind address (e.g. 127.0.0.1:N, or 0.0.0.0:N, which the stack delivers locally). Those datagrams go to the endpoint's own socket instead of being suppressed.",
+ "how_observable": "Open a UdpEndpoint in Server mode on 127.0.0.1:N (or 0.0.0.0:N) and call write_msg with a buffer before any packet has been received. The original returns 0 and sends nothing (it logs 'No one ever connected to us'). The mutant returns pbuf->len, and the endpoint's own fd then receives that datagram via recvfrom/_read_msg. In the running router, a server-mode endpoint (as in the README example `mavlink-routerd -e 127.0.0.1:4000 0.0.0.0:3000`) would emit routed traffic to itself before any client connects and read it back as incoming traffic.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The README says a server-mode UDP endpoint can only send after the first received message, because the remote IP and port are unknown. The original code enforces this by zeroing sin_port after bind(), since write_msg uses a non-zero port as its 'connected' flag. Removing that line makes the flag true right after bind, so the endpoint sends to its bind address. That is a concrete contract violation, visible through write_msg's return value or through a self-received datagram. The IPv6 path still zeroes the port, so only IPv4 server endpoints are affected. config_sock.v4 is only used by the nomessage timeout, which exists only in client mode, so it does not hide the change. […] The existing tests simply don't exercise a write before the first receive on a server endpoint.",
+ "_response": "msg_011Chsk6YqKbYauTgrgagHaH",
+ "_model": "claude-opus-5-5"
+}

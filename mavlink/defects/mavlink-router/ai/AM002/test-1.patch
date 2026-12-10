@@ -1,0 +1,39 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -525,6 +525,36 @@
+     // we can't call setup() without a real UART device
+ }
+ 
++TEST(UartEndpointTest, OptionTableFilterKeysMapToOwnFields)
++{
++    struct Expect {
++        const char *key;
++        ConfFile::OptionsTable ref;
++    };
++    const Expect expected[] = {
++        {"AllowSrcCompOut",
++         {"x", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, allow_src_comp_out)}},
++        {"BlockSrcCompOut",
++         {"x", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, block_src_comp_out)}},
++        {"AllowSrcSysOut",
++         {"x", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, allow_src_sys_out)}},
++        {"BlockSrcSysOut",
++         {"x", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, block_src_sys_out)}},
++    };
++
++    for (const auto &e : expected) {
++        bool found = false;
++        for (const ConfFile::OptionsTable *t = UartEndpoint::option_table; t->key; t++) {
++            if (strcmp(t->key, e.key) == 0) {
++                found = true;
++                EXPECT_EQ(t->storage_offset, e.ref.storage_offset) << e.key;
++                EXPECT_EQ(t->storage_len, e.ref.storage_len) << e.key;
++            }
++        }
++        EXPECT_TRUE(found) << e.key;
++    }
++}
++
+ TEST(UartEndpointTest, ConfigValidateBaud)
+ {
+     UartEndpointConfig config;

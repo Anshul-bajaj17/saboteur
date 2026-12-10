@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -1327,7 +1327,7 @@
+ 
+     // Update timeout
+     if (nomessage_timeout) {
+-        Mainloop::get_instance().mod_timeout(nomessage_timeout, 5 * MSEC_PER_SEC);
++        Mainloop::get_instance().mod_timeout(nomessage_timeout, 15 * MSEC_PER_SEC);
+     }
+ 
+     return r;

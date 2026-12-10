@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test asserts on the internal static Endpoint::sniffer_sysid rather than on observable routing, such as a message reaching an endpoint where sysid 254 is connected. That ties it to the current storage mechanism. However, this static is the codebase's single sniffer setting that the routing logic consults, and add_endpoints is where configuration is applied, so any reasonable fix would satisfy the test. The test resets the global before and after use, so it does not leak state into other tests.",
+ "reasoning": "The README and config.sample document SnifferSysid: when set to a non-zero ID, all traffic is forwarded to endpoints on which that system is connected; 0 means disabled. The test configures sniffer_sysid=254 and checks that Mainloop::add_endpoints makes this value the active sniffer setting. Under the defect the condition is inverted, so a configured non-zero value is ignored and the sniffer stays 0 (disabled). That breaks the documented feature, not just some incidental detail. The assertion is the direct precondition for sniffing to work at all. It does not depend on log text, timing or ordering. It passes on the original code and fails on the defect, consistent with the harness runs.",
+ "_response": "msg_011ChsmcHcEZsCbxTf9pqU5r",
+ "_model": "claude-opus-5-5"
+}

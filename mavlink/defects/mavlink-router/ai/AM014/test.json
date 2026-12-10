@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "#include \"mainloop.h\"",
+   "new": "#include \"mainloop.h\"\n\n#include \"binlog.h\"\n\n#include <dirent.h>\n#include <fcntl.h>\n#include <stdlib.h>\n#include <sys/stat.h>\n#include <unistd.h>\n\n#include <string>"
+  },
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "TEST(MainLoopTest, wrong_termination)",
+   "new": "TEST(MainLoopTest, log_rotation_max_log_files)\n{\n    char tmpl[] = \"/tmp/mlr_logrot_XXXXXX\";\n    char *made = mkdtemp(tmpl);\n    ASSERT_NE(nullptr, made);\n    const std::string dir(made);\n\n    char name[64];\n    for (int i = 1; i <= 10; i++) {\n        snprintf(name, sizeof(name), \"%d-2024-01-01_00-00-00.bin\", i);\n        std::string path = dir + \"/\" + name;\n        int fd = open(path.c_str(), O_WRONLY | O_CREAT, 0444);\n        ASSERT_GE(fd, 0);\n        close(fd);\n        ASSERT_EQ(0, chmod(path.c_str(), S_IRUSR | S_IRGRP | S_IROTH));\n    }\n\n    Mainloop &mainloop = Mainloop::init();\n    mainloop.open();\n\n    LogOptions conf;\n    conf.logs_dir = dir;\n    conf.max_log_files = 3;\n    conf.min_free_space = 0;\n\n    {\n        BinLog binlog{conf};\n        binlog.start();\n\n        // only the 3 newest pre-existing logs may remain\n        for (int i = 1; i <= 10; i++) {\n            snprintf(name, sizeof(name), \"%d-2024-01-01_00-00-00.bin\", i);\n            std::string path = dir + \"/\" + name;\n            if (i <= 7) {\n                EXPECT_NE(0, access(path.c_str(), F_OK)) << \"old log \" << i << \" not deleted\";\n            } else {\n                EXPECT_EQ(0, access(path.c_str(), F_OK)) << \"recent log \" << i << \" deleted\";\n            }\n        }\n\n        mainloop.teardown();\n    }\n\n    // cleanup\n    DIR *d = opendir(dir.c_str());\n    if (d) {\n        struct dirent *ent;\n        while ((ent = readdir(d)) != nullptr) {\n            std::string n(ent->d_name);\n            if (n == \".\" || n == \"..\") {\n                continue;\n            }\n            std::string p = dir + \"/\" + n;\n            unlink(p.c_str());\n        }\n        closedir(d);\n    }\n    rmdir(dir.c_str());\n}\n\nTEST(MainLoopTest, wrong_termination)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s01_mainloop_test"
+ ],
+ "what_it_checks": "With MaxLogFiles=3 and MinFreeSpace=0, starting a BinLog over a directory holding 10 read-only old logs must delete the 7 oldest and keep the 3 newest; the defect returns early whenever free space is sufficient and so deletes nothing.",
+ "_response": "msg_011ChskUaNCyt2V5z6ukqiBA",
+ "_model": "claude-sonnet-5-5"
+}

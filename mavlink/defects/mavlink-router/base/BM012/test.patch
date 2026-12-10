@@ -1,0 +1,51 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -516,6 +516,48 @@
+ /**
+  * UART Endpoint
+  */
++#include "common/conf_file.h"
++
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include <string>
++
++static int parse_conf_text(const char *text, bool &created)
++{
++    char path[] = "./conf_test_XXXXXX";
++    int fd = mkstemp(path);
++    created = fd >= 0;
++    if (fd < 0) {
++        return 1;
++    }
++    size_t len = strlen(text);
++    ssize_t w = write(fd, text, len);
++    close(fd);
++    int ret = 1;
++    if (w == (ssize_t)len) {
++        ConfFile conf;
++        ret = conf.parse(std::string(path));
++        conf.release_all();
++    }
++    unlink(path);
++    return ret;
++}
++
++TEST(ConfFileTest, ParseKeyValueLines)
++{
++    bool created = false;
++    int ret = parse_conf_text("[General]\nTcpServerPort = 5760\nReportStats=true\n", created);
++    ASSERT_TRUE(created);
++    EXPECT_EQ(0, ret);
++
++    // a line with no key before '=' must be rejected
++    ret = parse_conf_text("[General]\n=5\n", created);
++    ASSERT_TRUE(created);
++    EXPECT_LT(ret, 0);
++}
++
+ TEST(UartEndpointTest, Init)
+ {
+     UartEndpoint uart{"testname"};

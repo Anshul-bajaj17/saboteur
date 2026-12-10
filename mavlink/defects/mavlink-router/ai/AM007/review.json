@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "For UDP endpoints, the config key BlockSrcCompIn now writes its parsed list into allow_src_comp_in instead of block_src_comp_in. The block list therefore stays empty, and the listed component IDs become the only components allowed in. AllowSrcCompIn and BlockSrcCompIn also now overwrite or merge into the same field.",
+ "how_observable": "Configure a UDP endpoint with `[UdpEndpoint x] Mode=Server Address=127.0.0.1 Port=N BlockSrcCompIn=1` and a second endpoint that receives. Send a message from src comp 1: the original drops it, the mutant forwards it. Then send a message from src comp 2: the original forwards it, the mutant drops it. A simpler check is to parse the config and assert that UdpEndpointConfig.block_src_comp_in == {1} and allow_src_comp_in is empty.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The option table maps config keys to struct fields. The mutation redirects BlockSrcCompIn for UdpEndpoint to the allow_src_comp_in field. This inverts the documented semantics in config.sample, which says BlockSrcCompIn should block messages from the listed source components. The UART and TCP tables are unchanged, so the defect affects only UDP endpoints. Nothing about this is platform-dependent: config parsing and the incoming filter logic contain no platform-specific code [reworded]. The tests survived only because no test exercises UDP BlockSrcCompIn parsing or its filtering. A config-parse test or an end-to-end UDP filter test would catch it […].",
+ "_response": "msg_011Chsk76pAwJQYshyqyJ1qA",
+ "_model": "claude-opus-5-5"
+}

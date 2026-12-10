@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -995,7 +995,7 @@
+ ssize_t UartEndpoint::_read_msg(uint8_t *buf, size_t len)
+ {
+     ssize_t r = ::read(fd, buf, len);
+-    if ((r == -1 && errno == EAGAIN) || r == 0) {
++    if ((r == -1 && errno == EAGAIN) && r == 0) {
+         return 0;
+     }
+     if (r == -1) {

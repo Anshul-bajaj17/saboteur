@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The baud-retry callback now advances the index modulo (N-1) instead of N, where N is the number of configured baudrates. With N=2 the index is always 0, so the second baudrate is never tried. With N>2 the last baudrate is never tried. With N=1, which is the default (115200), the expression is `% 0`: integer division by zero, undefined behaviour, typically SIGFPE on x86.",
+ "how_observable": "Configure a UartEndpoint with `Baud = 57600,115200` on a device or pty that sends no valid MAVLink. After UART_BAUD_RETRY_SEC the original logs 'Retrying UART ... on new baudrate: 115200' and calls set_speed(115200). The mutant computes (0+1)%1 = 0 and keeps retrying 57600 forever. A peer sending MAVLink only at 115200 is never synced. A test could check the logged or set baudrate, or check that traffic arrives. Separately, a single-baud UART endpoint (the default) receiving no data hits `% 0` when the first retry timer fires; on x86 Linux this crashes the daemon with SIGFPE.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The contract says the listed baudrates 'will be cycled through until valid MAVLink packets are received.' The mutant breaks that: the last entry is skipped, and with two entries no cycling happens at all. The single-entry case becomes undefined behaviour (division by zero). The code is platform-independent C++ in the timeout callback, so the effect does not depend on the platform [reworded]. The only possible arch-dependent difference is whether `%0` traps: it does on x86; AArch64 udiv returns 0 instead of trapping. The multi-baud skipping is deterministic everywhere. The existing tests evidently never exercise a UART baud-retry timeout with multiple baudrates, which is why the mutant survived.",
+ "_response": "msg_011Chsk6Ym7B184AK2HmgDDG",
+ "_model": "claude-opus-5-5"
+}

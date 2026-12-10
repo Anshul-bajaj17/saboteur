@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test reaches into private state (`#define private public`, `_baudrates`, `_current_baud_idx`, a direct call to `_change_baud_cb`). That ties it to the current internals rather than observable behaviour. A rewrite that tracks the active baudrate another way would break compilation, but not the behavioural intent. Under the defect, `_baudrates[2]` is read out of bounds in the `log_info` call, which is undefined behaviour. The run still fails, by a failed assertion or a crash. `set_speed` with `fd=-1` returns early, so it causes no side effects.",
+ "reasoning": "examples/config.sample documents the `Baud` key as a list of baudrates to use for the UART connection, and says \"the values will be cycled through until valid MAVLink packets are received.\" With two configured baudrates, cycling through the list can only mean alternating between them: 0→1→0→1. The index must never leave the list, or no valid baudrate is being tried. The test checks exactly that advance-and-wrap behaviour. Any correct implementation of \"cycle through the list\" must produce this sequence, so the assertion is not tied to the defect's arithmetic. It does not check log text or timing. The defective `(idx+1)*size` gives 2, then 6. That breaks the documented cycling, since out-of-list baudrates are not in the configured list. The test therefore encodes the documented contract, though it does so through internal fields.",
+ "_response": "msg_011Chsmb7P3ud3VpD47i4VkT",
+ "_model": "claude-opus-5-5"
+}

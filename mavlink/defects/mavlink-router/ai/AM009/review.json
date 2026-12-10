@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The sniffer acceptance rule now fires only if the endpoint has seen the exact pair (sniffer_sysid, compid 1). Before the change it fired when any component of sniffer_sysid had been seen on the endpoint. A sniffer whose component ID is not 1 no longer receives traffic that is addressed to other systems.",
+ "how_observable": "1. Configure SnifferSysid=254. 2. Endpoint A receives a heartbeat from 254/190, the usual GCS or logger component, so A learns 254/190. 3. Endpoint B receives a message from 255/1 targeted at system 1, component 1, for example a COMMAND_LONG or PARAM_REQUEST_READ. A has never seen system 1. 4. Call A.accept_msg on that buffer. The original returns Accepted through the sniffer rule. The mutant returns Rejected, because A has 254/190 but not 254/1, so the sniffer is never fed that traffic. Broadcast or untargeted messages (target_sysid 0 or -1) are accepted earlier in the function, which is why they do not show the difference. A test that registers the sniffer with component 1 also hides it.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The contract says to forward all traffic to endpoints on which this MAVLink system ID is connected, with no component restriction. The original code matches that: has_sys_id(sniffer_sysid) checks only the high byte of every stored sys/comp id. The mutant appears to call the two-argument has_sys_comp_id(sysid, compid) overload, which compares the full (sysid<<8)|compid value, so it also requires component ID 1. Sniffers are typically GCS or logging tools using component 190, 0 or similar, not 1. For those, targeted unicast messages are now dropped from the sniffer, which contradicts the documented 'all traffic' guarantee. The tests survived probably because no test covers a sniffer with a component other than 1 receiving a targeted, non-broadcast message. The logic is plain platform-independent C++ […].",
+ "_response": "msg_011Chsk7RoRaDi1DJnK9fsVu",
+ "_model": "claude-opus-5-5"
+}

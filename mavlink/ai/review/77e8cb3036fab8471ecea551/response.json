@@ -1,0 +1,47 @@
+{
+ "id": "msg_011Chsk8AFpJdt6ciQyUabyp",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQShgoKEAgUGAI4AUIIdGhpbmtpbmcSDHwtTxT3EGMiYwupYRoM6IJaO2tshXLcB/ltIjCxoKJkcmmRix9G6KI2AA9w1lzJQ37R7HT3FnF4LBbPOqNrACC0avKqHOsEGT9eY74qowl4i5cO9G3yQlnwxWQO9tmC5dUm7UMDQ4HJe4Dpker6uUq/1b/SMeJ7HenuS07GxRjWY/D/1ob6dunyLMd0cxrDvYvSPJiai/av0v3x7emvRd1eGw7+GDZygrxJKoK03WIjadVzRFHWo6fSpj5L0UcQxrQ7pKadjU9PTSOM0xe6ylHGcxhXXOPFVssBV9gQ00psOAZOod9aBOdePWFen45VV70pG8ovlc5fyB7YFJaXxfChb+FR6xDdO5VdLRL0vh49Ni6yUfKl7RX/BitoDDyEuccVXWbCLJ9fi11QMTIC22ny0ZNoCgepiB2A0f7qkHcr7bN9WZAkVpmn4UjkUOpA4jVr2AOjeA9lk5lPATYXEas768yC4bL/IoUybq/o2flbUk5hU8kU/SGCTZyuHiJW26FByTtWome8YoSqocs4cnaj291cW4r5lchEsCoXsNoCE9+b06GLUTl99oIyUzYSK59JEOl+/XHtvBUBJvmP5SsgE3WDEPucuV/B9gHhL9NRVCZeeFpgdarQB67IuCFLYarUTLgyADDoXp8+NT3uy6pmgyqCMbjXqiVoccjG9FkxhiAJ+vmOxgTms8IuYNYqgcu1GdM9OxZc80kQaMdkhFXFn8XhKK6pi89QsU3MmXRWvqSUKG9mPehnNNldFmCixCTwYSgr3N9yhjdoqdq/ixE7IHM5iJ0swdXtWT516g+sHkZxe3Nk0fAksG4ydoZe8h8MDGdnbZWJYyj8ZqHXhSilLO+B0CeB+e05TUczny10A73jiSyP+rYb3eJv4r9zcGOWZoQ2ll3aCQGkJju1rvVKMaf563BjA7bXRHB4M7sY8ctSZNCEwVl8B+dt9Y1b+ni+HWnkYMytZSRWt4tNdI6EuzCnRYFWB2cdHQkIlvdFt3UCRbqL2o7mrynxfcnOow4xe6DTNYPWnGb2ltkw1G6FvDjlz9IpIiATNdILEyvH+YGG9CZ8KIOOlXoxozfui2nq8f3KXZZwURnspWq2viRbnPndtNvTHd47xC74WLIEydITc/y4TnUsiWp+ehfO1UMenCFY1+bd7GlYNxvYys0chiiyH6G64vqdz1yEx/6NuEC6Mtqg56k2P5CZIxoXS0Vd/6P0pdeiPDLn77Izp305PwSemnuGPCzzfPJtaW1QffnKvNEgFaaoHfWc8jq6BhNAdAEYNuY5vigbdnPDptQsvzzphVfD4N5HA3fbtbRl4qcrwqXIxlaqlP+NT5blJaa0kVQGgGOwfU701smTMrYZuvJe9ReT6LhLHBbWIBOIULl6WGBMHiwyPEWb3aNZhSHRr8kvb1svDCsL3Ka7iCa/MTHhmUapETr1b3JvGM7oNdbHnF3DqCZVtlNvBMfqN+kLuml99r9qX8H7Ict/JlyPGs/nT7pnG6LhSY4y7uPz0GTbzjbHj9R01IbBIcZ99dSGIrauJJZDdWyM5rbqmZ3gr3O5X9RYA5FYrqLiOEMeuQAwCCqg8zyWGAm486ZfmaAqcSyfb/+UHLopgNKFsGKZdlb9nnm6/j5pe7Ezu9n/igOmtIBG+vODP65+3i+N+8+X5W8gbIG0aqnonqpFJkRDQxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\":\"real-gap\",\"behaviour_change\":\"The early-return condition changes from AND to OR. Whenever free space exceeds MinFreeSpace, or MaxLogFiles is 0, the function now returns before deleting anything. So MaxLogFiles is never enforced in the normal case of sufficient disk space; with the default MinFreeSpace=0 it is effectively never enforced. MinFreeSpace-based deletion is also skipped whenever MaxLogFiles is 0, its default.\",\"how_observable\":\"Configure Log=<dir>, MaxLogFiles=3, MinFreeSpace=0. Pre-populate <dir> with 10 read-only files named like '1-2024-01-01_00-00-00.bin' through '10-...'. Start logging, which triggers _delete_old_logs. The original deletes the 7 oldest files, leaving 3. The mutant deletes nothing (free_space > 0 makes the OR true), leaving 10. Similarly, MinFreeSpace set above the actual free space with MaxLogFiles=0 deletes old logs in the original but not in the mutant.\",\"where_observable\":\"both\",\"qnx_specific\":false,\"reasoning\":\"Original: skip only if (enough space AND no file limit). Mutant: skip if (enough space OR no file limit). With MaxLogFiles>0 and enough space, the original proceeds to compute files_to_delete = size - max and deletes the oldest files. The mutant returns early, violating the contract 'Auto-delete old log files to not have more files than configured.' This uses plain POSIX statvfs/readdir/remove, so it is platform-independent and observable on the Linux host. The existing tests evidently do not exercise log rotation, which is why the mutant survived.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 5502,
+  "output_tokens": 851,
+  "output_tokens_details": {
+   "thinking_tokens": 268
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c"
+  },
+  "counted_input_tokens": 14342
+ }
+}

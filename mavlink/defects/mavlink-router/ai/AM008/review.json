@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "Grouped endpoints are no longer linked to each other. The mutated condition `other == e` makes each grouped endpoint call link_group_member only on itself, never on its peers. So endpoints in the same group stop sharing their list of connected systems. Each one tracks only the sysid/compid pairs it has seen itself.",
+ "how_observable": "Configure two UDP endpoints A and B with the same Group name, plus a third ungrouped endpoint C. Send a message from sysid 1 into A, so sysid 1 is now seen on the group. Then send a message from sysid 1 into C. Originally, B treats sysid 1 as connected through its group (shared list), so routing rule 1 rejects it and nothing goes out on B. With the mutant, B's list is empty, so it forwards the message (e.g. a broadcast HEARTBEAT) out of B. A test capturing B's output would see an extra packet. A targeted message to sysid 1 arriving on C is also affected: originally B accepts it via the shared list; with the mutant only A does.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The README states that endpoints in the same group share the same list of connected systems, and that parallel links must be grouped so routing rule 1 works. In the original loop, every other endpoint is linked to each grouped endpoint; the shown original compares e's group name with itself, so in practice link_group_member presumably filters by group. The mutant inverts `other != e` to `other == e`, so only self-linking happens and no peer is ever linked. Group sharing is therefore completely disabled, which changes routing decisions (loop-prevention rejects and target reachability) in ordinary platform-independent code. The surviving tests evidently do not exercise grouped endpoints through Mainloop::add_endpoints. Nothing here is QNX-specific, so the difference does not depend on the platform [reworded].",
+ "_response": "msg_011Chsk7QDvh3ajqHkSEvm4o",
+ "_model": "claude-opus-5-5"
+}

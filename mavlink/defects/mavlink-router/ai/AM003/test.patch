@@ -1,0 +1,77 @@
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -1,4 +1,23 @@
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++#include <functional>
++#include <list>
++#include <map>
++#include <memory>
++#include <set>
++#include <string>
++#include <unordered_map>
++#include <vector>
++#include <unistd.h>
++#include <gtest/gtest.h>
++
++#define private public
++#define protected public
++#include "endpoint.h"
+ #include "mainloop.h"
++#undef private
++#undef protected
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -40,3 +40,48 @@
+     EXPECT_EQ(-1, ret);
+     mainloop.teardown();
+ }
++
++TEST(MainLoopTest, uart_baud_retry_cancelled_by_valid_message)
++{
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++
++    // MAVLink v2 HEARTBEAT frame
++    std::vector<uint8_t> frame = {0xFD, 9, 0, 0, 0, 1, 1, 0, 0, 0,
++                                  0,    0, 0, 0, 2, 3, 0, 4, 3};
++    uint16_t crc = 0xffff;
++    auto acc = [&crc](uint8_t data) {
++        uint8_t tmp = data ^ (uint8_t)(crc & 0xff);
++        tmp = (uint8_t)(tmp ^ (uint8_t)(tmp << 4));
++        crc = (uint16_t)((crc >> 8) ^ ((uint16_t)tmp << 8) ^ ((uint16_t)tmp << 3) ^ (tmp >> 4));
++    };
++    for (size_t i = 1; i < frame.size(); i++) {
++        acc(frame[i]);
++    }
++    acc(50);
++    frame.push_back((uint8_t)(crc & 0xff));
++    frame.push_back((uint8_t)(crc >> 8));
++
++    int fds[2];
++    ASSERT_EQ(0, pipe(fds));
++    {
++        UartEndpoint uart{"baudtest"};
++        std::vector<speed_t> bauds{57600, 115200};
++        ASSERT_EQ(0, uart.add_speeds(bauds));
++        EXPECT_NE(uart._change_baud_timeout, nullptr);
++
++        ASSERT_EQ((ssize_t)frame.size(), write(fds[1], frame.data(), frame.size()));
++        uart.fd = fds[0];
++
++        struct buffer buf;
++        uart.read_msg(&buf);
++
++        // a valid, known message means the baudrate works: retry timeout must be gone
++        EXPECT_EQ(uart._change_baud_timeout, nullptr);
++
++        uart.fd = -1;
++    }
++    close(fds[0]);
++    close(fds[1]);
++    mainloop.teardown();
++}

@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chsk7RoRaDi1DJnK9fsVu",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSmQoKEAgUGAI4AUIIdGhpbmtpbmcSDNxnvTPPZigO6FV28BoMim4d9pivSUTHyzPIIjAxn0W0qbr4agFekamrzefMRWD1285Rw6zxtD52A/jbRlO/Hgvb2xvRIl53ayII2lYqtgky6SioJ8gMvMp85s0OueLyv85EiiO3Mj4/zhNa/A2jIuFUKIP8YN0/s3A0oSEp9oqmYCMGuYIUWVLC86QLxNIcbU5mRKhyCQb3Jmu9+6H4Be2FXiIYXJx3w6nNQ4uFTrbYmvzAMrNSEa+vX+PLqy3DRetVqUosnG9r8vgmCM15a5NZtJrhv+dW+TW3DlOVGjXwc2H84I/zTGP6Qhw8bF4HmWGAJtc9Ul9NqDA62gcNWXxV/ckDOMIn+HpI3afYCKCxDOBVNBa3hav3uxnYOp11HC/oYUOVssXWyHLq1qctYkf+A5bpPzUS7/JWyvZNdrEKtbZtSX0va8DLw+TqA4vd+Z05SJP23awkHX7KUqqj5AkpiI1b04JVfBIt/OmOKcIJhHySpxCJfAGFkUFaMiSCO+9IoJDiRDqG514iABDYCW+TkMdRZjmTHNXOE2i45qaR9oWCsvx6A3HrC89zwBLLfOhqrwGCVxmI8+aep6OnM+2u6xS0aE9bVCMNDH5sI0xUG+9XNratATg61MwizhsX5YdavhHBu87khMyvVm6SNdFOFWHy2P90F4LMXFeSySzqcYTlbFAymEVhi9N+/w+uj6twCTSnxorviPukWSJ9Btwqy0I8ofQnDHwHm1HshOiEYM8P8dFb1wQ7dshACkmQ9Pzb7M7JNSWLLdIsFev3f6yd1FJTf6H6tXiFytUf8R0T+6txKjJE16vzz08qZSAQTH4r67Qo14i9eEsB6mffEZ/WXMPcasgoah2sewpwfyBQE0Kda5+I8BWnwwjbGiH8Uq+lB4Eg2xvLZznqiXOtzTn3w4OGiMtWPayOEmjpq7iTH+5Ly1y7k22sbIT9jPjkVxVnVr23WFJAqhlzhhldnqG4M+Dk1WstQnbdhfic3SPGdgZy6c6XbwsAaB9ODC63mQKa3p0pcZ0jk5B5Z6Kxp3ltbndBu95C7V+MGi36iQ18XlM8l1mH7C/nvn37honO1DPoQr4khE8oDCsQ9NeX/kCvv475ufQWFPNLAjwXsYcwOAi2Eg53wDFK6wXkWYqABT53KEhGCuA28Y5qISFJTlBpEzPRF8IcfC3xEApLeU7hhUvLckBVALLsyCGhVOb3QzzTtZIXqm+ddzmO4v0ZO5IixL1Zd4xrwb0ougGYCHX3LYEQgnhwa20iNSbccB7g4dXk1FBe6GCY2HvDwO+oC94v8L5LMi6NlOFZ6pknfYUziVosKGzRNaNN8WiXeY3cZ7RqZdEbJltI0pIgXJM65a2NhS00AOOskfJWzXpGkXcmYhBsHL3tuXLml770TERRFyRT8Tyy2ibiGPMaFws1auySKGYWHn3IQ2DQlGVlEtc4lMe4J+8y0Pxj9LQ3eE8lcK6aJQKBlnp+Sbn8cxsUpdM0OzFV+bpij7IMdCZz6C1pTKskClagtE2/df9FK6KdVYId38dMIMWcFvRAwmQNwwBzo8bNqwriTHMRYdbyC77uppsq6aF+fF3R4ErynRvPSkTs8/m9w73NpVlJsV6R2XSvvT1NdT8PP//uOZ3H/FyDUX8cHbwNplfIQN6heQKI/cN80subVk0xJEjahjE7+uYLNpFXnMQhQEXtaErqc6wFLBt/QJ8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"The sniffer acceptance rule now fires only if the endpoint has seen the exact pair (sniffer_sysid, compid 1). Before the change it fired when any component of sniffer_sysid had been seen on the endpoint. A sniffer whose component ID is not 1 no longer receives traffic that is addressed to other systems.\", \"how_observable\": \"1. Configure SnifferSysid=254. 2. Endpoint A receives a heartbeat from 254/190, the usual GCS or logger component, so A learns 254/190. 3. Endpoint B receives a message from 255/1 targeted at system 1, component 1, for example a COMMAND_LONG or PARAM_REQUEST_READ. A has never seen system 1. 4. Call A.accept_msg on that buffer. The original returns Accepted through the sniffer rule. The mutant returns Rejected, because A has 254/190 but not 254/1, so the sniffer is never fed that traffic. Broadcast or untargeted messages (target_sysid 0 or -1) are accepted earlier in the function, which is why they do not show the difference. A test that registers the sniffer with component 1 also hides it.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"The contract says to forward all traffic to endpoints on which this MAVLink system ID is connected, with no component restriction. The original code matches that: has_sys_id(sniffer_sysid) checks only the high byte of every stored sys/comp id. The mutant appears to call the two-argument has_sys_comp_id(sysid, compid) overload, which compares the full (sysid<<8)|compid value, so it also requires component ID 1. Sniffers are typically GCS or logging tools using component 190, 0 or similar, not 1. For those, targeted unicast messages are now dropped from the sniffer, which contradicts the documented 'all traffic' guarantee. The tests survived probably because no test covers a sniffer with a component other than 1 receiving a targeted, non-broadcast message. The logic is plain platform-independent C++ […].\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 5924,
+  "output_tokens": 1033,
+  "output_tokens_details": {
+   "thinking_tokens": 315
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "1b5c15d377f5e8d01d00a7c34e882c5395db95fd3ba73c7725131c86fdb7ae0a"
+  },
+  "counted_input_tokens": 14764,
+  "checked": {
+   "text_sha256_as_answered": "f67313394f6ef7957e66a0e151172e1b167b5a757c7c87144a23f6c84e112ad2",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

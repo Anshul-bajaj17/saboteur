@@ -1,0 +1,28 @@
+{
+ "title": "UDP BlockSrcCompIn option fills the allow list",
+ "defect_class": "config-parsing",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "OPTIONS_TABLE_STRUCT_FIELD(UdpEndpointConfig, block_src_comp_in)",
+   "new": "OPTIONS_TABLE_STRUCT_FIELD(UdpEndpointConfig, allow_src_comp_in)"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Block messages from the specified MAVLink source component IDs to be"
+ },
+ "plausible_mistake": "Copy-pasting the neighbouring AllowSrcCompIn table row and editing the key name but leaving the struct field of the original row.",
+ "expected_effect": "On a UdpEndpoint, BlockSrcCompIn=N is stored in the allow list instead. Block never takes effect. Incoming messages from every component except N are dropped, and N is the only one allowed through.",
+ "id": "AM007",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "routing and filtering",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi2LqALt89sL5TxcxNY",
+  "index_in_response": 0
+ }
+}

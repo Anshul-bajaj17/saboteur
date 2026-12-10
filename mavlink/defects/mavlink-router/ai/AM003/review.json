@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The baud-retry timeout is cancelled only when `Endpoint::read_msg` returns `ReadUnkownMsg`, not when it returns `ReadOk`. A UART receiving valid, known MAVLink packets at the correct baud therefore keeps its `_change_baud_timeout`. Every `UART_BAUD_RETRY_SEC` it moves on to the next configured baudrate, leaving the working one. Conversely, a stream of only unknown message IDs now locks the baud, where the original kept cycling.",
+ "how_observable": "Configure a UART endpoint, for example on a pty or a loopback serial pair, with `Baud = 57600,115200`. Feed valid HEARTBEAT frames at 57600. The original logs 'Baudrate 57600 responded, keeping it' and stays at 57600. The mutant never logs that and logs 'Retrying UART ... on new baudrate: 115200' after the retry period. The heartbeats then become garbage at the wrong speed and routing stops until the cycle returns to 57600. Even with a single baudrate, the 'Retrying' log and the repeated `set_speed` calls continue forever. A test could check the log output, the timeout state, or message delivery after more than `UART_BAUD_RETRY_SEC`.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The contract says the baudrates are cycled 'until valid MAVLink packets are received'. In the original, the first successfully parsed known message (`ReadOk`) deletes the timeout and fixes the baud. The mutant inverts this: valid known messages no longer stop the cycling, so a correctly working link is periodically switched to a wrong baudrate. Only unknown-message frames stop the cycling now. This is generic `UartEndpoint` logic with nothing platform-conditional, so it does not depend on the platform [reworded]. The existing tests evidently never exercise UART baud negotiation for longer than the retry period, which is why the mutant survived.",
+ "_response": "msg_011Chsk6Yjs9nk1LkBUKNuEq",
+ "_model": "claude-opus-5-5"
+}

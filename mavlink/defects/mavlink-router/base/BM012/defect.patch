@@ -1,0 +1,11 @@
+--- a/src/common/conf_file.cpp
++++ b/src/common/conf_file.cpp
+@@ -232,7 +232,7 @@
+         return -EINVAL;
+     }
+ 
+-    if (equal_pos == entry) {
++    if (equal_pos != entry) {
+         log_error("On file %s: Line %d: Missing name on config", filename, line);
+         return -EINVAL;
+     }

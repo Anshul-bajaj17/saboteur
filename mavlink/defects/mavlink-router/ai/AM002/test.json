@@ -1,0 +1,19 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UartEndpointTest, ConfigValidateBaud)\n{",
+   "new": "static const ConfFile::OptionsTable *find_uart_option(const char *key)\n{\n    for (const ConfFile::OptionsTable *t = UartEndpoint::option_table; t->key; t++) {\n        if (strcmp(t->key, key) == 0) {\n            return t;\n        }\n    }\n    return nullptr;\n}\n\n// compare the trailing (storage offset, storage length) pair of two table entries\nstatic bool same_storage(const ConfFile::OptionsTable &a, const ConfFile::OptionsTable &b)\n{\n    const size_t tail = 2 * sizeof(size_t);\n    const char *pa = reinterpret_cast<const char *>(&a) + sizeof(a) - tail;\n    const char *pb = reinterpret_cast<const char *>(&b) + sizeof(b) - tail;\n    return memcmp(pa, pb, tail) == 0;\n}\n\nTEST(UartEndpointTest, OptionTableFilterKeysMapToOwnFields)\n{\n    const ConfFile::OptionsTable allow_comp_ref{\n        \"x\", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, allow_src_comp_out)};\n    const ConfFile::OptionsTable block_comp_ref{\n        \"x\", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, block_src_comp_out)};\n\n    // the two reference fields must be distinguishable for this check to mean anything\n    ASSERT_FALSE(same_storage(allow_comp_ref, block_comp_ref));\n\n    const ConfFile::OptionsTable *allow_entry = find_uart_option(\"AllowSrcCompOut\");\n    const ConfFile::OptionsTable *block_entry = find_uart_option(\"BlockSrcCompOut\");\n    ASSERT_NE(allow_entry, nullptr);\n    ASSERT_NE(block_entry, nullptr);\n\n    EXPECT_TRUE(same_storage(*allow_entry, allow_comp_ref))\n        << \"AllowSrcCompOut must be stored in allow_src_comp_out\";\n    EXPECT_FALSE(same_storage(*allow_entry, block_comp_ref))\n        << \"AllowSrcCompOut must not be stored in block_src_comp_out\";\n    EXPECT_TRUE(same_storage(*block_entry, block_comp_ref))\n        << \"BlockSrcCompOut must be stored in block_src_comp_out\";\n    EXPECT_FALSE(same_storage(*allow_entry, *block_entry))\n        << \"Allow and Block source component keys must use different fields\";\n}\n\nTEST(UartEndpointTest, ConfigValidateBaud)\n{"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "The UartEndpoint option table maps the AllowSrcCompOut key to the allow_src_comp_out field (not block_src_comp_out) and keeps it distinct from the BlockSrcCompOut field, so an allow-list in config is not stored as a block-list.",
+ "_response": "msg_011ChskqXxBak99FvE71B6FM",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

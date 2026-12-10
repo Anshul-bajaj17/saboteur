@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The mutant is not equivalent, and the contract forbids what it does. Line 522 already calls the two-argument has_sys_comp_id(sysid, compid), so that overload exists and the mutant compiles. It compares the full (sysid<<8)|compid value, unlike has_sys_id(), which checks only the high byte.\n\nThe README says a sniffer 'will forward all traffic to endpoints on which this MAVLink system ID is connected', and config.sample says the same. Neither restricts the component ID.\n\nThe reviewer's scenario can happen:\n- SnifferSysid=254.\n- Endpoint A has learned only 254/190, a typical GCS or logger component.\n- A message from another endpoint targets 1/1.\n- In accept_msg on A, the source loop check passes (A has not seen the source) and no filters are set.\n- target_sysid is 1, not 0 or -1, so the broadcast rule does not fire.\n- A has not seen system 1, so both target rules fail.\n- The original then accepts through has_sys_id(254). The mutant needs 254/1, which A has not seen, so it rejects.\n\nThe sniffer therefore loses targeted traffic, which breaks the 'all traffic' contract. Broadcasts, and sniffers that happen to use component 1, mask the difference, so existing tests could plausibly miss it. I can't refute the reviewer's claim.",
+ "_response": "msg_011ChskEV1c2FKfbg964t4sA",
+ "_model": "claude-opus-5-5"
+}

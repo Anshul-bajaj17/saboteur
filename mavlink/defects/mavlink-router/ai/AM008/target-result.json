@@ -1,0 +1,43 @@
+{
+ "stage": "target",
+ "defect": "AM008",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "42abc6c0c25c5b649fa8ac179bbfca672f8aef7524f19ed3a07732ac7e27cd29"
+ },
+ "tests": [
+  {
+   "name": "s01_mainloop_test",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "77ac319bfe1979e2d799d9e6987e65feb54f61511c03552ebae990826c208590"
+   }
+  },
+  {
+   "name": "s02_endpoints_test",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "77ac319bfe1979e2d799d9e6987e65feb54f61511c03552ebae990826c208590"
+   }
+  }
+ ],
+ "order": [
+  "s01_mainloop_test",
+  "s02_endpoints_test"
+ ],
+ "order_why": {
+  "s01_mainloop_test": {
+   "words": [
+    "mainloop"
+   ]
+  },
+  "s02_endpoints_test": {}
+ },
+ "status": "survived",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "71c9f1738e547d7e7b17f45df37efb0c2aeb5ac67bf64d15de138498054c6c91"
+ }
+}

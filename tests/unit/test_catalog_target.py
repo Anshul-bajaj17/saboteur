@@ -31,7 +31,7 @@ class CatalogTarget(unittest.TestCase):
     def test_defect_ids_are_parsed(self):
         for i in ('AC001', 'BC006', 'AT001', 'BF043'): self.assertTrue(re.fullmatch(run_target.ID_RE, i), i)
         for i in ('AX001', 'C001', 'AC01'): self.assertFalse(re.fullmatch(run_target.ID_RE, i), i)
-        self.assertIn('[AB][CFT][0-9]{3}@', pathlib.Path(NIGHT).read_text())
+        self.assertIn('[AB][CFMT][0-9]{3}@', pathlib.Path(NIGHT).read_text())   # D36 added M
         self.assertNotIn('[AB][FT]', pathlib.Path(NIGHT).read_text())
 
     def test_night_sh_knows_it(self):

@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test depends on timing: it waits UART_BAUD_RETRY_SEC*1000+700 ms, or 5.7 s if that macro is missing. An alternative implementation with a longer retry period would fail only if it also dropped the macro. It also reads the baud from the shared pty termios via the slave fd, which is a reasonable observation point. Neither point changes the verdict.",
+ "reasoning": "examples/config.sample documents the Baud option as: 'The values will be cycled through until valid MAVLink packets are received.' The test writes non-MAVLink bytes (0x55 garbage) on a pty with two configured baudrates. It then checks that after the retry period the endpoint has moved on to the second baudrate. That is exactly the documented contract: invalid data must not count as a valid MAVLink packet, so cycling must continue. The defect inverts the condition, so any non-ReadOk read locks the baud, which violates the documented behaviour. The test observes the outcome (the port speed) through termios, not log text or internals, and a correct implementation would pass it.",
+ "_response": "msg_011ChsmbuLHQpz9RK4ALphez",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "#include \"mainloop.h\"\n",
+   "new": "#include \"mainloop.h\"\n\n#include \"endpoint.h\"\n"
+  },
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "    mainloop.request_exit(-1);\n    int ret = mainloop.loop();\n    EXPECT_EQ(-1, ret);\n    mainloop.teardown();\n}",
+   "new": "    mainloop.request_exit(-1);\n    int ret = mainloop.loop();\n    EXPECT_EQ(-1, ret);\n    mainloop.teardown();\n}\n\nTEST(MainLoopTest, sniffer_sysid_configured)\n{\n    Mainloop &mainloop = Mainloop::init();\n    mainloop.open();\n\n    Configuration config;\n    config.tcp_port = 0;\n    config.sniffer_sysid = 254;\n\n    Endpoint::sniffer_sysid = 0;\n    EXPECT_TRUE(mainloop.add_endpoints(config));\n    EXPECT_EQ(254u, static_cast<unsigned>(Endpoint::sniffer_sysid));\n\n    Endpoint::sniffer_sysid = 0;\n    mainloop.request_exit(0);\n    mainloop.loop();\n    mainloop.teardown();\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s01_mainloop_test"
+ ],
+ "what_it_checks": "With a non-zero SnifferSysid in the Configuration, Mainloop::add_endpoints must propagate it to Endpoint::sniffer_sysid (254); the inverted condition leaves it at 0.",
+ "_response": "msg_011ChskY4RW96JmUzRBU6LTU",
+ "_model": "claude-sonnet-5-5"
+}

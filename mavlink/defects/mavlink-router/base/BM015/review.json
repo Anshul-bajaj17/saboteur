@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The early-return guard in _delete_old_logs() is inverted. When free space exceeds MinFreeSpace and MaxLogFiles is set (non-zero), the mutant returns early, so excess old log files are never deleted. When MaxLogFiles is 0, the mutant now scans the directory, but the loop breaks immediately and deletes nothing, so that direction only costs extra file IO.",
+ "how_observable": "Configure Log=/tmp/logs, MaxLogFiles=2 and MinFreeSpace=0 (default). Pre-populate /tmp/logs with 5 read-only files named like 00001-2023-01-01_00-00-00.bin through 00005-.... Start the log endpoint so that _delete_old_logs runs. Free space is greater than 0, so the guard applies. The original deletes the 3 oldest files, leaving 2. The mutant returns early and all 5 remain. A test counting the files in the log directory would see the difference.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "Original: return early only if there is enough disk space AND no file-count limit is configured (max_log_files == 0). Otherwise it proceeds to compute files_to_delete = file_map.size() - max_log_files and deletes the oldest files. The mutant skips exactly the case where a file-count limit is set and disk space is fine, which is the normal use of MaxLogFiles. config.sample documents this setting as 'Auto-delete old log files to not have more files than configured', and the mutant breaks that. In the other direction (max_log_files == 0, enough space): bytes_to_delete = min_free_space - free_space wraps to a negative int64 and files_to_delete = -1, so the loop breaks immediately and nothing is deleted; that path is behaviourally harmless. The defect relies only on statvfs, opendir and remove, so it is not platform-specific. The existing tests (mainloop, endpoints) evidently do not exercise log rotation.",
+ "_response": "msg_011ChskAcpYa9g53RsNvYgWL",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The README contract is about later files overriding earlier ones. This test redefines the key twice in the same file, which the documentation does not explicitly cover. An implementation that rejects duplicate keys within one file, or keeps the first value, would also fail this test, though neither seems likely given how the parser works. Calling parse() on two separate files would have matched the documented override scenario exactly and been more robust.",
+ "reasoning": "The defect stops value_len from being updated when an existing key is overridden. The new value is then read with the old length, so '14550' becomes '1455'. The README says configs read later 'can add or override configurations found in previous files', so a later definition should take effect with its full value. Within-file and cross-file overrides both go through the same _add_config override path, so the test exercises the documented override semantics. The assertion compares the extracted value to the complete new value, not to log text, timing or other incidental output. Under any later-wins override implementation, a truncated value is plainly wrong, so the check reflects required behaviour. The only gap is that it uses a same-file duplicate as a proxy for the documented cross-file case.",
+ "_response": "msg_011ChsmaMLfQrwMZCCoveupk",
+ "_model": "claude-opus-5-5"
+}

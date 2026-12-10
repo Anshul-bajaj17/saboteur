@@ -27,8 +27,15 @@ if [ ! -d "$B" ]; then
         mkdir -p "$B/build" && ln -s "$PWD/build/foresight-data" "$B/build/data"
         (cd "$B" && sha256sum --quiet -c tests/data/build-data.sha256) || { echo "build/data does not match"; exit 1; }
     fi
+    # D36: a subject with a harness of Saboteur's own (subjects/harness/<subject>: mavlink-router's Makefile and
+    # target scripts, not upstream's) gets it in its base copy, never in what the roles see
+    [ -d "subjects/harness/$SUBJ" ] && cp -a "subjects/harness/$SUBJ/." "$B/"
     (cd "$B" && git init -q && git config user.name saboteur && git config user.email saboteur@localhost \
         && git add -A && git commit -q -m "subject $SUBJ at $(grep "^$SUBJ " ../../../subjects/REVISIONS | cut -d' ' -f2)")
+    # ... and its build folders configured once (untracked; every scratch copy reuses them)
+    if [ -x "$B/scripts/configure-builds.sh" ]; then
+        (cd "$B" && $N scripts/configure-builds.sh) > "build/base-$SUBJ-configure.log" 2>&1 || { echo "configure failed: build/base-$SUBJ-configure.log"; exit 1; }
+    fi
 fi
 for s in $STEPS; do
     case "$s" in

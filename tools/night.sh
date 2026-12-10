@@ -44,11 +44,14 @@ qnx-tmr-proxy) VAR=TMR_VM_DIR; VMDIR=$HOME/qnx-vm-fresh;     LOCKDIR=/tmp/tmr-lo
 # it is: no make image, and an image someone else changed is not rebuilt), and booted with mkqnximage directly
 catalog)       VAR=CAT_VM_DIR; VMDIR=$HOME/qnx-vm-fresh;     LOCKDIR=/tmp/tmr-lock; TOKVAR=CAT_LOCK_TOKEN; IPVAR=CAT_LOCK_IP
                NOIMAGE=1; VMRUN="bash -c '. scripts/env.sh >/dev/null && cd \"\$CAT_VM_DIR\" && exec mkqnximage --run --noprompt'" ;;
+# D36: mavlink-router (upstream's two test programs, built by the harness's Makefile): as catalog, on the same folder
+mavlink-router) VAR=MAV_VM_DIR; VMDIR=$HOME/qnx-vm-fresh;    LOCKDIR=/tmp/tmr-lock; TOKVAR=MAV_LOCK_TOKEN; IPVAR=MAV_LOCK_IP
+               NOIMAGE=1; VMRUN="bash -c '. scripts/env.sh >/dev/null && cd \"\$MAV_VM_DIR\" && exec mkqnximage --run --noprompt'" ;;
 *) echo "unknown subject"; exit 2 ;;
 esac
 case "$SUBJ" in foresight) OTHER=qnx-tmr-proxy; OVMDIR=$HOME/qnx-vm-fresh ;; *) OTHER=foresight; OVMDIR=$HOME/qnx-vm-foresight ;; esac
 export "$VAR=$VMDIR"
-unset FS_LOCK_TOKEN FS_LOCK_IP TMR_LOCK_TOKEN TMR_LOCK_IP CAT_LOCK_TOKEN CAT_LOCK_IP
+unset FS_LOCK_TOKEN FS_LOCK_IP TMR_LOCK_TOKEN TMR_LOCK_IP CAT_LOCK_TOKEN CAT_LOCK_IP MAV_LOCK_TOKEN MAV_LOCK_IP
 mkdir -p build/vm-backup
 exec 9>"build/night-$SUBJ.lock"
 flock -n 9 || { echo "another night.sh for $SUBJ is running"; exit 1; }
@@ -639,7 +642,7 @@ quiet_reruns() {   # decision 11 (the owner, 3 Dec): the kills listed in build/r
                    # Done: the file becomes build/rerun-<subject>.done-<stamp>. 0 done or nothing to do; 1 left
     [ -s "$RERUNF" ] || return 0
     local specs tests boots out rc id ok=1
-    specs=$(grep -Eo '^[AB][CFT][0-9]{3}@[a-z0-9_]+' "$RERUNF")
+    specs=$(grep -Eo '^[AB][CFMT][0-9]{3}@[a-z0-9_]+' "$RERUNF")
     [ -n "$specs" ] || { log "reruns: nothing usable in $RERUNF"; return 0; }
     exec 8>build/quiet.lock
     until flock -n 8; do                                  # the other subject's reruns first

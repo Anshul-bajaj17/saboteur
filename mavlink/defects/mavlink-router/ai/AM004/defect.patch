@@ -1,0 +1,10 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -1218,7 +1218,6 @@
+             log_error("Error binding IPv4 socket for %s:%lu (%m)", ip, port);
+             goto fail;
+         }
+-        sockaddr.sin_port = 0;
+     }
+ 
+     config_sock.v4 = sockaddr;

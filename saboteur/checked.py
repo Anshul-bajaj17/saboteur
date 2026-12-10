@@ -26,6 +26,7 @@ FREE = {'defect.json': ('title', 'plausible_mistake', 'expected_effect'),
         'final.json': ('concerns', 'reasoning')}
 ROLE_OF = {'review.json': 'review', 'refute.json': 'refute', 'test.json': 'writetest', 'final.json': 'final'}
 ROLES = ('review', 'refute', 'writetest', 'final')
+NOT_REPLAYED = 'repair, not replayed'   # a repair's request embeds the harness's output, which the cut withholds
 WHY = ('the request embeds earlier records that the sentence-by-sentence check edited (checked.json); request.json '
        'is rebuilt from the checked records, and this is the key the request was sent under')
 
@@ -113,7 +114,7 @@ def replay_check(subject):
         else:
             role, req = request_of(subject, d, f, docs)
             if req is None:
-                bad.append(f'{did}: {f}: a repair, not replayed by this check'); continue
+                n[NOT_REPLAYED] = n.get(NOT_REPLAYED, 0) + 1; continue
             try: resp = p.complete(role, req)
             except KeyError:
                 bad.append(f'{did}: {role}: no saved answer under the request\'s key {key_of(req)}'); continue

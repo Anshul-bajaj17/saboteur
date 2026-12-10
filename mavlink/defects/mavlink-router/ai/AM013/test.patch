@@ -1,0 +1,90 @@
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -1,4 +1,14 @@
++#include "binlog.h"
+ #include "mainloop.h"
++
++#include <dirent.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include <string>
++#include <vector>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -31,3 +31,70 @@
+     EXPECT_EQ(-1, ret);
+     mainloop.teardown();
+ }
++
++static std::vector<std::string> list_log_dir(const std::string &path)
++{
++    std::vector<std::string> names;
++    DIR *d = opendir(path.c_str());
++    if (!d) {
++        return names;
++    }
++    struct dirent *ent;
++    while ((ent = readdir(d)) != nullptr) {
++        if (ent->d_name[0] == '.') {
++            continue;
++        }
++        names.push_back(ent->d_name);
++    }
++    closedir(d);
++    return names;
++}
++
++TEST(MainLoopTest, log_file_index_increments_after_index_zero)
++{
++    const char *tmp = getenv("TMPDIR");
++    std::string tmpl = std::string(tmp && *tmp ? tmp : "/tmp") + "/mr_logidx_XXXXXX";
++    std::vector<char> buf(tmpl.begin(), tmpl.end());
++    buf.push_back('\0');
++    ASSERT_NE(mkdtemp(buf.data()), nullptr);
++    std::string dir(buf.data());
++
++    const std::string existing = "00000-2000-01-01_00-00-00.bin";
++    FILE *f = fopen((dir + "/" + existing).c_str(), "w");
++    ASSERT_NE(f, nullptr);
++    fclose(f);
++
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++
++    bool found_next = false;
++    bool found_reused = false;
++    {
++        LogOptions conf;
++        conf.logs_dir = dir;
++        BinLog binlog{conf};
++        EXPECT_TRUE(binlog.start());
++        binlog.stop();
++
++        for (const auto &n : list_log_dir(dir)) {
++            if (n == existing) {
++                continue;
++            }
++            if (n.compare(0, 6, "00001-") == 0) {
++                found_next = true;
++            }
++            if (n.compare(0, 6, "00000-") == 0) {
++                found_reused = true;
++            }
++        }
++    }
++    mainloop.teardown();
++
++    EXPECT_TRUE(found_next);
++    EXPECT_FALSE(found_reused);
++
++    for (const auto &n : list_log_dir(dir)) {
++        unlink((dir + "/" + n).c_str());
++    }
++    rmdir(dir.c_str());
++}

@@ -1,0 +1,56 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -22,7 +22,11 @@
+ #include "tlog.h"
+ #include "ulog.h"
+ 
++#include <arpa/inet.h>
+ #include <limits.h>
++#include <netinet/in.h>
++#include <sys/socket.h>
++#include <unistd.h>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -653,6 +653,39 @@
+     EXPECT_FALSE(UdpEndpoint::validate_config(config)) << "with Undefined mode";
+ }
+ 
++TEST(UdpEndpointTest, ServerWriteBeforeAnyReceiveSendsNothing)
++{
++    // find a free UDP port on loopback
++    int probe = ::socket(AF_INET, SOCK_DGRAM, 0);
++    ASSERT_GE(probe, 0);
++    struct sockaddr_in addr;
++    memset(&addr, 0, sizeof(addr));
++    addr.sin_family = AF_INET;
++    addr.sin_addr.s_addr = inet_addr("127.0.0.1");
++    addr.sin_port = 0;
++    ASSERT_EQ(::bind(probe, (struct sockaddr *)&addr, sizeof(addr)), 0);
++    socklen_t alen = sizeof(addr);
++    ASSERT_EQ(::getsockname(probe, (struct sockaddr *)&addr, &alen), 0);
++    unsigned long port = ntohs(addr.sin_port);
++    ::close(probe);
++
++    UdpEndpointConfig config;
++    config.address = "127.0.0.1";
++    config.port = port;
++    config.mode = UdpEndpointConfig::Mode::Server;
++
++    UdpEndpoint udp{"servertest"};
++    ASSERT_TRUE(udp.setup(config));
++
++    // no peer has ever sent anything: a server endpoint must not know where to send
++    static uint8_t payload[8] = {1, 2, 3, 4, 5, 6, 7, 8};
++    buffer msg;
++    memset(&msg, 0, sizeof(msg));
++    msg.data = payload;
++    msg.len = sizeof(payload);
++    EXPECT_EQ(udp.write_msg(&msg), 0);
++}
++
+ /**
+  * TCP Endpoint
+  */

@@ -1,0 +1,28 @@
+{
+ "title": "TCP endpoint RetryTimeout defaults to 0 (reconnect disabled)",
+ "defect_class": "config-parsing",
+ "edits": [
+  {
+   "file": "src/endpoint.h",
+   "old": "    int retry_timeout{5};",
+   "new": "    int retry_timeout{0};"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Enable automatic reconnect after the configured timeout in seconds. ... Default: 5 seconds"
+ },
+ "plausible_mistake": "TcpEndpoint's own _retry_timeout member defaults to 0 ('disable retry by default'), so a developer could copy that default into the config struct.",
+ "expected_effect": "A [TcpEndpoint] section without RetryTimeout no longer reconnects. If the initial connection fails or the server drops the link, the endpoint is never retried, and a dropped connection also marks the endpoint invalid so it gets removed.",
+ "id": "AM006",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "UDP and TCP endpoints",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChshzfairUoRFDNJE21BP",
+  "index_in_response": 2
+ }
+}

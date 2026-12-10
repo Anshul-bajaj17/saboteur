@@ -1,0 +1,33 @@
+{
+ "stage": "host",
+ "defect": "BM005",
+ "started": {
+  "withheld": "measured time",
+  "sha256": "bad60c24faaf800441d7a547323be907037f83af13b91599cd177c3aae137a30"
+ },
+ "tests": [
+  {
+   "name": "mainloop_test",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+   }
+  },
+  {
+   "name": "endpoints_test",
+   "status": 0,
+   "seconds": {
+    "withheld": "measured time",
+    "sha256": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+   }
+  }
+ ],
+ "build_seconds": 7.9,
+ "status": "survived",
+ "lists": "fast",
+ "ended": {
+  "withheld": "measured time",
+  "sha256": "b976a6a6b8c961d06cbe6f6e71955422b535c42d01503767b9a5e9d4488fd162"
+ }
+}

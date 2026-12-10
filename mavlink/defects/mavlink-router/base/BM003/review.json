@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The inverted guard means the baud-retry timeout is never cancelled once a valid MAVLink message arrives. After add_speeds() the pointer is non-null, so the `== nullptr` branch never fires. _change_baud_cb keeps rotating through the configured baudrates every UART_BAUD_RETRY_SEC, even after a working baudrate has answered. The 'Baudrate %u responded, keeping it' log line is also never printed.",
+ "how_observable": "Configure a UartEndpoint on a pty or serial device with two baudrates, e.g. Baud = 57600,115200. Feed valid MAVLink frames at the first rate so read_msg returns ReadOk. Wait longer than UART_BAUD_RETRY_SEC. In the original, the timeout is deleted, the line stays at 57600 and the 'responded, keeping it' message is logged. With the mutant, the line is switched to 115200 (visible via the termios speed or the 'Retrying UART ... on new baudrate' log) and traffic from the real peer is corrupted. With a single baudrate the only visible difference is the periodic retry log and the missing 'keeping it' log.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The documented contract, from config.sample ('The values will be cycled through until valid MAVLink packets are received') and the original code's intent, is that cycling stops once a baudrate produces a valid packet. In the original, add_speeds() always installs _change_baud_timeout, and read_msg removes it on the first ReadOk. With the mutation, the branch runs only when the pointer is already null, which never happens in normal operation. The timeout therefore persists forever and keeps changing the baudrate after a good link is found. With multiple baudrates configured this breaks the established serial link. This is platform-independent UartEndpoint logic, so it can be observed on Linux (e.g. with a pty) […]. The existing tests apparently never exercise UART baud negotiation, which is why the mutant survived.",
+ "_response": "msg_011Chsk8nrEgJd4A3a1fZ5ry",
+ "_model": "claude-opus-5-5"
+}

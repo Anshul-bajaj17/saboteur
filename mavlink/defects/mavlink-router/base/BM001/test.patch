@@ -1,0 +1,67 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -16,6 +16,26 @@
+  * limitations under the License.
+  */
+ 
++#include <algorithm>
++#include <array>
++#include <atomic>
++#include <chrono>
++#include <fstream>
++#include <functional>
++#include <iostream>
++#include <list>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <set>
++#include <sstream>
++#include <string>
++#include <thread>
++#include <unordered_map>
++#include <utility>
++#include <vector>
++
++#define private public
+ #include "autolog.h"
+ #include "binlog.h"
+ #include "endpoint.h"
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -41,6 +41,7 @@
+ #include "endpoint.h"
+ #include "tlog.h"
+ #include "ulog.h"
++#undef private
+ 
+ #include <limits.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -566,6 +566,25 @@
+         << "with " << config.baudrates.size() << " bauds";
+ }
+ 
++TEST(UartEndpointTest, BaudRetryCyclesWithinList)
++{
++    UartEndpoint uart{"baudcycle"};
++
++    uart._baudrates.clear();
++    uart._baudrates.push_back(57600);
++    uart._baudrates.push_back(115200);
++    uart._current_baud_idx = 0;
++
++    uart._change_baud_cb(nullptr);
++    EXPECT_EQ(static_cast<int>(uart._current_baud_idx), 1);
++
++    uart._change_baud_cb(nullptr);
++    EXPECT_EQ(static_cast<int>(uart._current_baud_idx), 0);
++
++    uart._change_baud_cb(nullptr);
++    EXPECT_EQ(static_cast<int>(uart._current_baud_idx), 1);
++}
++
+ TEST(UartEndpointTest, ConfigValidateDevice)
+ {
+     UartEndpointConfig config;

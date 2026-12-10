@@ -1,0 +1,163 @@
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -1,6 +1,45 @@
+ #include "mainloop.h"
+ 
++#include <arpa/inet.h>
++#include <cstring>
++#include <netinet/in.h>
++#include <sys/socket.h>
++#include <unistd.h>
++
++#include "endpoint.h"
++
+ #include <gtest/gtest.h>
++
++static uint16_t test_crc_acc(uint8_t b, uint16_t crc)
++{
++    uint8_t tmp = static_cast<uint8_t>(b ^ (crc & 0xff));
++    tmp = static_cast<uint8_t>(tmp ^ (tmp << 4));
++    return static_cast<uint16_t>((crc >> 8) ^ (tmp << 8) ^ (tmp << 3) ^ (tmp >> 4));
++}
++
++static int test_loopback_socket(unsigned long *port)
++{
++    int fd = socket(AF_INET, SOCK_DGRAM, 0);
++    if (fd < 0) {
++        return -1;
++    }
++    struct sockaddr_in addr;
++    memset(&addr, 0, sizeof(addr));
++    addr.sin_family = AF_INET;
++    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++    addr.sin_port = 0;
++    if (bind(fd, reinterpret_cast<struct sockaddr *>(&addr), sizeof(addr)) < 0) {
++        close(fd);
++        return -1;
++    }
++    socklen_t len = sizeof(addr);
++    if (getsockname(fd, reinterpret_cast<struct sockaddr *>(&addr), &len) < 0) {
++        close(fd);
++        return -1;
++    }
++    *port = ntohs(addr.sin_port);
++    return fd;
++}
+ 
+ TEST(MainLoopTest, termination)
+ {
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -51,6 +51,112 @@
+     mainloop.teardown();
+ }
+ 
++TEST(MainLoopTest, grouped_endpoints_share_known_systems)
++{
++    unsigned long port_a = 0, port_r1 = 0, port_r2 = 0;
++
++    // reserve a free port for the server endpoint A
++    int tmp = test_loopback_socket(&port_a);
++    ASSERT_GE(tmp, 0);
++    close(tmp);
++
++    int r1 = test_loopback_socket(&port_r1); // receives what grouped endpoint B sends
++    ASSERT_GE(r1, 0);
++    int r2 = test_loopback_socket(&port_r2); // receives what ungrouped endpoint C sends
++    ASSERT_GE(r2, 0);
++
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++
++    Configuration config;
++    config.tcp_port = 0;
++
++    UdpEndpointConfig a;
++    a.name = "a";
++    a.address = "127.0.0.1";
++    a.port = port_a;
++    a.mode = UdpEndpointConfig::Mode::Server;
++    a.group = "g";
++    config.udp_configs.push_back(a);
++
++    UdpEndpointConfig b;
++    b.name = "b";
++    b.address = "127.0.0.1";
++    b.port = port_r1;
++    b.mode = UdpEndpointConfig::Mode::Client;
++    b.group = "g";
++    config.udp_configs.push_back(b);
++
++    UdpEndpointConfig c;
++    c.name = "c";
++    c.address = "127.0.0.1";
++    c.port = port_r2;
++    c.mode = UdpEndpointConfig::Mode::Client;
++    config.udp_configs.push_back(c);
++
++    ASSERT_TRUE(mainloop.add_endpoints(config));
++
++    // MAVLink v1 heartbeat from sysid 1 / compid 1 (broadcast, no target)
++    uint8_t pkt[17];
++    pkt[0] = 0xFE;
++    pkt[1] = 9;
++    pkt[2] = 0;
++    pkt[3] = 1;
++    pkt[4] = 1;
++    pkt[5] = 0;
++    pkt[6] = 0;
++    pkt[7] = 0;
++    pkt[8] = 0;
++    pkt[9] = 0;
++    pkt[10] = 2;
++    pkt[11] = 3;
++    pkt[12] = 0;
++    pkt[13] = 0;
++    pkt[14] = 3;
++    uint16_t crc = 0xffff;
++    for (int i = 1; i <= 14; i++) {
++        crc = test_crc_acc(pkt[i], crc);
++    }
++    crc = test_crc_acc(50, crc);
++    pkt[15] = static_cast<uint8_t>(crc & 0xff);
++    pkt[16] = static_cast<uint8_t>(crc >> 8);
++
++    int sender = socket(AF_INET, SOCK_DGRAM, 0);
++    ASSERT_GE(sender, 0);
++    struct sockaddr_in dst;
++    memset(&dst, 0, sizeof(dst));
++    dst.sin_family = AF_INET;
++    dst.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++    dst.sin_port = htons(static_cast<uint16_t>(port_a));
++    ASSERT_EQ(static_cast<ssize_t>(sizeof(pkt)),
++              sendto(sender, pkt, sizeof(pkt), 0, reinterpret_cast<struct sockaddr *>(&dst),
++                     sizeof(dst)));
++
++    mainloop.add_timeout(
++        500,
++        [&mainloop](void *) {
++            mainloop.request_exit(0);
++            return false;
++        },
++        nullptr);
++    int ret = mainloop.loop();
++    EXPECT_EQ(0, ret);
++    mainloop.teardown();
++
++    uint8_t rbuf[300];
++    // control: ungrouped endpoint forwards the broadcast heartbeat
++    ssize_t n2 = recv(r2, rbuf, sizeof(rbuf), MSG_DONTWAIT);
++    EXPECT_GT(n2, 0);
++    // grouped endpoint shares the known-system list with A, so sysid 1 is known on it and
++    // the message must be rejected (routing rule 1)
++    ssize_t n1 = recv(r1, rbuf, sizeof(rbuf), MSG_DONTWAIT);
++    EXPECT_LT(n1, 0);
++
++    close(sender);
++    close(r1);
++    close(r2);
++}
++
+ TEST(MainLoopTest, wrong_termination)
+ {
+     Mainloop &mainloop = Mainloop::init();

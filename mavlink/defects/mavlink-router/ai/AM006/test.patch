@@ -1,0 +1,18 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -663,6 +663,15 @@
+     // we can't call setup() without a TCP server to connect to
+ }
+ 
++TEST(TcpEndpointTest, ConfigDefaultRetryTimeout)
++{
++    // Without an explicit RetryTimeout, a TCP endpoint must reconnect after 5 seconds.
++    TcpEndpointConfig config;
++
++    EXPECT_EQ(config.retry_timeout, 5);
++    EXPECT_GT(config.retry_timeout, 0);
++}
++
+ TEST(TcpEndpointTest, ConfigValidateAddress)
+ {
+     TcpEndpointConfig config;

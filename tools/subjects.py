@@ -62,4 +62,42 @@ SUBJECTS = {
  },
  # codelab 3's example (~/saboteur-codelab/example): no host tests; every test runs on the target
  'catalog': {'host_targets': [], 'host_fast': [], 'host_full': [], 'env': {}},
+ # D36: upstream mavlink-router at 5e38c7a with mavlink-router-qnx's 13 patches (C++, meson). The judges are upstream's
+ # own test programs, mainloop_test and endpoints_test (googletest), built by the harness's Makefile in the base copy
+ # (mavlink/subjects/harness/): `make host-tests` with g++, `make all` with q++ for QNX. On the target they are the
+ # harness's tests s01 and s02 (scripts/run_target_tests.sh). A regression test is an edit to one of the two programs,
+ # checked on the host first and then on QNX (host_then_target).
+ 'mavlink-router': {
+  'language': 'c++',
+  'host_targets': ['host-tests'],
+  'host_fast': [('mainloop_test', [f'{H}/src/mainloop_test'], 600), ('endpoints_test', [f'{H}/src/endpoints_test'], 600)],
+  'host_full': [],
+  'env': {},
+  'target_tests': {'s01_mainloop_test': 'mainloop_test', 's02_endpoints_test': 'endpoints_test'},
+  'test_files': ['src/endpoints_test.cpp', 'src/mainloop_test.cpp'],
+  'host_then_target': True,
+  # Only upstream-authored code that the two test programs compile (main.cpp and git_version.cpp are in neither);
+  # never src/platform/ or eventloop_test (ours), never the judges, never a function or line the patches change or
+  # add (git diff -U0 5e38c7a..e7e4f15 -- src, ours excluded; lines are those of the patched files).
+  'mutable': {
+   'files': ['src/autolog.cpp', 'src/autolog.h', 'src/binlog.cpp', 'src/binlog.h', 'src/comm.h', 'src/dedup.cpp',
+             'src/dedup.h', 'src/endpoint.cpp', 'src/endpoint.h', 'src/logendpoint.cpp', 'src/logendpoint.h',
+             'src/mainloop.cpp', 'src/mainloop.h', 'src/pollable.cpp', 'src/pollable.h', 'src/timeout.cpp',
+             'src/timeout.h', 'src/tlog.cpp', 'src/tlog.h', 'src/ulog.cpp', 'src/ulog.h',
+             'src/common/conf_file.cpp', 'src/common/conf_file.h', 'src/common/dbg.h', 'src/common/log.cpp',
+             'src/common/log.h', 'src/common/macro.h', 'src/common/mavlink.h', 'src/common/util.cpp',
+             'src/common/util.h', 'src/common/xtermios.cpp', 'src/common/xtermios.h'],
+   'exclude_functions': {
+    'src/common/log.cpp': ['Log::logv', 'expand_percent_m'],
+    'src/common/xtermios.cpp': ['reset_uart', 'flush_uart'],
+    'src/endpoint.cpp': ['UartEndpoint::open', 'UartEndpoint::set_speed', 'set_low_latency'],
+    'src/mainloop.cpp': ['Mainloop::init', 'Mainloop::tcp_open']},
+   'exclude_lines': {
+    'src/common/log.cpp': [(21, 21), (142, 147), (186, 186)],
+    'src/common/xtermios.cpp': [(75, 75)],
+    'src/common/xtermios.h': [(25, 27)],
+    'src/endpoint.cpp': [(864, 867), (897, 897)],
+    'src/mainloop.cpp': [(21, 21), (24, 24)]},
+  },
+ },
 }

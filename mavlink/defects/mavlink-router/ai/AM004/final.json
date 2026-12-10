@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test asserts the exact return value 0 rather than directly observing that no datagram goes out. A correct implementation that refused the write with a negative error code (e.g. -ENOTCONN) would also fail this test. Still, write_msg returns bytes sent or a negative errno, and 0 is the natural 'nothing sent' result, matching the existing 'No one ever connected to us' path. The free-port probe has a small race window, but that only risks flakiness, not wrong verdicts.",
+ "reasoning": "The README says that in server mode 'we can only send messages out after the first received message, because we don't know the remote IP and port otherwise.' The test sets up a server-mode UDP endpoint, writes before any datagram has been received, and checks that nothing is sent. With the original code, sockaddr.sin_port is zeroed after bind, so write_msg treats the socket as unconnected and returns 0. With the defect, the bind port stays set, so write_msg calls sendto to its own bind address and returns 8. That violates the documented rule that a server endpoint has no destination until a peer contacts it. The behaviour under test comes straight from the contract, not from log text or timing. The only implementation-specific part is the exact return value, which is the conventional 'zero bytes written' signal, so the test encodes intended behaviour.",
+ "_response": "msg_011ChsmYVxmoDzbeQsnPXXEP",
+ "_model": "claude-opus-5-5"
+}

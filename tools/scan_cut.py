@@ -2,7 +2,7 @@
 there; prints for review what needs a reader's eye. Standard library only."""
 import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from saboteur.cut import FIELDS, TEST_RECORD, JUDGE_KEYS, EMBED_ROLES, STAMP, KEEP_TEXT, publishes, published_line
+from saboteur.cut import FIELDS, TEST_RECORD, JUDGE_KEYS, EMBED_ROLES, STAMP, KEEP_TEXT, CHECKED, publishes, published_line
 from saboteur.withheld import is_withheld
 
 LONG_OK = {'quote', 'text', 'content', 'old', 'new', 'patch', 'command', 'note', 'source', 'why', 'reason_withheld'}
@@ -46,7 +46,7 @@ def main(cut):
             for m in EMAIL.findall(txt):
                 if not EMAIL_OK.search(m): look.setdefault('email addresses', set()).add(f'{rel}: {m}')
             if SDP.search(txt): bad.append(f'{rel}: QNX SDP text ({SDP.search(txt).group(0)})')
-            checked = rel.startswith('codelab3/')
+            checked = rel.startswith(CHECKED)
             if f.endswith(('.txt', '.log')) and rel not in KEEP_TEXT and not txt.startswith('(withheld: '):
                 if not publishes(rel):
                     bad.append(f'{rel}: a transcript or log not withheld')
@@ -63,6 +63,8 @@ def main(cut):
             if not f.endswith('.json'): continue
             j = json.loads(txt)
             parts = rel.split('/')
+            if 'ai' in parts[:-1] and f == 'request.json' and len(parts) >= 3 and parts[-3] == 'repair' and not is_withheld(j):
+                bad.append(f'{rel}: a repair request (it embeds the harness\'s output)')
             if 'ai' in parts[:-1] and not checked:
                 role = parts[-3]
                 if f.startswith('response') and not is_withheld(j): bad.append(f'{rel}: a saved answer not withheld')
@@ -86,8 +88,8 @@ def main(cut):
             if not checked and not ('ai' in parts[:-1] and parts[-3] in ('generate', 'review') and f == 'request.json'):
                 for k, v in walk_strings(j):
                     if len(v) >= 200 and k not in LONG_OK:
-                        look.setdefault('long strings outside codelab3 (key: count)', {}).setdefault(k, 0)
-                        look['long strings outside codelab3 (key: count)'][k] += 1
+                        look.setdefault('long strings outside the checked trees (key: count)', {}).setdefault(k, 0)
+                        look['long strings outside the checked trees (key: count)'][k] += 1
     for b in bad: print('FAIL', b)
     for k, v in look.items():
         print(f'LOOK {k}:')

@@ -1,0 +1,47 @@
+{
+ "id": "msg_011Chsk7ewx1oRaLMFHE23cL",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS6ggKEAgUGAI4AUIIdGhpbmtpbmcSDC+sMO2xlbTXlqr0whoMtTTXnW+aamPlN+VVIjDleMU0wmLsNkqg3e+xVlDmiEa5dgfMqo68pM4bQ7oOgbNBDSc6b+oryb9OQlItCXIqhwiSrPrkgfRUEygCq3qu05UE8SM0yYSHBBKvw9vrqiiHHzZ1HctE54Jix+lHYC2MKC1TOo0x2/azeEe4pwgo8jx7qcwr5FJKpL1e5ePM/tjbVEoW9yKdpJ6t3LjPEfKg5naRLPpKPddYwojYdpaUEz6JiUsq0MfjkwVKi28Fna++cOByxz7TXcpsYqMmolwFgksVYbJ9X9aMgIJw5RV41Zws74Q2Q6cSO6ApMjh8bYP3fYMNrm22ud2Xuno2lcXZonSe4EAt2DFAEBRxl229/F+NExiLs7QJWvIOUR7hxFhsJ/XRW3odwrtkAalv4X2hkYfBwBtcfRHuek+LAyRxkoRcD8zJuKkMbaT1X5kp3IJ96PlUnig8yABtuW45od0pe8WI9CwpUTPDk7IoAKivRWB89/lglvEdYEynmadz800aXLASPb/d3e3kD1VpWq1tsDiq2CmaGawi6OzvaKkV8x5dAm9puq1Hb91G0vtRcnnOEbjQ/DIdt9u1DKG0/UOCoIv+wc+OiutvCQUtLSWjKH6eodnPFxHqHPmWA75hTlRfIXeSmVsR4wiFJSFz2FhWRBNS2hanNgg7mvi6S6jOIjSC02kJZRC8312W+AxupmoPO2o2arhA4I0mH+QRitG9ISQ6rnWwO7FI8wHa0Taj6uT6yyhg0DElqP9t+4jucxJFgH5a2fdbDzIbwpvPH3F7Evq8EbAcm+eHj4eeZlGeWdDm2gp4nzNTAUdPtcHSjnUyNwx0m1Gn6ezRuAWrp0JpM83tTR8XzTd5aVYHnaPoLd0QKMNAatAkr7RAugG6dA6cgVHuMIAqXwCwWvhHKEaICnp7Fu4nzqLQC8d67HZ2mtHnvSzEq6GxpYVvidOINriD4jjps/52guySVfLVRAdmANm56MwF0sLA0I80yfk80O2dlc8raGqhMa5pxVQDZQvpddp3K76Hld59+1SAey4GULtViFGEBq21OdKfbBP+f0rcqskYqFxaEG6EDFpFCW/duIcqE/PVSxDISfeKsIKZcmv0N9zsuxEHSheEFiwvxffDTKY1HGImvGN4u/dSEgQNyWFnQ36r2HgwEigXCeId77qL+O560jo13OXxbH9kAXSsPGbl1363XlySig0XGdJWWFlcZ8KuUAmnmX2yPBMEeWN9Gii4JPJwEV23/VwZ3OlZsb7SfFTEnBEQiK9eYH+VjC5iw3Q60lvBUJ1sbHPndyWTEa/G3Ah+gaz1p5GSeZdVGDvzaqvPgmj5KD20uahBwcZaDhQyetkuHnVb62YFPL1urGWcnue+9/cWyCTXrm2y+Xd1kVtNROD/830lSwXYTYC2M43P78KckhqUL6B33XZ0AsDyQCzuWZmbGPO3UBIUU79QqKIlhBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\":\"real-gap\",\"behaviour_change\":\"When a key that already exists in a section is redefined, by a later line or by a later file in the conf directory, only the value pointer, filename and line are updated. value_len keeps the length of the first value. The new value is therefore read with the old length: it is truncated if the new value is longer, or over-read into the following bytes of the mmapped file if it is shorter.\",\"how_observable\":\"main.conf has `[General]` and `TcpServerPort=5760`; conf.d/10.conf has `[General]` and `TcpServerPort=14550`. The override is parsed with length 4 as \\\"1455\\\", so the router listens on 1455 instead of 14550. A second case: `Log=/a` followed by an override `Log=/var/log/fs` yields \\\"/var\\\". A third case: a shorter override such as `TcpServerPort=0` after `TcpServerPort=5760` reads \\\"0\\\" plus the newline and following characters. The integer parse then fails (\\\"Invalid value\\\") or yields a wrong value, depending on the bytes that follow. A unit test that parses two files, or a duplicate key, and extracts the option would see this on Linux.\",\"where_observable\":\"both\",\"qnx_specific\":false,\"reasoning\":\"_extract_options_from_section passes c->value_len to the parser, so the stale length directly determines the parsed value. The README says files in the conf directory are read in alphabetical order and \\\"can add or override configurations found in previous files\\\". With this mutation an override whose value length differs from the original is corrupted. The logic is platform-independent and does not depend on QNX. The existing tests (mainloop_test, endpoints_test) do not exercise conf-file overrides, so the mutant survived.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 4116,
+  "output_tokens": 765,
+  "output_tokens_details": {
+   "thinking_tokens": 201
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c"
+  },
+  "counted_input_tokens": 12956
+ }
+}

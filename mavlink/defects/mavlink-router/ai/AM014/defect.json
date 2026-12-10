@@ -1,0 +1,28 @@
+{
+ "title": "MaxLogFiles ignored when disk has enough free space",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/logendpoint.cpp",
+   "old": "if (free_space > _config.min_free_space && _config.max_log_files == 0) {",
+   "new": "if (free_space > _config.min_free_space || _config.max_log_files == 0) {"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Auto-delete old log files to not have more files than configured."
+ },
+ "plausible_mistake": "Swapping && for || in the early-return shortcut is an easy slip. The comment says the check only saves file IO, so it is easy to treat it as a simple either/or.",
+ "expected_effect": "The early return is taken whenever free space exceeds MinFreeSpace (default 0). Because of that, MaxLogFiles is never enforced on a disk with free space, and old logs pile up past the configured limit.",
+ "id": "AM014",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "logging",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi6vSrKVsvvT1JiFrZF",
+  "index_in_response": 1
+ }
+}

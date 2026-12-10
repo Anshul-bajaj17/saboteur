@@ -1,0 +1,11 @@
+--- a/src/endpoint.h
++++ b/src/endpoint.h
+@@ -365,7 +365,7 @@
+     ~TcpEndpoint() override;
+ 
+     int write_msg(const struct buffer *pbuf) override;
+-    int flush_pending_msgs() override { return -ENOSYS; }
++    int flush_pending_msgs() override { return +ENOSYS; }
+     bool is_valid() override { return _valid; };
+     bool is_critical() override { return false; };
+ 

@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The README states the contract explicitly: in UDP client (normal) mode, 'When no MAVlink messages were received for 5 seconds, the endpoint switches back to \"broadcast\" mode (using the configured non-unicast IP address).' The code supports this. _read_msg re-arms nomessage_timeout with 5*MSEC_PER_SEC on every successful datagram. The timeout is created only for Client mode, so the path is live. When it fires, _nomessage_timeout_cb resets sockaddr to config_sock, which is the revert to broadcast. The patch changes the period to 15 s. Between roughly 5 s and 15 s of silence, write_msg's sendto now goes to the stale unicast peer instead of the configured broadcast or multicast address. A second listener on the broadcast address would see this, as would the 'switching back to broadcast' log line, which appears at 15 s instead of 5 s. The change is therefore not equivalent; it is observable through ordinary inputs and timing; and it contradicts a specific number stated in the documented contract. No scenario precondition is impossible: a broadcast address with a unicast responder that then goes silent is exactly the case the README describes. I see no basis to refute the verdict.",
+ "_response": "msg_011ChskDFdR1uCM1RsjBmZfw",
+ "_model": "claude-opus-5-5"
+}

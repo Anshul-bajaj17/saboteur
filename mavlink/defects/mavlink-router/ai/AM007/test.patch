@@ -1,0 +1,36 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -23,6 +23,7 @@
+ #include "ulog.h"
+ 
+ #include <limits.h>
++#include <string.h>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -632,6 +632,23 @@
+                         ::testing::Values(UdpEndpointConfig::Mode::Client,
+                                           UdpEndpointConfig::Mode::Server));
+ 
++TEST(UdpEndpointTest, OptionTableBlockSrcCompInHasOwnStorage)
++{
++    // Option table order: address, mode, port, filter, AllowMsgIdOut, BlockMsgIdOut,
++    // AllowSrcCompOut, BlockSrcCompOut, AllowSrcSysOut, BlockSrcSysOut, AllowMsgIdIn,
++    // BlockMsgIdIn, AllowSrcCompIn (12), BlockSrcCompIn (13), ...
++    // The key is the first member; everything after it describes parser and storage target.
++    // AllowSrcCompIn and BlockSrcCompIn must be stored in different config fields.
++    const size_t skip = sizeof(const char *);
++    const size_t entry_size = sizeof(UdpEndpoint::option_table[0]);
++    const unsigned char *allow_entry =
++        reinterpret_cast<const unsigned char *>(&UdpEndpoint::option_table[12]);
++    const unsigned char *block_entry =
++        reinterpret_cast<const unsigned char *>(&UdpEndpoint::option_table[13]);
++
++    EXPECT_NE(0, memcmp(allow_entry + skip, block_entry + skip, entry_size - skip));
++}
++
+ TEST(UdpEndpointTest, ConfigValidateMode)
+ {
+     UdpEndpointConfig config;

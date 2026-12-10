@@ -25,6 +25,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_host import counts
 from run_target import is_image_defect
+from subjects import SUBJECTS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TIERS = [
@@ -65,6 +66,9 @@ def to_run(subject, p, mode):
         t = jl(os.path.join(p, 'test.json'))
         if is_image_defect(subject, pathlib.Path(os.path.join(p, 'defect.patch')).read_text()): return False
         pc = jl(os.path.join(p, 'test-precheck.json')) or {}       # D17/D18: only a test whose pre-check passed
+        if SUBJECTS.get(subject, {}).get('host_then_target') \
+                and (jl(os.path.join(p, 'test-check-host.json')) or {}).get('verdict') != 'confirmed':
+            return False                                  # D36: on QNX only after the host confirmed it
         return bool(t) and t.get('where') == 'target' and not os.path.exists(os.path.join(p, 'test-check.json')) \
             and pc.get('ok') is True
     if os.path.exists(os.path.join(p, 'target-result.json')): return False

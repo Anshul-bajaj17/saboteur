@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(TcpEndpointTest, ConfigValidateAddress)",
+   "new": "TEST(TcpEndpointTest, ConfigDefaultRetryTimeout)\n{\n    // Without an explicit RetryTimeout, a TCP endpoint must reconnect after 5 seconds.\n    TcpEndpointConfig config;\n\n    EXPECT_EQ(config.retry_timeout, 5);\n    EXPECT_GT(config.retry_timeout, 0);\n}\n\nTEST(TcpEndpointTest, ConfigValidateAddress)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "A default-constructed TcpEndpointConfig (as when no RetryTimeout key or CLI option is given) has retry_timeout 5, so reconnection is enabled by default as documented, rather than 0, which disables it.",
+ "_response": "msg_011ChskPGS4Ri21ZQT2cL8cF",
+ "_model": "claude-sonnet-5-5"
+}

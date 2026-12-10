@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -1321,7 +1321,7 @@
+     if (r == -1 && errno == EAGAIN) {
+         return 0;
+     }
+-    if (r == -1) {
++    if (r != -1) {
+         return -errno;
+     }
+ 

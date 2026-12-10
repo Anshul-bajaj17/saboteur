@@ -1,0 +1,76 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -22,7 +22,13 @@
+ #include "tlog.h"
+ #include "ulog.h"
+ 
++#include <arpa/inet.h>
+ #include <limits.h>
++#include <netinet/in.h>
++#include <sys/socket.h>
++#include <unistd.h>
++
++#include "mainloop.h"
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -723,6 +723,57 @@
+ /**
+  * Log Endpoint
+  */
++TEST(TcpEndpointTest, PeerShutdownKeepsClientValidWhenRetryEnabled)
++{
++    Mainloop::init();
++    Mainloop::get_instance().open();
++
++    int listener = socket(AF_INET, SOCK_STREAM, 0);
++    ASSERT_GE(listener, 0);
++    struct sockaddr_in addr;
++    memset(&addr, 0, sizeof(addr));
++    addr.sin_family = AF_INET;
++    addr.sin_addr.s_addr = inet_addr("127.0.0.1");
++    addr.sin_port = 0;
++    ASSERT_EQ(0, bind(listener, (struct sockaddr *)&addr, sizeof(addr)));
++    ASSERT_EQ(0, listen(listener, 1));
++    socklen_t alen = sizeof(addr);
++    ASSERT_EQ(0, getsockname(listener, (struct sockaddr *)&addr, &alen));
++
++    {
++        TcpEndpointConfig config;
++        config.name = "peershutdown";
++        config.address = "127.0.0.1";
++        config.port = ntohs(addr.sin_port);
++        config.retry_timeout = 5;
++
++        TcpEndpoint tcp{"peershutdown"};
++        ASSERT_TRUE(tcp.setup(config));
++
++        int conn = accept(listener, nullptr, nullptr);
++        ASSERT_GE(conn, 0);
++        ::close(conn);
++        ::close(listener);
++
++        struct buffer buf;
++        int target_sys = 0;
++        int target_comp = 0;
++        int ret = 0;
++        for (int i = 0; i < 300; i++) {
++            ret = tcp.read_msg(&buf, &target_sys, &target_comp);
++            if (ret < 0) {
++                break;
++            }
++            usleep(10000);
++        }
++        EXPECT_LT(ret, 0);
++        // with a positive retry timeout the endpoint reconnects, so it stays valid
++        EXPECT_TRUE(tcp.is_valid());
++    }
++
++    Mainloop::get_instance().teardown();
++}
++
+ TEST(LogEndpointTest, Init)
+ {
+     LogOptions conf;

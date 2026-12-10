@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include <limits.h>\n",
+   "new": "#include <limits.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <sys/stat.h>\n#include <unistd.h>\n\n#include <string>\n"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    TLog tlog{conf};\n    EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);\n}",
+   "new": "    TLog tlog{conf};\n    EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);\n}\n\nclass DeleteLogsTLog : public TLog {\npublic:\n    explicit DeleteLogsTLog(LogOptions conf)\n        : TLog{conf}\n    {\n    }\n    void run_delete() { _delete_old_logs(); }\n};\n\nTEST(LogEndpointTest, DeleteOldLogsMaxFiles)\n{\n    char dir_tmpl[] = \"/tmp/mlr_logtestXXXXXX\";\n    ASSERT_NE(mkdtemp(dir_tmpl), nullptr);\n    std::string dir{dir_tmpl};\n\n    for (int i = 1; i <= 5; i++) {\n        std::string path = dir + \"/\" + std::to_string(i) + \"-2023-01-01_00-00-00.tlog\";\n        FILE *f = fopen(path.c_str(), \"w\");\n        EXPECT_NE(f, nullptr);\n        if (f) {\n            fputs(\"x\", f);\n            fclose(f);\n        }\n        chmod(path.c_str(), 0444);\n    }\n\n    LogOptions conf;\n    conf.logs_dir = dir;\n    conf.max_log_files = 2;\n    conf.min_free_space = 0;\n    {\n        DeleteLogsTLog tlog{conf};\n        tlog.run_delete();\n    }\n\n    for (int i = 1; i <= 5; i++) {\n        std::string path = dir + \"/\" + std::to_string(i) + \"-2023-01-01_00-00-00.tlog\";\n        bool exists = access(path.c_str(), F_OK) == 0;\n        if (i <= 3) {\n            EXPECT_FALSE(exists) << \"old log \" << i << \" should have been deleted\";\n        } else {\n            EXPECT_TRUE(exists) << \"newest log \" << i << \" should have been kept\";\n        }\n        remove(path.c_str());\n    }\n    rmdir(dir.c_str());\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "With MaxLogFiles=2 and MinFreeSpace=0 and enough disk space, _delete_old_logs() must delete the oldest read-only log files so only the 2 newest remain; the defect returns early and leaves all 5 files.",
+ "_response": "msg_011ChskbdRD4EjTkq8wZ2xv4",
+ "_model": "claude-sonnet-5-5"
+}

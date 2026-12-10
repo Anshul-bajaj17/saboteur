@@ -1,0 +1,44 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -45,6 +45,7 @@
+     // expose some internal data
+     void set_sys_comp_ids(std::vector<uint16_t> sys_comp_ids) { _sys_comp_ids = sys_comp_ids; };
+     std::vector<uint16_t> get_sys_comp_ids() { return _sys_comp_ids; };
++    void set_sniffer_id(uint16_t id) { sniffer_sysid = id; };
+ };
+ 
+ static uint16_t build_sys_comp_id(unsigned sysid, unsigned compid)
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -206,6 +206,31 @@
+     EXPECT_EQ(endpoint.accept_msg(&test_msg), Endpoint::AcceptState::Rejected);
+ }
+ 
++TEST(EndpointTest, AcceptMsg_SnifferAnyComponent)
++{
++    TestEndpoint endpoint;
++    buffer test_msg;
++    test_msg.curr.msg_id = 1;
++
++    // the sniffer (sysid 254) is known on this endpoint with component 190, not 1
++    std::vector<uint16_t> sys_comp_ids{};
++    sys_comp_ids.push_back(build_sys_comp_id(254, 190));
++    endpoint.set_sys_comp_ids(sys_comp_ids);
++
++    // message to an unrelated system, targeted (not broadcast)
++    test_msg.curr.src_sysid = 255;
++    test_msg.curr.src_compid = 1;
++    test_msg.curr.target_sysid = 1;
++    test_msg.curr.target_compid = 1;
++
++    // without sniffer configured: rejected
++    EXPECT_EQ(endpoint.accept_msg(&test_msg), Endpoint::AcceptState::Rejected);
++
++    // with sniffer configured: all traffic goes to the endpoint where the sniffer system is
++    endpoint.set_sniffer_id(254);
++    EXPECT_EQ(endpoint.accept_msg(&test_msg), Endpoint::AcceptState::Accepted);
++}
++
+ TEST(EndpointTest, AcceptMsg_OutMsgIdFilter)
+ {
+     TestEndpoint endpoint;

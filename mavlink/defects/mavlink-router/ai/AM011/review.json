@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "In a [UdpEndpoint] section, the BlockSrcSysOut key is parsed into block_src_sys_in instead of block_src_sys_out. Configured systems are no longer blocked on output from that UDP endpoint. Instead, messages from those source systems are dropped when they are received on that endpoint, before routing.",
+ "how_observable": "Config file: a UdpEndpoint A with BlockSrcSysOut=100 plus another endpoint B. Send a message from sysid 100 into B. Original: it is not forwarded out of A. Mutant: it is forwarded out of A. Also, a message from sysid 100 received on A is dropped by the mutant but routed by the original. A config-parsing unit test that loads such a file and checks the UdpEndpointConfig fields would also show block_src_sys_out empty and block_src_sys_in populated.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The option table maps the user-facing key to a struct field, and the mutant points UDP's BlockSrcSysOut at the wrong field. The UART and TCP tables are untouched. The contract says BlockSrcSysOut blocks messages from the listed source systems from being sent via the endpoint, which the mutant violates. It also adds a block on incoming messages that was never configured. This is plain config-parsing and routing logic with nothing platform-specific[…]. The existing tests evidently do not exercise BlockSrcSysOut on UDP endpoints through the config file.",
+ "_response": "msg_011Chsk7aK9QZhwuEoPDsU4c",
+ "_model": "claude-opus-5-5"
+}

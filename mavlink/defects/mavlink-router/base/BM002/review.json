@@ -1,0 +1,10 @@
+{
+ "verdict": "equivalent",
+ "behaviour_change": "The mutated guard `(r == -1 && errno == EAGAIN) && r == 0` can never be true. Two cases follow. On EOF (r == 0), execution falls through to `return r`, which still returns 0, so nothing changes. On a non-blocking read with no data (r == -1, errno == EAGAIN), the function now returns -EAGAIN instead of 0. The only difference is that the 'no data right now' signal is a negative value rather than zero.",
+ "how_observable": "No test-visible scenario was identified. A UART read hits EAGAIN after the non-blocking fd has been drained inside the handle_read loop. Callers stop on any value <= 0, so 0 and -EAGAIN both just end the read loop. The negative value would only matter if some caller treated negative returns as fatal for a UART (logging, closing, removing it). That would need a caller that cannot see EAGAIN because the code has turned it into a non-EAGAIN error, and nothing of that kind appears in the code shown. The existing tests also never drive a real UART fd on either platform.",
+ "where_observable": "none",
+ "qnx_specific": false,
+ "reasoning": "`_read_msg` is reached through `Endpoint::read_msg`. In upstream mavlink-router that function does `r = _read_msg(...); if (r <= 0) return r;`, so 0 and -EAGAIN propagate identically. `UartEndpoint::read_msg` only acts on `ret == ReadOk`, so -EAGAIN does not trigger the baud-rate handling. `Endpoint::handle_read` loops `while ((ret = read_msg(&buf)) > 0)` and both values terminate the loop. The Mainloop only reacts to a negative handle_read when `!p->is_valid()`, which is relevant only to TCP endpoints. No statistics are updated and nothing is logged on this path. The r == 0 case is literally unchanged. […] Caveat: the bodies of Endpoint::read_msg, handle_read and Mainloop are not in the shown excerpt. This verdict relies on the upstream structure, which the surviving tests are consistent with. If this fork's callers did log or tear down on negative returns, the change would become visible as spurious error handling.",
+ "_response": "msg_011Chsk8Y4VNJSLRPPBMqPvL",
+ "_model": "claude-opus-5-5"
+}

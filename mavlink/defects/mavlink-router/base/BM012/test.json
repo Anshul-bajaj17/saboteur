@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UartEndpointTest, Init)",
+   "new": "#include \"common/conf_file.h\"\n\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n\n#include <string>\n\nstatic int parse_conf_text(const char *text, bool &created)\n{\n    char path[] = \"./conf_test_XXXXXX\";\n    int fd = mkstemp(path);\n    created = fd >= 0;\n    if (fd < 0) {\n        return 1;\n    }\n    size_t len = strlen(text);\n    ssize_t w = write(fd, text, len);\n    close(fd);\n    int ret = 1;\n    if (w == (ssize_t)len) {\n        ConfFile conf;\n        ret = conf.parse(std::string(path));\n        conf.release_all();\n    }\n    unlink(path);\n    return ret;\n}\n\nTEST(ConfFileTest, ParseKeyValueLines)\n{\n    bool created = false;\n    int ret = parse_conf_text(\"[General]\\nTcpServerPort = 5760\\nReportStats=true\\n\", created);\n    ASSERT_TRUE(created);\n    EXPECT_EQ(0, ret);\n\n    // a line with no key before '=' must be rejected\n    ret = parse_conf_text(\"[General]\\n=5\\n\", created);\n    ASSERT_TRUE(created);\n    EXPECT_LT(ret, 0);\n}\n\nTEST(UartEndpointTest, Init)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "ConfFile::parse accepts a normal 'key = value' option line (returns 0) and rejects a line with an empty key ('=5') with a negative error; the inverted missing-name check fails both.",
+ "_response": "msg_011ChskaXB8cxEwEbBq9VTwA",
+ "_model": "claude-sonnet-5-5"
+}

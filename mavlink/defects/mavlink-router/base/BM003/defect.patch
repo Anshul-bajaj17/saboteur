@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -979,7 +979,7 @@
+ {
+     int ret = Endpoint::read_msg(pbuf);
+ 
+-    if (_change_baud_timeout != nullptr && ret == ReadOk) {
++    if (_change_baud_timeout == nullptr && ret == ReadOk) {
+         log_info("%s [%d]%s: Baudrate %u responded, keeping it",
+                  _type.c_str(),
+                  fd,

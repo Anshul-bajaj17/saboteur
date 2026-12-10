@@ -992,8 +992,9 @@ This tree's requests (those whose saved request is under ai/), from budget/ledge
 | writetest | 46 | $4.6256 | $0.0000 | 0 |
 
 Spent by this tree's requests: $31.1063; held by its open reservations: $2.6492.
-The whole ledger: spent $36.3676, held $2.6492 (outside this tree: spent $5.2612, held $0.0000). Outside it:
+The whole ledger: spent $43.8819, held $2.6492 (outside this tree: spent $12.7756, held $0.0000). Outside it:
 
 - codelab3 (demonstration: Saboteur's one run on codelab 3's example (catalog)): spent $1.2087, held $0.0000
 - live (demonstration: Saboteur live run on Trimaran's newest public cut): spent $4.0525, held $0.0000
+- mavlink (demonstration: Saboteur's run on mavlink-router, code we did not write): spent $7.5144, held $0.0000
 - in no tree (requests whose saved request is in none of these trees, and the first hand-made line): spent $0.0000, held $0.0000

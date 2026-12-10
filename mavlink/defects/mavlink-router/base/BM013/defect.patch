@@ -1,0 +1,11 @@
+--- a/src/logendpoint.cpp
++++ b/src/logendpoint.cpp
+@@ -268,7 +268,7 @@
+ 
+     while ((ent = readdir(dir)) != nullptr) {
+         if (sscanf(ent->d_name, "%u-", &u) == 1) {
+-            if (u >= prefix && u < UINT32_MAX) {
++            if (u >= prefix || u < UINT32_MAX) {
+                 prefix = ++u;
+             }
+         }

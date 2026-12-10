@@ -1,0 +1,141 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -19,10 +19,18 @@
+ #include "autolog.h"
+ #include "binlog.h"
+ #include "endpoint.h"
++#include "mainloop.h"
+ #include "tlog.h"
+ #include "ulog.h"
+ 
++#include <dirent.h>
+ #include <limits.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <string>
++#include <vector>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -742,3 +742,117 @@
+     TLog tlog{conf};
+     EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);
+ }
++
++static std::vector<std::string> list_log_dir(const std::string &d)
++{
++    std::vector<std::string> names;
++    DIR *dir = opendir(d.c_str());
++    if (!dir) {
++        return names;
++    }
++    struct dirent *ent;
++    while ((ent = readdir(dir)) != nullptr) {
++        if (ent->d_name[0] == '.') {
++            continue;
++        }
++        names.push_back(ent->d_name);
++    }
++    closedir(dir);
++    return names;
++}
++
++static void clear_log_dir(const std::string &d)
++{
++    for (auto &n : list_log_dir(d)) {
++        unlink((d + "/" + n).c_str());
++    }
++}
++
++static void touch_log_file(const std::string &d, unsigned idx)
++{
++    char name[64];
++    snprintf(name, sizeof(name), "%05u-2024-01-01_00-00-00.bin", idx);
++    FILE *f = fopen((d + "/" + name).c_str(), "w");
++    if (f) {
++        fclose(f);
++    }
++}
++
++TEST(LogEndpointTest, NewLogIndexIsHighestPlusOne)
++{
++    char tmpl[] = "/tmp/mlr_logXXXXXX";
++    ASSERT_NE(mkdtemp(tmpl), nullptr);
++    std::string dir = tmpl;
++
++    const unsigned lo = 10;
++    const unsigned maxidx = 4294967295u;
++    unsigned hi = 0;
++    bool found = false;
++
++    // Find a layout where readdir does not list the highest regular index last
++    // (the entry with index UINT32_MAX must be ignored by the prefix computation).
++    for (unsigned a = 0; a < 100 && !found; a++) {
++        for (unsigned order = 0; order < 4 && !found; order++) {
++            unsigned cand = 20 + a;
++            clear_log_dir(dir);
++            if (order == 0) {
++                touch_log_file(dir, cand);
++                touch_log_file(dir, lo);
++                touch_log_file(dir, maxidx);
++            } else if (order == 1) {
++                touch_log_file(dir, lo);
++                touch_log_file(dir, cand);
++                touch_log_file(dir, maxidx);
++            } else if (order == 2) {
++                touch_log_file(dir, maxidx);
++                touch_log_file(dir, cand);
++                touch_log_file(dir, lo);
++            } else {
++                touch_log_file(dir, maxidx);
++                touch_log_file(dir, lo);
++                touch_log_file(dir, cand);
++            }
++            auto names = list_log_dir(dir);
++            if (names.size() != 3) {
++                continue;
++            }
++            unsigned last = 0;
++            if (sscanf(names.back().c_str(), "%u-", &last) == 1 && last != cand) {
++                found = true;
++                hi = cand;
++            }
++        }
++    }
++    if (!found) {
++        clear_log_dir(dir);
++        rmdir(dir.c_str());
++        FAIL() << "could not arrange directory listing order";
++    }
++
++    {
++        Mainloop &mainloop = Mainloop::init();
++        mainloop.open();
++        {
++            LogOptions conf;
++            conf.logs_dir = dir;
++            BinLog binlog{conf};
++            if (binlog.start()) {
++                binlog.stop();
++            }
++        }
++        mainloop.teardown();
++    }
++
++    char prefix[16];
++    snprintf(prefix, sizeof(prefix), "%05u-", hi + 1);
++    bool has_new = false;
++    for (auto &n : list_log_dir(dir)) {
++        if (n.compare(0, strlen(prefix), prefix) == 0) {
++            has_new = true;
++        }
++    }
++    EXPECT_TRUE(has_new) << "new log should have index " << hi + 1;
++
++    clear_log_dir(dir);
++    rmdir(dir.c_str());
++}

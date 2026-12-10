@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "When no valid MAVLink arrives within the retry interval, the baud-retry callback now sets _current_baud_idx to (idx+1)*N instead of (idx+1)%N. With N baudrates the first retry yields idx=N, which is already past the end of the vector. _baudrates[N] is read out of bounds (undefined behaviour) for both the log message and set_speed(). Each later retry grows the index further out of range. The documented cycling through the configured baudrates never happens. Even a single-baud list (N=1) goes out of bounds, where the original stayed at index 0.",
+ "how_observable": "Configure a UartEndpoint on a pseudo-terminal or any tty with Baud=57600,115200 and send no valid MAVLink for longer than UART_BAUD_RETRY_SEC. The original logs 'Retrying UART ... on new baudrate: 115200' and sets that speed. The mutant reads _baudrates[2], so it logs or sets a garbage speed, or crashes. An ASan build reports a heap-buffer-overflow. A test could also check the speed reported by TCGETS2 after the timeout.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "README and config.sample say the baudrate list is 'cycled through until valid MAVLink packets are received'. The modulo is what keeps the index inside [0, N). Replacing it with multiplication makes the index equal N after the first timeout for every N>=1, so the vector is indexed out of bounds immediately. This is reachable whenever a UART endpoint is idle past the retry period. It is plain platform-independent C++ logic, so the defect is in the router's own code, not in any one platform [reworded]. The existing tests evidently never let the UART baud-retry timer fire, which is why the mutant survived.",
+ "_response": "msg_011Chsk8PJtDhTjN2sM2Xtqk",
+ "_model": "claude-opus-5-5"
+}

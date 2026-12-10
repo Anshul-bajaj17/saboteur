@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chsk8PJtDhTjN2sM2Xtqk",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS6goKEAgUGAI4AUIIdGhpbmtpbmcSDLOT6uWsyJRu8LicxBoMbxbQt46gqIHIpJj8IjDkr+0hEpKrodfz/eB5qhQAmuTuTdqnewkrmyTp+e19V8/4hjOASNdtPgBWYVoF3NkqhwrRhhJLagTYf9z1/jdkNoPVMlg/WZwYEVsMDNUrEP86AL4nxKqFVME5kreKugkKNyOqrHQ35dp2nw62qoyJpl+VnS5y/wFoxEbPK4WS9NRfzXyHpXzkUz9KjkPwpu7vlKa6sERQPEIAWm+9woABaslhO5kgequdsK1UI/e7yFicN/oQ06L29Z6QR+uwWph7T7WpT2WLJAdZPCRWWmN0f5iL9HjlGcC/0uBMSFvWXRXYwyb0G+X18hLl+yhMufZeOUuupK29kvgGupYEgphtP5NulTEzKa7t9ZgEtG5p+PQ18aF6dQwCRE1uCxg9K/XGPp/XzMUgBjWXQgMmbDhXO3Od3WcAaB0LsuRzL3VkH7NAieRalgHHKNSO0iRmPN0aeZgu9QBmg/UPS84NoxhWVXn15tLDtRdajQgyE/1SdCMs9eBg8RVnOorLOF2DVoGhyK+AxyrewAO1rHTmh4VzNZNqGhIhn/xDDTL1s7M/YUl/7vG46XliFGJyjX4TQHLXAe+KLygahSqlmBRkC42msGiHiHNFBIvKPUTKxX0ZtH5wkV93Lq/FEAVNVZ90R5hFIugremfbfE0MwS2hLWFGfWh9Wu6z+3TeZ6TfZEmctwF+F4Sx/6angbyeZPQwC59IZ/+dvfPQpvYSrpEWv7WTxRMs11syw1DbirEj293AjfVqpIsHvMBREuBguoqAHakqsHPbNu23+Nourdo2eTHdlK0PPq9VvGniA5vmk7SzjxEzyRqO+f8nXP1V8vJT34VJzbm6s8OhfP9nwXCdqA3GqWBHsVAjBcm7yV5yeTtOSYUct8HxZT+yEqcZz4clOpsk7jEvLiism+uzBarN3sA/QCoSY9cd/IQR3m8owzK96JkVbDVUf+PKNrwUyQXGCX07cXLljHXUr/luT0mDNYwDY3cctt/k07VE9Qk/3XLtOi6WlUSupt7yztb1fOCJ4So3WbeezRrnUdBi1jG9BgDszkFsT4zTFYwAyxBMyYweKTvG75tNrSeoGjGZLSA9tz54OgzxkjHUnrAu29r8gjG3wku/Xn0UKZ4X+1IdwyPt/oJiRl4Turq9u7vxrRasZ0WHpNTRreSvnIQIgNRvkYrktWgY9E7hImWNENfQsYks9zKjljHD6k5YJQIjqM2NBsgAJdU+sml4J1W2VnFSpS+R5cYGF/mSFkwgGjgAtQeGOkZXTjHSx3j76XMnf6M4Q09uY+0TEtvurCxyEp7FhZPqxDcDEhzhFp/Zlpfv2QJrdpF6h8eUOZOAa/B6xgX9RKGYAImpnYFDuTb1KukPbnp0yhsjmlVWgdhbiWGBWedoc+Xb5LhnWtlrUIrdgaXFWGeEsA+4xEtPtQR63H+TBggWaiZmKXqF4Budr7wGM2plopvwrKQ+gsRymQiW04rNuIsLwQX7x2aktuFCrtYC2N3kw5erRYcj3Pt6K5ryuYLaVi6RsCqC0yJ32Qzd4n5RAz3c3Ysd42fD3+yg1AvPwnXrhZ7h2b0TM2j7y5KlXRo6NkEO/Age9D5D82X/1EbBpam2iqt0Nt5C0ALL8U/wmBbgXgZ0G1iJvxAtDqZk2sQWSZ9bYKf16hpbiwOOSPVRyIG/AjnjHkcMC9oc1IuK0KDuCfYvfSsymiBr/yOIPoFLnlAG+sutFyfP6lIx0xkMWvKY3ynSZMITeSHikGh+XZ/GSFFALU+MYUMhBmWIqigTuDHdgB0ziM25yEEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"When no valid MAVLink arrives within the retry interval, the baud-retry callback now sets _current_baud_idx to (idx+1)*N instead of (idx+1)%N. With N baudrates the first retry yields idx=N, which is already past the end of the vector. _baudrates[N] is read out of bounds (undefined behaviour) for both the log message and set_speed(). Each later retry grows the index further out of range. The documented cycling through the configured baudrates never happens. Even a single-baud list (N=1) goes out of bounds, where the original stayed at index 0.\", \"how_observable\": \"Configure a UartEndpoint on a pseudo-terminal or any tty with Baud=57600,115200 and send no valid MAVLink for longer than UART_BAUD_RETRY_SEC. The original logs 'Retrying UART ... on new baudrate: 115200' and sets that speed. The mutant reads _baudrates[2], so it logs or sets a garbage speed, or crashes. An ASan build reports a heap-buffer-overflow. A test could also check the speed reported by TCGETS2 after the timeout.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"README and config.sample say the baudrate list is 'cycled through until valid MAVLink packets are received'. The modulo is what keeps the index inside [0, N). Replacing it with multiplication makes the index equal N after the first timeout for every N>=1, so the vector is indexed out of bounds immediately. This is reachable whenever a UART endpoint is idle past the retry period. It is plain platform-independent C++ logic, so the defect is in the router's own code, not in any one platform [reworded]. The existing tests evidently never let the UART baud-retry timer fire, which is why the mutant survived.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 5100,
+  "output_tokens": 938,
+  "output_tokens_details": {
+   "thinking_tokens": 331
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "1b5c15d377f5e8d01d00a7c34e882c5395db95fd3ba73c7725131c86fdb7ae0a"
+  },
+  "counted_input_tokens": 13940,
+  "checked": {
+   "text_sha256_as_answered": "ab79e665dab947310efb931fdf7ef8c432040341bf14ef248d93bd02e786514b",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

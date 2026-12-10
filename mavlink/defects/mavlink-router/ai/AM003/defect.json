@@ -1,0 +1,28 @@
+{
+ "title": "Baud retry timer is cancelled only for unknown messages",
+ "defect_class": "serial-endpoints",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "if (_change_baud_timeout != nullptr && ret == ReadOk) {",
+   "new": "if (_change_baud_timeout != nullptr && ret == ReadUnkownMsg) {"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "List of baudrates to use for the UART connection. The values will be cycled\n# through until valid MAVLink packets are received."
+ },
+ "plausible_mistake": "The two success codes of read_msg (ReadOk and ReadUnkownMsg) are easy to confuse. Both are positive, so the wrong enum value can be written without anyone noticing.",
+ "expected_effect": "With several baudrates configured, receiving valid known MAVLink messages no longer stops the cycling. Every 5 seconds the endpoint switches to the next baudrate even though the link is working, which breaks the connection periodically. The 'responded, keeping it' log line is never shown for normal traffic.",
+ "id": "AM003",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "serial endpoints",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChshxxG1xabe8826dMKm9",
+  "index_in_response": 2
+ }
+}

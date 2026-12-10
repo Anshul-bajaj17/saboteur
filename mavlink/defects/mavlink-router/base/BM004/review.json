@@ -1,0 +1,10 @@
+{
+ "verdict": "equivalent",
+ "behaviour_change": "None observable. When socket() fails, open_ipv4 now returns +errno instead of -errno, but no caller reads that value.",
+ "how_observable": "No test can see a difference. The only caller, UdpEndpoint::open(), ignores the return value of open_ipv4(). It decides success from the member fd, which is still -1 after a failed socket(). So open() returns false and setup() fails exactly as before.",
+ "where_observable": "none",
+ "qnx_specific": false,
+ "reasoning": "In UdpEndpoint::open(), the result of open_ipv4(ip, port, mode) is discarded. The next statement checks `if (fd < 0) return false;`. On socket() failure, fd is assigned socket()'s -1 return before the mutated return statement runs, so fd < 0 holds whatever open_ipv4 returns. The log message uses %m and is printed before the return, so the log is unchanged too. open_ipv4 is a UdpEndpoint member that, in upstream mavlink-router, is invoked only from open(). Nothing else in the shown code consumes its return value. The mutated value is never read, so behaviour is unchanged [reworded].",
+ "_response": "msg_011Chsk8ptmJ9oWxEJ4bo2Ym",
+ "_model": "claude-opus-5-5"
+}

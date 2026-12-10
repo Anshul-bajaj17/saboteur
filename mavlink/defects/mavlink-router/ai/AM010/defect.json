@@ -1,0 +1,29 @@
+{
+ "title": "TCP client RetryTimeout default changed from 5 to 0",
+ "defect_class": "config-parsing",
+ "edits": [
+  {
+   "file": "src/endpoint.h",
+   "old": "int retry_timeout{5};",
+   "new": "int retry_timeout{0};"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Enable automatic reconnect after the configured timeout in seconds. Set to 0 ... Default: 5 seconds"
+ },
+ "plausible_mistake": "The struct default was confused with the class-private default of the TcpEndpoint member (`_retry_timeout = 0`, 'disable retry by default'), so 0 looked like the safe default for the config struct too.",
+ "expected_effect": "A [TcpEndpoint] section without RetryTimeout no longer reconnects. If the server is down at start-up or the connection drops, the endpoint is never retried, instead of retrying every 5 seconds. This shows up as a permanently dead TCP client link.",
+ "id": "AM010",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "config parsing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi4xv7wWZkRLB22qejh",
+  "index_in_response": 0
+ },
+ "duplicate_of": "AM006"
+}

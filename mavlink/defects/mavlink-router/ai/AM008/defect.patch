@@ -1,0 +1,11 @@
+--- a/src/mainloop.cpp
++++ b/src/mainloop.cpp
+@@ -414,7 +414,7 @@
+         }
+ 
+         for (auto other : g_endpoints) { // find other endpoints in group
+-            if (other != e && e->get_group_name() == e->get_group_name()) {
++            if (other == e && e->get_group_name() == e->get_group_name()) {
+                 e->link_group_member(other);
+             }
+         }

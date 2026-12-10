@@ -62,15 +62,46 @@ def usage_cost(model, u):
     return (u.get('input_tokens', 0) * r[0] + w5m * r[1] + w1h * r[2] + u.get('cache_read_input_tokens', 0) * r[3]
             + u.get('output_tokens', 0) * r[4]) / 1e6
 
+def tree_keys(root):
+    """The request keys of a tree: ai/<role>/<key>/, and the key an answer was sent under when it was later moved
+    (rekeyed-from.json); as saboteur/report.py counts a tree's spending."""
+    keys = set(); a = os.path.join(root, 'ai')
+    for role in sorted(os.listdir(a)) if os.path.isdir(a) else []:
+        for k in os.listdir(os.path.join(a, role)):
+            keys.add(k)
+            rf = os.path.join(a, role, k, 'rekeyed-from.json')
+            if os.path.exists(rf): keys.add(json.loads(pathlib.Path(rf).read_text())['key'])
+    return keys
+
+def tree_cap(root):
+    """A tree's own cap: subjects/RUN.json's budget_cap_usd (D36), or None."""
+    p = os.path.join(root, 'subjects', 'RUN.json')
+    return json.loads(pathlib.Path(p).read_text()).get('budget_cap_usd') if os.path.exists(p) else None
+
+def tree_state(root, events=None):
+    """(spent, held) of the tree's own requests: reservations and settlements of its keys."""
+    keys = tree_keys(root); mine = set(); open_res, spent = {}, 0.0
+    ev = events if events is not None else Budget._read()
+    for e in ev:
+        if e.get('event') == 'reserve' and e.get('key') in keys:
+            mine.add(e['rid']); open_res[e['rid']] = e['reserved_usd']
+        elif e.get('event') in ('settle', 'fail-settled') and e.get('rid') in mine:
+            open_res.pop(e['rid'], None); spent += e['cost_usd']
+    return spent, sum(open_res.values())
+
 class Budget:
     def __init__(self, phase=None):
         lim = json.loads(pathlib.Path(LIMIT).read_text())
         self.phase = phase or lim['phase']
         self.limit = lim['phases'][self.phase]['limit_usd']
 
-    def _events(self):
+    @staticmethod
+    def _read():
         if not os.path.exists(LEDGER): return []
         return [json.loads(l) for l in pathlib.Path(LEDGER).read_text().splitlines(True) if l.strip()]
+
+    def _events(self):
+        return self._read()
 
     def state(self, events=None):
         ev = events if events is not None else self._events()
@@ -98,6 +129,14 @@ class Budget:
                 self._append({'event': 'refuse', 'time': now(), 'phase': self.phase, 'role': role, 'key': key,
                               'model': request['model'], 'needed_usd': round(need, 6), 'left_usd': round(left, 6), 'note': note})
                 raise BudgetRefused(f'{role} {key}: needs ${need:.4f}, ${left:.4f} left of ${self.limit}')
+            cap = tree_cap(ROOT)                    # D36: a tree's own cap is enforced here too
+            if cap is not None:
+                ts, th = tree_state(ROOT)
+                if need > cap - ts - th:
+                    self._append({'event': 'refuse', 'time': now(), 'phase': self.phase, 'role': role, 'key': key,
+                                  'model': request['model'], 'needed_usd': round(need, 6),
+                                  'tree_left_usd': round(cap - ts - th, 6), 'tree_cap_usd': cap, 'note': note})
+                    raise BudgetRefused(f"{role} {key}: needs ${need:.4f}, ${cap - ts - th:.4f} left of this tree's cap ${cap}")
             rid = f'{key}-{int(time.time() * 1000)}'
             self._append({'event': 'reserve', 'time': now(), 'phase': self.phase, 'rid': rid, 'role': role, 'key': key,
                           'model': request['model'], 'counted_input_tokens': n_in, 'max_tokens': request['max_tokens'],

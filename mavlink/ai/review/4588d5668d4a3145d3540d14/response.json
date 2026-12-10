@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chsk8H1sGaHDRAxxdCJHx",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS0AoKEAgUGAI4AUIIdGhpbmtpbmcSDD/YmNCMdWkekgQwKxoMb0QTv2VTnTnpHvSfIjBQwYB1gFs2Jh2ZtrupDybTaVX3aLdn++Gq5zY7rlHLpDvSCJdADCZbEXyWNwsdHcIq7QlSr1I6B+HIG1EtB/Adm0MiFmANveIsRH56VRS+2AxrGKN49VAJFcsOOxUiZK2oE/9pZgGtaHkx3M5UxCowzmyP/DZ/oIXY5rbJjfSxfqDm21G1JFpt+Qn9g+ugQ5fzki/9Sf7d8XVPQIdSW0K3ppPtWSUktiHtHi78OYujjKSL0R4a0JOkFnnxO4sU2jpJeMhJa7mI6jhhLd8nDFJe4YmPFR6jkL2mP4OfNd71xL74LIAqQrOTQ1Ng++AVNZa4m4/Y3V4PIH7aPfHeGdo6tzJExOltNVF8bMAJMNccFiVfPm4cViGkgpdsK9RF/THEbFhQMxJU4p0DfB49MGJj5az0R+MjISgZiyhdgoSQXXJuisEWcjIIQTgvaR9e8XqHTsGdG6lkJYU6+dLdglsgKE+n9xFA8ndI/PMUavHIJSl9z7bBc7SH9Shg7WiIMGAP0pzIMcdM+WTts18dpg9L4e5nHOL8Mdmry8FFfXVUw+jz0pfOCQErd7NNhihQLWw21UjT4HfEloVGMzMQ5SQ9MXXoFvFJqz6spTeGW3w959/JdgU0zFm1PZkKB6R7tWfaGXfAW4gXtUCAmvKcbO6LAbvO4zGPF+RUdcBH0e9iougkETKPnGeaTRcByVNQdTE5tSFBGxrpeGa7R6U1NqJcszM6Lk0bxFpj4RCC4SyYpxTm/h7y6GA7O5hLQ5rQmiCOaPsYyMQwmJ5Vca6mAa94X1fnPEJse3YmNBeDoZm2EAxdfwENJIMlrLbZoBx+KaPmN9bzWh+OkwzAJdpsVfBoKVUnFwcFifdhBAMd4fpMP8jilOCcIL2VlRsvIGHqwnStUu25jjcUA44c2mlzbJ7/Nu7MTo8M5AXIzLKLSpV75rRusTcJLsC79+scv+fyIfpachGgJM1rw0/9usTGtBzCd/BSGO8eoV8R4QeQtlyDpkU0vvA+VWMrcCVNeaIhYeIoD3rN8VT20VX7dgr3GFuoakKFesTulKhTlQ1Wfe9YsUCFhDitmEcWAO3OFsLzjNBh4CpUq1LRfwqINAKfXjSR9TjjlN/R7He07MQE+IA5oTCnf86/gME72/XPVkwKGuJ9+krtkeM+OmFm4n1xdZbYLMUmX9H6pIhaBnD48PWjnD2rff2/fR5c/oXSlXsQyaCulqvC4jSvLP50dEbfthK/TgiyFGz/DyXGjeC91UArauDX3r8ytJ0pYk32xZ/IEcDibEcX1gWfEcAlQLPaIXnJdyvgKA0SdVfKXOqiiKdrxqjJMeUQlL7VYYpIGisIoa6137lysQyRxwnJyJ8vY6BMCrLWW2ld9CvsPoCqS7KhYLddhCLTn1d/45GlsiaKdORXH1nzWUbA8BcblM8krjutwZQC5NlqixieJqwrH1g8YmQLB/JXkpOJ2kYwUEXEpsW3yTay+lIeU7xNhx7qDp+3rJCYEMWcIXOCasknfjKU0wx++KvHTBMyVEgSxHKPRLAMhUiGNICtlyt2OXawqiHRFf+ZtowuIo03NrvvSiD4OyUzHfexXPAyAXTWFkZ0sw3dfXdcujfHGwvxhXr6I35/oOGg9sRNU/ftWD8sQRie1+4Bdxldx84lmv9BhGl3k3/IBUq32BegtbJHHUg3/sbIcwtoP9/VuZoL4hKLQ8GSMOXwyCM2CxI2FUqaJlDDVWFt+9pgzwfM/w7DXcPdSzTQGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"The deletion loop now stops as soon as either quota is met, instead of only when both are met. Two cases follow. With only MinFreeSpace configured (MaxLogFiles=0), files_to_delete is -1, so the loop breaks on its first iteration and no logs are deleted however little space is free. With only MaxLogFiles configured (MinFreeSpace=0), bytes_to_delete = 0 - free_space is negative, so the loop also breaks immediately and the file-count limit is never enforced. With both configured, deletion stops once the first condition is satisfied, which can leave too little free space or too many files.\", \"how_observable\": \"Configure Log=<dir>, MinFreeSpace set larger than the device's free space (e.g. 1e18) and MaxLogFiles=0. Populate <dir> with read-only files named like 00000-2020-01-01_00-00-00.bin and trigger _delete_old_logs (it runs when logging starts). The original removes old files oldest-first until enough space is freed; here that means all of them, since the target is unreachable. The mutant removes none and only logs the 'still not enough free space' error. Similarly, with MaxLogFiles=1 and five read-only log files, the original deletes four and the mutant deletes zero.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"Both quota counters are set to non-positive sentinels when their option is disabled (-1 for files; a negative value for bytes when MinFreeSpace=0). The original '&&' therefore keeps deleting while either quota is still unmet. With '||', whichever option is disabled makes the break condition true straight away, so the enabled option never deletes anything. This directly breaks the documented contract 'Auto-delete old log files until there's at least the configured amount of bytes free', and likewise the MaxLogFiles contract. The logic is plain filesystem/statvfs code with nothing platform-specific […]. The existing tests (mainloop_test, endpoints_test) evidently do not exercise log deletion, which is why the mutant survived.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 5141,
+  "output_tokens": 1000,
+  "output_tokens_details": {
+   "thinking_tokens": 291
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "4f36b20a12f674948711867f480618085afbbc9df556b577309ac6a3702c419e"
+  },
+  "counted_input_tokens": 13981,
+  "checked": {
+   "text_sha256_as_answered": "f6f1f9aad5cad20939dbc96ec4de76b2c0d045888e0415ab3868efc213b46416",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

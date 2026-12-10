@@ -31,7 +31,7 @@ the unchanged copy beside it: the test runs control, defect, control, defect; re
 The pause switch (decision 11): while build/pause-<subject> exists, nothing new starts (before each defect, spec
 or rerun): exit status 5. A file reading "rerun:<pid>" (a night's quiet reruns) counts only while that pid lives.
 """
-import glob, json, os, re, shutil, subprocess, sys, time
+import glob, json, os, pathlib, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from run_host import sh, copy_base, ROOT, wait_for_main_vm, counts
 
@@ -39,8 +39,10 @@ VM = {'foresight': ('FS_VM_DIR', os.path.expanduser('~/qnx-vm-foresight'), 'FS_R
       'qnx-tmr-proxy': ('TMR_VM_DIR', os.path.expanduser('~/qnx-vm-fresh'), 'TMR_REPORT_TAG', 'TMR_TEST_ENV',
                         'S28_NEED_POLICY=1 S30_NEED_POLICY=1 S31_NEED_POLICY=1 S32_NEED_POLICY=1 S33_NEED_POLICY=1 S35_NEED_POLICY=1'),
       # codelab 3's example (PLAN.md 7): on Trimaran's VM folder (one VM at a time, D18)
-      'catalog': ('CAT_VM_DIR', os.path.expanduser('~/qnx-vm-fresh'), 'CAT_REPORT_TAG', 'CAT_TEST_ENV', '')}
-ID_RE = r'[AB][CFT]\d{3}'          # a defect id: AI or baseline, of catalog, foresight or Trimaran
+      'catalog': ('CAT_VM_DIR', os.path.expanduser('~/qnx-vm-fresh'), 'CAT_REPORT_TAG', 'CAT_TEST_ENV', ''),
+      # D36: mavlink-router, on the same VM folder and lock (one VM at a time)
+      'mavlink-router': ('MAV_VM_DIR', os.path.expanduser('~/qnx-vm-fresh'), 'MAV_REPORT_TAG', 'MAV_TEST_ENV', '')}
+ID_RE = r'[AB][CFMT]\d{3}'         # a defect id: AI or baseline, of catalog, foresight, mavlink-router or Trimaran
 
 def other_vm_dir(subject):
     """The VM folder of the other night (decision 3): foresight's for Trimaran and for catalog, the fresh VM's for foresight."""
@@ -82,7 +84,7 @@ def night_end():
     return t + ((e - s) % 1440 - m) * 60 - g.tm_sec
 
 def target_tests(tree):
-    txt = open(os.path.join(tree, 'tests', 'target', 'run_all.sh')).read()
+    txt = pathlib.Path(os.path.join(tree, 'tests', 'target', 'run_all.sh')).read_text()
     m = re.search(r'TESTS=\$\{\*:-"([^"]+)"\}', txt)
     return m.group(1).split()
 
@@ -110,7 +112,7 @@ class NightEnds(Exception):
     """The night's deadline, not the VM: never recorded, never a reason to reboot."""
 
 LOCKS = {'FS_LOCK_TOKEN': ('FS_LOCK_IP', '/tmp/fs-lock'), 'TMR_LOCK_TOKEN': ('TMR_LOCK_IP', '/tmp/tmr-lock'),
-         'CAT_LOCK_TOKEN': ('CAT_LOCK_IP', '/tmp/tmr-lock')}
+         'CAT_LOCK_TOKEN': ('CAT_LOCK_IP', '/tmp/tmr-lock'), 'MAV_LOCK_TOKEN': ('MAV_LOCK_IP', '/tmp/tmr-lock')}
 
 def lock_ours(env):
     """Under tools/night.sh (its token in the environment): the target's lock still carries that token. A guest
@@ -249,9 +251,9 @@ def one(subject, d, deadline, image_booted=False):
             json.dump(res, open(os.path.join(d, 'target-result.json'), 'w'), indent=1)
         shutil.rmtree(scratch, ignore_errors=True)
 
-def apply_test_edits(tree, edits):
+def apply_test_edits(tree, edits, subject=None):
     from check_test import apply_edits
-    return apply_edits(tree, edits)
+    return apply_edits(tree, edits, subject)
 
 def one_test(subject, d, deadline):
     """The deciding evidence for a target regression test (addendum 3)."""
@@ -268,7 +270,7 @@ def one_test(subject, d, deadline):
             tree = os.path.join(ROOT, 'scratch', subject, f'tt-{did}-{kind}'); copy_base(subject, tree); trees[kind] = tree
             if kind == 'defect' and apply(tree, os.path.join(d, 'defect.patch')).returncode:
                 res['verdict'] = 'bad-edits'; res['detail'] = 'defect does not apply'; return res
-            patch, err = apply_test_edits(tree, t['edits'])
+            patch, err = apply_test_edits(tree, t['edits'], subject)
             if err: res['verdict'] = 'bad-edits'; res['detail'] = err; return res
             if kind == 'original': open(os.path.join(d, 'test.patch'), 'w').write(patch)
             if build(subject, tree, log, env_for(subject, f'test-{did}-{kind}')):

@@ -1,0 +1,11 @@
+--- a/src/logendpoint.cpp
++++ b/src/logendpoint.cpp
+@@ -159,7 +159,7 @@
+               _config.min_free_space / (1ul << 20));
+ 
+     // This check is not necessary, it just saves on some file IO.
+-    if (free_space > _config.min_free_space && _config.max_log_files == 0) {
++    if (free_space > _config.min_free_space && _config.max_log_files != 0) {
+         return;
+     }
+ 

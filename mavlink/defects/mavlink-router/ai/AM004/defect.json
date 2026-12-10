@@ -1,0 +1,28 @@
+{
+ "title": "UDP server socket keeps its configured port as send target",
+ "defect_class": "udp-tcp-endpoints",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "        sockaddr.sin_port = 0;\n    }\n\n    config_sock.v4 = sockaddr;",
+   "new": "    }\n\n    config_sock.v4 = sockaddr;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "but we can only send messages out ... after the first received message, because we don't know the remote IP and"
+ },
+ "plausible_mistake": "A developer could think resetting the port after bind() is redundant, since the socket is already bound. In fact the zero port is what marks the sockaddr as 'no peer known yet' in write_msg.",
+ "expected_effect": "An IPv4 UDP endpoint in server mode no longer waits for its first incoming message. It treats its own bind address and port as the peer and sends outgoing messages there right after startup, so the router sends traffic to itself. Only IPv4 is affected; IPv6 server mode still resets the port.",
+ "id": "AM004",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "UDP and TCP endpoints",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChshzfairUoRFDNJE21BP",
+  "index_in_response": 0
+ }
+}

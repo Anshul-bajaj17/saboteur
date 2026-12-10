@@ -1,0 +1,11 @@
+--- a/src/logendpoint.cpp
++++ b/src/logendpoint.cpp
+@@ -145,7 +145,7 @@
+ 
+     if (statvfs(_config.logs_dir.c_str(), &buf) == 0) {
+         free_space = (uint64_t)buf.f_bsize * buf.f_bavail;
+-    } else if (errno == ENOENT) {
++    } else if (errno != ENOENT) {
+         // Ignore error - we don't have any logs to delete if directory
+         // doesn't exist
+         return;

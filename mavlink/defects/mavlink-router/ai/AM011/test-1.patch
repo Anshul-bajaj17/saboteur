@@ -1,0 +1,28 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -649,6 +649,25 @@
+     EXPECT_FALSE(UdpEndpoint::validate_config(config)) << "with Undefined mode";
+ }
+ 
++TEST(UdpEndpointTest, ConfigBlockSrcSysOutKeyFillsOutField)
++{
++    bool found = false;
++    for (const auto *e = UdpEndpoint::option_table; e->key != nullptr; ++e) {
++        if (strcmp(e->key, "BlockSrcSysOut") != 0) {
++            continue;
++        }
++        found = true;
++        auto [key, req, parser, off, sz] = *e;
++        (void)key;
++        (void)req;
++        UdpEndpointConfig cfg;
++        parser("100", 3, reinterpret_cast<char *>(&cfg) + off, sz);
++        EXPECT_EQ(cfg.block_src_sys_out.size(), 1u);
++        EXPECT_TRUE(cfg.block_src_sys_in.empty());
++    }
++    EXPECT_TRUE(found);
++}
++
+ /**
+  * TCP Endpoint
+  */

@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "After the last received message, a UDP client (Mode=Normal) endpoint now waits 15 seconds before reverting its destination to the configured (broadcast/multicast) address, instead of 5 seconds.",
+ "how_observable": "Configure a UDP Normal endpoint at a broadcast address, e.g. 255.255.255.255:14550 or [ff02::1]:14550. A peer sends one MAVLink packet from a unicast address, so the endpoint locks onto that peer. The peer then stops sending. Wait about 6 seconds and route a message out through the endpoint. Original: sendto goes to the configured broadcast address, the 'switching back to broadcast' log appears, and a second listener on the broadcast port receives it. Mutant: the packet still goes only to the old unicast peer until about 15 seconds have passed.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "_read_msg re-arms nomessage_timeout on every received datagram. When the timer fires, _nomessage_timeout_cb restores sockaddr to config_sock, which is the revert to broadcast. The README says that when no MAVLink messages are received for 5 seconds, the endpoint switches back to broadcast mode. Changing the period to 15 s breaks that documented contract. The timeout is only created in Client mode and only re-armed on a successful read, so this path is live for normal UDP endpoints. The timer is the platform-independent Mainloop timeout mechanism, so the difference does not depend on the platform [reworded]. The tests survived because none of them exercise the no-message revert timing.",
+ "_response": "msg_011Chsk6YvXSsKTe7o3YywxU",
+ "_model": "claude-opus-5-5"
+}

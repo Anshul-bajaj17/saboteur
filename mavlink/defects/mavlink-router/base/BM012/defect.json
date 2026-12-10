@@ -1,0 +1,10 @@
+{
+ "id": "BM012",
+ "kind": "baseline",
+ "matched_to": "AM012",
+ "scope": "function _add_config",
+ "file": "src/common/conf_file.cpp",
+ "line": 235,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

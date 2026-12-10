@@ -1,0 +1,44 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -23,6 +23,7 @@
+ #include "ulog.h"
+ 
+ #include <limits.h>
++#include <string.h>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -650,6 +650,31 @@
+     EXPECT_FALSE(UdpEndpoint::validate_config(config)) << "with Undefined mode";
+ }
+ 
++TEST(UdpEndpointTest, ConfigBlockSrcSysOutAndInMapToDifferentFields)
++{
++    const ConfFile::OptionsTable *out_entry = nullptr;
++    const ConfFile::OptionsTable *in_entry = nullptr;
++    for (const auto *e = UdpEndpoint::option_table; e->key != nullptr; ++e) {
++        if (strcmp(e->key, "BlockSrcSysOut") == 0) {
++            out_entry = e;
++        } else if (strcmp(e->key, "BlockSrcSysIn") == 0) {
++            in_entry = e;
++        }
++    }
++    ASSERT_NE(out_entry, nullptr);
++    ASSERT_NE(in_entry, nullptr);
++
++    // skip the key pointer and the bool (plus padding); compare parser + storage location
++    const size_t skip = sizeof(const char *) * 2;
++    ASSERT_GT(sizeof(ConfFile::OptionsTable), skip);
++    const size_t len = sizeof(ConfFile::OptionsTable) - skip;
++    const char *a = static_cast<const char *>(static_cast<const void *>(out_entry)) + skip;
++    const char *b = static_cast<const char *>(static_cast<const void *>(in_entry)) + skip;
++
++    // the outgoing and incoming block lists must be stored in distinct config fields
++    EXPECT_NE(memcmp(a, b, len), 0);
++}
++
+ /**
+  * TCP Endpoint
+  */

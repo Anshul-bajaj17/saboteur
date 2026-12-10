@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UartEndpointTest, ConfigValidateBaud)\n{",
+   "new": "TEST(UartEndpointTest, OptionTableFilterKeysMapToOwnFields)\n{\n    struct Expect {\n        const char *key;\n        ConfFile::OptionsTable ref;\n    };\n    const Expect expected[] = {\n        {\"AllowSrcCompOut\",\n         {\"x\", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, allow_src_comp_out)}},\n        {\"BlockSrcCompOut\",\n         {\"x\", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, block_src_comp_out)}},\n        {\"AllowSrcSysOut\",\n         {\"x\", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, allow_src_sys_out)}},\n        {\"BlockSrcSysOut\",\n         {\"x\", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, block_src_sys_out)}},\n    };\n\n    for (const auto &e : expected) {\n        bool found = false;\n        for (const ConfFile::OptionsTable *t = UartEndpoint::option_table; t->key; t++) {\n            if (strcmp(t->key, e.key) == 0) {\n                found = true;\n                EXPECT_EQ(t->storage_offset, e.ref.storage_offset) << e.key;\n                EXPECT_EQ(t->storage_len, e.ref.storage_len) << e.key;\n            }\n        }\n        EXPECT_TRUE(found) << e.key;\n    }\n}\n\nTEST(UartEndpointTest, ConfigValidateBaud)\n{"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "The UartEndpoint config option table maps the AllowSrcCompOut key (and its sibling filter keys) to the matching UartEndpointConfig field, so an allow-list in config is not stored in the block-list field.",
+ "_response": "msg_011ChskLQvwzUySaGNe9T8ao",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,34 @@
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -1,4 +1,6 @@
+ #include "mainloop.h"
++
++#include "endpoint.h"
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -23,3 +23,22 @@
+     EXPECT_EQ(-1, ret);
+     mainloop.teardown();
+ }
++
++TEST(MainLoopTest, sniffer_sysid_configured)
++{
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++
++    Configuration config;
++    config.tcp_port = 0;
++    config.sniffer_sysid = 254;
++
++    Endpoint::sniffer_sysid = 0;
++    EXPECT_TRUE(mainloop.add_endpoints(config));
++    EXPECT_EQ(254u, static_cast<unsigned>(Endpoint::sniffer_sysid));
++
++    Endpoint::sniffer_sysid = 0;
++    mainloop.request_exit(0);
++    mainloop.loop();
++    mainloop.teardown();
++}

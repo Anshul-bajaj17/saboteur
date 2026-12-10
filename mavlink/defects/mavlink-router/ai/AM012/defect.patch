@@ -1,0 +1,10 @@
+--- a/src/common/conf_file.cpp
++++ b/src/common/conf_file.cpp
+@@ -253,7 +253,6 @@
+     c = _find_config(s, key, key_len);
+     if (c) {
+         c->value = value;
+-        c->value_len = value_len;
+         c->filename = filename;
+         c->line = line;
+     } else {

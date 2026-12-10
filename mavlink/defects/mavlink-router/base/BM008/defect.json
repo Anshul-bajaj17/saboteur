@@ -1,0 +1,10 @@
+{
+ "id": "BM008",
+ "kind": "baseline",
+ "matched_to": "AM008",
+ "scope": "function add_endpoints",
+ "file": "src/mainloop.cpp",
+ "line": 370,
+ "swap": "!= -> ==",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

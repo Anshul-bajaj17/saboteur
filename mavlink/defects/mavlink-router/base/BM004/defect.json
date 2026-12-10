@@ -1,0 +1,10 @@
+{
+ "id": "BM004",
+ "kind": "baseline",
+ "matched_to": "AM004",
+ "scope": "function open_ipv4",
+ "file": "src/endpoint.cpp",
+ "line": 1209,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

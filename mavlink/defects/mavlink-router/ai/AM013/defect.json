@@ -1,0 +1,28 @@
+{
+ "title": "Log file number reuse when only index 0 exists",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/logendpoint.cpp",
+   "old": "if (u >= prefix && u < UINT32_MAX) {",
+   "new": "if (u > prefix && u < UINT32_MAX) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Note that they are named `XXXXX-date-time`, where `XXXXX`\nis an increasing number."
+ },
+ "plausible_mistake": "Changing >= to > looks like a harmless tightening of the max-index search. It misses that the initial prefix is 0, so an existing file with index 0 no longer advances the prefix.",
+ "expected_effect": "When the log directory contains only a file numbered 00000, the next log is also numbered 00000 instead of 00001. The timestamp differs, so O_EXCL does not catch it. Numbers repeat instead of increasing, and the index-keyed old-log deletion map then loses entries, so MaxLogFiles/MinFreeSpace deletion can miss files.",
+ "id": "AM013",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "logging",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi6vSrKVsvvT1JiFrZF",
+  "index_in_response": 0
+ }
+}

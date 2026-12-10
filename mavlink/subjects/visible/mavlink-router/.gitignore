@@ -1,0 +1,17 @@
+/*.tar.xz
+/*.md5sum
+
+/build
+/mav.data
+/mav.parm
+/mav.tlog
+/mav.tlog.raw
+
+*~
+.*.swp
+cscope.out
+tags
+
+# Jetbrains IDEs
+.idea/
+compile_commands.json

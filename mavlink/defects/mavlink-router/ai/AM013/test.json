@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "#include \"mainloop.h\"",
+   "new": "#include \"binlog.h\"\n#include \"mainloop.h\"\n\n#include <dirent.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n\n#include <string>\n#include <vector>"
+  },
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "    EXPECT_EQ(-1, ret);\n    mainloop.teardown();\n}",
+   "new": "    EXPECT_EQ(-1, ret);\n    mainloop.teardown();\n}\n\nstatic std::vector<std::string> list_log_dir(const std::string &path)\n{\n    std::vector<std::string> names;\n    DIR *d = opendir(path.c_str());\n    if (!d) {\n        return names;\n    }\n    struct dirent *ent;\n    while ((ent = readdir(d)) != nullptr) {\n        if (ent->d_name[0] == '.') {\n            continue;\n        }\n        names.push_back(ent->d_name);\n    }\n    closedir(d);\n    return names;\n}\n\nTEST(MainLoopTest, log_file_index_increments_after_index_zero)\n{\n    const char *tmp = getenv(\"TMPDIR\");\n    std::string tmpl = std::string(tmp && *tmp ? tmp : \"/tmp\") + \"/mr_logidx_XXXXXX\";\n    std::vector<char> buf(tmpl.begin(), tmpl.end());\n    buf.push_back('\\0');\n    ASSERT_NE(mkdtemp(buf.data()), nullptr);\n    std::string dir(buf.data());\n\n    const std::string existing = \"00000-2000-01-01_00-00-00.bin\";\n    FILE *f = fopen((dir + \"/\" + existing).c_str(), \"w\");\n    ASSERT_NE(f, nullptr);\n    fclose(f);\n\n    Mainloop &mainloop = Mainloop::init();\n    mainloop.open();\n\n    bool found_next = false;\n    bool found_reused = false;\n    {\n        LogOptions conf;\n        conf.logs_dir = dir;\n        BinLog binlog{conf};\n        EXPECT_TRUE(binlog.start());\n        binlog.stop();\n\n        for (const auto &n : list_log_dir(dir)) {\n            if (n == existing) {\n                continue;\n            }\n            if (n.compare(0, 6, \"00001-\") == 0) {\n                found_next = true;\n            }\n            if (n.compare(0, 6, \"00000-\") == 0) {\n                found_reused = true;\n            }\n        }\n    }\n    mainloop.teardown();\n\n    EXPECT_TRUE(found_next);\n    EXPECT_FALSE(found_reused);\n\n    for (const auto &n : list_log_dir(dir)) {\n        unlink((dir + \"/\" + n).c_str());\n    }\n    rmdir(dir.c_str());\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s01_mainloop_test"
+ ],
+ "what_it_checks": "With an existing log file 00000-<ts>.bin in the log dir, starting a new BinLog must create a file with the next increasing index (00001-...), not reuse index 00000; the defect's `u > prefix` ignores index 0 and reuses it.",
+ "_response": "msg_011ChskUaD2eWmqZPPEoVpKg",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,61 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -16,6 +16,24 @@
+  * limitations under the License.
+  */
+ 
++#include <algorithm>
++#include <atomic>
++#include <chrono>
++#include <fstream>
++#include <functional>
++#include <list>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <set>
++#include <sstream>
++#include <string>
++#include <thread>
++#include <unordered_map>
++#include <vector>
++
++#define private public
++#define protected public
+ #include "autolog.h"
+ #include "binlog.h"
+ #include "endpoint.h"
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -39,6 +39,8 @@
+ #include "endpoint.h"
+ #include "tlog.h"
+ #include "ulog.h"
++#undef private
++#undef protected
+ 
+ #include <limits.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -545,6 +545,20 @@
+     // we can't call setup() without a real UART device
+ }
+ 
++TEST(UartEndpointTest, BaudRetryCyclesThroughAllBaudrates)
++{
++    UartEndpoint uart{"testname"};
++    uart._baudrates = {57600, 115200, 230400};
++    uart._current_baud_idx = 0;
++
++    EXPECT_TRUE(uart._change_baud_cb(nullptr));
++    EXPECT_EQ(1, static_cast<int>(uart._current_baud_idx));
++    EXPECT_TRUE(uart._change_baud_cb(nullptr));
++    EXPECT_EQ(2, static_cast<int>(uart._current_baud_idx));
++    EXPECT_TRUE(uart._change_baud_cb(nullptr));
++    EXPECT_EQ(0, static_cast<int>(uart._current_baud_idx));
++}
++
+ TEST(UartEndpointTest, ConfigValidateBaud)
+ {
+     UartEndpointConfig config;

@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include <limits.h>",
+   "new": "#include <limits.h>\n\n#include <errno.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n\n#include \"common/conf_file.h\""
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(LogEndpointTest, Init)\n{",
+   "new": "struct ConfOverrideData {\n    char key[64];\n};\n\nstatic int conf_override_parse_buf(const char *val, size_t val_len, void *storage,\n                                   size_t storage_len)\n{\n    if (val_len >= storage_len) {\n        return -EINVAL;\n    }\n    memcpy(storage, val, val_len);\n    ((char *)storage)[val_len] = '\\0';\n    return 0;\n}\n\nTEST(ConfFileTest, RedefinedKeyUsesNewValueLength)\n{\n    char path[] = \"/tmp/mavrouter_conf_XXXXXX\";\n    int fd = mkstemp(path);\n    ASSERT_GE(fd, 0);\n    const char content[] = \"[General]\\nKey=5760\\nKey=14550\\n\";\n    ssize_t w = write(fd, content, sizeof(content) - 1);\n    close(fd);\n    ASSERT_EQ(w, (ssize_t)(sizeof(content) - 1));\n\n    {\n        ConfFile conf;\n        ASSERT_EQ(conf.parse(path), 0);\n\n        ConfOverrideData data;\n        memset(&data, 0, sizeof(data));\n        static const ConfFile::OptionsTable table[] = {\n            {\"Key\",\n             false,\n             conf_override_parse_buf,\n             {offsetof(ConfOverrideData, key), sizeof(((ConfOverrideData *)0)->key)}},\n            {},\n        };\n        ASSERT_EQ(conf.extract_options(\"General\", table, &data), 0);\n        EXPECT_STREQ(data.key, \"14550\");\n    }\n    unlink(path);\n}\n\nTEST(LogEndpointTest, Init)\n{"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "When a key is redefined in a conf file with a longer value, the parsed value must be the full new value (14550), not truncated to the old value's length (1455).",
+ "_response": "msg_011ChskT4xrRJzDpKGfTvGXh",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,24 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include <limits.h>\n",
+   "new": "#include <limits.h>\n#include <string.h>\n"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    EXPECT_FALSE(UdpEndpoint::validate_config(config)) << \"with Undefined mode\";\n}",
+   "new": "    EXPECT_FALSE(UdpEndpoint::validate_config(config)) << \"with Undefined mode\";\n}\n\nTEST(UdpEndpointTest, ConfigBlockSrcSysOutAndInMapToDifferentFields)\n{\n    const ConfFile::OptionsTable *out_entry = nullptr;\n    const ConfFile::OptionsTable *in_entry = nullptr;\n    for (const auto *e = UdpEndpoint::option_table; e->key != nullptr; ++e) {\n        if (strcmp(e->key, \"BlockSrcSysOut\") == 0) {\n            out_entry = e;\n        } else if (strcmp(e->key, \"BlockSrcSysIn\") == 0) {\n            in_entry = e;\n        }\n    }\n    ASSERT_NE(out_entry, nullptr);\n    ASSERT_NE(in_entry, nullptr);\n\n    // skip the key pointer and the bool (plus padding); compare parser + storage location\n    const size_t skip = sizeof(const char *) * 2;\n    ASSERT_GT(sizeof(ConfFile::OptionsTable), skip);\n    const size_t len = sizeof(ConfFile::OptionsTable) - skip;\n    const char *a = static_cast<const char *>(static_cast<const void *>(out_entry)) + skip;\n    const char *b = static_cast<const char *>(static_cast<const void *>(in_entry)) + skip;\n\n    // the outgoing and incoming block lists must be stored in distinct config fields\n    EXPECT_NE(memcmp(a, b, len), 0);\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "In the UDP endpoint option table, the BlockSrcSysOut and BlockSrcSysIn keys must map to different config fields (same parser, different storage offset); the defect makes BlockSrcSysOut store into the incoming field so both entries become identical.",
+ "_response": "msg_011ChskqXsE9txUcvfM2E1ag",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

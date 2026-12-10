@@ -83,7 +83,7 @@ def redact_md(path, design=False):
 
 def _redact_md(path, design=False):
     rel = os.path.relpath(path, DST)
-    anchors = DOC_ANCHORS[SUBJECT].get(rel, []) if os.path.dirname(rel) == '' else []
+    anchors = DOC_ANCHORS.get(SUBJECT, {}).get(rel, []) if os.path.dirname(rel) == '' else []
     seen = set()
     def hit(ln):
         for a in anchors:
@@ -183,7 +183,7 @@ def redact_code(path):
         else:
             keep.append(ln)
     rel = os.path.relpath(path, DST)
-    for anchor, count in CODE_ANCHORS[SUBJECT].get(rel, []):
+    for anchor, count in CODE_ANCHORS.get(SUBJECT, {}).get(rel, []):
         hits = [i for i, ln in enumerate(keep) if anchor in ln]
         if len(hits) > 1:
             raise SystemExit(f'{rel}: anchor {anchor!r} found {len(hits)} times')

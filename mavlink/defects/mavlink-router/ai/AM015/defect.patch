@@ -1,0 +1,11 @@
+--- a/src/logendpoint.cpp
++++ b/src/logendpoint.cpp
+@@ -224,7 +224,7 @@
+     // need to delete any files. Maps in C++ are ordered by the keys, so this iteration is
+     // guaranteed to happen in index order (oldest -> newest)
+     for (auto &pair : file_map) {
+-        if (bytes_to_delete <= 0 && files_to_delete <= 0) {
++        if (bytes_to_delete <= 0 || files_to_delete <= 0) {
+             break;
+         }
+ 

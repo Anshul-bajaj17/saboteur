@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include <limits.h>",
+   "new": "#include <limits.h>\n#include <string.h>"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UdpEndpointTest, ConfigValidateMode)",
+   "new": "TEST(UdpEndpointTest, OptionTableBlockSrcCompInHasOwnStorage)\n{\n    // Option table order: address, mode, port, filter, AllowMsgIdOut, BlockMsgIdOut,\n    // AllowSrcCompOut, BlockSrcCompOut, AllowSrcSysOut, BlockSrcSysOut, AllowMsgIdIn,\n    // BlockMsgIdIn, AllowSrcCompIn (12), BlockSrcCompIn (13), ...\n    // The key is the first member; everything after it describes parser and storage target.\n    // AllowSrcCompIn and BlockSrcCompIn must be stored in different config fields.\n    const size_t skip = sizeof(const char *);\n    const size_t entry_size = sizeof(UdpEndpoint::option_table[0]);\n    const unsigned char *allow_entry =\n        reinterpret_cast<const unsigned char *>(&UdpEndpoint::option_table[12]);\n    const unsigned char *block_entry =\n        reinterpret_cast<const unsigned char *>(&UdpEndpoint::option_table[13]);\n\n    EXPECT_NE(0, memcmp(allow_entry + skip, block_entry + skip, entry_size - skip));\n}\n\nTEST(UdpEndpointTest, ConfigValidateMode)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "The UDP endpoint option table must map AllowSrcCompIn and BlockSrcCompIn to different config fields (storage targets), so that BlockSrcCompIn=N fills block_src_comp_in rather than the allow list. With the defect both entries point to allow_src_comp_in and the check fails.",
+ "_response": "msg_011ChskPk3jTikBcEyF6HL7E",
+ "_model": "claude-sonnet-5-5"
+}

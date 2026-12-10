@@ -1,0 +1,28 @@
+{
+ "title": "Baudrate cycling skips the last configured baudrate",
+ "defect_class": "serial-endpoints",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "_current_baud_idx = (_current_baud_idx + 1) % _baudrates.size();",
+   "new": "_current_baud_idx = (_current_baud_idx + 1) % (_baudrates.size() - 1);"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "List of baudrates to use for the UART connection. The values will be cycled\n# through until valid MAVLink packets are received."
+ },
+ "plausible_mistake": "A developer wanting to keep the index within the last valid element subtracts one from the size, as if the modulo operand were a maximum index rather than a count. This is a classic off-by-one.",
+ "expected_effect": "With two or more baudrates configured, the retry callback never advances to the last entry. With two bauds the index stays at 0 forever, so the second baud is never tried. A device that only answers at that baud is never reached, and the log keeps reporting a retry on the first baud.",
+ "id": "AM001",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "serial endpoints",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChshxxG1xabe8826dMKm9",
+  "index_in_response": 0
+ }
+}

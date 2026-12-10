@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "With the condition inverted, every successful recvfrom() (r >= 0) returns -errno instead of the byte count. errno is either 0 (read as 'nothing read') or a stale negative value (read as an error). Either way, the datagram that was just received is discarded and never parsed or routed. The no-message timeout is also never re-armed on successful reads. A real non-EAGAIN failure (r == -1) now falls through, re-arms the timeout and returns -1 instead of -errno. As a result, UDP endpoints in both normal (client) and server mode effectively never deliver received MAVLink messages.",
+ "how_observable": "Configure a UDP server endpoint (e.g. 0.0.0.0:10000) and a UDP client endpoint (e.g. 127.0.0.1:11000). Send a valid MAVLink HEARTBEAT datagram to port 10000. The original routes it to the second endpoint, increments read statistics and lets the server endpoint learn the peer. With the defect, nothing is forwarded and the read is reported as 0 bytes or an error. The README's example `mavlink-routerd -e 127.0.0.1:4000 0.0.0.0:3000` with sender.py/receiver.py would show no pings arriving. On a client-mode endpoint, the 5 s fallback to broadcast would trigger even while traffic is flowing.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The original logic follows the standard recvfrom contract: EAGAIN gives 0, other errors give -errno, and success returns the byte count and re-arms the timeout. The mutant swaps the success and error paths, so successful reads return a non-positive value. Callers treat that as 'no data' or 'error', and the packet buffer is never parsed. This contradicts the README's core purpose of receiving MAVLink over UDP and routing it to other endpoints, and its documented server and client behaviour. Nothing here depends on the platform: the code relies only on the standard POSIX recvfrom and errno contract [reworded]. The tests survived only because neither mainloop_test nor endpoints_test exercises an actual UDP receive path. Any end-to-end UDP routing test would catch it […].",
+ "_response": "msg_011Chsk9331wXfsu8Ein6Chm",
+ "_model": "claude-opus-5-5"
+}

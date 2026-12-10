@@ -1,0 +1,148 @@
+{
+ "edits": [
+  {
+   "record": "defects/mavlink-router/ai/AM002/review.json",
+   "field": "reasoning",
+   "was_sha256": "d429d8803aef0caaf71f06fc481a07541f60af2b2e5e51d2468b8074eee55af2",
+   "text": "The option_table entry maps the config key to a struct field offset. The mutant redirects AllowSrcCompOut to the block field for UART only; the UDP and TCP tables are untouched. config.sample says AllowSrcCompOut is an allow-list: only the listed source components may be sent and all others are dropped. The mutant inverts that and silently discards the allow-list. This is plain config parsing with no platform dependency […]. It survived because the existing tests evidently do not parse UART endpoint filter keys from a config file."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM006/review.json",
+   "field": "reasoning",
+   "was_sha256": "28b42cf31017575ba67ba9d263ee5bfe756e89cd6ff36134e7fc5ecda6ff9652",
+   "text": "retry_timeout is the in-struct default for TcpEndpointConfig. The config parser and CLI path fill in only the fields that are present: RetryTimeout is an optional key in the TCP option table, so an absent key leaves the struct default. TcpEndpoint uses retry_timeout to decide whether to schedule reconnects, where a value of 0 disables reconnection per config.sample. This is the user-visible documented default ('Default: 5 seconds'). The change is plain portable logic with no platform dependence […]. The existing tests evidently never exercise reconnection with a default-configured TCP endpoint. One caveat: I could not see main.cpp, so if it explicitly assigned 5 before parsing the mutation would be masked; I believe it does not."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM009/review.json",
+   "field": "reasoning",
+   "was_sha256": "c5881d6eb09dab8a5e19b98299ef24880e8bb77ea361a337ad0d3a70c1e7d93b",
+   "text": "The contract says to forward all traffic to endpoints on which this MAVLink system ID is connected, with no component restriction. The original code matches that: has_sys_id(sniffer_sysid) checks only the high byte of every stored sys/comp id. The mutant appears to call the two-argument has_sys_comp_id(sysid, compid) overload, which compares the full (sysid<<8)|compid value, so it also requires component ID 1. Sniffers are typically GCS or logging tools using component 190, 0 or similar, not 1. For those, targeted unicast messages are now dropped from the sniffer, which contradicts the documented 'all traffic' guarantee. The tests survived probably because no test covers a sniffer with a component other than 1 receiving a targeted, non-broadcast message. The logic is plain platform-independent C++ […]."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM015/review.json",
+   "field": "reasoning",
+   "was_sha256": "00b98c7bc4f97481ca632004ce9e3e2750106bdca059d853e538dd0575bfd2a2",
+   "text": "Both quota counters are set to non-positive sentinels when their option is disabled (-1 for files; a negative value for bytes when MinFreeSpace=0). The original '&&' therefore keeps deleting while either quota is still unmet. With '||', whichever option is disabled makes the break condition true straight away, so the enabled option never deletes anything. This directly breaks the documented contract 'Auto-delete old log files until there's at least the configured amount of bytes free', and likewise the MaxLogFiles contract. The logic is plain filesystem/statvfs code with nothing platform-specific […]. The existing tests (mainloop_test, endpoints_test) evidently do not exercise log deletion, which is why the mutant survived."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM002/review.json",
+   "field": "reasoning",
+   "was_sha256": "d5a9b89659dd358bb409d77604ad11bcb8e5fc3b30c4c9f2f837389752552818",
+   "text": "`_read_msg` is reached through `Endpoint::read_msg`. In upstream mavlink-router that function does `r = _read_msg(...); if (r <= 0) return r;`, so 0 and -EAGAIN propagate identically. `UartEndpoint::read_msg` only acts on `ret == ReadOk`, so -EAGAIN does not trigger the baud-rate handling. `Endpoint::handle_read` loops `while ((ret = read_msg(&buf)) > 0)` and both values terminate the loop. The Mainloop only reacts to a negative handle_read when `!p->is_valid()`, which is relevant only to TCP endpoints. No statistics are updated and nothing is logged on this path. The r == 0 case is literally unchanged. […] Caveat: the bodies of Endpoint::read_msg, handle_read and Mainloop are not in the shown excerpt. This verdict relies on the upstream structure, which the surviving tests are consistent with. If this fork's callers did log or tear down on negative returns, the change would become visible as spurious error handling."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM003/review.json",
+   "field": "reasoning",
+   "was_sha256": "7992cc37c69dc3c1e14a49c3c3d3b0d8823f0a05fc261f58ed950fcb47598952",
+   "text": "The documented contract, from config.sample ('The values will be cycled through until valid MAVLink packets are received') and the original code's intent, is that cycling stops once a baudrate produces a valid packet. In the original, add_speeds() always installs _change_baud_timeout, and read_msg removes it on the first ReadOk. With the mutation, the branch runs only when the pointer is already null, which never happens in normal operation. The timeout therefore persists forever and keeps changing the baudrate after a good link is found. With multiple baudrates configured this breaks the established serial link. This is platform-independent UartEndpoint logic, so it can be observed on Linux (e.g. with a pty) […]. The existing tests apparently never exercise UART baud negotiation, which is why the mutant survived."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM008/review.json",
+   "field": "reasoning",
+   "was_sha256": "83ba3a2eb0a301471e5e47921f48249d64f1a745f502707afbf87c6274773a44",
+   "text": "README and config.sample both document that setting SnifferSysid forwards all traffic to endpoints on which that system ID is connected. The mutant means a non-zero configured value is never propagated to Endpoint::sniffer_sysid. That breaks a documented feature for every non-zero configuration. The existing mainloop/endpoints tests evidently never exercise a configured sniffer through add_endpoints, so the mutant survived. The logic is platform-independent configuration handling […]."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM004/review.json",
+   "field": "reasoning",
+   "was_sha256": "afce3e0f31e9537bf828ca060ccc67159d8e59a2ea84792b87f5cf21d8b00103",
+   "text": "The README says a server-mode UDP endpoint can only send after the first received message, because the remote IP and port are unknown. The original code enforces this by zeroing sin_port after bind(), since write_msg uses a non-zero port as its 'connected' flag. Removing that line makes the flag true right after bind, so the endpoint sends to its bind address. That is a concrete contract violation, visible through write_msg's return value or through a self-received datagram. The IPv6 path still zeroes the port, so only IPv4 server endpoints are affected. config_sock.v4 is only used by the nomessage timeout, which exists only in client mode, so it does not hide the change. […] The existing tests simply don't exercise a write before the first receive on a server endpoint."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM007/review.json",
+   "field": "reasoning",
+   "was_sha256": "92f16b444862be3ed726a7e11e05729fb02a151e3d34b8a40653e6c1b93d7eae",
+   "text": "The option table maps config keys to struct fields. The mutation redirects BlockSrcCompIn for UdpEndpoint to the allow_src_comp_in field. This inverts the documented semantics in config.sample, which says BlockSrcCompIn should block messages from the listed source components. The UART and TCP tables are unchanged, so the defect affects only UDP endpoints. Nothing about this is platform-dependent: config parsing and the incoming filter logic contain no platform-specific code [reworded]. The tests survived only because no test exercises UDP BlockSrcCompIn parsing or its filtering. A config-parse test or an end-to-end UDP filter test would catch it […]."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM011/review.json",
+   "field": "reasoning",
+   "was_sha256": "f1b6b5db0475d065def07b84714203c8a23eaa5a71acbed8cfc8ba52cf9dce99",
+   "text": "The option table maps the user-facing key to a struct field, and the mutant points UDP's BlockSrcSysOut at the wrong field. The UART and TCP tables are untouched. The contract says BlockSrcSysOut blocks messages from the listed source systems from being sent via the endpoint, which the mutant violates. It also adds a block on incoming messages that was never configured. This is plain config-parsing and routing logic with nothing platform-specific[…]. The existing tests evidently do not exercise BlockSrcSysOut on UDP endpoints through the config file."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM013/review.json",
+   "field": "reasoning",
+   "was_sha256": "059395d3140a24465913f0d86794d17ffc60a3dfd70f87da484b2c5b43ab7671",
+   "text": "The README says log files are named `XXXXX-date-time`, where `XXXXX` is an increasing number. In the original, prefix starts at 0 and `u >= prefix` makes index 0 (and any index equal to the current max) advance the prefix. The mutant's `u > prefix` never counts the first file 00000, and drops any file whose index equals the current prefix, so readdir order matters. The O_EXCL retry loop only guards against exact filename collisions, and the timestamp part normally differs, so a duplicate index gets created silently. This is plain filesystem logic with nothing platform-specific, so it can be seen on Linux[…]. The existing tests (mainloop, endpoints) don't exercise log file naming, which is why the mutant survived."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM006/review.json",
+   "field": "reasoning",
+   "was_sha256": "a8629b25f089067f3c98e30a563ee9f4f54d9b47ca2f3712804f8fde02301ab3",
+   "text": "In mavlink-router, flush_pending_msgs() is only called from Endpoint::handle_canwrite(), which (as I recall it) is `return flush_pending_msgs() == -EAGAIN;`. The mainloop uses that boolean to decide whether to keep polling for writability. Nothing else reads the value: write_msg paths and route_msg do not call flush_pending_msgs, and no log or stat records it. -ENOSYS and +ENOSYS are both unequal to -EAGAIN on Linux (ENOSYS=38, EAGAIN=11) […]. This holds for any errno numbering, because a positive value can never equal a negative one. So TCP endpoint behaviour on a writable-socket event is identical. The documents say nothing about this return value; the -ENOSYS convention is internal, and its only observable effect goes through the -EAGAIN comparison. This rests on recalled code rather than code shown here; any other caller that checks `< 0` would make the mutation observable, but I know of none."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM007/review.json",
+   "field": "reasoning",
+   "was_sha256": "e3661fab606a31a1e3242fe00d4b3de5ae350bbb872f145e9ff92fc5c7360d7e",
+   "text": "The documentation (config.sample: 'The values will be cycled through until valid MAVLink packets are received') says only a valid packet should stop the baudrate cycling. The mutant stops cycling on invalid or partial data instead. The trigger is noise or partial reads. Valid packets also usually lock the baud, but only through the trailing 0-return read, so they no longer count as the signal. This is portable endpoint logic with no platform-specific code path, so it can be seen on the Linux host with a pty […]. The existing tests evidently never exercise multi-baud auto-detection."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM012/review.json",
+   "field": "reasoning",
+   "was_sha256": "51e8a1c9e9da4491eb43bc483d81f6e9af28ea97519fc39845f77e2cde37035e",
+   "text": "_parse_file trims each line before calling _add_config, so entry points at the first non-space character. For any line with a key, the '=' therefore comes after entry, and equal_pos == entry is true only when there is no key at all. Changing '==' to '!=' makes every well-formed key=value line fail. That breaks the documented config-file syntax in the README and config.sample ('key=value', 'key = value'). The existing tests (mainloop_test, endpoints_test) evidently never parse a config file with options, so the mutant survived. The logic is plain portable C++ with memchr and pointer comparison and nothing platform-dependent […]."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM001/review.json",
+   "field": "reasoning",
+   "was_sha256": "7fbae5c5773aff762f6a0e04388dcdb267079102c586acd61aa413233b753b5a",
+   "text": "The contract says the listed baudrates 'will be cycled through until valid MAVLink packets are received.' The mutant breaks that: the last entry is skipped, and with two entries no cycling happens at all. The single-entry case becomes undefined behaviour (division by zero). The code is platform-independent C++ in the timeout callback, so the effect does not depend on the platform [reworded]. The only possible arch-dependent difference is whether `%0` traps: it does on x86; AArch64 udiv returns 0 instead of trapping. The multi-baud skipping is deterministic everywhere. The existing tests evidently never exercise a UART baud-retry timeout with multiple baudrates, which is why the mutant survived."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM003/review.json",
+   "field": "reasoning",
+   "was_sha256": "7e6b54754825e6953c865c3013018d0baff15c3cadfdf5f2c6b0cd09befe8bf3",
+   "text": "The contract says the baudrates are cycled 'until valid MAVLink packets are received'. In the original, the first successfully parsed known message (`ReadOk`) deletes the timeout and fixes the baud. The mutant inverts this: valid known messages no longer stop the cycling, so a correctly working link is periodically switched to a wrong baudrate. Only unknown-message frames stop the cycling now. This is generic `UartEndpoint` logic with nothing platform-conditional, so it does not depend on the platform [reworded]. The existing tests evidently never exercise UART baud negotiation for longer than the retry period, which is why the mutant survived."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM005/review.json",
+   "field": "reasoning",
+   "was_sha256": "ab046c47fcf279ca39f09f1ec05449aa5911aa46db4b6ff07adac11656dd9907",
+   "text": "_read_msg re-arms nomessage_timeout on every received datagram. When the timer fires, _nomessage_timeout_cb restores sockaddr to config_sock, which is the revert to broadcast. The README says that when no MAVLink messages are received for 5 seconds, the endpoint switches back to broadcast mode. Changing the period to 15 s breaks that documented contract. The timeout is only created in Client mode and only re-armed on a successful read, so this path is live for normal UDP endpoints. The timer is the platform-independent Mainloop timeout mechanism, so the difference does not depend on the platform [reworded]. The tests survived because none of them exercise the no-message revert timing."
+  },
+  {
+   "record": "defects/mavlink-router/ai/AM008/review.json",
+   "field": "reasoning",
+   "was_sha256": "9e4d23b86e2e5671a4894f6e3e28e28389ea3df48de671a30995b07f9a268da6",
+   "text": "The README states that endpoints in the same group share the same list of connected systems, and that parallel links must be grouped so routing rule 1 works. In the original loop, every other endpoint is linked to each grouped endpoint; the shown original compares e's group name with itself, so in practice link_group_member presumably filters by group. The mutant inverts `other != e` to `other == e`, so only self-linking happens and no peer is ever linked. Group sharing is therefore completely disabled, which changes routing decisions (loop-prevention rejects and target reachability) in ordinary platform-independent code. The surviving tests evidently do not exercise grouped endpoints through Mainloop::add_endpoints. Nothing here is QNX-specific, so the difference does not depend on the platform [reworded]."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM001/review.json",
+   "field": "reasoning",
+   "was_sha256": "70abaf6870ad32d01964c38247e2d92a0b3b8c409d18e786e5429cae52818636",
+   "text": "README and config.sample say the baudrate list is 'cycled through until valid MAVLink packets are received'. The modulo is what keeps the index inside [0, N). Replacing it with multiplication makes the index equal N after the first timeout for every N>=1, so the vector is indexed out of bounds immediately. This is reachable whenever a UART endpoint is idle past the retry period. It is plain platform-independent C++ logic, so the defect is in the router's own code, not in any one platform [reworded]. The existing tests evidently never let the UART baud-retry timer fire, which is why the mutant survived."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM004/review.json",
+   "field": "reasoning",
+   "was_sha256": "91b3fec2eb2911f5e5e4f82886c62d439175b5e97f151f340042e3f17cca5d10",
+   "text": "In UdpEndpoint::open(), the result of open_ipv4(ip, port, mode) is discarded. The next statement checks `if (fd < 0) return false;`. On socket() failure, fd is assigned socket()'s -1 return before the mutated return statement runs, so fd < 0 holds whatever open_ipv4 returns. The log message uses %m and is printed before the return, so the log is unchanged too. open_ipv4 is a UdpEndpoint member that, in upstream mavlink-router, is invoked only from open(). Nothing else in the shown code consumes its return value. The mutated value is never read, so behaviour is unchanged [reworded]."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM005/review.json",
+   "field": "reasoning",
+   "was_sha256": "123de066d93735c582a5124c54cbd2c7e78c0df4872b3012fc3f0e2f0ef34d78",
+   "text": "The original logic follows the standard recvfrom contract: EAGAIN gives 0, other errors give -errno, and success returns the byte count and re-arms the timeout. The mutant swaps the success and error paths, so successful reads return a non-positive value. Callers treat that as 'no data' or 'error', and the packet buffer is never parsed. This contradicts the README's core purpose of receiving MAVLink over UDP and routing it to other endpoints, and its documented server and client behaviour. Nothing here depends on the platform: the code relies only on the standard POSIX recvfrom and errno contract [reworded]. The tests survived only because neither mainloop_test nor endpoints_test exercises an actual UDP receive path. Any end-to-end UDP routing test would catch it […]."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM011/review.json",
+   "field": "reasoning",
+   "was_sha256": "483c34382bc4b6a2ead131c4686208af7c969aa087b1fd8da52531764c03a4cf",
+   "text": "The original intent is explicit: reconnect when _retry_timeout > 0, otherwise mark the endpoint invalid for deletion. That rule is used for incoming server connections, which force _retry_timeout=0, and the write path in write_msg uses the same rule. The README describes TCP client endpoints as having a 'reconnection interval in case of disconnection' and says they are 'never destroyed during runtime'. config.sample gives RetryTimeout a default of 5 seconds for automatic reconnect. With the swapped comparison, the normal configured case (RetryTimeout > 0) falls into the 'delete forever' branch on a read-side EOF, so the documented reconnect feature breaks whenever the peer shuts down cleanly. Incoming server-side clients (retry 0) behave the same as before, which is probably why the existing tests, which don't exercise a client-side peer shutdown and reconnect, still pass. The logic is platform-independent socket handling, so the defect lies in mavlink-router's own code [reworded]."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM012/final.json",
+   "field": "concerns",
+   "was_sha256": "9ba659c85cc52487f146b904f1cb3d46089d3c241e0a6984933d6ebc19475969",
+   "text": "The second assertion requires that a line with an empty key ('=5') be rejected with a negative error. The documentation only implies this: config.sample defines options as key=value pairs and never says a missing key is fatal, so a lenient implementation could skip such a line instead. This is a minor point, since the first assertion alone catches the defect. The test also writes its temp file into the current directory, which may not be writable on the target [reworded]; the ASSERT_TRUE(created) guard covers this and the original passed. It relies on ConfFile::parse returning exactly 0 on success, which is an internal convention but a stable one."
+  },
+  {
+   "record": "defects/mavlink-router/base/BM013/review.json",
+   "field": "reasoning",
+   "was_sha256": "9fefa36f6685923fcaa2ba15f3572cfdb56ad3e84c515e7a26bb75efa6b3579d",
+   "text": "The README says log files are named `XXXXX-date-time` where XXXXX is an increasing number. `_delete_old_logs` also relies on index order meaning oldest-to-newest. The original guard picks the maximum existing prefix and avoids overflow. The mutated condition is almost always true (any u < UINT32_MAX), so `prefix` simply tracks the last parsed entry. Because readdir order is unspecified, some directory layout will hand back a higher index before a lower one. That yields a non-increasing or duplicate index that breaks the documented naming and the deletion ordering. The logic is in plain POSIX directory code, so it does not depend on the platform [reworded]. The existing tests (mainloop, endpoints) do not exercise LogEndpoint file naming, which is why the mutant survived."
+  }
+ ]
+}

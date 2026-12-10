@@ -1,0 +1,28 @@
+{
+ "title": "Log deletion loop stops as soon as either limit is satisfied",
+ "defect_class": "other-logic",
+ "edits": [
+  {
+   "file": "src/logendpoint.cpp",
+   "old": "if (bytes_to_delete <= 0 && files_to_delete <= 0) {",
+   "new": "if (bytes_to_delete <= 0 || files_to_delete <= 0) {"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Auto-delete old log files until there's at least the configured amount of\n# bytes free on the storage device."
+ },
+ "plausible_mistake": "Mixing up && and || in the loop-exit condition. A developer may read it as 'stop when either requirement is met' rather than 'stop when both are met'.",
+ "expected_effect": "When MaxLogFiles is 0, files_to_delete is -1, so the loop breaks at once. MinFreeSpace-driven deletion therefore never removes any log and the disk keeps filling. When both limits are set, deletion also stops after one limit is met and the other is left unmet.",
+ "id": "AM015",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "logging",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi6vSrKVsvvT1JiFrZF",
+  "index_in_response": 2
+ }
+}

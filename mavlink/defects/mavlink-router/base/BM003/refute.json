@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The reviewer's claim holds. add_speeds() always installs _change_baud_timeout, so the pointer is non-null when traffic arrives. With the mutated guard (== nullptr), the branch that deletes the timeout never runs on the first ReadOk. _change_baud_cb returns true, so the timer is periodic and keeps rotating _current_baud_idx and calling set_speed every UART_BAUD_RETRY_SEC, even after a valid packet has arrived. This contradicts the documented contract in config.sample: 'The values will be cycled through until valid MAVLink packets are received.' With two or more baudrates, the working rate is abandoned and the serial link is corrupted. With one baudrate, the periodic retry log persists and the 'keeping it' log never appears. The change is not equivalent: the observable baud setting differs after the timeout, on any platform including a Linux pty. I see nothing in the shown code that would make the scenario unreachable. The project's tests (googletest unit tests and a few scenario tests) do not appear to exercise UART baudrate negotiation, so the survival is consistent with a real gap.",
+ "_response": "msg_011ChskGavrY2Gm29HgpHpYQ",
+ "_model": "claude-opus-5-5"
+}

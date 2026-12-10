@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chsk6Ym7B184AK2HmgDDG",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSnAsKEAgUGAI4AUIIdGhpbmtpbmcSDFhbgtI0upPbxbX7wxoMYO+5jq5mL0ViywqUIjAJP0wly6Cf6z0u6LgHJsmdmERXObLdV2l8Go4AntdDRGZeI6ZXomFsFYQL4DhANygquQpY4dRkTWhJ62USExGkaNnaCo9SSgrc7OSzObJK4EJCrmSGmQEARw/kVu/ubSyq8HrYAa9fcMpcbRkgs7chIwRGB2TnXoIDqQld7erv4TkCHrQrJUTfLdt84udy4xueOuTThEMQrUlyahZwoL6FlK4SwGPEwy3cYVolX6cd77k7WvyatiR5lAynnW8gcKxaDMBSDnxppkYlpsbeMkiOx7J/Oy22hZc1U88Rri5eLLn5HNZcFK5D66DhJNtevaF9kwy1zIH0MCGVGQS2O6AcV6xeicl9JyLCqLRiybEuBNNOcZKsW4CjztEj/8ytqUVBIgFKWAga++9Mvc+CJt9vMgPNCIkow5yvUp/LBoSQG2kvjlqnQiTcwjMKwHHZ7XNI5ZeLgYptV18mMXH/XFuuf64exWS+/CakeLmE/wVxfE2/Dcsieb0wB1yYO/NvFT8UwLfX/tqeIV4FYhRtOb4O9pJuSK5lTi0dOBEeHsiH0l+rSEjmVf14X1QA22RiA/NDQWeRET7SSFiczYNmRVb2nn7TB9OybcldqAbyObiaRcAN86hcyyEFwhj7+X3LO90NVe2Mxtc/aP5y/cMOpvItZjFA35LCnE+104Jc3ZYtsc/cur7mtYt+wDW0zE+toKPGp9BF3EUD3RMLfunyQ7Xbs2YGYAmfiLNdbF7iilMJYx+xNMxXcXdt3LldR0NxzUA9VoxomoTJY8pGhMHXPttUP9bK8wPCrSoZl+CmEnQ2tDH8fzsExSbseIb2xVCEXcysVJVVWPvKTa+DyO+nxUt2hpnsk66NNl87gvmNCH0LkvJK29ho6jX/Hmk+hl1+kgUzjSg+NyuYXWtHZpY3sxNe5pigRjw0AkwLb7ryhajJK3B6Xu7D/kss9vS2JG4vJR5nLmZYYW1MJpmSbCeKb9j5jRpmQevSGJqRoK/j4zR0lrEIHJ43KQU9NzEJ213Ys/lI4ywI5R8HvvqBusANeDayhZ2PayHYzzpMG2q0p7spuhWk8WP2BJp35rTK3V4/VeVQyZGlUympKAFqC2oUysrt3X4Z3PErgdvkg4seAtARRqnKyLnJe9XkGpdF1jU+8cRRvDs5fxH6bPE3iDajT6wB1NH/T57FglZhL5D5s8FgulddESPlYxuzbJTsh//tkDCeWpep/qt2z2vP6WNemNKV/moV97vEphTkHji3KwZIT9w1VAZnNEo4vCbvJDBYtI0xWSUrfIGk49hUu0cyINRskLJJbbW6/Z4U62rbo2Jwr9Luo7uVx408YlVZaOWyoRCKCEvSDrudoTN2yK3ChuDQyNcDw07qdcErPE9vUHZEGLgWocq2YGctKmqna5HCqS9kKlPDrjAT9woh/1sxvbWcIKl9M6KDyG1H48uGfYnfxVlMTx3BhdQSAWsfy0pfJ1n2Y2/1YUIURMJ520iKz8jiJXIrMjLmdhOaya3lMknQkZSiqFjUfYfmy9zQeHWcyeqb0xWrBxNRLfAL5uyngEMg54DCbAzUzAyMqMJjQxYJw9osSIofFGVgX0ZMJdXLBDOrJlQ2MY67StTXKXekjlVFVKoVBB4/xMPMfqRBd0Z7xnMSQb11d56tcgDVcpHs1uU0nvtTDnJ4JKJ+Rwa2TwbAT1ELZvk3dE+Fto/lDT/xB3TLIRJ2LwpcSbLZ3QEor1yG6Kkad7V7D+7+3PJ0fjNt+QpGVU1e8LDbcoIqKChIPofUapOTtk5hbHjz7FI8oFlFwke9OA+liS7eN8LbcYoaRKLwoLr5/d755HmDTlyxNjCNuRq8PKaY178w/hgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"The baud-retry callback now advances the index modulo (N-1) instead of N, where N is the number of configured baudrates. With N=2 the index is always 0, so the second baudrate is never tried. With N>2 the last baudrate is never tried. With N=1, which is the default (115200), the expression is `% 0`: integer division by zero, undefined behaviour, typically SIGFPE on x86.\", \"how_observable\": \"Configure a UartEndpoint with `Baud = 57600,115200` on a device or pty that sends no valid MAVLink. After UART_BAUD_RETRY_SEC the original logs 'Retrying UART ... on new baudrate: 115200' and calls set_speed(115200). The mutant computes (0+1)%1 = 0 and keeps retrying 57600 forever. A peer sending MAVLink only at 115200 is never synced. A test could check the logged or set baudrate, or check that traffic arrives. Separately, a single-baud UART endpoint (the default) receiving no data hits `% 0` when the first retry timer fires; on x86 Linux this crashes the daemon with SIGFPE.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"The contract says the listed baudrates 'will be cycled through until valid MAVLink packets are received.' The mutant breaks that: the last entry is skipped, and with two entries no cycling happens at all. The single-entry case becomes undefined behaviour (division by zero). The code is platform-independent C++ in the timeout callback, so the effect does not depend on the platform [reworded]. The only possible arch-dependent difference is whether `%0` traps: it does on x86; AArch64 udiv returns 0 instead of trapping. The multi-baud skipping is deterministic everywhere. The existing tests evidently never exercise a UART baud-retry timeout with multiple baudrates, which is why the mutant survived.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 9333
+  },
+  "cache_creation_input_tokens": 9333,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 5134,
+  "output_tokens": 1001,
+  "output_tokens_details": {
+   "thinking_tokens": 344
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "7d96c5add44939aa0c3fcf96cecb09c8812381da75953dc5f2f7dca1cca9cdc4"
+  },
+  "counted_input_tokens": 13974,
+  "checked": {
+   "text_sha256_as_answered": "6b8aeae5b3d2ca6896f3fa5f93165907f82097d1f2c1299bf9f81f77ffbd2b4f",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

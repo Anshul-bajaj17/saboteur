@@ -37,8 +37,10 @@ def mask(src):
         i += 1
     return ''.join(out)
 
-def functions(src):
-    """[(name, start_offset, end_offset)] of function bodies (offsets of '{' and matching '}')."""
+def functions(src, cpp=False, qualified=False):
+    """[(name, start_offset, end_offset)] of function bodies (offsets of '{' and matching '}'). cpp: the C++ rules
+    (functions_cpp); qualified: the name with its class (C++ only)."""
+    if cpp: return [(q if qualified else n, o, c) for n, q, s, o, c in functions_cpp(src)]
     m = mask(src); res = []; depth = 0; start = None; name = None
     for i, c in enumerate(m):
         if c == '{':
@@ -65,14 +67,56 @@ def functions(src):
                 res.append((name, start, i)); start = None
     return res
 
+QUALIFIERS = re.compile(r'(\s*(const|override|final|noexcept|volatile|&&|&))+\s*$')
+
+def functions_cpp(src):
+    """C++ (D36): [(name, qualified name, signature start, '{' offset, '}' offset)] of the function bodies at namespace
+    level. A body's '{' follows ')' (after const, override, final, noexcept or & qualifiers) or closes a constructor's
+    member-initialiser list (the list's own braces, as in `: _type{std::move(type)}`, are not bodies); namespace and
+    extern blocks are looked into. Class bodies are not."""
+    m = mask(src); res = []; stack = []; seg = 0; init = False
+    for i, c in enumerate(m):
+        if c == ';' and not [k for k in stack if k[0] != 'ns']:
+            seg = i + 1; init = False
+        elif c == '{':
+            if [k for k in stack if k[0] != 'ns']:
+                stack.append(('in', i)); continue
+            pre = m[seg:i]; s = QUALIFIERS.sub('', pre.rstrip())
+            if re.search(r'\b(namespace\b[^;{}()]*|extern\s*)$', s):
+                stack.append(('ns', i)); seg = i + 1; continue
+            if s.endswith(')') or (init and s.endswith('}')):
+                d = 0; j = -1
+                for k, ch in enumerate(pre):                      # the first top-level '(' is the parameter list's
+                    if ch == '(':
+                        if d == 0 and j < 0: j = k
+                        d += 1
+                    elif ch == ')': d -= 1
+                mm = re.search(r'(~?[A-Za-z_]\w*(?:\s*::\s*~?[A-Za-z_]\w*)*)\s*$', pre[:j]) if j >= 0 else None
+                q = re.sub(r'\s+', '', mm.group(1)) if mm else None
+                if q and q.split('::')[-1] not in ('if', 'for', 'while', 'switch'):
+                    stack.append(('fn', i, q, seg + len(pre) - len(pre.lstrip()))); continue
+                stack.append(('other', i)); continue
+            if re.search(r'\)\s*:(?!:)', s) and re.search(r'[A-Za-z_]\w*\s*$', s):
+                init = True; stack.append(('init', i)); continue     # a member initialiser's braces
+            stack.append(('other', i))
+        elif c == '}' and stack:
+            k = stack.pop()
+            if k[0] == 'fn':
+                res.append((k[2].split('::')[-1], k[2], k[3], k[1], i)); seg = i + 1; init = False
+            elif k[0] == 'ns' or (k[0] == 'other' and not [x for x in stack if x[0] != 'ns']):
+                seg = i + 1; init = False           # U21: a body that is no function does not hide the next one
+    return res
+
 # plain operator swaps: relational, equality, arithmetic, logical connectors
 SWAPS = {'<': ['<=', '>'], '<=': ['<', '>='], '>': ['>=', '<'], '>=': ['>', '<='],
          '==': ['!='], '!=': ['=='], '&&': ['||'], '||': ['&&'],
          '+': ['-'], '-': ['+'], '*': ['/'], '/': ['*'], '%': ['*']}
 OP_RE = re.compile(r'<<=|>>=|<<|>>|->|\+\+|--|\+=|-=|\*=|/=|%=|&=|\|=|\^=|<=|>=|==|!=|&&|\|\||[<>+\-*/%]')
 
-def sites(src, lo=0, hi=None):
-    """[(offset, op)] of swappable binary operators in src[lo:hi] (code only)."""
+def sites(src, lo=0, hi=None, cpp=False):
+    """[(offset, op)] of swappable binary operators in src[lo:hi] (code only). cpp (D36): in C++ a '<', '>', '*' or
+    '&&' counts only with white space on both sides: tight ones are template brackets, pointer or reference
+    declarators (the subject's code is formatted so; checked on all of it)."""
     m = mask(src); hi = len(src) if hi is None else hi; res = []
     for mt in OP_RE.finditer(m, lo, hi):
         op = mt.group(0)
@@ -89,5 +133,6 @@ def sites(src, lo=0, hi=None):
                 pre = m[max(0, a - 40):a]
                 if re.search(r'\b(const|char|int|void|struct\s+\w+|\w+_t|unsigned|long|short|float|double|uint\d+_t|size_t)\s*$', pre): continue
         if op == '-' and m[a+1:a+2] == '>': continue
+        if cpp and op in ('<', '>', '*', '&&') and not (m[a-1:a].isspace() and m[a+len(op):a+len(op)+1].isspace()): continue
         res.append((a, op))
     return res

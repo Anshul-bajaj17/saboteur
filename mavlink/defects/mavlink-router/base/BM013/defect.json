@@ -1,0 +1,10 @@
+{
+ "id": "BM013",
+ "kind": "baseline",
+ "matched_to": "AM013",
+ "scope": "function _get_prefix",
+ "file": "src/logendpoint.cpp",
+ "line": 271,
+ "swap": "&& -> ||",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

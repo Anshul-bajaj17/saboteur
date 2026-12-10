@@ -32,6 +32,10 @@ def cmd_budget(a):
     b = B.Budget(); spent, held, open_res = b.state()
     print(f'phase {b.phase}: limit ${b.limit:.2f}, spent ${spent:.4f}, held by open reservations ${held:.4f}, left ${b.limit - spent - held:.4f}')
     for rid, v in open_res.items(): print(f'  open reservation {rid}: ${v:.4f}')
+    cap = B.tree_cap(B.ROOT)
+    if cap is not None:
+        ts, th = B.tree_state(B.ROOT)
+        print(f"this tree's cap ${cap:.2f}: spent ${ts:.4f}, held ${th:.4f}, left ${cap - ts - th:.4f}")
 
 def check_areas():
     """subjects/areas-extra.json's tests must be in the visible copy before a role reads it (saboteur/areas.py)."""
@@ -137,6 +141,17 @@ demo/pump/pumpctl.c and the others it lists) and the clients in tests/clients/ (
 ctl_client.c, policy_probe.c)): you may edit those clients, but no new C file under tests/ is built.''',
 }
 
+HOW_TO_RUN['mavlink-router'] = '''The project's tests are upstream's own googletest programs, mainloop_test \
+(src/mainloop_test.cpp) and endpoints_test (src/endpoints_test.cpp), built with meson and ninja (g++ on the host with \
+-Werror, q++ for QNX) from every product source in src/ except main.cpp. Add your test as a new TEST() in one of \
+those two files (or add checks to an existing TEST()), using the classes and functions the file already reaches; no \
+other file may change and no new file is built. The harness runs the whole program: first on the host, twice on the \
+original and twice on the defect, then the same on the QNX target. A failure is a googletest failure (exit status 1); \
+exit codes 2 and 124 to 127 are read as "no verdict", and a test that hangs is lost. where is "target"; build_targets \
+is []; command is exactly ["scripts/run_target_tests.sh", "s01_mainloop_test"] for mainloop_test or \
+["scripts/run_target_tests.sh", "s02_endpoints_test"] for endpoints_test (no other argument). The test must not need \
+another program, a serial device, root, an address other than 127.0.0.1 or files outside its own temporary folder, and must finish within a few seconds.'''
+
 def how_to_run_for(subject):
     """The test writer's build-and-run facts: from the subject's Makefile when `facts` has written them for this tree
     (saboteur/facts.py, PLAN.md 2), else the prose the feasibility study's requests were made with (so they replay)."""
@@ -165,7 +180,7 @@ def image_defect(d):
 REPAIRABLE = ('fails-on-original', 'flaky', 'passes-on-defect', 'build-failure', 'bad-edits', 'unresolved',
               'precheck-rejected')
 FIRST = ['test.json', 'test-writer.json', 'test.patch', 'test-precheck.json', 'test-check.json', 'test-check.txt',
-         'test-check-target.txt']
+         'test-check-target.txt', 'test-check-host.json']
 
 def transcript_of(subject, d, limit=14000):
     """The harness's output for a test, for its one repair: the lines that carry a verdict or a failure, then the end
@@ -188,6 +203,18 @@ def test_problem(subject, d, data):
     h = jl(d, 'host-result.json') or {}
     if data.get('where') == 'host' and h.get('status') == 'not-exercised':
         return 'a host test for a defect no host program compiles'
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from subjects import SUBJECTS
+    s = SUBJECTS.get(subject, {})
+    if s.get('host_then_target'):                # D36: one of the two test programs, run on the host then on QNX
+        c = data.get('command') or []
+        if data.get('where') != 'target': return f'where is {data.get("where")!r}, not "target" (host first, then QNX)'
+        if len(c) != 2 or c[0] != 'scripts/run_target_tests.sh' or c[1] not in s['target_tests']:
+            return f'command is not ["scripts/run_target_tests.sh", one of {", ".join(s["target_tests"])}]: {c}'
+        if data.get('build_targets'): return f'build_targets must be empty: {data["build_targets"]}'
+        bad = [e.get('file') for e in data.get('edits', []) if os.path.normpath(e.get('file', '')) not in s['test_files']]
+        if bad: return f'edits outside {", ".join(s["test_files"])}: {bad}'
+        return None
     if data.get('where') == 'target':
         c = data.get('command') or []
         if len(c) != 2 or c[0] != 'scripts/run_target_tests.sh' or not c[1]:
@@ -243,6 +270,9 @@ def cmd_replay_check(a):
                          f'has only in codelab3/: cd codelab3 && python3 -B -m saboteur replay-check catalog')
     n, bad = checked.replay_check(subject)
     for role, k in n.items(): print(f'{role}: {k} records')
+    if checked.NOT_REPLAYED in n:
+        print('(a repair\'s request embeds the harness\'s output of the first attempt, which the public cut withholds; '
+              'its records are kept as answered)')
     for b in bad: print(b)
     print('replay: ' + ('every record matches its saved answer' if not bad else f'{len(bad)} problems'))
     if bad: raise SystemExit(1)

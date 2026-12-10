@@ -1,0 +1,10 @@
+{
+ "id": "BM014",
+ "kind": "baseline",
+ "matched_to": "AM014",
+ "scope": "function _delete_old_logs",
+ "file": "src/logendpoint.cpp",
+ "line": 148,
+ "swap": "== -> !=",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)"
+}

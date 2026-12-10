@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The errno test in _delete_old_logs() is inverted. If the log directory does not exist (statvfs fails with ENOENT), the mutant no longer returns quietly. It logs a spurious error, '[Log Deletion] Error when measuring free disk space: No such file or directory', sets free_space=UINT64_MAX and carries on until opendir fails. If statvfs fails for any other reason (EOVERFLOW, EIO, EACCES and so on), the mutant returns silently instead of logging the error and continuing with the MaxLogFiles-based deletion.",
+ "how_observable": "Configure Log=/tmp/nonexistent_dir and capture stderr when LogEndpoint::_delete_old_logs() runs, i.e. when logging starts or stops before the directory exists. The original prints nothing; the mutant prints an error-level '[Log Deletion] Error when measuring free disk space' line. In the other direction, take a directory where statvfs fails with something other than ENOENT but opendir works (for example EOVERFLOW on a 32-bit build with a huge filesystem), with MaxLogFiles=N and more than N read-only logs. The original deletes the oldest files; the mutant deletes nothing.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The original intent is stated in the comment: ignore the error only when the directory doesn't exist, and report every other error while still enforcing MaxLogFiles with free_space treated as unlimited. The mutant reverses this. A missing directory now produces an error-level log, and every other failure is swallowed, skipping the max-log-files cleanup that the config.sample documents. The ENOENT case is easy to trigger on any platform: a fresh Log path that doesn't exist yet. It differs in stderr output, which a test capturing logs could assert on; the existing tests clearly don't. The file-deletion path matters only when statvfs fails but opendir succeeds, which is rarer but still a documented-behaviour difference. Nothing here depends on QNX; statvfs and errno semantics are POSIX.",
+ "_response": "msg_011ChskAM9Tr39VfDPJtqagL",
+ "_model": "claude-opus-5-5"
+}

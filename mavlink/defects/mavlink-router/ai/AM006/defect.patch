@@ -1,0 +1,11 @@
+--- a/src/endpoint.h
++++ b/src/endpoint.h
+@@ -82,7 +82,7 @@
+     std::string name;
+     std::string address;
+     unsigned long port;
+-    int retry_timeout{5};
++    int retry_timeout{0};
+     std::vector<uint32_t> allow_msg_id_out;
+     std::vector<uint32_t> block_msg_id_out;
+     std::vector<uint8_t> allow_src_comp_out;

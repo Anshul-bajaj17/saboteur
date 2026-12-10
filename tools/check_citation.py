@@ -49,6 +49,14 @@ def check(subj, d):
         if not p.startswith(os.path.normpath(subj)) or not os.path.isfile(p) or not p.endswith('.md'):
             return False, f'no such document in the subject: {src}'
         text = open(p, errors='replace').read()
+    elif kind == 'config-example':
+        # D36: a subject's sample configuration (mavlink-router's examples/config.sample) is one of its documents
+        rel = src.split('#')[0].split(':')[0]
+        p = os.path.normpath(os.path.join(subj, rel))
+        if not p.startswith(os.path.normpath(subj)) or not os.path.isfile(p) or not os.path.normpath(rel).startswith('examples/') \
+                or not p.endswith(('.sample', '.conf')):
+            return False, f'no such configuration example in the subject: {src}'
+        text = open(p, errors='replace').read()
     else:
         return False, f'unknown citation kind {kind!r}'
     # a quote may elide with "..." between exact pieces

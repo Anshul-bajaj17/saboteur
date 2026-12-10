@@ -1,0 +1,24 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"ulog.h\"",
+   "new": "#include \"ulog.h\"\n#include \"mainloop.h\"\n\n#include <fcntl.h>\n#include <functional>\n#include <stdlib.h>\n#include <string.h>\n#include <string>\n#include <sys/ioctl.h>\n#include <unistd.h>"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UartEndpointTest, ConfigValidateBaud)",
+   "new": "class ReadableUartEndpoint : public UartEndpoint {\npublic:\n    using UartEndpoint::UartEndpoint;\n    int do_read()\n    {\n        buffer b{};\n        return read_msg(&b);\n    }\n};\n\nTEST(UartEndpointTest, BaudKeepsCyclingOnGarbage)\n{\n    int master = posix_openpt(O_RDWR | O_NOCTTY);\n    ASSERT_GE(master, 0);\n    ASSERT_EQ(grantpt(master), 0);\n    ASSERT_EQ(unlockpt(master), 0);\n    const char *slave_name = ptsname(master);\n    ASSERT_NE(slave_name, nullptr);\n    std::string path = slave_name;\n    int slave = ::open(path.c_str(), O_RDWR | O_NOCTTY);\n    ASSERT_GE(slave, 0);\n\n    Mainloop &mainloop = Mainloop::init();\n    mainloop.open();\n    {\n        ReadableUartEndpoint uart{\"baudtest\"};\n        UartEndpointConfig config;\n        config.name = \"baudtest\";\n        config.device = path;\n        config.baudrates.push_back(57600);\n        config.baudrates.push_back(115200);\n        ASSERT_TRUE(uart.setup(config));\n\n        struct termios2 tc;\n        memset(&tc, 0, sizeof(tc));\n        ASSERT_EQ(ioctl(slave, TCGETS2, &tc), 0);\n        EXPECT_EQ(tc.c_ospeed, 57600u);\n\n        // bytes that are not a valid MAVLink packet must not lock the baudrate\n        uint8_t garbage[16];\n        memset(garbage, 0x55, sizeof(garbage));\n        ASSERT_EQ(write(master, garbage, sizeof(garbage)), (ssize_t)sizeof(garbage));\n\n        (void)uart.do_read();\n\n#ifdef UART_BAUD_RETRY_SEC\n        unsigned wait_ms = UART_BAUD_RETRY_SEC * 1000 + 700;\n#else\n        unsigned wait_ms = 5700;\n#endif\n        mainloop.add_timeout(wait_ms,\n                             [&mainloop](void *) {\n                                 mainloop.request_exit(0);\n                                 return false;\n                             },\n                             nullptr);\n        mainloop.loop();\n\n        memset(&tc, 0, sizeof(tc));\n        ASSERT_EQ(ioctl(slave, TCGETS2, &tc), 0);\n        EXPECT_EQ(tc.c_ospeed, 115200u);\n    }\n    mainloop.teardown();\n    ::close(slave);\n    ::close(master);\n}\n\nTEST(UartEndpointTest, ConfigValidateBaud)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "With two configured baudrates on a pty, non-MAVLink garbage bytes read by the UART endpoint must not stop baud cycling: after the retry period the UART must have moved to the second baudrate (115200). The defect locks the baud on any non-ReadOk read, so the speed stays at 57600.",
+ "_response": "msg_011Chskt73KPZ5Qn8KocHodh",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

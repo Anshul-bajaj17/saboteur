@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The early-return condition changes from AND to OR. Whenever free space exceeds MinFreeSpace, or MaxLogFiles is 0, the function now returns before deleting anything. So MaxLogFiles is never enforced in the normal case of sufficient disk space; with the default MinFreeSpace=0 it is effectively never enforced. MinFreeSpace-based deletion is also skipped whenever MaxLogFiles is 0, its default.",
+ "how_observable": "Configure Log=<dir>, MaxLogFiles=3, MinFreeSpace=0. Pre-populate <dir> with 10 read-only files named like '1-2024-01-01_00-00-00.bin' through '10-...'. Start logging, which triggers _delete_old_logs. The original deletes the 7 oldest files, leaving 3. The mutant deletes nothing (free_space > 0 makes the OR true), leaving 10. Similarly, MinFreeSpace set above the actual free space with MaxLogFiles=0 deletes old logs in the original but not in the mutant.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "Original: skip only if (enough space AND no file limit). Mutant: skip if (enough space OR no file limit). With MaxLogFiles>0 and enough space, the original proceeds to compute files_to_delete = size - max and deletes the oldest files. The mutant returns early, violating the contract 'Auto-delete old log files to not have more files than configured.' This uses plain POSIX statvfs/readdir/remove, so it is platform-independent and observable on the Linux host. The existing tests evidently do not exercise log rotation, which is why the mutant survived.",
+ "_response": "msg_011Chsk8AFpJdt6ciQyUabyp",
+ "_model": "claude-opus-5-5"
+}

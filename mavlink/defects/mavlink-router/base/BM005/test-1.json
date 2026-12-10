@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    EXPECT_FALSE(UdpEndpoint::validate_config(config)) << \"with Undefined mode\";\n}",
+   "new": "    EXPECT_FALSE(UdpEndpoint::validate_config(config)) << \"with Undefined mode\";\n}\n\n#include <arpa/inet.h>\n#include <netinet/in.h>\n#include <string.h>\n#include <sys/socket.h>\n#include <unistd.h>\n\nclass ReadableUdpEndpoint : public UdpEndpoint {\npublic:\n    ReadableUdpEndpoint()\n        : UdpEndpoint{\"testname\"} {};\n    ssize_t read_raw(uint8_t *buf, size_t len) { return _read_msg(buf, len); }\n};\n\nTEST(UdpEndpointTest, ReadMsgReturnsReceivedByteCount)\n{\n    const unsigned long port = 24581;\n    ReadableUdpEndpoint udp;\n    ASSERT_TRUE(udp.open(\"127.0.0.1\", port, UdpEndpointConfig::Mode::Server));\n\n    int s = socket(AF_INET, SOCK_DGRAM, 0);\n    ASSERT_GE(s, 0);\n    struct sockaddr_in dst;\n    memset(&dst, 0, sizeof(dst));\n    dst.sin_family = AF_INET;\n    dst.sin_addr.s_addr = inet_addr(\"127.0.0.1\");\n    dst.sin_port = htons(port);\n\n    const uint8_t payload[5] = {1, 2, 3, 4, 5};\n    ASSERT_EQ(sendto(s, payload, sizeof(payload), 0, (struct sockaddr *)&dst, sizeof(dst)),\n              (ssize_t)sizeof(payload));\n\n    uint8_t buf[64];\n    memset(buf, 0, sizeof(buf));\n    ssize_t r = 0;\n    for (int i = 0; i < 300 && r == 0; i++) {\n        r = udp.read_raw(buf, sizeof(buf));\n        if (r == 0) {\n            usleep(10000);\n        }\n    }\n    ::close(s);\n\n    EXPECT_EQ(r, 5);\n    if (r == 5) {\n        EXPECT_EQ(memcmp(buf, payload, sizeof(payload)), 0);\n    }\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "A UdpEndpoint in server mode bound to 127.0.0.1 receives a 5-byte datagram; _read_msg must return the byte count 5 (and the payload). With the inverted error check, a successful recvfrom returns -errno (0 or negative) instead, so the test fails.",
+ "_response": "msg_011ChskWsSvLFCsjFGaVbpib",
+ "_model": "claude-sonnet-5-5"
+}

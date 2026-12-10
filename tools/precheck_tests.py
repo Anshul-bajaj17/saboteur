@@ -25,6 +25,7 @@ import pathlib
 import difflib, json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from check_test import apply_edits
+from subjects import SUBJECTS
 import cant_fail
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
@@ -59,8 +60,12 @@ def check_one(subject, d):
     tree = os.path.join(ROOT, 'scratch', subject, f'precheck-{did}')
     shutil.rmtree(tree, ignore_errors=True); os.makedirs(tree)
     shutil.copytree(os.path.join(ROOT, 'build', 'base', subject, 'tests'), os.path.join(tree, 'tests'), symlinks=True)
+    s = SUBJECTS.get(subject, {})
+    for f in s.get('test_files', []):            # D36: the subject's test programs live outside tests/
+        os.makedirs(os.path.dirname(os.path.join(tree, f)), exist_ok=True)
+        shutil.copy(os.path.join(ROOT, 'build', 'base', subject, f), os.path.join(tree, f))
     try:
-        _, err = apply_edits(tree, edits)
+        _, err = apply_edits(tree, edits, subject)
     except Exception as x:
         err = f'apply_edits raised {x!r}'
     if err: problems.append(err)
@@ -73,6 +78,10 @@ def check_one(subject, d):
         elif not err and not os.path.isfile(os.path.join(tree, 'tests', 'target', os.path.basename(c[1]).replace('.sh', '') + '.sh')):
             problems.append(f'tests/target/{c[1]}.sh does not exist after the edits')
         if t.get('build_targets'): problems.append(f'a target test with build_targets {t["build_targets"]}')
+        if s.get('target_tests') is not None and len(c) == 2 and c[1] not in s['target_tests']:
+            problems.append(f'target test {c[1]} is not one of {", ".join(s["target_tests"])}')
+    elif s.get('host_then_target'):
+        problems.append(f'where = {t.get("where")!r}: this subject\'s tests run on the host and then on QNX (where = "target")')
     elif t.get('where') == 'host':
         if not t.get('command'): problems.append('no command')
     else:

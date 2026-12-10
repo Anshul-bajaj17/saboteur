@@ -1,0 +1,4 @@
+# D36: upstream mavlink-router 5e38c7a with the 13 patches of mavlink-router-qnx, as that repo's build.sh makes it
+# (github.com/Anshul-bajaj17/mavlink-router-qnx at 4ccc164; patched tree 2672a3eb6cca376024195ac224e1d89597511b06,
+# submodule modules/mavlink_c_library_v2 at 052b8579f8aeb941f34cc9896af22cf1f38939b9)
+mavlink-router 4ccc16424926ce01318511ba921ad42575ad296b github.com/Anshul-bajaj17/mavlink-router-qnx

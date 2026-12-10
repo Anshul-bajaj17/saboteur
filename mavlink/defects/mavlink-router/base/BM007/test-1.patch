@@ -1,0 +1,86 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -21,6 +21,15 @@
+ #include "endpoint.h"
+ #include "tlog.h"
+ #include "ulog.h"
++#include "mainloop.h"
++
++#include <fcntl.h>
++#include <functional>
++#include <stdlib.h>
++#include <string.h>
++#include <string>
++#include <sys/ioctl.h>
++#include <unistd.h>
+ 
+ #include <limits.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -534,6 +534,65 @@
+     // we can't call setup() without a real UART device
+ }
+ 
++TEST(UartEndpointTest, BaudKeepsCyclingOnGarbage)
++{
++    int master = posix_openpt(O_RDWR | O_NOCTTY);
++    ASSERT_GE(master, 0);
++    ASSERT_EQ(grantpt(master), 0);
++    ASSERT_EQ(unlockpt(master), 0);
++    const char *slave_name = ptsname(master);
++    ASSERT_NE(slave_name, nullptr);
++    std::string path = slave_name;
++    int slave = ::open(path.c_str(), O_RDWR | O_NOCTTY);
++    ASSERT_GE(slave, 0);
++
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++    {
++        UartEndpoint uart{"baudtest"};
++        UartEndpointConfig config;
++        config.name = "baudtest";
++        config.device = path;
++        config.baudrates.push_back(57600);
++        config.baudrates.push_back(115200);
++        ASSERT_TRUE(uart.setup(config));
++
++        struct termios2 tc;
++        memset(&tc, 0, sizeof(tc));
++        ASSERT_EQ(ioctl(slave, TCGETS2, &tc), 0);
++        EXPECT_EQ(tc.c_ospeed, 57600u);
++
++        // bytes that are not a valid MAVLink packet must not lock the baudrate
++        uint8_t garbage[16];
++        memset(garbage, 0x55, sizeof(garbage));
++        ASSERT_EQ(write(master, garbage, sizeof(garbage)), (ssize_t)sizeof(garbage));
++
++        Endpoint &ep = uart;
++        buffer buf{};
++        (void)ep.read_msg(&buf);
++
++#ifdef UART_BAUD_RETRY_SEC
++        unsigned wait_ms = UART_BAUD_RETRY_SEC * 1000 + 700;
++#else
++        unsigned wait_ms = 5700;
++#endif
++        mainloop.add_timeout(wait_ms,
++                             [&mainloop](void *) {
++                                 mainloop.request_exit(0);
++                                 return false;
++                             },
++                             nullptr);
++        mainloop.loop();
++
++        memset(&tc, 0, sizeof(tc));
++        ASSERT_EQ(ioctl(slave, TCGETS2, &tc), 0);
++        EXPECT_EQ(tc.c_ospeed, 115200u);
++    }
++    mainloop.teardown();
++    ::close(slave);
++    ::close(master);
++}
++
+ TEST(UartEndpointTest, ConfigValidateBaud)
+ {
+     UartEndpointConfig config;

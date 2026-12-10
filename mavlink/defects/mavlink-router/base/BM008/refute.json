@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The patch inverts the guard in Mainloop::add_endpoints. The upstream code shows no other place in Mainloop that assigns Endpoint::sniffer_sysid, and the config parser only fills config.sniffer_sysid. So with a non-zero SnifferSysid, the static keeps its default of 0 and the feature is switched off. README and config.sample both document SnifferSysid=N as forwarding all traffic to endpoints on which sysid N is connected.\n\nThe reviewer's scenario works. Endpoint B has seen only sysid 254. A message from another system targeted at sysid 1 passes rule 1 on B, because the sender is not in B's list. It then fails rule 3, because target 1 is unknown on B. Only the sniffer override (sniffer_sysid != 0 and B has seen it) would accept it. So B receives the message in the original code and not in the mutant. That is an observable, contract-violating difference.\n\nThe inverse case is a harmless assignment of 0 plus a bogus log line. That does not cancel the break.\n\nI found no evidence of a test that drives add_endpoints with a configured sniffer and checks the forwarding. The mutant would plausibly survive, so I cannot refute the claim.",
+ "_response": "msg_011ChskHCCu4F6yLBqFdySf1",
+ "_model": "claude-opus-5-5"
+}

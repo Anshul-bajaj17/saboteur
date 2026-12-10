@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The deletion loop now stops as soon as either quota is met, instead of only when both are met. Two cases follow. With only MinFreeSpace configured (MaxLogFiles=0), files_to_delete is -1, so the loop breaks on its first iteration and no logs are deleted however little space is free. With only MaxLogFiles configured (MinFreeSpace=0), bytes_to_delete = 0 - free_space is negative, so the loop also breaks immediately and the file-count limit is never enforced. With both configured, deletion stops once the first condition is satisfied, which can leave too little free space or too many files.",
+ "how_observable": "Configure Log=<dir>, MinFreeSpace set larger than the device's free space (e.g. 1e18) and MaxLogFiles=0. Populate <dir> with read-only files named like 00000-2020-01-01_00-00-00.bin and trigger _delete_old_logs (it runs when logging starts). The original removes old files oldest-first until enough space is freed; here that means all of them, since the target is unreachable. The mutant removes none and only logs the 'still not enough free space' error. Similarly, with MaxLogFiles=1 and five read-only log files, the original deletes four and the mutant deletes zero.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "Both quota counters are set to non-positive sentinels when their option is disabled (-1 for files; a negative value for bytes when MinFreeSpace=0). The original '&&' therefore keeps deleting while either quota is still unmet. With '||', whichever option is disabled makes the break condition true straight away, so the enabled option never deletes anything. This directly breaks the documented contract 'Auto-delete old log files until there's at least the configured amount of bytes free', and likewise the MaxLogFiles contract. The logic is plain filesystem/statvfs code with nothing platform-specific […]. The existing tests (mainloop_test, endpoints_test) evidently do not exercise log deletion, which is why the mutant survived.",
+ "_response": "msg_011Chsk8H1sGaHDRAxxdCJHx",
+ "_model": "claude-opus-5-5"
+}

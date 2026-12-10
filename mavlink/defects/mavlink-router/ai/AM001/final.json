@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test is white-box. It uses `#define private public` and drives `_change_baud_cb` and `_current_baud_idx` directly, so it depends on internal names and on an index-based representation. A correct rewrite, such as one using an iterator or rotating the list, would break the build rather than fail on behaviour. It also assumes cycling in configured list order starting from index 0. That is the natural reading of \"cycled through\", but the contract does not state it word for word. With `fd = -1`, `set_speed` is a harmless no-op, so the callback is safe to call in isolation.",
+ "reasoning": "The config sample says the UART baudrate list is cycled through until valid MAVLink packets arrive. The defect changes the modulus to `size()-1`. With three baudrates the index then goes 0→1→0→1 and the last configured rate (230400) is never tried. That is a real contract violation, not just an implementation difference. The test sets three baudrates and checks that successive retries visit indices 1, 2, then wrap to 0. That is exactly the \"every configured baudrate is tried, cyclically\" property the contract describes. It checks no log text, timing, or other incidental output. Any correct implementation with this internal layout passes, and the defect fails deterministically (`[1, 1]` vs `[0, 0]`). The coupling to private members is a maintainability weakness, but the assertion itself encodes intended behaviour.",
+ "_response": "msg_011ChsmYVksQVLdRVgLyKk31",
+ "_model": "claude-opus-5-5"
+}

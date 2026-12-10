@@ -1,0 +1,28 @@
+{
+ "title": "Overriding a config key keeps the old value length",
+ "defect_class": "config-parsing",
+ "edits": [
+  {
+   "file": "src/common/conf_file.cpp",
+   "old": "c->value = value;\n        c->value_len = value_len;",
+   "new": "c->value = value;"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "alphabetical order, and can add or override configurations found in previous"
+ },
+ "plausible_mistake": "When refactoring the override branch of _add_config, the line updating the value length was dropped. The pointer update looked like it was enough.",
+ "expected_effect": "When a later file or a duplicate key overrides an existing key, the new value pointer is paired with the old value's length. The value is truncated, or extra bytes are read, whenever the lengths differ. This produces wrong or invalid values, such as a wrong address or port from conf.d overrides.",
+ "id": "AM012",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "config parsing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi4xv7wWZkRLB22qejh",
+  "index_in_response": 2
+ }
+}

@@ -299,6 +299,59 @@ def c_problems(rel, text):
             out.append(f'{rel}: a check that cannot fail: {m.group(1)}({cond.strip()[:120]}) is always true')
     return out
 
+# ---- C++ with googletest (D36) ------------------------------------------------------------------------------------
+GT_CHECK = re.compile(r'\b((?:EXPECT|ASSERT)_[A-Z_]+|SUCCEED|GTEST_SKIP)\s*\(')
+GT_LITERAL = re.compile(r'^(-?\d[\w.]*|true|false|nullptr|NULL|"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')$')
+GT_FALSE = re.compile(r'^(!\s*1|false|FALSE|0+[uUlL]*|nullptr|NULL)$')
+GT_TWO = ('EQ', 'NE', 'LT', 'LE', 'GT', 'GE', 'STREQ', 'STRNE', 'STRCASEEQ', 'STRCASENE', 'FLOAT_EQ', 'DOUBLE_EQ')
+
+def split_args(s):
+    """googletest's arguments split at top-level commas, string and character literals kept whole (U21)"""
+    parts, depth, cur, i = [], 0, '', 0
+    while i < len(s):
+        c = s[i]
+        if c in '"\'':
+            j = i + 1
+            while j < len(s) and s[j] != c: j += 2 if s[j] == '\\' else 1
+            cur += s[i:j + 1]; i = j + 1; continue
+        if c in '([{': depth += 1
+        elif c in ')]}': depth -= 1
+        if depth == 0 and c == ',':
+            parts.append(cur); cur = ''; i += 1; continue
+        cur += c; i += 1
+    return parts + [cur]
+
+def cpp_problems(rel, text):
+    """googletest checks that cannot fail: SUCCEED(), GTEST_SKIP(), a DISABLED_ test, EXPECT/ASSERT_TRUE of something
+    always true, _FALSE of something always false, and a two-value comparison of two literals or of the same thing.
+    A check that can only fail (EXPECT_FALSE(true)) is not one: the harness sees it fail on the original."""
+    out = []
+    if re.search(r'\bTEST(_F|_P)?\s*\([^)]*\bDISABLED_', text):
+        out.append(f'{rel}: a check that cannot fail: a DISABLED_ test never runs: {text.strip()[:120]}')
+    for m in GT_CHECK.finditer(text):
+        k, depth = m.end(), 1
+        while k < len(text) and depth:
+            depth += text[k] == '('; depth -= text[k] == ')'; k += 1
+        if depth: continue
+        name, args = m.group(1), text[m.end():k - 1]
+        what = f'{name}({args.strip()[:120]})'
+        if name in ('SUCCEED', 'GTEST_SKIP'):
+            out.append(f'{rel}: a check that cannot fail: {what}'); continue
+        kind = name.split('_', 1)[1]
+        if kind == 'TRUE':
+            if any(C_TRUE.match(strip_parens(x)) for x in split_top(strip_parens(args), '||')):
+                out.append(f'{rel}: a check that cannot fail: {what} is always true')
+        elif kind == 'FALSE':
+            if any(GT_FALSE.match(strip_parens(x)) for x in split_top(strip_parens(args), '&&')):
+                out.append(f'{rel}: a check that cannot fail: {what} is always false')
+        elif kind in GT_TWO:
+            parts = [strip_parens(x) for x in split_args(args)]
+            if len(parts) >= 2 and ((GT_LITERAL.match(parts[0]) and GT_LITERAL.match(parts[1]))
+                                    or (re.sub(r'\s+', '', parts[0]) == re.sub(r'\s+', '', parts[1])
+                                        and '(' not in parts[0])):
+                out.append(f'{rel}: a check that cannot fail: {what} compares two fixed values')
+    return out
+
 PY_TRUE = re.compile(r'^\s*(assert\s+\(?\s*(True|[1-9]\d*)\s*\)?\s*(,.*)?$|.*\bassert(True)?\s*\(\s*(True|[1-9]\d*)\s*[,)])')
 
 def py_problems(rel, text):
@@ -332,6 +385,14 @@ def problems_in_edit(edit, functions=frozenset()):
             while b < len(lines) - 1 and ';' not in lines[b]: b += 1
             done.update(range(a, b + 1))
             out += c_problems(rel, ''.join(lines[a:b + 1]))
+    elif rel.endswith(('.cpp', '.cc', '.hpp')):
+        done = set()
+        for a in sorted(touched):
+            if a in done: continue
+            b = a
+            while b < len(lines) - 1 and ';' not in lines[b] and '{' not in lines[b]: b += 1
+            done.update(range(a, b + 1))
+            out += cpp_problems(rel, ''.join(lines[a:b + 1]))
     elif rel.endswith('.py'):
         for a in sorted(touched): out += py_problems(rel, lines[a])
     return out

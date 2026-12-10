@@ -1,0 +1,51 @@
+{
+ "id": "msg_011ChskA4NuYbXRvgssyYPDy",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS4ggKEAgUGAI4AUIIdGhpbmtpbmcSDOX1QKp0+tXuAwgt2RoMHDGAJAzeBADPEhjjIjDuwVOGvhbAXqWJGltD9V9aF6QsYau3SqV1C8VRUsd2lErL64nfhbOuqEf/dLa+JCcq/wdHEOkJbPtTRNfuumxj3U7JPYuvI1JBY+hD4qbXx1RjSCoaX6OfkLrdVrvNDsKuXLNTplPNQEvQN6/Abe6WMmUwDaLWsVYMoI0HsZY1zf732u5byXsXZ42IVl0ySH7xhLeVD7PfjpdOt0GpkT7otXdraCS4AmbosWx2Q8eCXDpbWbHwLybwB7M23jz8v2jwl6XX2XeDzk9GxTOQ5e6wsgavNdAIxvuHp6ICtST+3jPIIK4bhypJiMLa1xYgT6p6cEkCfBBFKDDGNcgLaJG2n+JQQiUOMTVIfx8si7t0gDksrVbGDVeUnlNM0bGw+xCWldUprN1ZFMHALBsWI/P8NOu5dVHCfXwwsJwK3/j0uO2jn15kZ1WuxjSjLAPBtNv0lZFPhDA5CpY9og/i3SnQRXVVkYxD9eWfUlUxooeXUGsllzmz4O6hZGGI87Tdwapzcq59QOKrdntQ0+58JvAPwBHIDl4WoIJKaKRawlLmTwOCnnEZd0hDJutUSCL5sX528lvZPomsa8VoVCJDWrVTd2qqH8QS9bzmqBYB1wQNpj2lxzMK7onhTOdnJKB4HLastaYA1E2lSM54u+6BajFv510VHcMBaDDMd4naInBbWSpLTpDLdIZelqk56cSfMQnqt1gXXmw1HLK4elPkdDP/lkroV1JpZ2fsGyZHdnSJqlvDARq4vT7/4UHiUk4itpeHutivd4NLkJNWTfZFm7DgIz91mGxNFq2IwrYxEphwb29L19+5hSIpj0zSXhG9zsol9SD22rGAnGSYJ1vS0cJQ6jPbOiF6nXL14TrXWY/qzoi8acvxFnVZyNkDSj9rABXfIhA7A2p+3Hq1evQpsWocAODFvbXWiPWXKnWRCcguzRVFNRjBPLugqvUiLM49vWdiIxjSxKnXTHGdWzVBb6niOy6HT8l+qs4g4xczGnefQydau9oJMuGwBItr1HDSlIwGbuM5QScssgl0PhP6YfiPW7oHnvw5VFwtrJmqbvP8JjBbY3vtIBl7GQtK23n5LfOhvs8mlE6jjkNR0DQRzqMVNFsvU/NWYht7IBqedEkVhKIOPa46aG5YIOcCgxML5f4l07x+4cORv2fUotpm9MRWwES0E4dB35g9VmhJQRXSZfyNC6CWb3yuoePtIhybP/XVf2GdIEKJ+SE1Cxhk+jJkRmHmyj+gNDF4BixrT50mI48//RdnAS3CAFLj4faf9nZpfmhm08kmpTixIUwu8htF15KXkB6I5Gk4l9ZUHltY06hU+zhKuLd7/KD7hRj+hPIWloxHP0ePi7Y3bmuR6KP3uHasZ7qx8YdFBxPratfvLPhRAgE23yOjEH8Vx2wqgcmzP2eIxNm4L00F70/dABx26fQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"The 'missing name' check is inverted. Any normal option line with a key before '=' (e.g. 'Mode = Server') is now rejected with 'Missing name on config' and -EINVAL. A line with nothing before the '=' (e.g. '=value') is accepted with an empty key.\", \"how_observable\": \"Parse any config file that has at least one option, for example examples/config.sample or a minimal '[General]\\\\nTcpServerPort = 5760\\\\n'. Original: parse returns 0 and the option can be extracted. Mutant: _add_config returns -EINVAL on the first option line and the parse fails, so mavlink-routerd fails to load its configuration. Separately, '[General]\\\\n=5\\\\n' is rejected by the original but accepted by the mutant.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"_parse_file trims each line before calling _add_config, so entry points at the first non-space character. For any line with a key, the '=' therefore comes after entry, and equal_pos == entry is true only when there is no key at all. Changing '==' to '!=' makes every well-formed key=value line fail. That breaks the documented config-file syntax in the README and config.sample ('key=value', 'key = value'). The existing tests (mainloop_test, endpoints_test) evidently never parse a config file with options, so the mutant survived. The logic is plain portable C++ with memchr and pointer comparison and nothing platform-dependent […].\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 4129,
+  "output_tokens": 701,
+  "output_tokens_details": {
+   "thinking_tokens": 185
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "7b1bd53949b752d143d871408483b5382371b5bc48d195d0c040ec93cfa2748b"
+  },
+  "counted_input_tokens": 12969,
+  "checked": {
+   "text_sha256_as_answered": "8137a553099a5d6b1e9c49c8513e9cce582c7ccf7ef1d5b94f1ceee7ead76bfb",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

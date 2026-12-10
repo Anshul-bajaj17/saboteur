@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -577,7 +577,7 @@
+         return Endpoint::AcceptState::Accepted;
+     }
+     // This endpoint has the sniffer_sysid: accept
+-    if ((sniffer_sysid != 0) && has_sys_id(sniffer_sysid)) {
++    if ((sniffer_sysid != 0) && has_sys_comp_id(sniffer_sysid, 1)) {
+         return Endpoint::AcceptState::Accepted;
+     }
+ 

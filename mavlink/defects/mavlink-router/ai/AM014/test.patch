@@ -1,0 +1,86 @@
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -1,4 +1,14 @@
+ #include "mainloop.h"
++
++#include "binlog.h"
++
++#include <dirent.h>
++#include <fcntl.h>
++#include <stdlib.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <string>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/mainloop_test.cpp
++++ b/src/mainloop_test.cpp
+@@ -22,6 +22,66 @@
+     mainloop.teardown();
+ }
+ 
++TEST(MainLoopTest, log_rotation_max_log_files)
++{
++    char tmpl[] = "/tmp/mlr_logrot_XXXXXX";
++    char *made = mkdtemp(tmpl);
++    ASSERT_NE(nullptr, made);
++    const std::string dir(made);
++
++    char name[64];
++    for (int i = 1; i <= 10; i++) {
++        snprintf(name, sizeof(name), "%d-2024-01-01_00-00-00.bin", i);
++        std::string path = dir + "/" + name;
++        int fd = open(path.c_str(), O_WRONLY | O_CREAT, 0444);
++        ASSERT_GE(fd, 0);
++        close(fd);
++        ASSERT_EQ(0, chmod(path.c_str(), S_IRUSR | S_IRGRP | S_IROTH));
++    }
++
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++
++    LogOptions conf;
++    conf.logs_dir = dir;
++    conf.max_log_files = 3;
++    conf.min_free_space = 0;
++
++    {
++        BinLog binlog{conf};
++        binlog.start();
++
++        // only the 3 newest pre-existing logs may remain
++        for (int i = 1; i <= 10; i++) {
++            snprintf(name, sizeof(name), "%d-2024-01-01_00-00-00.bin", i);
++            std::string path = dir + "/" + name;
++            if (i <= 7) {
++                EXPECT_NE(0, access(path.c_str(), F_OK)) << "old log " << i << " not deleted";
++            } else {
++                EXPECT_EQ(0, access(path.c_str(), F_OK)) << "recent log " << i << " deleted";
++            }
++        }
++
++        mainloop.teardown();
++    }
++
++    // cleanup
++    DIR *d = opendir(dir.c_str());
++    if (d) {
++        struct dirent *ent;
++        while ((ent = readdir(d)) != nullptr) {
++            std::string n(ent->d_name);
++            if (n == "." || n == "..") {
++                continue;
++            }
++            std::string p = dir + "/" + n;
++            unlink(p.c_str());
++        }
++        closedir(d);
++    }
++    rmdir(dir.c_str());
++}
++
+ TEST(MainLoopTest, wrong_termination)
+ {
+     Mainloop &mainloop = Mainloop::init();

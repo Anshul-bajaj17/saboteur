@@ -19,7 +19,7 @@ every measured time and timestamp removed and unprintable bytes shown as "?", un
 file is (PUBLISHED_BUILD: the host's cross-build with qcc; PUBLISHED_TEST: test output on QNX). Except those of
 TRANSCRIPTS_WITHHELD (D32: AC001's and BC002's, which show what the notes beside them withhold), which are withheld.
 
-Code, tests, patches, structured fields and our own documents stay. Under CHECKED (codelab3/), whose model text was
+Code, tests, patches, structured fields and our own documents stay. Under CHECKED (codelab3/, mavlink/), whose model text was
 checked sentence by sentence and ships whole so that a clean clone replays it, only the transcripts, logs and
 measured times are withheld. Running it again changes nothing. Standard library only."""
 import hashlib, json, os, re
@@ -34,7 +34,7 @@ JUDGE_KEYS = {'reason', 'represented_reason', 'qnx_area_reason', 'disagreement',
               'why_not_duplicates'}
 EMBED_ROLES = {'refute', 'writetest', 'repair', 'final'}
 SKIP = ('.git/',)
-CHECKED = ('codelab3/',)
+CHECKED = ('codelab3/', 'mavlink/')      # D36: the mavlink-router run ships like codelab3
 KEEP_TEXT = ('requirements-lock.txt',)
 TRANSCRIPTS = re.compile(r'^codelab3/(defects/catalog/(ai|base)/[^/]+/(target-tests|test-check-target(-\d+)?)\.txt'
                          r'|defects/catalog/(ai|base)/[^/]+/build-target\.log'
@@ -47,6 +47,10 @@ PUBLISHED = (PUBLISHED_BUILD, PUBLISHED_TEST)
 # D32: these show what the notes beside them withhold (codelab3/notes/RUN.md, the report's [...] marks)
 TRANSCRIPTS_WITHHELD = ('codelab3/defects/catalog/ai/AC001/', 'codelab3/defects/catalog/base/BC002/')
 FAILED_REQUEST = "request that embeds an earlier cut's documents"
+# D36: a repair's request embeds the harness's output of the first attempt (test output, on QNX too, with times):
+# withheld in the CHECKED trees too (elsewhere it already is, as a request with model-written text); its answer and
+# the records it made stay
+HARNESS_REQUEST = "request that embeds the harness's output"
 
 
 def published_line(rel):
@@ -144,6 +148,12 @@ def withhold_tree(root, titles=(), requests=()):
                 s['text files'] += 1
                 continue
             if not f.endswith('.json'):
+                continue
+            parts = rel.split('/')
+            if rel.startswith(CHECKED) and f == 'request.json' and len(parts) >= 3 and parts[-3] == 'repair' and 'ai' in parts[:-1]:
+                raw = _read(p)
+                if not is_withheld(json.loads(raw)):
+                    _dump(_file_marker(raw, HARNESS_REQUEST), p); s['requests'] += 1
                 continue
             if rel.startswith(CHECKED):
                 raw = _read(p); j = json.loads(raw); before = json.dumps(j, sort_keys=True)

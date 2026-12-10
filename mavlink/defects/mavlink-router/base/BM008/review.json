@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "The condition is inverted. With a non-zero SnifferSysid configured, Endpoint::sniffer_sysid is never set, so it keeps its default (presumably 0) and the documented sniffer feature is silently disabled. With SnifferSysid unset or 0, the code assigns 0, which changes nothing functionally, but it wrongly logs 'An endpoint with sysid 0 on it will sniff all messages'.",
+ "how_observable": "Configure [General] SnifferSysid=254. Set up three UDP endpoints. Endpoint A has seen system 1. Endpoint B has seen system 254 (send it a heartbeat from sysid 254). Then inject on endpoint C a message targeted at system 1 (e.g. a PARAM_REQUEST_READ with target_system=1). In the original, B also receives the message because it is the sniffer endpoint. With the defect, B does not receive it, because normal routing rule 3 rejects it on B. The bogus log line in the default configuration is a second, smaller difference.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "README and config.sample both document that setting SnifferSysid forwards all traffic to endpoints on which that system ID is connected. The mutant means a non-zero configured value is never propagated to Endpoint::sniffer_sysid. That breaks a documented feature for every non-zero configuration. The existing mainloop/endpoints tests evidently never exercise a configured sniffer through add_endpoints, so the mutant survived. The logic is platform-independent configuration handling […].",
+ "_response": "msg_011Chsk9fMKFTWnJWM9dAtGA",
+ "_model": "claude-opus-5-5"
+}

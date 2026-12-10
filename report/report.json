@@ -46,7 +46,7 @@
   },
   "ledger": {
    "held_usd": 2.6492,
-   "spent_usd": 36.367585
+   "spent_usd": 43.881946
   },
   "other_trees": [
    {
@@ -62,11 +62,18 @@
     "path": "live",
     "spent_usd": 4.052511,
     "title": "Saboteur live run on Trimaran's newest public cut"
+   },
+   {
+    "held_usd": 0.0,
+    "kind": "demonstration",
+    "path": "mavlink",
+    "spent_usd": 7.514361,
+    "title": "Saboteur's run on mavlink-router, code we did not write"
    }
   ],
   "outside_this_tree": {
    "held_usd": 0.0,
-   "spent_usd": 5.261238
+   "spent_usd": 12.775599
   },
   "refused_outside_this_tree": 0,
   "spent_usd": 31.106347

@@ -1,0 +1,28 @@
+{
+ "title": "UDP client no-message fallback timeout extended from 5 to 15 seconds",
+ "defect_class": "udp-tcp-endpoints",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "Mainloop::get_instance().mod_timeout(nomessage_timeout, 5 * MSEC_PER_SEC);",
+   "new": "Mainloop::get_instance().mod_timeout(nomessage_timeout, 15 * MSEC_PER_SEC);"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "When no MAVlink messages ... 5 seconds, the endpoint switches back to"
+ },
+ "plausible_mistake": "A developer could lengthen the timeout to make the client tolerate slow links and forget that the 5 seconds is documented behaviour.",
+ "expected_effect": "After a peer stops sending, a UDP client endpoint using a broadcast or multicast address keeps unicasting to the last peer for 15 s instead of 5 s. Switching back to broadcast is delayed, and a new receiver on the broadcast address gets no traffic during that time.",
+ "id": "AM005",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "UDP and TCP endpoints",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011ChshzfairUoRFDNJE21BP",
+  "index_in_response": 1
+ }
+}

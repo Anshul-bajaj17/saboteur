@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "With `||`, every directory entry that parses as `%u-` overwrites `prefix` with that entry's index plus one. In the original, `prefix` only advanced to max+1. The new log index therefore depends on readdir order: it becomes (last-listed index)+1 instead of (highest index)+1. An index of UINT32_MAX now also wraps `prefix` to 0.",
+ "how_observable": "Create a log directory containing `00005-2024-01-01_00-00-00.ulg` and `00002-2024-01-01_00-00-00.ulg`, arranged so that readdir returns 00005 before 00002 (for example, on tmpfs, which commonly lists newest entries first, create 00002 first and 00005 second). Then start a LogEndpoint, or call `_get_file`. The original creates `00006-<now>.ulg`; the mutant creates `00003-<now>.ulg`, because a fresh timestamp means no EEXIST collision. A test that lists the directory after `start()` and checks the new file's index exceeds all existing ones would fail. A knock-on effect: `_delete_old_logs` deletes in index order, so the newest log can end up deleted before older ones when MaxLogFiles or MinFreeSpace applies.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The README says log files are named `XXXXX-date-time` where XXXXX is an increasing number. `_delete_old_logs` also relies on index order meaning oldest-to-newest. The original guard picks the maximum existing prefix and avoids overflow. The mutated condition is almost always true (any u < UINT32_MAX), so `prefix` simply tracks the last parsed entry. Because readdir order is unspecified, some directory layout will hand back a higher index before a lower one. That yields a non-increasing or duplicate index that breaks the documented naming and the deletion ordering. The logic is in plain POSIX directory code, so it does not depend on the platform [reworded]. The existing tests (mainloop, endpoints) do not exercise LogEndpoint file naming, which is why the mutant survived.",
+ "_response": "msg_011ChskAGEJAAixes6vrCHSD",
+ "_model": "claude-opus-5-5"
+}

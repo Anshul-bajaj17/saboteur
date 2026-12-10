@@ -1,0 +1,28 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"autolog.h\"",
+   "new": "#include <algorithm>\n#include <atomic>\n#include <chrono>\n#include <fstream>\n#include <functional>\n#include <list>\n#include <map>\n#include <memory>\n#include <mutex>\n#include <set>\n#include <sstream>\n#include <string>\n#include <thread>\n#include <unordered_map>\n#include <vector>\n\n#define private public\n#define protected public\n#include \"autolog.h\""
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"ulog.h\"",
+   "new": "#include \"ulog.h\"\n#undef private\n#undef protected"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UartEndpointTest, ConfigValidateBaud)",
+   "new": "TEST(UartEndpointTest, BaudRetryCyclesThroughAllBaudrates)\n{\n    UartEndpoint uart{\"testname\"};\n    uart._baudrates = {57600, 115200, 230400};\n    uart._current_baud_idx = 0;\n\n    EXPECT_TRUE(uart._change_baud_cb(nullptr));\n    EXPECT_EQ(1, static_cast<int>(uart._current_baud_idx));\n    EXPECT_TRUE(uart._change_baud_cb(nullptr));\n    EXPECT_EQ(2, static_cast<int>(uart._current_baud_idx));\n    EXPECT_TRUE(uart._change_baud_cb(nullptr));\n    EXPECT_EQ(0, static_cast<int>(uart._current_baud_idx));\n}\n\nTEST(UartEndpointTest, ConfigValidateBaud)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "With three configured baudrates, the UART baud-retry callback must advance the index 0->1->2 and then wrap to 0, so every configured baudrate (including the last) is tried before cycling.",
+ "_response": "msg_011ChskLQk3AcUh8xKknwHHW",
+ "_model": "claude-sonnet-5-5"
+}

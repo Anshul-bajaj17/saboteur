@@ -1,0 +1,11 @@
+--- a/src/endpoint.h
++++ b/src/endpoint.h
+@@ -328,7 +328,7 @@
+     ~UdpEndpoint() override;
+ 
+     int write_msg(const struct buffer *pbuf) override;
+-    int flush_pending_msgs() override { return -ENOSYS; }
++    int flush_pending_msgs() override { return +ENOSYS; }
+ 
+     bool setup(UdpEndpointConfig config); ///< open socket and apply config
+ 

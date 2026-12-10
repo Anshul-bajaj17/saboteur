@@ -1,0 +1,10 @@
+{
+ "verdict": "equivalent",
+ "behaviour_change": "TcpEndpoint::flush_pending_msgs() now returns +ENOSYS instead of -ENOSYS. The only consumer, Endpoint::handle_canwrite(), compares the result with -EAGAIN, so its result is unchanged.",
+ "how_observable": "No scenario shows a difference. Both +ENOSYS and -ENOSYS differ from -EAGAIN (opposite sign or different magnitude), so handle_canwrite() still returns false. The mainloop then drops write interest for the fd exactly as before.",
+ "where_observable": "none",
+ "qnx_specific": false,
+ "reasoning": "In mavlink-router, flush_pending_msgs() is only called from Endpoint::handle_canwrite(), which (as I recall it) is `return flush_pending_msgs() == -EAGAIN;`. The mainloop uses that boolean to decide whether to keep polling for writability. Nothing else reads the value: write_msg paths and route_msg do not call flush_pending_msgs, and no log or stat records it. -ENOSYS and +ENOSYS are both unequal to -EAGAIN on Linux (ENOSYS=38, EAGAIN=11) […]. This holds for any errno numbering, because a positive value can never equal a negative one. So TCP endpoint behaviour on a writable-socket event is identical. The documents say nothing about this return value; the -ENOSYS convention is internal, and its only observable effect goes through the -EAGAIN comparison. This rests on recalled code rather than code shown here; any other caller that checks `< 0` would make the mutation observable, but I know of none.",
+ "_response": "msg_011Chsk97cbnUpBTz3xVmBPb",
+ "_model": "claude-opus-5-5"
+}

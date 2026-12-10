@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include <limits.h>",
+   "new": "#include <arpa/inet.h>\n#include <limits.h>\n#include <netinet/in.h>\n#include <sys/socket.h>\n#include <unistd.h>\n\n#include \"mainloop.h\""
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(LogEndpointTest, Init)\n{",
+   "new": "TEST(TcpEndpointTest, PeerShutdownKeepsClientValidWhenRetryEnabled)\n{\n    Mainloop::init();\n    Mainloop::get_instance().open();\n\n    int listener = socket(AF_INET, SOCK_STREAM, 0);\n    ASSERT_GE(listener, 0);\n    struct sockaddr_in addr;\n    memset(&addr, 0, sizeof(addr));\n    addr.sin_family = AF_INET;\n    addr.sin_addr.s_addr = inet_addr(\"127.0.0.1\");\n    addr.sin_port = 0;\n    ASSERT_EQ(0, bind(listener, (struct sockaddr *)&addr, sizeof(addr)));\n    ASSERT_EQ(0, listen(listener, 1));\n    socklen_t alen = sizeof(addr);\n    ASSERT_EQ(0, getsockname(listener, (struct sockaddr *)&addr, &alen));\n\n    {\n        TcpEndpointConfig config;\n        config.name = \"peershutdown\";\n        config.address = \"127.0.0.1\";\n        config.port = ntohs(addr.sin_port);\n        config.retry_timeout = 5;\n\n        TcpEndpoint tcp{\"peershutdown\"};\n        ASSERT_TRUE(tcp.setup(config));\n\n        int conn = accept(listener, nullptr, nullptr);\n        ASSERT_GE(conn, 0);\n        ::close(conn);\n        ::close(listener);\n\n        struct buffer buf;\n        int target_sys = 0;\n        int target_comp = 0;\n        int ret = 0;\n        for (int i = 0; i < 300; i++) {\n            ret = tcp.read_msg(&buf, &target_sys, &target_comp);\n            if (ret < 0) {\n                break;\n            }\n            usleep(10000);\n        }\n        EXPECT_LT(ret, 0);\n        // with a positive retry timeout the endpoint reconnects, so it stays valid\n        EXPECT_TRUE(tcp.is_valid());\n    }\n\n    Mainloop::get_instance().teardown();\n}\n\nTEST(LogEndpointTest, Init)\n{"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "A TCP client endpoint configured with a positive RetryTimeout stays valid (it schedules a reconnect rather than being marked for deletion) after the remote peer closes the connection and a read sees EOF.",
+ "_response": "msg_011ChskYqPT3YjsntsaoxZPs",
+ "_model": "claude-sonnet-5-5"
+}

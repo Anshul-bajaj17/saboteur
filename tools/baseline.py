@@ -11,15 +11,34 @@ of the AI defect's id (sha256), so a rerun gives the same mutants. Each mutant g
 """
 import hashlib, json, os, sys, difflib
 sys.path.insert(0, os.path.dirname(__file__))
-import cscan
+import cscan, mutable
 
 def pick(seq, key, salt):
     if not seq: return None
     h = int(hashlib.sha256(f'{key}/{salt}'.encode()).hexdigest(), 16)
     return seq[h % len(seq)]
 
+def cpp_candidates(subj, subject, rel, at, used):
+    """A C++ subject with a mutable-code list (D36): sites in the AI defect's function, else its file, else the
+    subject's other mutable files of the same directory, else all of them; never in excluded code."""
+    def ok_sites(f, lo=0, hi=None):
+        src = open(os.path.join(subj, f)).read(); bad = mutable.excluded_spans(subject, f, src)
+        return [(f, o, op) for o, op in cscan.sites(src, lo, hi, cpp=True) if not any(a <= o < b for a, b in bad)]
+    files = mutable.spec(subject)['files']
+    src = open(os.path.join(subj, rel)).read()
+    for name, lo, hi in cscan.functions(src, cpp=True):
+        if lo <= at <= hi:
+            c = [x for x in ok_sites(rel, lo, hi) if x not in used]
+            if c: return c, f'function {name}'
+    c = [x for x in ok_sites(rel) if x not in used]
+    if c: return c, 'file'
+    c = [x for f in files if os.path.dirname(f) == os.path.dirname(rel) and f != rel for x in ok_sites(f) if x not in used]
+    if c: return c, 'directory'
+    return [x for f in files for x in ok_sites(f) if x not in used], 'product sources'
+
 def main():
     subj, ai_dir, out = sys.argv[1:4]
+    subject = os.path.basename(os.path.normpath(subj))
     os.makedirs(out, exist_ok=True)
     used = set(); n = 0
     for d in sorted(os.listdir(ai_dir)):
@@ -30,7 +49,10 @@ def main():
             continue                     # only AI defects that count (a patch and a valid citation) get a match
         ai = json.load(open(jf)); e = ai['edits'][0]; rel = e['file']
         cands = []; scope = None
-        if rel.endswith(('.c', '.h')):                  # a C source: the same function, else the same file
+        if mutable.spec(subject) is not None:
+            cands, scope = cpp_candidates(subj, subject, os.path.normpath(rel),
+                                          open(os.path.join(subj, rel)).read().find(e['old']), used)
+        elif rel.endswith(('.c', '.h')):                  # a C source: the same function, else the same file
             src = open(os.path.join(subj, rel)).read()
             at = src.find(e['old'])
             for name, lo, hi in cscan.functions(src):
@@ -38,7 +60,7 @@ def main():
                     cands = [(rel, o, op) for o, op in cscan.sites(src, lo, hi)]; scope = f'function {name}'
             if not [c for c in cands if c not in used]:
                 cands = [(rel, o, op) for o, op in cscan.sites(src)]; scope = 'file'
-        if not [c for c in cands if c not in used]:
+        if mutable.spec(subject) is None and not [c for c in cands if c not in used]:
             cands = []; scope = 'directory'
             dr = os.path.dirname(rel)
             for f in sorted(os.listdir(os.path.join(subj, dr))):

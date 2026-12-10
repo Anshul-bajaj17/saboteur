@@ -6,7 +6,8 @@ on a newer cut shows the tests that cut added (PLAN.md 4). Without the file the 
 feasibility study's saved requests still replay."""
 import pathlib
 import json, os
-DOCS = {'foresight': ['README.md'], 'qnx-tmr-proxy': ['DESIGN.md', 'README.md'], 'catalog': ['README.md']}
+DOCS = {'foresight': ['README.md'], 'qnx-tmr-proxy': ['DESIGN.md', 'README.md'], 'catalog': ['README.md'],
+        'mavlink-router': ['README.md', 'examples/config.sample']}
 _BASE = {
  'foresight': [
   ('shared-memory handover', 'the slot/header protocol (sequence words, checksum, publish order), POSIX shared memory (shm_open flags, modes, ownership, ftruncate, mmap protections, unlink)',
@@ -68,6 +69,33 @@ _BASE = {
   ('priorities', 'the priority catalogd serves each request at (it never sets its own), and what a CAT_PRIO request replies',
    ['src/catalogd.c', 'src/catalog.h'],
    ['tests/target/s01_basic.sh', 'tests/target/lib.sh', 'tests/clients/cat_client.c']),
+ ],
+ # D36: upstream mavlink-router at 5e38c7a with the 13 patches of mavlink-router-qnx (C++). Areas for this subject,
+ # not QNX's; sources only from the files upstream's two test programs compile (tools/subjects.py 'mutable'), and
+ # the judges are those two programs.
+ 'mavlink-router': [
+  ('serial endpoints', 'UART endpoints: opening and configuring the serial device (baud rates, flow control), reading '
+   'and writing MAVLink frames over it, and how a UART endpoint\'s configuration is validated',
+   ['src/endpoint.cpp', 'src/endpoint.h', 'src/common/xtermios.cpp', 'src/common/xtermios.h'],
+   ['src/endpoints_test.cpp', 'src/mainloop_test.cpp']),
+  ('UDP and TCP endpoints', 'UDP endpoints in normal and server mode, TCP client endpoints and the TCP server: '
+   'addresses and ports, connecting and reconnecting, and how their configuration is validated',
+   ['src/endpoint.cpp', 'src/endpoint.h', 'src/mainloop.cpp', 'src/mainloop.h'],
+   ['src/endpoints_test.cpp', 'src/mainloop_test.cpp']),
+  ('routing and filtering', 'which endpoints a message is sent to: known systems and components, the message, '
+   'component and system id filters for incoming and outgoing messages, groups, sniffing and de-duplication',
+   ['src/endpoint.cpp', 'src/endpoint.h', 'src/mainloop.cpp', 'src/mainloop.h', 'src/dedup.cpp', 'src/dedup.h'],
+   ['src/endpoints_test.cpp', 'src/mainloop_test.cpp']),
+  ('config parsing', 'reading the configuration file and the configuration directory: sections, keys and values, '
+   'value types and ranges, defaults, and the endpoints and options built from them',
+   ['src/common/conf_file.cpp', 'src/common/conf_file.h', 'src/common/util.cpp', 'src/common/util.h',
+    'src/endpoint.cpp', 'src/endpoint.h', 'src/mainloop.cpp', 'src/mainloop.h'],
+   ['src/endpoints_test.cpp', 'src/mainloop_test.cpp']),
+  ('logging', 'flight-stack logging (the log endpoint, the ULog and BinLog formats, autolog), telemetry logging '
+   '(tlog), the log directory, file limits and rotation, and the router\'s own log messages and levels',
+   ['src/logendpoint.cpp', 'src/logendpoint.h', 'src/ulog.cpp', 'src/ulog.h', 'src/binlog.cpp', 'src/binlog.h',
+    'src/tlog.cpp', 'src/tlog.h', 'src/autolog.cpp', 'src/autolog.h', 'src/common/log.cpp', 'src/common/log.h'],
+   ['src/endpoints_test.cpp', 'src/mainloop_test.cpp']),
  ],
 }
 

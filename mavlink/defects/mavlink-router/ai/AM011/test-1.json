@@ -1,0 +1,18 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    EXPECT_FALSE(UdpEndpoint::validate_config(config)) << \"with Undefined mode\";\n}",
+   "new": "    EXPECT_FALSE(UdpEndpoint::validate_config(config)) << \"with Undefined mode\";\n}\n\nTEST(UdpEndpointTest, ConfigBlockSrcSysOutKeyFillsOutField)\n{\n    bool found = false;\n    for (const auto *e = UdpEndpoint::option_table; e->key != nullptr; ++e) {\n        if (strcmp(e->key, \"BlockSrcSysOut\") != 0) {\n            continue;\n        }\n        found = true;\n        auto [key, req, parser, off, sz] = *e;\n        (void)key;\n        (void)req;\n        UdpEndpointConfig cfg;\n        parser(\"100\", 3, reinterpret_cast<char *>(&cfg) + off, sz);\n        EXPECT_EQ(cfg.block_src_sys_out.size(), 1u);\n        EXPECT_TRUE(cfg.block_src_sys_in.empty());\n    }\n    EXPECT_TRUE(found);\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "Parsing the UDP endpoint config option BlockSrcSysOut must populate block_src_sys_out (the outgoing filter) and leave block_src_sys_in (the incoming filter) empty; the defect stores it in the incoming field.",
+ "_response": "msg_011ChskSdYQAcwxXnCRcLCN8",
+ "_model": "claude-sonnet-5-5"
+}

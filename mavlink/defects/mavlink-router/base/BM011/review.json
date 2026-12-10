@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "When the remote peer of a TCP client endpoint closes its connection (recv returns 0), the mutant no longer schedules a reconnect for an endpoint with a positive RetryTimeout (default 5 s). It sets _valid=false instead, so the endpoint is treated as a dead connection. Only a negative retry timeout would take the 'still valid' branch, and even then _schedule_reconnect returns immediately because of its own <=0 guard.",
+ "how_observable": "Configure a [TcpEndpoint] with RetryTimeout=5 pointing at a local TCP server. Let it connect, then have the server close the accepted socket. The original closes the fd and reconnects after about 5 s, and the server sees a new connection. The mutant marks the endpoint invalid and never reconnects, so the server never sees a second connection and the endpoint drops out of routing. Most likely the mainloop's TCP-hangup handling deletes it.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The original intent is explicit: reconnect when _retry_timeout > 0, otherwise mark the endpoint invalid for deletion. That rule is used for incoming server connections, which force _retry_timeout=0, and the write path in write_msg uses the same rule. The README describes TCP client endpoints as having a 'reconnection interval in case of disconnection' and says they are 'never destroyed during runtime'. config.sample gives RetryTimeout a default of 5 seconds for automatic reconnect. With the swapped comparison, the normal configured case (RetryTimeout > 0) falls into the 'delete forever' branch on a read-side EOF, so the documented reconnect feature breaks whenever the peer shuts down cleanly. Incoming server-side clients (retry 0) behave the same as before, which is probably why the existing tests, which don't exercise a client-side peer shutdown and reconnect, still pass. The logic is platform-independent socket handling, so the defect lies in mavlink-router's own code [reworded].",
+ "_response": "msg_011ChskA2TpHWj3fsJPtVYSG",
+ "_model": "claude-opus-5-5"
+}

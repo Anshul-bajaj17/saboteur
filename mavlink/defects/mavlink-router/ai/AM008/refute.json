@@ -1,0 +1,6 @@
+{
+ "refuted": false,
+ "argument": "The original condition `other != e && e->get_group_name() == e->get_group_name()` has an always-true second clause. So each grouped endpoint calls link_group_member on every other endpoint, and link_group_member does the group-name filtering. The mutant `other == e` only ever passes the endpoint itself, so no grouped endpoint is linked to its peers. The README states the contract plainly: endpoints in the same group share the same list of connected systems, and parallel links must be grouped so that routing rule 1 works. With the mutant that sharing disappears. The reviewer's scenario is realistic and allowed by the config: A and B share a Group, sysid 1 is seen on A, and then a message targeted at sysid 1 arrives on a third endpoint. Originally B forwards it too, because the shared list contains sysid 1. Under the mutant only A forwards it. Likewise, a broadcast from sysid 1 is no longer loop-rejected on B. These are observable routing differences in ordinary code, not an equivalent mutation. Unit tests that call Endpoint::link_group_member directly would not exercise the add_endpoints linking loop, so the claim that no test sees it is plausible. I cannot refute the gap.",
+ "_response": "msg_011ChskE2j4FCmtp5wrf8Aaj",
+ "_model": "claude-opus-5-5"
+}

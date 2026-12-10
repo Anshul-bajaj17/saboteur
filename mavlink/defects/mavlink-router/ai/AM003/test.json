@@ -1,0 +1,24 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "#include \"mainloop.h\"",
+   "new": "#include <algorithm>\n#include <cstdint>\n#include <cstring>\n#include <functional>\n#include <list>\n#include <map>\n#include <memory>\n#include <set>\n#include <string>\n#include <unordered_map>\n#include <vector>\n#include <unistd.h>\n#include <gtest/gtest.h>\n\n#define private public\n#define protected public\n#include \"endpoint.h\"\n#include \"mainloop.h\"\n#undef private\n#undef protected"
+  },
+  {
+   "file": "src/mainloop_test.cpp",
+   "old": "    mainloop.request_exit(-1);\n    int ret = mainloop.loop();\n    EXPECT_EQ(-1, ret);\n    mainloop.teardown();\n}",
+   "new": "    mainloop.request_exit(-1);\n    int ret = mainloop.loop();\n    EXPECT_EQ(-1, ret);\n    mainloop.teardown();\n}\n\nTEST(MainLoopTest, uart_baud_retry_cancelled_by_valid_message)\n{\n    Mainloop &mainloop = Mainloop::init();\n    mainloop.open();\n\n    // MAVLink v2 HEARTBEAT frame\n    std::vector<uint8_t> frame = {0xFD, 9, 0, 0, 0, 1, 1, 0, 0, 0,\n                                  0,    0, 0, 0, 2, 3, 0, 4, 3};\n    uint16_t crc = 0xffff;\n    auto acc = [&crc](uint8_t data) {\n        uint8_t tmp = data ^ (uint8_t)(crc & 0xff);\n        tmp = (uint8_t)(tmp ^ (uint8_t)(tmp << 4));\n        crc = (uint16_t)((crc >> 8) ^ ((uint16_t)tmp << 8) ^ ((uint16_t)tmp << 3) ^ (tmp >> 4));\n    };\n    for (size_t i = 1; i < frame.size(); i++) {\n        acc(frame[i]);\n    }\n    acc(50);\n    frame.push_back((uint8_t)(crc & 0xff));\n    frame.push_back((uint8_t)(crc >> 8));\n\n    int fds[2];\n    ASSERT_EQ(0, pipe(fds));\n    {\n        UartEndpoint uart{\"baudtest\"};\n        std::vector<speed_t> bauds{57600, 115200};\n        ASSERT_EQ(0, uart.add_speeds(bauds));\n        EXPECT_NE(uart._change_baud_timeout, nullptr);\n\n        ASSERT_EQ((ssize_t)frame.size(), write(fds[1], frame.data(), frame.size()));\n        uart.fd = fds[0];\n\n        struct buffer buf;\n        uart.read_msg(&buf);\n\n        // a valid, known message means the baudrate works: retry timeout must be gone\n        EXPECT_EQ(uart._change_baud_timeout, nullptr);\n\n        uart.fd = -1;\n    }\n    close(fds[0]);\n    close(fds[1]);\n    mainloop.teardown();\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s01_mainloop_test"
+ ],
+ "what_it_checks": "A UartEndpoint with a baud-retry timeout that reads a valid known MAVLink HEARTBEAT (via a pipe as fd) must cancel its baud-retry timeout, since valid packets mean the current baudrate works; the defect leaves the timeout armed. Avoids including termios.h, which conflicts with comm.h.",
+ "_response": "msg_011ChskqXuTLVPDM5iuDyHbJ",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

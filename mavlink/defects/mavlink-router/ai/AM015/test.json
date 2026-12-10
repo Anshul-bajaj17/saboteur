@@ -1,0 +1,34 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"autolog.h\"",
+   "new": "#include <algorithm>\n#include <atomic>\n#include <chrono>\n#include <cstdint>\n#include <functional>\n#include <iostream>\n#include <map>\n#include <memory>\n#include <mutex>\n#include <set>\n#include <sstream>\n#include <string>\n#include <thread>\n#include <tuple>\n#include <unordered_map>\n#include <vector>\n\n#include <dirent.h>\n#include <gtest/gtest.h>\n\n#define private public\n#include \"autolog.h\""
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"ulog.h\"",
+   "new": "#include \"ulog.h\"\n#undef private"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include <limits.h>",
+   "new": "#include <limits.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <sys/stat.h>\n#include <unistd.h>"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    TLog tlog{conf};\n    EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);\n}",
+   "new": "    TLog tlog{conf};\n    EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);\n}\n\nTEST(LogEndpointTest, DeleteOldLogsEnforcesMaxLogFiles)\n{\n    char tmpl[] = \"/tmp/mavrt_XXXXXX\";\n    char *made = mkdtemp(tmpl);\n    ASSERT_NE(made, nullptr);\n    const std::string dir(made);\n\n    const char *names[] = {\"00000-2020-01-01_00-00-00.bin\",\n                           \"00001-2020-01-01_00-00-01.bin\",\n                           \"00002-2020-01-01_00-00-02.bin\",\n                           \"00003-2020-01-01_00-00-03.bin\",\n                           \"00004-2020-01-01_00-00-04.bin\"};\n    for (const char *n : names) {\n        std::string p = dir + \"/\" + n;\n        FILE *f = fopen(p.c_str(), \"w\");\n        ASSERT_NE(f, nullptr);\n        fputs(\"x\", f);\n        fclose(f);\n        ASSERT_EQ(chmod(p.c_str(), S_IRUSR | S_IRGRP | S_IROTH), 0);\n    }\n\n    LogOptions conf;\n    conf.logs_dir = dir;\n    conf.min_free_space = 0;\n    conf.max_log_files = 1;\n\n    {\n        TLog log{conf};\n        log._delete_old_logs();\n    }\n\n    // only the newest file must remain\n    for (int i = 0; i < 4; i++) {\n        std::string p = dir + \"/\" + names[i];\n        EXPECT_NE(access(p.c_str(), F_OK), 0) << \"old log not deleted: \" << names[i];\n    }\n    std::string newest = dir + \"/\" + names[4];\n    EXPECT_EQ(access(newest.c_str(), F_OK), 0);\n\n    for (const char *n : names) {\n        std::string p = dir + \"/\" + n;\n        unlink(p.c_str());\n    }\n    rmdir(dir.c_str());\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "With MaxLogFiles=1, MinFreeSpace=0 and five read-only log files in a temp dir, _delete_old_logs must delete the four oldest and keep the newest; the || defect breaks immediately and deletes none.",
+ "_response": "msg_011ChskqYf6hiqmwoyNNH9xD",
+ "_model": "claude-sonnet-5-5",
+ "_repair_of": "test-1.json"
+}

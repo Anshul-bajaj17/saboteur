@@ -1,0 +1,53 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -525,6 +525,50 @@
+     // we can't call setup() without a real UART device
+ }
+ 
++static const ConfFile::OptionsTable *find_uart_option(const char *key)
++{
++    for (const ConfFile::OptionsTable *t = UartEndpoint::option_table; t->key; t++) {
++        if (strcmp(t->key, key) == 0) {
++            return t;
++        }
++    }
++    return nullptr;
++}
++
++// compare the trailing (storage offset, storage length) pair of two table entries
++static bool same_storage(const ConfFile::OptionsTable &a, const ConfFile::OptionsTable &b)
++{
++    const size_t tail = 2 * sizeof(size_t);
++    const char *pa = reinterpret_cast<const char *>(&a) + sizeof(a) - tail;
++    const char *pb = reinterpret_cast<const char *>(&b) + sizeof(b) - tail;
++    return memcmp(pa, pb, tail) == 0;
++}
++
++TEST(UartEndpointTest, OptionTableFilterKeysMapToOwnFields)
++{
++    const ConfFile::OptionsTable allow_comp_ref{
++        "x", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, allow_src_comp_out)};
++    const ConfFile::OptionsTable block_comp_ref{
++        "x", false, nullptr, OPTIONS_TABLE_STRUCT_FIELD(UartEndpointConfig, block_src_comp_out)};
++
++    // the two reference fields must be distinguishable for this check to mean anything
++    ASSERT_FALSE(same_storage(allow_comp_ref, block_comp_ref));
++
++    const ConfFile::OptionsTable *allow_entry = find_uart_option("AllowSrcCompOut");
++    const ConfFile::OptionsTable *block_entry = find_uart_option("BlockSrcCompOut");
++    ASSERT_NE(allow_entry, nullptr);
++    ASSERT_NE(block_entry, nullptr);
++
++    EXPECT_TRUE(same_storage(*allow_entry, allow_comp_ref))
++        << "AllowSrcCompOut must be stored in allow_src_comp_out";
++    EXPECT_FALSE(same_storage(*allow_entry, block_comp_ref))
++        << "AllowSrcCompOut must not be stored in block_src_comp_out";
++    EXPECT_TRUE(same_storage(*block_entry, block_comp_ref))
++        << "BlockSrcCompOut must be stored in block_src_comp_out";
++    EXPECT_FALSE(same_storage(*allow_entry, *block_entry))
++        << "Allow and Block source component keys must use different fields";
++}
++
+ TEST(UartEndpointTest, ConfigValidateBaud)
+ {
+     UartEndpointConfig config;

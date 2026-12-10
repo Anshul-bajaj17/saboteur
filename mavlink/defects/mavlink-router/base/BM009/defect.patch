@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -554,7 +554,7 @@
+     }
+ 
+     // If filter is defined and message is in the set: discard it
+-    if (pbuf->curr.msg_id != UINT32_MAX && !_blocked_outgoing_src_systems.empty()
++    if (pbuf->curr.msg_id == UINT32_MAX && !_blocked_outgoing_src_systems.empty()
+         && vector_contains(_blocked_outgoing_src_systems, pbuf->curr.src_sysid)) {
+         return Endpoint::AcceptState::Filtered;
+     }

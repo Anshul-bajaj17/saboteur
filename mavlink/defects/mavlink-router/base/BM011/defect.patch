@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -1680,7 +1680,7 @@
+ 
+     // a read of zero on a stream socket means that other side shut down
+     if (r == 0 && len != 0) {
+-        if (_retry_timeout > 0) {
++        if (_retry_timeout < 0) {
+             this->_schedule_reconnect();
+             _valid = true; // still valid, b/c endpoint handles reconnect internally
+         } else {

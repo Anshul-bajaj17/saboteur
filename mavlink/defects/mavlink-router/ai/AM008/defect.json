@@ -1,0 +1,28 @@
+{
+ "title": "Endpoint group linking connects each endpoint to itself",
+ "defect_class": "routing-and-filtering",
+ "edits": [
+  {
+   "file": "src/mainloop.cpp",
+   "old": "if (other != e && e->get_group_name() == e->get_group_name()) {",
+   "new": "if (other == e && e->get_group_name() == e->get_group_name()) {"
+  }
+ ],
+ "contract": {
+  "kind": "readme",
+  "source": "README.md",
+  "quote": "Endpoints in the same group will share the same list of connected systems."
+ },
+ "plausible_mistake": "Inverting the self-exclusion comparison while editing the nested group-linking loop.",
+ "expected_effect": "Grouped endpoints only link to themselves and never to each other. Connected systems are no longer shared. A message from one parallel link is routed back out the other link instead of being rejected by the loop-prevention rule.",
+ "id": "AM008",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "routing and filtering",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi2LqALt89sL5TxcxNY",
+  "index_in_response": 1
+ }
+}

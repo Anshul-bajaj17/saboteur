@@ -6,8 +6,12 @@ usage: make_patch.py <subject-dir> <defect-dir> [<defect-dir> ...]
 Each edit is {"file", "old", "new"}: "old" must occur exactly once in the file, and the file must be a
 product source (not under tests/, not a document). Several edits in one file are applied in order.
 Writes <defect-dir>/defect.patch, or <defect-dir>/rejected.txt with the reason (and no patch).
+A subject with a "mutable" entry (tools/subjects.py, D36; the subject is the subject-dir's name) may be edited only
+in its listed files and never in the functions or lines listed there (tools/mutable.py).
 """
 import difflib, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mutable
 
 ALLOWED_TOP = None          # any directory but these:
 FORBIDDEN = ('tests/', 'reports/', 'notes/', 'viewer/', 'feasibility/', 'tools/', 'build/')
@@ -22,6 +26,8 @@ def one(subj, d):
         rel = os.path.normpath(e['file'])
         if rel.startswith('..') or rel.startswith(FORBIDDEN) or rel.endswith(FORBIDDEN_EXT):
             return f'edit outside the product sources: {rel}'
+        if not mutable.file_allowed(os.path.basename(os.path.normpath(subj)), rel):
+            return f'not the upstream authors\' code under test: {rel}'
         p = os.path.join(subj, rel)
         if not os.path.isfile(p):
             return f'no such file: {rel}'
@@ -36,6 +42,11 @@ def one(subj, d):
         files[rel].append(cur.replace(e['old'], e['new'], 1))
     if not files:
         return 'no edits'
+    # the mutable-code rule on each file's whole change, against the original text (D36, U21: an earlier edit that
+    # adds or removes a line must not move the excluded lines under a later one)
+    for rel, versions in sorted(files.items()):
+        why = mutable.change_problem(os.path.basename(os.path.normpath(subj)), rel, versions[0], versions[-1])
+        if why: return why
     out = ''
     for rel, versions in sorted(files.items()):
         out += ''.join(difflib.unified_diff(versions[0].splitlines(True), versions[-1].splitlines(True),

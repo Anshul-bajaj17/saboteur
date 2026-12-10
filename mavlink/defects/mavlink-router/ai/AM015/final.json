@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The cited quote is about MinFreeSpace, but the test exercises MaxLogFiles. That is the adjacent documented option in the same config.sample, so it is still contractual. The test calls the private _delete_old_logs via '#define private public', which ties it to an internal entry point rather than observable daemon behaviour; it would need adapting if the function were renamed. Asserting that the newest file survives assumes the limit counts existing closed logs. An implementation that reserved a slot for the about-to-be-created log could legitimately keep zero, though that reading is less natural than the documented one. Files are made read-only to match the 'closed log' convention, which the code relies on and which is reasonable.",
+ "reasoning": "config.sample documents MaxLogFiles: 'Auto-delete old log files to not have more files than configured'. It documents MinFreeSpace=0 as disabled. With five closed logs, MaxLogFiles=1 and MinFreeSpace disabled, the documented behaviour is to delete the four oldest and keep one. The test asserts exactly that. The defect makes the loop stop as soon as either criterion is met. Because the disabled free-space criterion is always met, nothing is deleted, which violates the documented MaxLogFiles guarantee. The assertions check file presence and absence, not log text or timing, so a correct alternative implementation of the documented semantics would pass.",
+ "_response": "msg_011Chsmb3jmkPv47c5TeVcZT",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "When a key that already exists in a section is redefined, by a later line or by a later file in the conf directory, only the value pointer, filename and line are updated. value_len keeps the length of the first value. The new value is therefore read with the old length: it is truncated if the new value is longer, or over-read into the following bytes of the mmapped file if it is shorter.",
+ "how_observable": "main.conf has `[General]` and `TcpServerPort=5760`; conf.d/10.conf has `[General]` and `TcpServerPort=14550`. The override is parsed with length 4 as \"1455\", so the router listens on 1455 instead of 14550. A second case: `Log=/a` followed by an override `Log=/var/log/fs` yields \"/var\". A third case: a shorter override such as `TcpServerPort=0` after `TcpServerPort=5760` reads \"0\" plus the newline and following characters. The integer parse then fails (\"Invalid value\") or yields a wrong value, depending on the bytes that follow. A unit test that parses two files, or a duplicate key, and extracts the option would see this on Linux.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "_extract_options_from_section passes c->value_len to the parser, so the stale length directly determines the parsed value. The README says files in the conf directory are read in alphabetical order and \"can add or override configurations found in previous files\". With this mutation an override whose value length differs from the original is corrupted. The logic is platform-independent and does not depend on QNX. The existing tests (mainloop_test, endpoints_test) do not exercise conf-file overrides, so the mutant survived.",
+ "_response": "msg_011Chsk7ewx1oRaLMFHE23cL",
+ "_model": "claude-opus-5-5"
+}

@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "_get_prefix() now ignores an existing log whose index equals the running prefix. With only `00000-<ts>.bin` in the log dir, the prefix stays 0 (original: 1). The next log is created as `00000-<new ts>.bin`, reusing index 0. Likewise, if readdir returns 00002 then 00003, the mutant ends at prefix 3 instead of 4 and reuses index 00003.",
+ "how_observable": "1. Configure a LogEndpoint with an empty logs_dir. 2. Start logging, which creates `00000-YYYY-MM-DD_hh-mm-ss.ulg`, then stop. 3. Wait at least one second and start again. The original creates `00001-...`; the mutant creates `00000-<later timestamp>...`. openat(O_EXCL) succeeds because the timestamp differs, so no retry bumps the index. A test that lists the directory and checks the new file's numeric prefix (or that prefixes are unique and increasing) would fail. The duplicate index also makes _delete_old_logs collapse two files into one map entry, so rotation can skip a file.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "The README says log files are named `XXXXX-date-time`, where `XXXXX` is an increasing number. In the original, prefix starts at 0 and `u >= prefix` makes index 0 (and any index equal to the current max) advance the prefix. The mutant's `u > prefix` never counts the first file 00000, and drops any file whose index equals the current prefix, so readdir order matters. The O_EXCL retry loop only guards against exact filename collisions, and the timestamp part normally differs, so a duplicate index gets created silently. This is plain filesystem logic with nothing platform-specific, so it can be seen on Linux[…]. The existing tests (mainloop, endpoints) don't exercise log file naming, which is why the mutant survived.",
+ "_response": "msg_011Chsk83tb4jVbfpWMb7sAh",
+ "_model": "claude-opus-5-5"
+}

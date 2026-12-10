@@ -120,9 +120,11 @@ class OwnRecords(unittest.TestCase):
                                            ('AF001', 'AF002', 'AF004', 'AF010', 'BF015', 'BF032')})
         w(f'{t}/live/export/not-exported.json', {'AT003': {'decision': 'D20 item 1', 'why': 'w'}})
         w(f'{t}/codelab3/notes/RUN.md', '| x | the one generation (D16), 3 defects per area | y |\n\nD16: gaps survived in IPC\n')
+        w(f'{t}/mavlink/subjects/RUN.json', {'kind': 'demonstration', 'title': "Saboteur's run on mavlink-router, code we did not write (D36)"})
+        w(f'{t}/mavlink/notes/RUN.md', '# The mavlink-router run (D36): log\n\nCorrection: the rows stay as written (D21). x\n')
         m.standalone_records(t)
         for p in ('subjects/RUN.json', 'live/subjects/RUN.json', 'codelab3/subjects/RUN.json', 'export/not-exported.json',
-                  'live/export/not-exported.json', 'codelab3/notes/RUN.md'):
+                  'live/export/not-exported.json', 'codelab3/notes/RUN.md', 'mavlink/subjects/RUN.json', 'mavlink/notes/RUN.md'):
             self.assertIsNone(PRIVATE.search(r(f'{t}/{p}')), p)
         self.assertEqual(json.loads(r(f'{t}/export/not-exported.json'))['AF001']['decision'], 'the owner, 4 December')
         self.assertEqual(json.loads(r(f'{t}/live/export/not-exported.json'))['AT003']['decision'], 'the owner, 5 December')
@@ -137,7 +139,7 @@ class Documents(unittest.TestCase):
         self.assertNotIn('f"D18: ', src)
 
     def test_published_documents_name_no_private_file(self):
-        for p in ('tools/cut-README.md', 'live/README.md', 'codelab3/README.md', 'export/qnx-tmr-proxy-MANIFEST.md',
+        for p in ('tools/cut-README.md', 'live/README.md', 'codelab3/README.md', 'mavlink/README.md', 'export/qnx-tmr-proxy-MANIFEST.md',
                   'export/foresight-MANIFEST.md'):
             m = PRIVATE.search(r(os.path.join(REPO, p)))
             self.assertIsNone(m, f'{p}: {m and m.group(0)}')

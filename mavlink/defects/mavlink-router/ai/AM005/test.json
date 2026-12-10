@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"tlog.h\"",
+   "new": "#include \"mainloop.h\"\n#include \"tlog.h\""
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);\n}",
+   "new": "    EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);\n}\n\n#include <arpa/inet.h>\n#include <netinet/in.h>\n#include <poll.h>\n#include <string.h>\n#include <sys/socket.h>\n#include <unistd.h>\n\nclass TestUdpEndpoint : public UdpEndpoint {\npublic:\n    TestUdpEndpoint()\n        : UdpEndpoint{\"testudp\"} {}\n    bool open_client(unsigned long port)\n    {\n        return open(\"127.0.0.1\", port, UdpEndpointConfig::Mode::Client);\n    }\n    ssize_t read_raw(uint8_t *b, size_t l) { return _read_msg(b, l); }\n    int sock() { return fd; }\n};\n\nstatic int make_loopback_socket(unsigned long *port)\n{\n    int s = socket(AF_INET, SOCK_DGRAM, 0);\n    if (s < 0) {\n        return -1;\n    }\n    struct sockaddr_in a;\n    memset(&a, 0, sizeof(a));\n    a.sin_family = AF_INET;\n    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);\n    a.sin_port = 0;\n    socklen_t l = sizeof(a);\n    if (bind(s, (struct sockaddr *)&a, sizeof(a)) < 0\n        || getsockname(s, (struct sockaddr *)&a, &l) < 0) {\n        close(s);\n        return -1;\n    }\n    *port = ntohs(a.sin_port);\n    return s;\n}\n\nstatic bool wait_readable(int fd, int ms)\n{\n    struct pollfd p;\n    p.fd = fd;\n    p.events = POLLIN;\n    p.revents = 0;\n    return poll(&p, 1, ms) > 0 && (p.revents & POLLIN);\n}\n\nTEST(UdpEndpointTest, ClientRevertsToConfiguredAddressAfterNoMessages)\n{\n    Mainloop &mainloop = Mainloop::init();\n    mainloop.open();\n\n    unsigned long port_cfg = 0, port_peer = 0;\n    int cfg_sock = make_loopback_socket(&port_cfg);\n    int peer_sock = make_loopback_socket(&port_peer);\n    ASSERT_GE(cfg_sock, 0);\n    ASSERT_GE(peer_sock, 0);\n\n    {\n        TestUdpEndpoint udp;\n        ASSERT_TRUE(udp.open_client(port_cfg));\n\n        // give the endpoint socket a known local address so the peer can reach it\n        struct sockaddr_in la;\n        memset(&la, 0, sizeof(la));\n        la.sin_family = AF_INET;\n        la.sin_addr.s_addr = htonl(INADDR_LOOPBACK);\n        la.sin_port = 0;\n        ASSERT_EQ(0, bind(udp.sock(), (struct sockaddr *)&la, sizeof(la)));\n        socklen_t ll = sizeof(la);\n        ASSERT_EQ(0, getsockname(udp.sock(), (struct sockaddr *)&la, &ll));\n\n        // peer sends one datagram: endpoint locks onto the peer address\n        const char hello[] = \"hello\";\n        ASSERT_EQ((ssize_t)sizeof(hello),\n                  sendto(peer_sock, hello, sizeof(hello), 0, (struct sockaddr *)&la, sizeof(la)));\n        ASSERT_TRUE(wait_readable(udp.sock(), 1000));\n        uint8_t rbuf[64];\n        ASSERT_GT(udp.read_raw(rbuf, sizeof(rbuf)), 0);\n\n        // peer stays silent; run mainloop for longer than 5 s\n        mainloop.add_timeout(\n            6500,\n            [&mainloop](void *) {\n                mainloop.request_exit(0);\n                return false;\n            },\n            nullptr);\n        EXPECT_EQ(0, mainloop.loop());\n\n        // an outgoing message must now go to the configured address\n        uint8_t payload[4] = {1, 2, 3, 4};\n        buffer out;\n        out.len = sizeof(payload);\n        out.data = payload;\n        EXPECT_EQ(4, udp.write_msg(&out));\n\n        EXPECT_TRUE(wait_readable(cfg_sock, 1000));\n        EXPECT_FALSE(wait_readable(peer_sock, 100));\n    }\n\n    close(cfg_sock);\n    close(peer_sock);\n    mainloop.teardown();\n}"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "A UDP client endpoint that locked onto a unicast peer after receiving a datagram must, after about 5 seconds without messages (checked at 6.5 s), send outgoing messages to the configured address again instead of the last peer. With a 15 s revert timeout the packet still goes to the old peer and the test fails.",
+ "_response": "msg_011ChskMtc7tTDSHsmEdmk5m",
+ "_model": "claude-sonnet-5-5"
+}

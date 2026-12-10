@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test calls the protected internals `open()` and `_read_msg()` through a subclass rather than going through the router's public routing path. This is acceptable because those return-value semantics are the interface `Endpoint::read` depends on. The fixed port 24581 could collide with another process and make the test flaky, though both original runs passed. On the defect, `errno` is likely 0, so `_read_msg` returns 0 and the loop polls for about 3s before failing. That makes the defect run slow but still deterministic.",
+ "reasoning": "The README says a UDP server-mode endpoint can receive messages right after startup. For that to work, the endpoint's read primitive must report how many bytes it received. The code that uses `_read_msg` depends on this: positive means a datagram of that length, 0 means nothing available (EAGAIN), negative means an error. The test binds a server endpoint on loopback and sends one 5-byte datagram. It then checks that `_read_msg` returns 5 and that the buffer holds the sent bytes. Any correct implementation must behave this way; otherwise received MAVLink data could never be parsed and routed. The check does not rely on log text, timing, or any other detail the contract leaves open. The defect breaks exactly this: successful reads return -errno (0 or negative) instead of the length, so received messages are dropped. The test therefore encodes required behaviour, not an artefact of the defect.",
+ "_response": "msg_011ChsmbpHvLo7JF4wjnCRht",
+ "_model": "claude-opus-5-5"
+}

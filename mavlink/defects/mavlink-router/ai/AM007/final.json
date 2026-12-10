@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": false,
+ "concerns": "The test never parses a config, never checks what lands in block_src_comp_in, and never checks that messages from the listed component IDs are dropped. It hard-codes table indices 12 and 13 and memcmp's raw struct bytes past the key pointer, so it depends on table order, struct layout and padding. It is also too permissive: any byte difference passes, so a correct parser with BlockSrcCompIn still mis-stored would pass. Reordering the table, adding an entry such as a second legacy alias, or changing the OptionsTable struct would test the wrong entries or compare padding, even though config-file behaviour is unchanged.",
+ "reasoning": "The cited contract (config.sample) says BlockSrcCompIn blocks incoming messages from the listed source component IDs. A test of that contract would load a config with BlockSrcCompIn=N and check either that the parsed config's block list holds N (and the allow list stays empty), or that a message from component N is rejected by the incoming filters. Instead, this test checks a private layout property: two specific array slots in UdpEndpoint::option_table must differ somewhere in their bytes after the first pointer-sized field. It catches this particular aliasing defect only because the defect happens to make those two entries byte-identical. It does not encode the required behaviour, and it is tied to internal table ordering and struct layout that the contract leaves open.",
+ "_response": "msg_011ChsmZRQTS7hi4dvXfco5G",
+ "_model": "claude-opus-5-5"
+}

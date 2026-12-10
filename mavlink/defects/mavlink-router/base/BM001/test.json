@@ -1,0 +1,28 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"autolog.h\"",
+   "new": "#include <algorithm>\n#include <array>\n#include <atomic>\n#include <chrono>\n#include <fstream>\n#include <functional>\n#include <iostream>\n#include <list>\n#include <map>\n#include <memory>\n#include <mutex>\n#include <set>\n#include <sstream>\n#include <string>\n#include <thread>\n#include <unordered_map>\n#include <utility>\n#include <vector>\n\n#define private public\n#include \"autolog.h\""
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "#include \"ulog.h\"",
+   "new": "#include \"ulog.h\"\n#undef private"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(UartEndpointTest, ConfigValidateDevice)",
+   "new": "TEST(UartEndpointTest, BaudRetryCyclesWithinList)\n{\n    UartEndpoint uart{\"baudcycle\"};\n\n    uart._baudrates.clear();\n    uart._baudrates.push_back(57600);\n    uart._baudrates.push_back(115200);\n    uart._current_baud_idx = 0;\n\n    uart._change_baud_cb(nullptr);\n    EXPECT_EQ(static_cast<int>(uart._current_baud_idx), 1);\n\n    uart._change_baud_cb(nullptr);\n    EXPECT_EQ(static_cast<int>(uart._current_baud_idx), 0);\n\n    uart._change_baud_cb(nullptr);\n    EXPECT_EQ(static_cast<int>(uart._current_baud_idx), 1);\n}\n\nTEST(UartEndpointTest, ConfigValidateDevice)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "When the UART baud-retry callback fires, the current baud index must advance and wrap modulo the number of configured baudrates (0->1->0->1), staying inside the list; the multiplied index leaves the list (index 2, then 6).",
+ "_response": "msg_011ChskW6aftDxPm2ENbdb3D",
+ "_model": "claude-sonnet-5-5"
+}

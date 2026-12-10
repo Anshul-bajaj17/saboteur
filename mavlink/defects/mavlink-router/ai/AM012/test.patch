@@ -1,0 +1,70 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -24,6 +24,14 @@
+ 
+ #include <limits.h>
+ 
++#include <errno.h>
++#include <stddef.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include "common/conf_file.h"
++
+ #include <gtest/gtest.h>
+ 
+ /**
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -725,6 +725,50 @@
+ /**
+  * Log Endpoint
+  */
++struct ConfOverrideData {
++    char key[64];
++};
++
++static int conf_override_parse_buf(const char *val, size_t val_len, void *storage,
++                                   size_t storage_len)
++{
++    if (val_len >= storage_len) {
++        return -EINVAL;
++    }
++    memcpy(storage, val, val_len);
++    ((char *)storage)[val_len] = '\0';
++    return 0;
++}
++
++TEST(ConfFileTest, RedefinedKeyUsesNewValueLength)
++{
++    char path[] = "/tmp/mavrouter_conf_XXXXXX";
++    int fd = mkstemp(path);
++    ASSERT_GE(fd, 0);
++    const char content[] = "[General]\nKey=5760\nKey=14550\n";
++    ssize_t w = write(fd, content, sizeof(content) - 1);
++    close(fd);
++    ASSERT_EQ(w, (ssize_t)(sizeof(content) - 1));
++
++    {
++        ConfFile conf;
++        ASSERT_EQ(conf.parse(path), 0);
++
++        ConfOverrideData data;
++        memset(&data, 0, sizeof(data));
++        static const ConfFile::OptionsTable table[] = {
++            {"Key",
++             false,
++             conf_override_parse_buf,
++             {offsetof(ConfOverrideData, key), sizeof(((ConfOverrideData *)0)->key)}},
++            {},
++        };
++        ASSERT_EQ(conf.extract_options("General", table, &data), 0);
++        EXPECT_STREQ(data.key, "14550");
++    }
++    unlink(path);
++}
++
+ TEST(LogEndpointTest, Init)
+ {
+     LogOptions conf;

@@ -1,0 +1,51 @@
+{
+ "id": "msg_011Chsk9331wXfsu8Ein6Chm",
+ "container": null,
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"verdict\": \"real-gap\", \"behaviour_change\": \"With the condition inverted, every successful recvfrom() (r >= 0) returns -errno instead of the byte count. errno is either 0 (read as 'nothing read') or a stale negative value (read as an error). Either way, the datagram that was just received is discarded and never parsed or routed. The no-message timeout is also never re-armed on successful reads. A real non-EAGAIN failure (r == -1) now falls through, re-arms the timeout and returns -1 instead of -errno. As a result, UDP endpoints in both normal (client) and server mode effectively never deliver received MAVLink messages.\", \"how_observable\": \"Configure a UDP server endpoint (e.g. 0.0.0.0:10000) and a UDP client endpoint (e.g. 127.0.0.1:11000). Send a valid MAVLink HEARTBEAT datagram to port 10000. The original routes it to the second endpoint, increments read statistics and lets the server endpoint learn the peer. With the defect, nothing is forwarded and the read is reported as 0 bytes or an error. The README's example `mavlink-routerd -e 127.0.0.1:4000 0.0.0.0:3000` with sender.py/receiver.py would show no pings arriving. On a client-mode endpoint, the 5 s fallback to broadcast would trigger even while traffic is flowing.\", \"where_observable\": \"both\", \"qnx_specific\": false, \"reasoning\": \"The original logic follows the standard recvfrom contract: EAGAIN gives 0, other errors give -errno, and success returns the byte count and re-arms the timeout. The mutant swaps the success and error paths, so successful reads return a non-positive value. Callers treat that as 'no data' or 'error', and the packet buffer is never parsed. This contradicts the README's core purpose of receiving MAVLink over UDP and routing it to other endpoints, and its documented server and client behaviour. Nothing here depends on the platform: the code relies only on the standard POSIX recvfrom and errno contract [reworded]. The tests survived only because neither mainloop_test nor endpoints_test exercises an actual UDP receive path. Any end-to-end UDP routing test would catch it […].\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-opus-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9333,
+  "inference_geo": "global",
+  "input_tokens": 5351,
+  "output_tokens": 1113,
+  "output_tokens_details": {
+   "thinking_tokens": 367
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda"
+  },
+  "counted_input_tokens": 14191,
+  "checked": {
+   "text_sha256_as_answered": "d53aca4517f6d3283362f956f34b7c82aafb6c6123a66fc91b36ef29dcc5140f",
+   "why": "free-text fields edited by the sentence-by-sentence check (checked.json)"
+  }
+ }
+}

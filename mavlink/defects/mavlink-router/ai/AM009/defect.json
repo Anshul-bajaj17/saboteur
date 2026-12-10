@@ -1,0 +1,28 @@
+{
+ "title": "Sniffer acceptance requires component 1 of the sniffer system",
+ "defect_class": "routing-and-filtering",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "if ((sniffer_sysid != 0) && has_sys_id(sniffer_sysid)) {",
+   "new": "if ((sniffer_sysid != 0) && has_sys_comp_id(sniffer_sysid, 1)) {"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Forward all traffic to endpoints on which this MAVLink system ID is connected."
+ },
+ "plausible_mistake": "Assuming the sniffing tool is always component 1 and switching to the more specific sys/comp lookup.",
+ "expected_effect": "An endpoint is only sniffed to if the sniffer system has been seen there as component 1. A sniffer using another component ID (e.g. 190) no longer receives the targeted traffic of other systems.",
+ "id": "AM009",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "routing and filtering",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi2LqALt89sL5TxcxNY",
+  "index_in_response": 2
+ }
+}

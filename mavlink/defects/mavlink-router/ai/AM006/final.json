@@ -1,0 +1,7 @@
+{
+ "intended_behaviour": true,
+ "concerns": "The test reads the member initializer of TcpEndpointConfig directly. It does not parse a config section without RetryTimeout, or build a TcpEndpoint and watch a reconnect. In principle an implementation could leave the struct default unset and apply 5 seconds inside the parser instead, and this test would wrongly fail it. In this codebase, though, the struct default is the single source of the default for both the config-file and CLI paths, so the risk is small. A test that went through the config parser would be more robust.",
+ "reasoning": "examples/config.sample says the TCP endpoint's RetryTimeout defaults to 5 seconds and that 0 disables reconnection. The defect changes the default to 0, so a TCP client endpoint with no explicit RetryTimeout would never reconnect. That breaks documented behaviour. The test asserts that a default-constructed TcpEndpointConfig, which is what a section without the key or a CLI-created endpoint starts from, has retry_timeout == 5 and > 0. This is exactly the documented default value. It does not depend on log text, timing, or other incidental output. TcpEndpointConfig is the public configuration type the existing tests already use (ConfigValidateAddress), so checking its default is a fair stand-in for the documented default. A correct implementation would hold the value 5 there.",
+ "_response": "msg_011ChsmZNuPf2niZcTV4JiBD",
+ "_model": "claude-opus-5-5"
+}

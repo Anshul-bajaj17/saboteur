@@ -1,0 +1,6 @@
+{
+ "kind": "demonstration",
+ "title": "Saboteur's run on mavlink-router, code we did not write",
+ "label": "A demonstration, not evidence: generated once, published whatever the result; upstream's own two test programs are the judges",
+ "budget_cap_usd": 15
+}

@@ -1,0 +1,23 @@
+{
+ "where": "target",
+ "edits": [
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "    std::vector<uint16_t> get_sys_comp_ids() { return _sys_comp_ids; };",
+   "new": "    std::vector<uint16_t> get_sys_comp_ids() { return _sys_comp_ids; };\n    void set_sniffer_id(uint16_t id) { sniffer_sysid = id; };"
+  },
+  {
+   "file": "src/endpoints_test.cpp",
+   "old": "TEST(EndpointTest, AcceptMsg_OutMsgIdFilter)",
+   "new": "TEST(EndpointTest, AcceptMsg_SnifferAnyComponent)\n{\n    TestEndpoint endpoint;\n    buffer test_msg;\n    test_msg.curr.msg_id = 1;\n\n    // the sniffer (sysid 254) is known on this endpoint with component 190, not 1\n    std::vector<uint16_t> sys_comp_ids{};\n    sys_comp_ids.push_back(build_sys_comp_id(254, 190));\n    endpoint.set_sys_comp_ids(sys_comp_ids);\n\n    // message to an unrelated system, targeted (not broadcast)\n    test_msg.curr.src_sysid = 255;\n    test_msg.curr.src_compid = 1;\n    test_msg.curr.target_sysid = 1;\n    test_msg.curr.target_compid = 1;\n\n    // without sniffer configured: rejected\n    EXPECT_EQ(endpoint.accept_msg(&test_msg), Endpoint::AcceptState::Rejected);\n\n    // with sniffer configured: all traffic goes to the endpoint where the sniffer system is\n    endpoint.set_sniffer_id(254);\n    EXPECT_EQ(endpoint.accept_msg(&test_msg), Endpoint::AcceptState::Accepted);\n}\n\nTEST(EndpointTest, AcceptMsg_OutMsgIdFilter)"
+  }
+ ],
+ "build_targets": [],
+ "command": [
+  "scripts/run_target_tests.sh",
+  "s02_endpoints_test"
+ ],
+ "what_it_checks": "An endpoint that has seen the sniffer system ID with a component other than 1 (254/190) must accept a targeted message for an unrelated system once SnifferSysid=254 is set, since the sniffer receives all traffic for any component of that system.",
+ "_response": "msg_011ChskSBvHNr9FNoPxkXamU",
+ "_model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,11 @@
+--- a/src/endpoint.cpp
++++ b/src/endpoint.cpp
+@@ -1206,7 +1206,7 @@
+     fd = socket(AF_INET, SOCK_DGRAM, 0);
+     if (fd < 0) {
+         log_error("Could not create IPv4 socket for %s:%lu (%m)", ip, port);
+-        return -errno;
++        return +errno;
+     }
+ 
+     sockaddr.sin_family = AF_INET;

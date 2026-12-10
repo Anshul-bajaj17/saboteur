@@ -1,0 +1,19 @@
+{
+ "defect": "BM003",
+ "where": "target",
+ "stage": "host",
+ "host_command": [
+  "build/host/src/endpoints_test"
+ ],
+ "runs": {
+  "original": [
+   0,
+   0
+  ],
+  "defect": [
+   1,
+   1
+  ]
+ },
+ "verdict": "confirmed"
+}

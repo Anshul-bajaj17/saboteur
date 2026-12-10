@@ -1,0 +1,95 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -16,7 +16,36 @@
+  * limitations under the License.
+  */
+ 
++#include <gtest/gtest.h>
++#include <algorithm>
++#include <array>
++#include <atomic>
++#include <chrono>
++#include <functional>
++#include <list>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <set>
++#include <string>
++#include <thread>
++#include <unordered_map>
++#include <utility>
++#include <vector>
++#include <cerrno>
++#include <cstdint>
++#include <cstring>
++#include <fcntl.h>
++#include <termios.h>
++#include <unistd.h>
++#include <sys/socket.h>
++#include <sys/types.h>
++#include <netinet/in.h>
++#include <arpa/inet.h>
++#define private public
++#define protected public
+ #include "autolog.h"
++#include "mainloop.h"
+ #include "binlog.h"
+ #include "endpoint.h"
+ #include "tlog.h"
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -50,6 +50,8 @@
+ #include "endpoint.h"
+ #include "tlog.h"
+ #include "ulog.h"
++#undef private
++#undef protected
+ 
+ #include <limits.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -593,6 +593,42 @@
+ /**
+  * UDP Endpoint
+  */
++TEST(UartEndpointTest, BaudRetryStopsAfterValidMessage)
++{
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++    {
++        UartEndpoint uart{"testname"};
++        std::vector<speed_t> bauds{57600, 115200};
++        ASSERT_EQ(0, uart.add_speeds(bauds));
++        ASSERT_TRUE(uart._change_baud_timeout != nullptr);
++
++        int p[2];
++        ASSERT_EQ(0, pipe(p));
++        ASSERT_NE(-1, fcntl(p[0], F_SETFL, O_NONBLOCK));
++
++        mavlink_message_t msg;
++        mavlink_msg_heartbeat_pack(1, 1, &msg, MAV_TYPE_QUADROTOR, MAV_AUTOPILOT_GENERIC, 0, 0,
++                                   MAV_STATE_ACTIVE);
++        uint8_t frame[MAVLINK_MAX_PACKET_LEN];
++        uint16_t len = mavlink_msg_to_send_buffer(frame, &msg);
++        ASSERT_EQ((ssize_t)len, ::write(p[1], frame, len));
++
++        uart.fd = p[0];
++        buffer pbuf;
++        int ret = uart.read_msg(&pbuf);
++        EXPECT_TRUE(ret == UartEndpoint::ReadOk);
++
++        // a valid message was received: baudrate cycling must be cancelled
++        EXPECT_TRUE(uart._change_baud_timeout == nullptr);
++
++        uart.fd = -1;
++        ::close(p[0]);
++        ::close(p[1]);
++    }
++    mainloop.teardown();
++}
++
+ TEST(UdpEndpointTest, Init)
+ {
+     UdpEndpoint udp{"testname"};

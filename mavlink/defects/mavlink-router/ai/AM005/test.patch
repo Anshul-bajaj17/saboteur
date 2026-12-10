@@ -1,0 +1,124 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -19,6 +19,7 @@
+ #include "autolog.h"
+ #include "binlog.h"
+ #include "endpoint.h"
++#include "mainloop.h"
+ #include "tlog.h"
+ #include "ulog.h"
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -735,3 +735,111 @@
+     TLog tlog{conf};
+     EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);
+ }
++
++#include <arpa/inet.h>
++#include <netinet/in.h>
++#include <poll.h>
++#include <string.h>
++#include <sys/socket.h>
++#include <unistd.h>
++
++class TestUdpEndpoint : public UdpEndpoint {
++public:
++    TestUdpEndpoint()
++        : UdpEndpoint{"testudp"} {}
++    bool open_client(unsigned long port)
++    {
++        return open("127.0.0.1", port, UdpEndpointConfig::Mode::Client);
++    }
++    ssize_t read_raw(uint8_t *b, size_t l) { return _read_msg(b, l); }
++    int sock() { return fd; }
++};
++
++static int make_loopback_socket(unsigned long *port)
++{
++    int s = socket(AF_INET, SOCK_DGRAM, 0);
++    if (s < 0) {
++        return -1;
++    }
++    struct sockaddr_in a;
++    memset(&a, 0, sizeof(a));
++    a.sin_family = AF_INET;
++    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++    a.sin_port = 0;
++    socklen_t l = sizeof(a);
++    if (bind(s, (struct sockaddr *)&a, sizeof(a)) < 0
++        || getsockname(s, (struct sockaddr *)&a, &l) < 0) {
++        close(s);
++        return -1;
++    }
++    *port = ntohs(a.sin_port);
++    return s;
++}
++
++static bool wait_readable(int fd, int ms)
++{
++    struct pollfd p;
++    p.fd = fd;
++    p.events = POLLIN;
++    p.revents = 0;
++    return poll(&p, 1, ms) > 0 && (p.revents & POLLIN);
++}
++
++TEST(UdpEndpointTest, ClientRevertsToConfiguredAddressAfterNoMessages)
++{
++    Mainloop &mainloop = Mainloop::init();
++    mainloop.open();
++
++    unsigned long port_cfg = 0, port_peer = 0;
++    int cfg_sock = make_loopback_socket(&port_cfg);
++    int peer_sock = make_loopback_socket(&port_peer);
++    ASSERT_GE(cfg_sock, 0);
++    ASSERT_GE(peer_sock, 0);
++
++    {
++        TestUdpEndpoint udp;
++        ASSERT_TRUE(udp.open_client(port_cfg));
++
++        // give the endpoint socket a known local address so the peer can reach it
++        struct sockaddr_in la;
++        memset(&la, 0, sizeof(la));
++        la.sin_family = AF_INET;
++        la.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++        la.sin_port = 0;
++        ASSERT_EQ(0, bind(udp.sock(), (struct sockaddr *)&la, sizeof(la)));
++        socklen_t ll = sizeof(la);
++        ASSERT_EQ(0, getsockname(udp.sock(), (struct sockaddr *)&la, &ll));
++
++        // peer sends one datagram: endpoint locks onto the peer address
++        const char hello[] = "hello";
++        ASSERT_EQ((ssize_t)sizeof(hello),
++                  sendto(peer_sock, hello, sizeof(hello), 0, (struct sockaddr *)&la, sizeof(la)));
++        ASSERT_TRUE(wait_readable(udp.sock(), 1000));
++        uint8_t rbuf[64];
++        ASSERT_GT(udp.read_raw(rbuf, sizeof(rbuf)), 0);
++
++        // peer stays silent; run mainloop for longer than 5 s
++        mainloop.add_timeout(
++            6500,
++            [&mainloop](void *) {
++                mainloop.request_exit(0);
++                return false;
++            },
++            nullptr);
++        EXPECT_EQ(0, mainloop.loop());
++
++        // an outgoing message must now go to the configured address
++        uint8_t payload[4] = {1, 2, 3, 4};
++        buffer out;
++        out.len = sizeof(payload);
++        out.data = payload;
++        EXPECT_EQ(4, udp.write_msg(&out));
++
++        EXPECT_TRUE(wait_readable(cfg_sock, 1000));
++        EXPECT_FALSE(wait_readable(peer_sock, 100));
++    }
++
++    close(cfg_sock);
++    close(peer_sock);
++    mainloop.teardown();
++}

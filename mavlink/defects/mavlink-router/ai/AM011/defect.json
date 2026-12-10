@@ -1,0 +1,28 @@
+{
+ "title": "UDP BlockSrcSysOut stored into the incoming filter",
+ "defect_class": "config-parsing",
+ "edits": [
+  {
+   "file": "src/endpoint.cpp",
+   "old": "{\"BlockSrcSysOut\",  false,  ConfFile::parse_uint8_vector,   OPTIONS_TABLE_STRUCT_FIELD(UdpEndpointConfig, block_src_sys_out)},",
+   "new": "{\"BlockSrcSysOut\",  false,  ConfFile::parse_uint8_vector,   OPTIONS_TABLE_STRUCT_FIELD(UdpEndpointConfig, block_src_sys_in)},"
+  }
+ ],
+ "contract": {
+  "kind": "config-example",
+  "source": "examples/config.sample",
+  "quote": "Block messages from the specified MAVLink source systems to be sent via"
+ },
+ "plausible_mistake": "The long, near-identical option-table rows were edited by copy-paste and the _out suffix was changed to _in on one row.",
+ "expected_effect": "For UDP endpoints, BlockSrcSysOut in the config file acts as BlockSrcSysIn. Messages from the listed source system are dropped when received on the endpoint, not when sent through it, so outgoing traffic from that system is not blocked and incoming traffic is lost.",
+ "id": "AM011",
+ "kind": "ai",
+ "subject": "mavlink-router",
+ "area": "config parsing",
+ "generated_by": {
+  "role": "generate",
+  "model": "claude-sonnet-5-5",
+  "response": "msg_011Chsi4xv7wWZkRLB22qejh",
+  "index_in_response": 1
+ }
+}

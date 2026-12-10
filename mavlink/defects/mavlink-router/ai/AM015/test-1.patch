@@ -1,0 +1,75 @@
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -23,6 +23,11 @@
+ #include "ulog.h"
+ 
+ #include <limits.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string>
++#include <sys/stat.h>
++#include <unistd.h>
+ 
+ #include <gtest/gtest.h>
+ 
+--- a/src/endpoints_test.cpp
++++ b/src/endpoints_test.cpp
+@@ -739,3 +739,58 @@
+     TLog tlog{conf};
+     EXPECT_EQ(tlog.get_type(), ENDPOINT_TYPE_LOG);
+ }
++
++class DeletableTLog : public TLog {
++public:
++    explicit DeletableTLog(const LogOptions &c)
++        : TLog(c)
++    {
++    }
++    using LogEndpoint::_delete_old_logs;
++};
++
++TEST(LogEndpointTest, DeleteOldLogsEnforcesMaxLogFiles)
++{
++    char tmpl[] = "/tmp/mavrt_XXXXXX";
++    char *made = mkdtemp(tmpl);
++    ASSERT_NE(made, nullptr);
++    const std::string dir(made);
++
++    const char *names[] = {"00000-2020-01-01_00-00-00.bin",
++                           "00001-2020-01-01_00-00-01.bin",
++                           "00002-2020-01-01_00-00-02.bin",
++                           "00003-2020-01-01_00-00-03.bin",
++                           "00004-2020-01-01_00-00-04.bin"};
++    for (const char *n : names) {
++        std::string p = dir + "/" + n;
++        FILE *f = fopen(p.c_str(), "w");
++        ASSERT_NE(f, nullptr);
++        fputs("x", f);
++        fclose(f);
++        ASSERT_EQ(chmod(p.c_str(), S_IRUSR | S_IRGRP | S_IROTH), 0);
++    }
++
++    LogOptions conf;
++    conf.logs_dir = dir;
++    conf.min_free_space = 0;
++    conf.max_log_files = 1;
++
++    {
++        DeletableTLog log{conf};
++        log._delete_old_logs();
++    }
++
++    // only the newest file must remain
++    for (int i = 0; i < 4; i++) {
++        std::string p = dir + "/" + names[i];
++        EXPECT_NE(access(p.c_str(), F_OK), 0) << "old log not deleted: " << names[i];
++    }
++    std::string newest = dir + "/" + names[4];
++    EXPECT_EQ(access(newest.c_str(), F_OK), 0);
++
++    for (const char *n : names) {
++        std::string p = dir + "/" + n;
++        unlink(p.c_str());
++    }
++    rmdir(dir.c_str());
++}

@@ -1,0 +1,11 @@
+{
+ "id": "BM010",
+ "kind": "baseline",
+ "matched_to": "AM010",
+ "scope": "file",
+ "file": "src/endpoint.h",
+ "line": 331,
+ "swap": "- -> +",
+ "rule": "plain operator swap (tools/cscan.py SWAPS)",
+ "duplicate_of": "BM006"
+}

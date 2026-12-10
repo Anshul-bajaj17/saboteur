@@ -10,7 +10,8 @@ evidence is never a verdict: it is the harness's run of the regression test, whi
 fail on the defect.
 """
 import pathlib
-import json, os, re
+import copy, json, os, re
+from . import profile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OPUS, SONNET = 'claude-opus-5-5', 'claude-sonnet-5-5'
@@ -69,12 +70,18 @@ VERDICT = {'type': 'object', 'additionalProperties': False,
     'qnx_specific': {'type': 'boolean', 'description': 'the behaviour lives in QNX IPC, pulses, timers, priorities, abilities and policy, or shared memory'},
     'reasoning': {'type': 'string'}}}
 
+def verdict_schema(subject):
+    P = profile.PROFILES.get(subject)
+    if not P: return VERDICT
+    s = copy.deepcopy(VERDICT); s['properties']['qnx_specific']['description'] = P['qnx_specific']; return s
+
 def review_request(subject, d, docs):
     j, patch, ctx, host, target = defect_context(subject, d)
     contract = j.get('contract')
     cited = (f'The defect\'s author cites this contract ({contract["kind"]}: {contract["source"]}):\n"{contract["quote"]}"'
              if contract else 'This defect is a plain operator swap with no cited contract: judge it against the documents and the code\'s evident intent.')
-    task = f"""You are the reviewer in a mutation-testing study of a QNX 8.0 C project. A defect was planted in the code below and \
+    P = profile.of(subject)
+    task = f"""You are the reviewer in a mutation-testing study of {P['project']}. A defect was planted in the code below and \
 the project's existing tests all PASSED with it ("survived"). Judge it.
 
 {cited}
@@ -95,10 +102,9 @@ Verdict:
 - "real-gap": behaviour changes in a way the contract (or the project's documents) says must not happen, and a test \
 could observe it. Describe the concrete scenario.
 - "unresolved": you cannot tell from what you see. Do not force a verdict.
-Say whether the behaviour lives on the QNX target (QNX IPC, pulses, timers, priorities, abilities and policy, shared \
-memory) or can be seen on the host."""
+{P['where']}"""
     return {'model': OPUS, 'max_tokens': 32000, 'thinking': {'type': 'adaptive'},
-            'output_config': {'effort': 'high', 'format': {'type': 'json_schema', 'schema': VERDICT}},
+            'output_config': {'effort': 'high', 'format': {'type': 'json_schema', 'schema': verdict_schema(subject)}},
             'system': 'You are the cross-model reviewer. You never wrote this defect. Be exact and sceptical.',
             'messages': [{'role': 'user', 'content': user_content(docs, task)}]}
 
@@ -136,16 +142,28 @@ TEST = {'type': 'object', 'additionalProperties': False,
     'command': {'type': 'array', 'items': {'type': 'string'}, 'description': 'host: the argv that runs the test from the tree root; target: ["scripts/run_target_tests.sh", "<test name>"]'},
     'what_it_checks': {'type': 'string'}}}
 
+def test_schema(subject):
+    P = profile.PROFILES.get(subject)
+    if not P: return TEST
+    s = copy.deepcopy(TEST); pr = s['properties']
+    pr['edits']['description'] = P['edits_doc']; pr['build_targets']['description'] = P['build_targets_doc']
+    pr['command']['description'] = P['command_doc']
+    if 'where_rule' in P: pr['where']['enum'] = ['target']   # U21: host then QNX, always "target"
+    return s
+
 def writetest_request(subject, d, docs, verdict, test_files, how_to_run):
     j, patch, ctx, host, target = defect_context(subject, d)
-    if host and host.get('status') == 'not-exercised':
+    P = profile.of(subject)
+    if 'where_rule' in P:
+        where_rule = P['where_rule']
+    elif host and host.get('status') == 'not-exercised':
         where_rule = ('No host test program compiles the changed file (host stage: not-exercised), so a host test cannot see '
                       'this defect: write a TARGET test (where = "target").')
     else:
         where_rule = 'A host test is preferred when the behaviour can be seen on the host; a target test only when it lives on QNX.'
 
     tests = '\n\n'.join(file_block(subject, p) for p in test_files)
-    task = f"""You write a regression test for a gap in a QNX 8.0 C project's tests. A defect (below) changes behaviour \
+    task = f"""You write a regression test for a gap in {P['project']}'s tests. A defect (below) changes behaviour \
 against the project's contract, and all existing tests pass with it. Write the smallest test that PASSES on the \
 original code and FAILS on the defect, by checking the behaviour the contract requires (not by detecting the \
 defect's text, its line, or an incidental difference such as a log line or a timing).
@@ -168,12 +186,11 @@ What the existing tests did with the defect: {tests_summary(host, target)}
 Existing tests you may extend (add a check or a case; keep their style and their pass/fail output):
 {tests}
 
-Rules: edit only files under tests/ (never the product sources or the Makefile); the test must build with the \
-project's flags (-Werror -Wconversion). Anchor every "old" string on code lines, not on comment lines, and make it \
+{P.get('test_rules', 'Rules: edit only files under tests/ (never the product sources or the Makefile); the test must build with the project' + "'" + 's flags (-Werror -Wconversion).')} Anchor every "old" string on code lines, not on comment lines, and make it \
 long enough to occur exactly once in its file. Follow the build-and-run rules above exactly: a test that the \
 harness cannot build or run is lost."""
     return {'model': SONNET, 'max_tokens': 32000, 'thinking': {'type': 'adaptive'},
-            'output_config': {'effort': 'high', 'format': {'type': 'json_schema', 'schema': TEST}},
+            'output_config': {'effort': 'high', 'format': {'type': 'json_schema', 'schema': test_schema(subject)}},
             'system': 'You are the test writer. You did not write the defect and you do not judge it.',
             'messages': [{'role': 'user', 'content': user_content(docs, task)}]}
 
@@ -207,7 +224,8 @@ FINAL = {'type': 'object', 'additionalProperties': False, 'required': ['intended
 def final_request(subject, d, docs, test, harness):
     j, patch, ctx, host, target = defect_context(subject, d)
     contract = j.get('contract') or {}
-    task = f"""Final review of a regression test written for a gap in a QNX 8.0 C project's tests. The harness ran it: \
+    P = profile.of(subject)
+    task = f"""Final review of a regression test written for a gap in {P['project']}'s tests. The harness ran it: \
 {json.dumps(harness)}. Decide whether the test encodes the INTENDED behaviour (what the project's contract or \
 documents require), or only detects a difference this defect happens to make (its text, a log line, a timing, \
 an implementation detail the contract leaves open). A test that would also fail on a correct alternative \
@@ -219,7 +237,7 @@ Contract cited by the defect: {json.dumps(contract)}
 </patch>
 {ctx}
 
-The test (edits under tests/):
+{P.get('final_test', 'The test (edits under tests/)')}:
 {json.dumps(test, indent=1)}"""
     return {'model': OPUS, 'max_tokens': 32000, 'thinking': {'type': 'adaptive'},
             'output_config': {'effort': 'high', 'format': {'type': 'json_schema', 'schema': FINAL}},

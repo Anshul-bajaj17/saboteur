@@ -1,0 +1,47 @@
+{
+ "id": "msg_011ChskPGS4Ri21ZQT2cL8cF",
+ "container": null,
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"where\":\"target\",\"edits\":[{\"file\":\"src/endpoints_test.cpp\",\"old\":\"TEST(TcpEndpointTest, ConfigValidateAddress)\",\"new\":\"TEST(TcpEndpointTest, ConfigDefaultRetryTimeout)\\n{\\n    // Without an explicit RetryTimeout, a TCP endpoint must reconnect after 5 seconds.\\n    TcpEndpointConfig config;\\n\\n    EXPECT_EQ(config.retry_timeout, 5);\\n    EXPECT_GT(config.retry_timeout, 0);\\n}\\n\\nTEST(TcpEndpointTest, ConfigValidateAddress)\"}],\"build_targets\":[],\"command\":[\"scripts/run_target_tests.sh\",\"s02_endpoints_test\"],\"what_it_checks\":\"A default-constructed TcpEndpointConfig (as when no RetryTimeout key or CLI option is given) has retry_timeout 5, so reconnection is enabled by default as documented, rather than 0, which disables it.\"}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-sonnet-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9418,
+  "inference_geo": "global",
+  "input_tokens": 17394,
+  "output_tokens": 740,
+  "output_tokens_details": {
+   "thinking_tokens": 385
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "_saboteur": {
+  "seconds": {
+   "withheld": "measured time",
+   "sha256": "77065cda8fe1551871ba934cfef4df0f9e8a5f7fb63909b25bf0ccebbe807e18"
+  },
+  "counted_input_tokens": 26225
+ }
+}

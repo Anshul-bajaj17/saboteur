@@ -1,0 +1,10 @@
+{
+ "verdict": "real-gap",
+ "behaviour_change": "A TcpEndpointConfig built without an explicit RetryTimeout, such as a [TcpEndpoint] section with no RetryTimeout key or a CLI TCP endpoint, now gets retry_timeout 0 instead of 5. Automatic reconnection is therefore disabled by default, where the documented default is to reconnect after 5 seconds.",
+ "how_observable": "Configure `[TcpEndpoint delta] Address=127.0.0.1 Port=25760` with no RetryTimeout. Start mavlink-routerd before anything listens on 25760, or stop and restart the peer server after the connection is up. Original: the router retries every 5 s, reconnects once the server is listening, and traffic flows again. Mutant: no reconnect is scheduled, so the endpoint stays dead; at startup it may instead fail setup immediately. A host test with a local TCP listener that starts late, or that drops and restarts, would see this.",
+ "where_observable": "both",
+ "qnx_specific": false,
+ "reasoning": "retry_timeout is the in-struct default for TcpEndpointConfig. The config parser and CLI path fill in only the fields that are present: RetryTimeout is an optional key in the TCP option table, so an absent key leaves the struct default. TcpEndpoint uses retry_timeout to decide whether to schedule reconnects, where a value of 0 disables reconnection per config.sample. This is the user-visible documented default ('Default: 5 seconds'). The change is plain portable logic with no platform dependence […]. The existing tests evidently never exercise reconnection with a default-configured TCP endpoint. One caveat: I could not see main.cpp, so if it explicitly assigned 5 before parsing the mutation would be masked; I believe it does not.",
+ "_response": "msg_011Chsk754VubxJ6GmCdCQkE",
+ "_model": "claude-opus-5-5"
+}
