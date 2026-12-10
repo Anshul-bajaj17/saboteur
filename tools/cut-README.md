@@ -1,10 +1,10 @@
 # Saboteur
 
-Saboteur asks a language model to write small, plausible defects into a QNX 8.0 C project, runs the project's own
-tests against each defect (on the host, and on a QNX target under QEMU), and takes every defect the tests miss
-through a review, an attempt to refute it, a regression test that must pass twice on the original code and fail
-twice on the defect, and a final review of that test. Each AI-written defect is matched with a rule-based mutant,
-so the two groups can be compared.
+Saboteur asks a language model to write small, plausible defects into a C or C++ project built for QNX 8.0, runs the
+project's own tests against each defect (on the host, and on a QNX target under QEMU), and takes every defect the
+tests miss through a review, an attempt to refute it, a regression test that must pass twice on the original code
+and fail twice on the defect, and a final review of that test. Each AI-written defect is matched with a rule-based
+mutant, so the two groups can be compared.
 
 The video shows the idea, one bug followed from start to end, and the study's result:
 https://youtu.be/baZaF-Go5_k
@@ -49,6 +49,26 @@ the final review. `codelab3/report/REPORT.md` tells the same chain for every def
 - `budget/ledger.jsonl`: every API request, what was reserved for it and what it cost.
 - `notes/prior-art.md`: the prior work we read, and what Saboteur does and does not claim.
 
+## Three demonstrations, not evidence
+
+The evidence is the feasibility study in the root (`report/REPORT.md`). Beside it:
+
+- **A run on Trimaran's newest public cut on 4 December** (`qnx-tmr-proxy`), which already carried the study's 12
+  tests: 12 defects, 5 survived, 1 confirmed gap (the intake guard's limit lost its factor of two). Two other
+  survivors stayed unconfirmed because their tests failed on the unchanged code; we traced one to the test's own
+  load, not to Trimaran (`live/AT002-unconfirmed.md`). Cost: $4.05 (`live/report/REPORT.md`).
+- **The example in our message-passing codelab** (`catalog`): 12 defects, 10 survived, 7 confirmed gaps. We wrote
+  the example and its deliberately simple test, so this illustrates the method rather than measuring it.
+  Cost: $1.21 (`codelab3/report/REPORT.md`).
+- **A run on code we didn't write: mavlink-router** (Apache-2.0, built for QNX 8.0 with our port). Code our port
+  adds or changes was left out, so every defect is in code mavlink-router's authors wrote, and only upstream's own
+  two test programs judged them, on the host and on QNX 8.0 under QEMU. They caught none of the 14 AI defects; 12
+  became confirmed gaps, each with a regression test that passes twice on the original and fails twice on the
+  defect, on both. Of the 14 matched operator swaps, the tests caught 1, and 7 became confirmed gaps. The gaps are
+  behaviour the router documents but its tests never reach, for example auto-baud, log rotation, endpoint groups
+  and config overrides. None is QNX-specific: the port's QNX code was left out. Cost: $7.51
+  (`mavlink/report/REPORT.md`).
+
 ## What is withheld
 
 Outside `codelab3/` and `mavlink/`, model-written free text is withheld: each such field is a marker
@@ -87,22 +107,25 @@ What you need:
 
 What a fresh clone can do, with none of those extras:
 
-- `make test`: Saboteur's own unit tests. Two of them skip in a clone, because they need the subjects' copies
-  (see below).
-- `python3 -B -m saboteur report`, in the root, in `live/` or in `codelab3/`: makes each report again from the
-  records; `git diff --stat` shows no change.
-- Codelab 3's replay (Start here): every request is rebuilt and answered from its saved answer.
+- `make test`: Saboteur's own 203 unit tests. In a clone 201 pass and 2 skip, because they need the subjects'
+  copies (see below).
+- `python3 -B -m saboteur report`, in the root, in `live/`, in `codelab3/` or in `mavlink/`: makes each report
+  again from the records; `git diff --stat` shows no change.
+- The replays of `codelab3/` and `mavlink/` (Start here): every request is rebuilt and answered from its saved
+  answer. In `mavlink/`, the 10 repairs are listed as not replayed: their requests embed the harness's build and
+  test output, which is withheld.
 
 What it cannot do: replay the study or the live run. That needs each subject's copy at its pinned revision
 (`subjects/visible/`, `subjects/untouched/`, made with `git archive` from the subjects' repositories, which this
 repository does not hold), and the saved answers and requests, which are withheld here. `replay-check` run outside
-`codelab3/` says so in one line.
+`codelab3/` and `mavlink/` says so in one line.
 
 ## New run
 
-A new run needs every extra above: the packages, a key, the SDP and the VM. The code knows three subjects,
-`foresight`, `qnx-tmr-proxy` and `catalog`: their areas and documents are in `saboteur/areas.py`, their VM
-folders and locks in `tools/night.sh`, and a new subject is added there first. A run lives in a folder laid out
+A new run needs every extra above: the packages, a key, the SDP and the VM. The code knows four subjects,
+`foresight`, `qnx-tmr-proxy`, `catalog` and `mavlink-router`: their areas and documents are in
+`saboteur/areas.py`, their VM folders and locks in `tools/night.sh`, their host and target tests in
+`tools/subjects.py`, and a new subject is added there first. A run lives in a folder laid out
 like `codelab3/`, whose links `saboteur`, `tools` and `budget` point at the root's (one ledger for every request),
 and every command runs from that folder. These are codelab 3's commands, in the order `codelab3/notes/RUN.md`
 records them; the API calls are `cost`, `generate`, `review`, `refute`, `writetest`, `repair` and `final`.
@@ -142,3 +165,21 @@ $PY -m saboteur report
 Each request's maximum cost is reserved in `budget/ledger.jsonl` before it is sent, and a request that does not
 fit the budget's limit is refused. `night.sh` boots the VM, takes its lock, runs the target stage, stops the VM and
 restores its folder; it starts nothing while another QEMU runs.
+
+## Limits
+
+- Small samples: the study has two subjects, both our own. The run on mavlink-router is a demonstration, not part
+  of the study.
+- "Real gap", "duplicate" and "QNX-specific" are model judgements. The verdicts are public; outside `codelab3/` and
+  `mavlink/`, the written reasons are withheld.
+- Each gap gets one test and one repair; a test that fails on the original counts for nothing.
+- Defects in the boot image get no test, so 4 of Foresight's real gaps went untested.
+- A new run generates different defects. From a clone, the codelab example's run and the mavlink-router run
+  replay, except mavlink-router's 10 repairs, whose requests are withheld because they embed the harness's build
+  and test output. The study and the live run also need the subjects' copies and their saved requests and answers,
+  which this repository withholds.
+
+## What's next
+
+Offer mavlink-router the regression tests it would want, run Saboteur on QNX-specific projects we didn't write,
+and add a test path for defects in the boot image.
